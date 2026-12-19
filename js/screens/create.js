@@ -1,15 +1,15 @@
 // PLAY ON 3D — 간편 방 만들기 (3단계 마법사: 공간 → 게임 → 문제 → 방 코드·링크·QR 발급)
-import { SPACES, SPACE_MAP } from '../data/spaces.js';
-import { GAMES, GAME_MAP } from '../data/games.js';
-import { BUILTIN_QUESTIONS, SUBJECTS } from '../data/questions.js';
-import { spaceArt, gameArt } from '../core/art.js';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-mobfix1';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-mobfix1';
+import { BUILTIN_QUESTIONS, SUBJECTS } from '../data/questions.js?v=20261220-mobfix1';
+import { spaceArt, gameArt } from '../core/art.js?v=20261220-mobfix1';
 import {
   createRoom, inviteUrl, getCustomQuestions, addCustomQuestions, removeCustomQuestion,
   normalizeText, uid,
-} from '../core/store.js';
-import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, buildQuestionFromForm, TYPE_LABEL, triggerDownload } from '../core/question-bank.js';
-import { qrSvg } from '../core/qr.js';
-import { toast, esc, copyText } from '../core/ui.js';
+} from '../core/store.js?v=20261220-mobfix1';
+import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, buildQuestionFromForm, TYPE_LABEL, triggerDownload } from '../core/question-bank.js?v=20261220-mobfix1';
+import { qrSvg } from '../core/qr.js?v=20261220-mobfix1';
+import { toast, esc, copyText } from '../core/ui.js?v=20261220-mobfix1';
 
 function subjectCounts() {
   const m = {};

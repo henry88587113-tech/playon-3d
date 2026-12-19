@@ -1,12 +1,12 @@
 // GAME 04. 박 터뜨리기 — 공을 던져 박을 2번 맞히면 터짐! 2개 터뜨리면 성공 → 공통 퀴즈
-import { THREE, toon, basicMat, canvasTex, makeAvatar, makeConfetti, makeLabelSprite } from './common.js';
-import { makeSky } from '../three/engine.js';
-import { enhanceUlleung } from '../three/landmarks.js';
-import { t as tr, tf } from '../core/i18n.js';
-import { gateHtml, createGate, setDiffHud } from './gate.js';
-import { sfx, unlockAudio } from '../core/sfx.js';
-import { DIFF3, diffIdx, diffBadge, getDifficulty } from '../core/stars.js';
-import { screenShake } from '../core/fx.js';
+import { THREE, toon, basicMat, canvasTex, makeAvatar, makeConfetti, makeLabelSprite } from './common.js?v=20261220-mobfix1';
+import { makeSky } from '../three/engine.js?v=20261220-mobfix1';
+import { enhanceUlleung } from '../three/landmarks.js?v=20261220-mobfix1';
+import { t as tr, tf } from '../core/i18n.js?v=20261220-mobfix1';
+import { gateHtml, createGate, setDiffHud } from './gate.js?v=20261220-mobfix1';
+import { sfx, unlockAudio } from '../core/sfx.js?v=20261220-mobfix1';
+import { DIFF3, diffIdx, diffBadge, getDifficulty } from '../core/stars.js?v=20261220-mobfix1';
+import { screenShake } from '../core/fx.js?v=20261220-mobfix1';
 
 export function createGourd(ctx) {
   const { scene, camera, quizCount = 3, canvas } = ctx;

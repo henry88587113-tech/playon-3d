@@ -1466,3 +1466,32 @@ a.live-card:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(47
   .res-star{font-size:46px}
   .res-star.off{font-size:38px}
 }
+
+/* =========================================================
+   2026-12-20 모바일 CSS·캐시 깨짐 긴급 수정 (mobfix1)
+   · 히어로 3D 미리보기 16:9 비율 유지 · 고정 헤더에 섹션 제목 안 가리게 · 카드/배지 줄바꿈 정돈 · 가로 넘침 차단
+   ========================================================= */
+html, body { overflow-x: clip; }
+img { max-width: 100%; }
+@media (max-width: 900px) {
+  .hero-canvas-wrap { height: auto; aspect-ratio: 16 / 9; min-height: 180px; }
+  #spaces, #games, #research, #reviews, #live-venues, #how, #dokdo, #dokdo-global-banner { scroll-margin-top: 112px; }
+}
+@media (max-width: 380px) {
+  #spaces, #games, #research, #reviews, #live-venues, #how, #dokdo, #dokdo-global-banner { scroll-margin-top: 156px; }
+}
+@media (max-width: 640px) {
+  .hero-chip { font-size: 12px; padding: 7px 11px; }
+  .hub-card { border-radius: 18px; }
+  .hub-state { top: 8px; right: 8px; font-size: 10.5px; padding: 3px 8px; }
+  .hub-thumb-title { left: 12px; right: 12px; bottom: 10px; font-size: 15px; }
+  .hub-meta { padding: 12px 14px 14px; gap: 6px; }
+  .hub-meta h3 { font-size: 14.5px; overflow-wrap: anywhere; }
+  .hub-tag { font-size: 10.5px; padding: 3px 8px; }
+  .hub-foot { flex-wrap: wrap; row-gap: 4px; font-size: 11.5px; line-height: 1.4; }
+  .hub-foot > span:first-child { min-width: 0; flex: 1 1 auto; }
+  .hub-go { margin-left: auto; }
+  .hub-credit, .hub-note { font-size: 11.5px; line-height: 1.55; }
+  .section-head { gap: 10px; margin-bottom: 16px; }
+  .soft-badge { white-space: normal; max-width: 100%; font-size: 12.5px; padding: 7px 12px; }
+}

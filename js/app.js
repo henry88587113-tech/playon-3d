@@ -1,16 +1,16 @@
 // PLAY ON 3D — 앱 라우터 (#/ , #/create, #/room/:code, #/admin)
-import { mountHome } from './screens/home.js';
-import { mountCreate } from './screens/create.js';
-import { mountWorld } from './screens/world.js';
-import { mountAdmin } from './screens/admin.js';
-import { mountRentals } from './screens/rentals.js';
-import { mountDokdoGlobal } from './screens/dokdo-global.js';
-import { closeModal } from './core/ui.js';
-import { installFlagify } from './core/flags.js';
-import { initI18n, mountLangSwitch, applyI18n, t, tf, getLang, setLang, onLangChange } from './core/i18n.js';
-import { initPwa, mountInstallButtons } from './core/pwa.js';
-import * as store from './core/store.js';
-import * as quiz from './core/quiz-engine.js';
+import { mountHome } from './screens/home.js?v=20261220-mobfix1';
+import { mountCreate } from './screens/create.js?v=20261220-mobfix1';
+import { mountWorld } from './screens/world.js?v=20261220-mobfix1';
+import { mountAdmin } from './screens/admin.js?v=20261220-mobfix1';
+import { mountRentals } from './screens/rentals.js?v=20261220-mobfix1';
+import { mountDokdoGlobal } from './screens/dokdo-global.js?v=20261220-mobfix1';
+import { closeModal } from './core/ui.js?v=20261220-mobfix1';
+import { installFlagify } from './core/flags.js?v=20261220-mobfix1';
+import { initI18n, mountLangSwitch, applyI18n, t, tf, getLang, setLang, onLangChange } from './core/i18n.js?v=20261220-mobfix1';
+import { initPwa, mountInstallButtons } from './core/pwa.js?v=20261220-mobfix1';
+import * as store from './core/store.js?v=20261220-mobfix1';
+import * as quiz from './core/quiz-engine.js?v=20261220-mobfix1';
 
 const root = document.getElementById('app');
 let cleanup = null;
@@ -68,6 +68,7 @@ window.addEventListener('DOMContentLoaded', () => {});
 
 window.__playon3d = {
   version: '1.0.0',
+  build: '20261220-mobfix1',
   route: () => currentRoute,
   debug: () => debug,
   get world() { return debug.world ? debug.world() : null; },

@@ -1,5 +1,5 @@
 // PLAY ON 3D — PWA 앱 설치 (📲 앱 설치 버튼 · beforeinstallprompt · iOS/미지원 브라우저 3단계 안내 모달)
-import { openModal, closeModal } from './ui.js';
+import { openModal, closeModal } from './ui.js?v=20261220-mobfix1';
 
 let deferredPrompt = null;
 let installed = false;
@@ -26,10 +26,22 @@ export function initPwa() {
   });
   // 서비스 워커 등록 — 하위 경로(/playon-3d/)에서 스코프가 정확히 맞도록 상대 경로 사용
   if ('serviceWorker' in navigator) {
+    // 새 서비스 워커(새 배포)가 이 페이지를 넘겨받으면 한 번만 새로고침 → 옛 캐시 화면이 남지 않게 함
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloadingOnSwChange = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || reloadingOnSwChange) return;
+      reloadingOnSwChange = true;
+      window.location.reload();
+    });
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js', { scope: './' }).then((reg) => {
+      navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).then((reg) => {
         swReg = reg;
         window.__pwa = Object.assign(window.__pwa || {}, { sw: true, swScope: reg.scope, swState: reg.active ? 'active' : (reg.installing ? 'installing' : (reg.waiting ? 'waiting' : 'none')) });
+        // 앱을 다시 열 때마다 새 서비스 워커 배포가 있는지 즉시 확인
+        const checkForUpdate = () => { try { const p = reg.update(); if (p && p.catch) p.catch(() => {}); } catch (_) {} };
+        checkForUpdate();
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkForUpdate(); });
       }).catch((err) => { console.warn('[pwa sw]', err && err.message); });
     });
   }

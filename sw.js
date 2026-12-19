@@ -1,24 +1,31 @@
 // PLAY ON 3D — 최소 서비스 워커 (PWA 앱 설치 + 앱 껍데기 오프라인 캐시)
 // · GitHub Pages 하위 경로(/playon-3d/)에서도 스코프가 정확히 맞도록 모든 경로를 상대 경로로 씁니다.
-// · 앱 껍데기(HTML·CSS·핵심 스크립트·아이콘)만 캐시하고, 나머지 요청은 브라우저에 그대로 맡깁니다.
-const VERSION = 'playon3d-v7-2026-12-20-live5';
+// · HTML·CSS·JS(앱 껍데기)는 항상 네트워크 우선(no-cache 재검증) → 오프라인일 때만 캐시 사용.
+//   (2026-12-20 mobfix: 예전 cache-first v2 시절의 옛 style.css가 폰에 남아 허브 카드가 깨지던 문제를 뿌리부터 차단)
+// · 나머지 요청은 서비스 워커가 가로채지 않습니다 (항상 최신·원래 성능 그대로).
+const VERSION = 'playon3d-v8-2026-12-20-mobfix';
+const V = '20261220-mobfix1';
 const CORE = [
   './',
   './index.html',
-  './css/style.css',
-  './js/app.js',
-  './js/core/i18n.js',
-  './js/data/i18n-dict.js',
-  './js/core/pwa.js',
+  `./css/style.css?v=${V}`,
+  `./js/app.js?v=${V}`,
+  `./js/core/i18n.js?v=${V}`,
+  `./js/data/i18n-dict.js?v=${V}`,
+  `./js/core/pwa.js?v=${V}`,
   './manifest.webmanifest',
   './assets/icon-192.png',
   './assets/icon-512.png',
 ];
 const CORE_PATHS = new Set(CORE.map((p) => new URL(p, self.location.href).pathname));
+const SCOPE_PATH = new URL('./', self.location.href).pathname;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(VERSION).then((cache) => Promise.all(CORE.map((u) => cache.add(u).catch(() => {})))).then(() => self.skipWaiting())
+    caches.open(VERSION)
+      // install 시에는 브라우저 HTTP 캐시를 건너뛰고 항상 서버에서 새로 받아 옵니다
+      .then((cache) => Promise.all(CORE.map((u) => cache.add(new Request(u, { cache: 'reload' })).catch(() => {}))))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -33,12 +40,18 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  const isCore = CORE_PATHS.has(url.pathname) || (req.mode === 'navigate' && url.pathname.endsWith('/playon-3d/'));
-  if (!isCore) return; // 나머지는 서비스 워커가 가로채지 않습니다 (항상 최신·원래 성능 그대로)
+  const isNav = req.mode === 'navigate' && url.pathname.startsWith(SCOPE_PATH);
+  const isAppCode = url.pathname.startsWith(SCOPE_PATH + 'js/') || url.pathname.startsWith(SCOPE_PATH + 'css/');
+  const isCore = isNav || CORE_PATHS.has(url.pathname) || isAppCode;
+  if (!isCore) return; // 나머지(이미지 등)는 서비스 워커가 가로채지 않습니다 (항상 최신·원래 성능 그대로)
   event.respondWith(
-    fetch(req).then((res) => {
+    // HTML·CSS·JS는 항상 네트워크 우선 → 항상 최신 배포 반영, 오프라인일 때만 캐시 폴백
+    // (앱 껍데기 CORE는 HTTP 캐시를 건너뛰고 재검증, 나머지 모듈은 브라우저 HTTP 캐시 규칙을 따름)
+    fetch(req, CORE_PATHS.has(url.pathname) || isNav ? { cache: 'no-cache' } : undefined).then((res) => {
       if (res && res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)).catch(() => {}); }
       return res;
-    }).catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
+    }).catch(() => caches.match(req)
+      .then((hit) => hit || caches.match(req, { ignoreSearch: true }))
+      .then((hit) => hit || (isNav ? caches.match('./index.html') : undefined)))
   );
 });

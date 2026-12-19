@@ -1,15 +1,15 @@
 // PLAY ON 3D — 대여 공간 (플레이온 가맹점 스타일: 기관 전용 상설 3D 공간 생성·입장·초대·통계)
-import { SPACES, SPACE_MAP } from '../data/spaces.js';
-import { GAMES, GAME_MAP } from '../data/games.js';
-import { BUILTIN_QUESTIONS } from '../data/questions.js';
-import { spaceArt } from '../core/art.js';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-mobfix1';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-mobfix1';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261220-mobfix1';
+import { spaceArt } from '../core/art.js?v=20261220-mobfix1';
 import {
   getRentals, createRental, deleteRental, rentalInviteUrl, rentalSummary, suggestSlug, slugifyRental,
   RENTAL_EMOJIS, RENTAL_THEMES, getCustomQuestions, addCustomQuestions, getLogos, saveLogo, clearLogo,
-} from '../core/store.js';
-import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js';
-import { qrSvg } from '../core/qr.js';
-import { toast, esc, openModal, closeModal, copyText } from '../core/ui.js';
+} from '../core/store.js?v=20261220-mobfix1';
+import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261220-mobfix1';
+import { qrSvg } from '../core/qr.js?v=20261220-mobfix1';
+import { toast, esc, openModal, closeModal, copyText } from '../core/ui.js?v=20261220-mobfix1';
 
 export function mountRentals(root, app) {
   let wiz = null; // 새 대여 공간 만들기 상태
