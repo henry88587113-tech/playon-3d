@@ -1,6 +1,6 @@
 // PLAY ON 3D — 최소 서비스 워커 (PWA 앱 설치 · 오프라인 재방문을 위한 핵심 파일 캐시)
 // GitHub Pages 하위 경로(/playon-3d/)에서도 스코프가 정확히 맞도록 모든 경로를 상대 경로로 씁니다.
-const VERSION = 'playon3d-v2-2026-12-19';
+const VERSION = 'playon3d-v3-2026-12-19';
 const CORE = [
   './',
   './index.html',
@@ -40,13 +40,11 @@ self.addEventListener('fetch', (event) => {
     );
     return;
   }
-  // 정적 자원은 캐시 우선(빠름) → 없으면 네트워크에서 받아 캐시에 저장
+  // 정적 자원은 네트워크 우선(항상 최신 배포) → 오프라인일 때만 캐시 사용
   event.respondWith(
-    caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-      if (res && res.ok && url.pathname.includes('/playon-3d/')) {
-        const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy));
-      }
+    fetch(req).then((res) => {
+      if (res && res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
       return res;
-    }).catch(() => hit))
+    }).catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
   );
 });
