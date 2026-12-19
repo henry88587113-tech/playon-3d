@@ -1417,3 +1417,6 @@ a.live-card:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(47
 .rv-submit-btn { flex: 1; border: 0; border-radius: 999px; background: linear-gradient(135deg, #0f9b9b, #27c7c7 70%, #5fe0d6); color: #fff; font-weight: 900; font-size: 15px; padding: 13px 18px; box-shadow: 0 10px 22px rgba(15,155,155,.28); }
 .rv-shake { animation: rvShake .3s; }
 @keyframes rvShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+/* 상단 메뉴(리뷰·학습 효과 등)로 스크롤할 때 제목이 고정 헤더에 가리지 않도록 여백 확보 */
+#spaces, #games, #research, #reviews, #live-venues, #how, #dokdo, #dokdo-global-banner { scroll-margin-top: 80px; }
