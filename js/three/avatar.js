@@ -182,7 +182,7 @@ export function createAvatar(config = {}, opts = {}) {
   function setName(name) {
     if (label) { group.remove(label); label.material.map?.dispose?.(); label.material.dispose(); label = null; }
     if (!name) return;
-    label = makeLabelSprite(name, { bg: '#ffffff', color: '#22315a', border: cfg.color, fontSize: 40, scale: 0.62 });
+    label = makeLabelSprite(name, { bg: '#ffffff', color: '#22315a', border: cfg.color, fontSize: 40, scale: 0.62, cap: { maxH: 0.095, maxW: 0.34 } });
     label.position.set(0, 2.52, 0);
     group.add(label);
   }

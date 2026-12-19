@@ -1,6 +1,7 @@
 // PLAY ON 3D — Three.js 렌더링 엔진 (무료 오픈소스 Three.js r160, 로컬 번들)
 // 밝은 주광 · 그림자 · 하늘 그라데이션 · 안개 · 카툰(툰 셰이딩) 로우폴리 공통 유틸
 import * as THREE from '../vendor/three.module.min.js';
+import { drawTaegeukgi } from '../core/flags.js';
 
 export { THREE };
 
@@ -54,33 +55,82 @@ export function canvasTex(w, h, draw, { repeat = null } = {}) {
   return tex;
 }
 
-// 둥근 글자 라벨 스프라이트 (게임 부스 · 공간 이름)
-export function makeLabelSprite(text, { bg = '#ffffff', color = '#1d2b53', border = '#ffe066', fontSize = 46, scale = 1 } = {}) {
-  const pad = 28;
+// 둥근 글자 라벨 스프라이트 (게임 부스 · 공간 이름 · 표지판)
+// - 2~3배 해상도 캔버스로 한글 글자가 또렷하게 보이게 한다.
+// - '🇰🇷' 가 들어 있으면 글자 대신 캔버스에 태극기를 그린다. (Windows에서 'KR'로 깨지는 문제 해결)
+// - cap 을 주면 거리와 관계없이 화면에서 차지하는 최대 크기를 제한한다. (capSpriteSize)
+export function makeLabelSprite(text, { bg = '#ffffff', color = '#1d2b53', border = '#ffe066', fontSize = 46, scale = 1, cap = null, fontWeight = 900 } = {}) {
+  const rawText = String(text ?? '');
+  const hasFlag = rawText.includes('🇰🇷');
+  const clean = rawText.replace(/🇰🇷/g, '').replace(/^\s+/g, '').trim() || ' ';
+  const pad = Math.round(fontSize * 0.52);
+  const font = `${fontWeight} ${fontSize}px "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","NanumGothic",sans-serif`;
   const measureCanvas = document.createElement('canvas');
   const mctx = measureCanvas.getContext('2d');
-  const font = `900 ${fontSize}px "Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif`;
   mctx.font = font;
-  const tw = Math.ceil(mctx.measureText(text).width);
-  const w = Math.max(160, tw + pad * 2);
-  const h = fontSize + pad * 2;
-  const tex = canvasTex(w, h, (ctx) => {
-    ctx.clearRect(0, 0, w, h);
-    // 그림자
-    ctx.fillStyle = 'rgba(20,30,60,0.18)';
-    roundRect(ctx, 6, 10, w - 12, h - 14, h / 2 - 6); ctx.fill();
-    ctx.fillStyle = bg;
-    roundRect(ctx, 4, 4, w - 12, h - 14, h / 2 - 6); ctx.fill();
-    ctx.lineWidth = 8; ctx.strokeStyle = border; ctx.stroke();
-    ctx.fillStyle = color;
-    ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(text, (w - 4) / 2, (h - 10) / 2 + 2);
-  });
+  const flagH = hasFlag ? Math.round(fontSize * 0.92) : 0;
+  const flagW = hasFlag ? Math.round(flagH * 1.5) : 0;
+  const flagGap = hasFlag ? Math.round(fontSize * 0.34) : 0;
+  const textW = Math.ceil(mctx.measureText(clean).width);
+  const innerW = textW + flagW + flagGap;
+  const w = Math.max(Math.round(fontSize * 2.0), innerW + pad * 2);
+  const h = Math.max(fontSize + pad * 2, flagH + pad * 1.6);
+  const RES = w < 520 ? 3 : 2; // 작은 라벨은 3배, 큰 라벨은 2배 해상도
+  const c = document.createElement('canvas');
+  c.width = Math.round(w * RES); c.height = Math.round(h * RES);
+  const ctx = c.getContext('2d');
+  ctx.scale(RES, RES);
+  ctx.clearRect(0, 0, w, h);
+  // 그림자
+  ctx.fillStyle = 'rgba(20,30,60,0.20)';
+  roundRect(ctx, 5, 9, w - 10, h - 12, (h - 12) / 2 - 4); ctx.fill();
+  // 바탕
+  ctx.fillStyle = bg;
+  roundRect(ctx, 4, 4, w - 10, h - 12, (h - 12) / 2 - 4); ctx.fill();
+  // 테두리
+  const bw = Math.max(5, Math.round(fontSize * 0.13));
+  ctx.lineWidth = bw; ctx.strokeStyle = border;
+  roundRect(ctx, 4 + bw / 2, 4 + bw / 2, w - 10 - bw, h - 12 - bw, (h - 12) / 2 - 4); ctx.stroke();
+  // 내용(태극기 + 글자)
+  const cy = (h - 10) / 2 + 1;
+  let x = (w - 10) / 2 - innerW / 2;
+  if (hasFlag) {
+    drawTaegeukgi(ctx, x + flagW / 2, cy, flagW);
+    x += flagW + flagGap;
+  }
+  ctx.fillStyle = color;
+  ctx.font = font; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  // 살짝 도톰한 글자 외곽선으로 어떤 배경에서도 또렷하게
+  ctx.fillText(clean, x, cy + 1);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
   const aspect = w / h;
   sp.scale.set(1.35 * scale * aspect, 1.35 * scale, 1);
   sp.renderOrder = 10;
+  sp.userData.label = clean;
+  if (cap) capSpriteSize(sp, cap);
   return sp;
+}
+
+// 화면 속 라벨(말풍선)이 카메라 가까이 올 때 너무 커지지 않도록 최대 화면 크기를 제한한다.
+// maxH: 화면 세로에 대한 최대 비율(0~1), maxW: 화면 가로에 대한 최대 비율.
+const _capV = new THREE.Vector3();
+export function capSpriteSize(sprite, { maxH = 0.16, maxW = 0.44 } = {}) {
+  if (!sprite) return sprite;
+  const base = sprite.scale.clone();
+  sprite.userData.capBase = base;
+  sprite.onBeforeRender = function (renderer, scene, camera) {
+    if (!camera || !camera.isPerspectiveCamera) return;
+    sprite.getWorldPosition(_capV);
+    const dist = Math.max(0.4, _capV.distanceTo(camera.position));
+    const vh = 2 * Math.tan((camera.fov * Math.PI) / 360) * dist; // 이 거리에서 화면 세로에 해당하는 월드 길이
+    const vw = vh * camera.aspect;
+    const k = Math.min(1, (vh * maxH) / base.y, (vw * maxW) / base.x);
+    sprite.scale.set(base.x * k, base.y * k, 1);
+  };
+  return sprite;
 }
 
 function roundRect(ctx, x, y, w, h, r) {

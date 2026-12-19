@@ -3,6 +3,7 @@
 import { getActiveBank, TYPE_LABEL } from './question-bank.js';
 import { recordAnswer, normalizeText, uid } from './store.js';
 import { openModal, closeModal, esc, fmtTime } from './ui.js';
+import { sfx } from './sfx.js';
 
 function shuffle(arr) {
   const a = arr.slice();
@@ -28,13 +29,28 @@ export function pickQuestions(count, bank = null) {
     if (used.has(q.id)) continue;
     picked.push(q); used.add(q.id);
   }
-  // OX 답이 연달아 나오지 않도록 가볍게 섞기
-  return picked;
+  // 보기 순서 섞기 (정답이 항상 1번 보기에 오지 않도록 · 정답은 그대로 하나)
+  return picked.map((q) => (q.type === 'mcq' && Array.isArray(q.options) ? { ...q, options: shuffle(q.options.slice()) } : q));
 }
 
 let session = null;
 
-export function isQuizOpen() { return !!session; }
+// 퀴즈 모달이 실제로 화면에 떠 있을 때만 '퀴즈 열림'으로 본다.
+// (화면 이동 · 미션 나가기 등으로 모달이 사라졌는데 session 이 남아 게임이 0.0초에 멈추는 버그 방지)
+export function isQuizOpen() { return !!session && !!document.querySelector('.quiz-modal'); }
+
+// 열려 있는 퀴즈를 즉시 정리한다. (화면 이동 · 게임 종료 · 새 게임 시작 때 호출)
+export function cancelQuiz(result = null) {
+  if (!session) return;
+  const s = session;
+  try { clearInterval(s.timer); } catch (_) {}
+  try { document.removeEventListener('keydown', s.keyHandler); } catch (_) {}
+  session = null;
+  document.body.classList.remove('quiz-open');
+  const root = document.getElementById('modal-root');
+  if (root && root.querySelector('.quiz-modal')) { root.innerHTML = ''; root.style.display = 'none'; document.body.classList.remove('modal-open'); }
+  try { if (s.resolve) s.resolve(result); } catch (_) {}
+}
 export function getQuizState() {
   if (!session) return null;
   const q = session.questions[session.index] || null;
@@ -51,7 +67,11 @@ export function openQuiz(opts = {}) {
     count = 3, gameId = 'quiz', roomCode = '', playerName = '나', pid = '',
     title = '교육 문제', intro = '', bank = null, onDone = null,
   } = opts;
-  if (session) return Promise.resolve(null);
+  if (session) {
+    // 모달 없이 남은 유령 세션이면 정리하고 새로 연다
+    if (document.querySelector('.quiz-modal')) return Promise.resolve(null);
+    cancelQuiz();
+  }
 
   const questions = pickQuestions(count, bank);
   if (!questions.length) {
@@ -207,6 +227,7 @@ function submitAnswer(given, btnEl) {
   const ok = isCorrect(q, givenStr);
   const timeMs = performance.now() - s.qStartedAt;
   if (ok) s.correct += 1;
+  try { if (ok) sfx.correct(); else sfx.wrong(); } catch (_) {}
   s.results.push({ qid: q.id, q: q.q, type: q.type, subject: q.subject, correct: ok, given: givenStr, expected: Array.isArray(q.answer) ? q.answer[0] : q.answer, timeMs });
   try {
     recordAnswer({ roomCode: s.roomCode, playerName: s.playerName, pid: s.pid, gameId: s.gameId, q, correct: ok, given: givenStr, timeMs });
@@ -228,10 +249,11 @@ function submitAnswer(given, btnEl) {
   const fb = document.getElementById('quiz-feedback');
   fb.hidden = false;
   fb.className = `quiz-feedback ${ok ? 'ok' : 'no'}`;
+  const ansText = Array.isArray(q.answer) ? q.answer[0] : q.answer;
   fb.innerHTML = `
-    <div class="fb-title">${ok ? '🎉 정답이에요!' : '😅 아쉬워요, 다시 기억해요!'}</div>
-    <div class="fb-answer">정답: <b>${esc(Array.isArray(q.answer) ? q.answer[0] : q.answer)}</b></div>
-    ${q.explain ? `<div class="fb-explain">${esc(q.explain)}</div>` : ''}
+    <div class="fb-title">${ok ? '🎉 정답이에요!' : '😅 아쉬워요, 정답은 하나예요!'}</div>
+    <div class="fb-answer">정답: <b>${esc(ansText)}</b>${ok ? '' : ` <small>(내 답: ${esc(givenStr || '없음')})</small>`}</div>
+    ${q.explain ? `<div class="fb-explain">💡 ${esc(q.explain)}</div>` : ''}
   `;
   const nextBtn = document.getElementById('quiz-next');
   nextBtn.hidden = false;
@@ -270,11 +292,16 @@ function finish() {
       <button type="button" class="btn btn-primary btn-xl" id="quiz-finish-btn">계속하기</button>
     </div>`, { dismissable: false, cls: 'modal-quiz' });
 
-  document.getElementById('quiz-finish-btn').addEventListener('click', () => {
+  document.getElementById('quiz-finish-btn').addEventListener('click', (e) => {
+    if (!session) return;
+    e.currentTarget.disabled = true;
+    try { if (accuracy >= 80) sfx.finish(); } catch (_) {}
     closeModal();
     document.body.classList.remove('quiz-open');
     const cb = s.onDone;
     const resolve = s.resolve;
+    clearInterval(s.timer);
+    document.removeEventListener('keydown', s.keyHandler);
     session = null;
     if (cb) { try { cb(result); } catch (_) {} }
     if (resolve) resolve(result);

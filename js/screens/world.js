@@ -8,7 +8,8 @@ import {
   roomFromInvite, getRoom, saveRoom, DOKDO_PRESET, getProfile, saveProfile,
   recordVisit, recordGame, recordSession, getRecords, getRentalBySlug,
 } from '../core/store.js';
-import { openQuiz, isQuizOpen, getQuizState } from '../core/quiz-engine.js';
+import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js';
+import { soundBtnHtml, bindSoundBtn, unlockAudio } from '../core/sfx.js';
 import { buildRankings, rankingTableHtml } from '../core/ranking.js';
 import { toast, esc, openModal, closeModal, isModalOpen, fmtTime, copyText } from '../core/ui.js';
 import { inviteUrl, roomLinkPayload } from '../core/store.js';
@@ -81,7 +82,10 @@ export function mountWorld(root, app, params = {}) {
     <div class="game-layer" id="game-layer" hidden>
       <div class="game-header">
         <div class="game-title" id="game-title"></div>
-        <button type="button" class="game-quit" id="game-quit-btn">✕ 나가기</button>
+        <div class="game-header-btns">
+          ${soundBtnHtml('w-sound-btn', 'game-sound')}
+          <button type="button" class="game-quit" id="game-quit-btn">✕ 나가기</button>
+        </div>
       </div>
       <div class="game-hud" id="game-hud"></div>
       <div class="game-controls" id="game-controls"></div>
@@ -92,6 +96,7 @@ export function mountWorld(root, app, params = {}) {
 
   const $ = (s) => root.querySelector(s);
   const canvas = $('#world-canvas');
+  bindSoundBtn($('#w-sound-btn'));
 
   // ---------------- 렌더링 스테이지 ----------------
   const stage = createStage(canvas, { shadowSize: 2048, pixelRatioCap: 2 });
@@ -227,6 +232,8 @@ export function mountWorld(root, app, params = {}) {
   function startGame(gameId) {
     if (activeGame || isQuizOpen()) return;
     const g = GAME_MAP[gameId]; if (!g || !GAME_FACTORY[gameId]) return;
+    try { cancelQuiz(); } catch (_) {}
+    unlockAudio();
     world.group.visible = false;
     playerAvatar.group.visible = false;
     promptEl.hidden = true;
@@ -282,6 +289,7 @@ export function mountWorld(root, app, params = {}) {
 
   function cleanupGame() {
     if (!activeGame) return;
+    try { cancelQuiz(); } catch (_) {}
     try { $('#game-hud')._cleanup?.(); } catch (_) {}
     try { activeGame.dispose(); } catch (_) {}
     activeGame = null;
@@ -610,6 +618,7 @@ export function mountWorld(root, app, params = {}) {
 
   return () => {
     disposed = true;
+    try { cancelQuiz(); } catch (_) {}
     window.removeEventListener('keydown', onKeyDown);
     window.removeEventListener('keyup', onKeyUp);
     window.removeEventListener('resize', onResize);

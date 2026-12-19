@@ -1,52 +1,115 @@
 // PLAY ON 3D — 독도 글로벌 체험관 (의왕시 × 의왕시 독도사랑회) 데이터
-// 3개 출발 코스 → 울릉도 → 독도 최종 행사장. 모든 미션은 공통 미니게임 엔진 + 공통 퀴즈 엔진을 사용합니다.
+// "당신은 어디서 출발하시겠습니까?" 3개 출발지(인천공항 · 제주도 · 부산) → 3개 구간(이동 수단 → 관광지 → 미니게임 + 한국 상식 3문제) → 울릉도 → 독도 최종 행사장.
+// 모든 미션은 공통 미니게임 엔진 + 공통 퀴즈 엔진을 사용합니다.
 
 export const DOKDO_ROOM_CODE = 'DOKDOG';
 
+// 구간(미션) 공통 필드
+//  transport: 현재 이동 수단 문구 · place: 관광지 이름 · gameName: 여행 코스에서 부르는 게임 이름 · theme: 3D 테마 · quizPlace: 출제 문제 지역 태그
 export const DOKDO_COURSES = [
   {
-    id: 'A', name: 'A코스 · 인천공항 출발', short: '인천공항', emoji: '✈️', color: '#4f7cff',
-    desc: '인천국제공항에서 출발해 광화문을 지나 동해 바다 울릉도, 그리고 독도 행사장으로!',
+    id: 'A', name: '인천공항 출발', short: '인천공항', emoji: '✈️', color: '#4f7cff',
+    desc: '전철 타고 남산타워 → 서울역·경복궁 광화문 → 울릉도 항구 → 독도 행사장!',
+    tagline: '인천공항에서 출발하는 서울·울릉도·독도 코스',
     stops: [
-      { id: 'icn', name: '인천국제공항', emoji: '✈️' },
-      { id: 'gwanghwamun', name: '광화문 광장', emoji: '🏯' },
+      { id: 'icn', name: '인천공항', emoji: '✈️' },
+      { id: 'namsan', name: '남산타워', emoji: '🗼' },
+      { id: 'gyeongbok', name: '경복궁 광화문', emoji: '🏯' },
       { id: 'ulleung', name: '울릉도', emoji: '🏝️' },
       { id: 'dokdo', name: '독도 행사장', emoji: '🇰🇷' },
     ],
     missions: [
-      { id: 'A1', gameId: 'run100', title: '인천공항 활주로 100m 달리기', stop: '인천국제공항', emoji: '🏃', desc: '출국 게이트까지 전력 질주! 완주하면 문제 3개가 나와요.' },
-      { id: 'A2', gameId: 'hurdle', title: '광화문 광장 장애물 달리기', stop: '광화문 광장', emoji: '🚧', desc: '허들을 점프로 넘고 문제를 맞혀 통과해요.' },
-      { id: 'A3', gameId: 'gourd', title: '울릉도 박 터뜨리기', stop: '울릉도', emoji: '🎈', desc: '박을 2개 터뜨리면 독도로 가는 배가 출발해요!' },
+      {
+        id: 'A1', gameId: 'climb', theme: 'namsan', emoji: '🗼',
+        transport: '🚇 전철 타고', place: '서울 남산타워', stop: '서울 남산타워',
+        gameName: '남산 계단 빨리 올라가기', title: '남산 계단 빨리 올라가기',
+        desc: '전철을 타고 서울 남산타워에 도착! N서울타워까지 계단을 빠르게 올라가 정상에 도착하면 한국 상식 3문제가 나와요.',
+        quizPlace: 'namsan', accent: '#4f7cff',
+      },
+      {
+        id: 'A2', gameId: 'escape', theme: 'palace', emoji: '🏯',
+        transport: '🚄 서울역 → 경복궁 광화문', place: '경복궁 광화문', stop: '경복궁 광화문',
+        gameName: '광화문 문화 탐험', title: '광화문 문화 탐험 (문화유산 방탈출 미션)',
+        desc: '광화문과 경복궁 곳곳에 숨은 문화유산 열쇠 3개를 찾아 미션을 풀어요. 완료하면 한국 문화·상식 3문제!',
+        quizPlace: 'gyeongbok', accent: '#d98b2b',
+      },
+      {
+        id: 'A3', gameId: 'gourd', theme: 'ulleung', emoji: '🏝️',
+        transport: '🚢 울릉도 항구', place: '울릉도', stop: '울릉도 항구',
+        gameName: '울릉도 보물 박 터뜨리기', title: '울릉도 보물 박 터뜨리기',
+        desc: '울릉도 항구 축제! 보물 박을 터뜨리면 독도로 가는 배가 출발해요. 완료하면 한국 상식 3문제가 나와요.',
+        quizPlace: 'ulleung', accent: '#ff5fa2',
+      },
     ],
   },
   {
-    id: 'B', name: 'B코스 · 제주도 출발', short: '제주도', emoji: '🏝️', color: '#ff8a3c',
-    desc: '제주도 성산일출봉과 바다를 지나 울릉도, 독도 행사장으로 출발!',
+    id: 'B', name: '제주도 출발', short: '제주도', emoji: '🍊', color: '#ff8a3c',
+    desc: '제주 성산일출봉 → 제주 올레길·해변 → 울릉도 항구 → 독도 행사장!',
+    tagline: '제주도에서 출발하는 성산일출봉·올레길·울릉도·독도 코스',
     stops: [
-      { id: 'jeju', name: '제주국제공항', emoji: '🛫' },
+      { id: 'jeju', name: '제주도', emoji: '🍊' },
       { id: 'seongsan', name: '성산일출봉', emoji: '🌅' },
+      { id: 'olle', name: '올레길·해변', emoji: '🌊' },
       { id: 'ulleung', name: '울릉도', emoji: '🏝️' },
       { id: 'dokdo', name: '독도 행사장', emoji: '🇰🇷' },
     ],
     missions: [
-      { id: 'B1', gameId: 'relay', title: '성산일출봉 계주 달리기', stop: '성산일출봉', emoji: '🏅', desc: '바통을 이어 팀의 승리를 만들어요!' },
-      { id: 'B2', gameId: 'gourd', title: '제주 바다 박 터뜨리기', stop: '제주 바다', emoji: '🎈', desc: '파도에 흔들리는 박을 터뜨려요!' },
-      { id: 'B3', gameId: 'hurdle', title: '울릉도 오르막 장애물 달리기', stop: '울릉도', emoji: '🚧', desc: '허들을 넘고 문제를 맞혀 독도로 향해요!' },
+      {
+        id: 'B1', gameId: 'climb', theme: 'seongsan', emoji: '🌅',
+        transport: '🚌 올레길 버스 타고', place: '제주 성산일출봉', stop: '성산일출봉',
+        gameName: '성산일출봉 오르기', title: '성산일출봉 오르기',
+        desc: '바다 위로 솟은 성산일출봉! 계단을 빠르게 올라 분화구 정상에 도착하면 한국 상식 3문제가 나와요.',
+        quizPlace: 'jeju', accent: '#ff8a3c',
+      },
+      {
+        id: 'B2', gameId: 'hurdle', theme: 'olle', emoji: '🌊',
+        transport: '👟 올레길 따라', place: '제주 올레길·해변', stop: '제주 올레길·해변',
+        gameName: '올레길 장애물 달리기', title: '올레길 장애물 달리기',
+        desc: '제주 바다를 따라 이어진 올레길! 장애물을 점프로 넘고 문제를 맞혀 통과해요.',
+        quizPlace: 'jeju', accent: '#ffa62b',
+      },
+      {
+        id: 'B3', gameId: 'gourd', theme: 'ulleung', emoji: '🏝️',
+        transport: '🚢 울릉도 항구', place: '울릉도', stop: '울릉도 항구',
+        gameName: '울릉도 박 터뜨리기', title: '울릉도 박 터뜨리기',
+        desc: '울릉도 항구 축제에서 박을 터뜨리고 독도로 출발! 완료하면 한국 상식 3문제가 나와요.',
+        quizPlace: 'ulleung', accent: '#ff5fa2',
+      },
     ],
   },
   {
-    id: 'C', name: 'C코스 · 부산 출발', short: '부산', emoji: '🌊', color: '#1fb573',
-    desc: '부산역과 해운대 항구에서 출발해 울릉도를 거쳐 독도 행사장으로!',
+    id: 'C', name: '부산 출발', short: '부산', emoji: '🌊', color: '#1fb573',
+    desc: '부산 해운대 해수욕장 → 감천문화마을 → 울릉도 항구 → 독도 행사장!',
+    tagline: '부산에서 출발하는 해운대·감천문화마을·울릉도·독도 코스',
     stops: [
-      { id: 'busan', name: '부산역', emoji: '🚉' },
-      { id: 'haeundae', name: '해운대', emoji: '🏖️' },
+      { id: 'busan', name: '부산', emoji: '🌊' },
+      { id: 'haeundae', name: '해운대 해수욕장', emoji: '🏖️' },
+      { id: 'gamcheon', name: '감천문화마을', emoji: '🏘️' },
       { id: 'ulleung', name: '울릉도', emoji: '🏝️' },
       { id: 'dokdo', name: '독도 행사장', emoji: '🇰🇷' },
     ],
     missions: [
-      { id: 'C1', gameId: 'run100', title: '부산역 100m 달리기', stop: '부산역', emoji: '🏃', desc: '해운대행 기차를 놓치지 마세요! 전력 질주!' },
-      { id: 'C2', gameId: 'relay', title: '해운대 계주 달리기', stop: '해운대', emoji: '🏅', desc: '모래사장을 가로질러 바통을 이어요!' },
-      { id: 'C3', gameId: 'escape', title: '울릉도 비밀 창고 방탈출', stop: '울릉도', emoji: '🗝️', desc: '열쇠 3개를 찾아 문제를 풀고 독도로 가는 배를 타요!' },
+      {
+        id: 'C1', gameId: 'run100', theme: 'haeundae', emoji: '🏖️',
+        transport: '🚇 해운대행 전철 타고', place: '부산 해운대 해수욕장', stop: '해운대 해수욕장',
+        gameName: '해운대 모래사장 달리기', title: '해운대 모래사장 달리기',
+        desc: '해운대 모래사장을 가로질러 전력 질주! 결승선을 통과하면 한국 상식 3문제가 나와요.',
+        quizPlace: 'busan', accent: '#ff7a59',
+      },
+      {
+        id: 'C2', gameId: 'escape', theme: 'gamcheon', emoji: '🏘️',
+        transport: '🚌 마을버스 타고', place: '부산 감천문화마을', stop: '감천문화마을',
+        gameName: '감천 골목 방탈출', title: '감천 골목 방탈출',
+        desc: '알록달록한 감천문화마을 골목에 숨은 열쇠 3개를 찾아 탈출! 완료하면 한국 문화·상식 3문제!',
+        quizPlace: 'busan', accent: '#7c5cff',
+      },
+      {
+        id: 'C3', gameId: 'relay', theme: 'ulleung', emoji: '🏝️',
+        transport: '🚢 울릉도 항구', place: '울릉도', stop: '울릉도 항구',
+        gameName: '울릉도 계주 달리기', title: '울릉도 계주 달리기',
+        desc: '울릉도 항구에서 바통을 이어 달려요! 완료하면 한국 상식 3문제가 나오고, 이제 독도 행사장으로!',
+        quizPlace: 'ulleung', accent: '#4f9dff',
+      },
     ],
   },
 ];
@@ -83,9 +146,10 @@ export const DOKDO_FACTS = [
 // 라이선스 / 출처 안내
 export const LICENSE_INFO = [
   { name: 'Three.js (MIT License)', use: '웹 3D 렌더링 엔진', source: 'threejs.org · MIT License (상업적 이용 가능)' },
-  { name: 'PLAY ON 3D 자체 제작 로우폴리 3D 지형·건물·캐릭터', use: '인천공항·광화문·제주·해운대·울릉도·독도 행사장 3D 공간', source: 'PLAY ON 3D 자체 제작 (외부 모델 0개 · 절차적 생성)' },
+  { name: 'PLAY ON 3D 자체 제작 로우폴리 3D 지형·건물·캐릭터', use: '인천공항·남산·경복궁·제주·해운대·울릉도·독도 행사장 3D 공간', source: 'PLAY ON 3D 자체 제작 (외부 모델 0개 · 절차적 생성)' },
   { name: 'SheetJS Community Edition', use: 'CSV / 엑셀(.xlsx) 문제 업로드 · 학습 결과 다운로드', source: 'sheetjs.com · Apache-2.0 License' },
   { name: 'qrcode-generator', use: '초대 링크 QR코드 생성', source: 'MIT License' },
   { name: '이모지 (기기 내장 폰트)', use: '공간·게임 아이콘', source: '운영체제 기본 이모지 폰트' },
+  { name: '태극기 도형', use: '국기 아이콘·간판·인증서', source: '대한민국 정부 고시 태극기 제작 규격 (절차적 SVG·Canvas)' },
   { name: '의왕시 · 의왕시 독도사랑회 로고', use: '대여 공간 로고 자리', source: '원본 로고는 승인본 수령 후 교체 예정 (현재는 플레이스홀더)' },
 ];

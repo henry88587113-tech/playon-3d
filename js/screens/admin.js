@@ -3,6 +3,7 @@
 import { buildAdminStats, studentTotals, missionStatus, GOAL, onStoreChange, resetRecords, getCustomQuestions, getRentalByCode, getDokdoStats } from '../core/store.js';
 import { DOKDO_COURSES, COURSE_MAP } from '../data/dokdo-global.js';
 import { GAME_MAP } from '../data/games.js';
+import { BUILTIN_QUESTIONS } from '../data/questions.js';
 import { exportLearningReport } from '../core/excel.js';
 import { downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js';
 import { buildRankings, rankingTableHtml } from '../core/ranking.js';
@@ -86,7 +87,7 @@ export function mountAdmin(root, app, params = {}) {
 
       <footer class="admin-foot">
         <button type="button" class="btn-mini" id="adm-reset">🧹 이 기기의 실제 기록 초기화</button>
-        <span>문제은행: 기본 60문항 + 내 문제 ${getCustomQuestions().length}문항 · PLAY ON 3D 1차 버전</span>
+        <span>문제은행: 기본 ${BUILTIN_QUESTIONS.length}문항 + 내 문제 ${getCustomQuestions().length}문항 · PLAY ON 3D 1차 버전</span>
       </footer>
       </div><!-- /adm-tab-study -->
 

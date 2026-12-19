@@ -1,5 +1,7 @@
-// GAME 01. 100m 달리기 — 4명 경쟁, 버튼 연타/꾹누르기로 전력 질주 → 골인 후 공통 퀴즈
+// GAME 01. 100m 달리기 — 4명 경쟁, 버튼 연타/꾹누르기/스페이스/↑/→ 로 전력 질주 → 골인 후 공통 퀴즈
 import { THREE, makeAvatar, randomAvatarConfig, buildTrack, easeOutBack, makeConfetti } from './common.js';
+import { gateHtml, createGate } from './gate.js';
+import { sfx, unlockAudio } from '../core/sfx.js';
 
 export function createRun100(ctx) {
   const { scene, camera, quizCount = 3 } = ctx;
@@ -10,7 +12,6 @@ export function createRun100(ctx) {
   const group = new THREE.Group();
   const track = buildTrack({ length: LENGTH, width: 13, startZ: 0 });
   group.add(track.group);
-  // 하늘 돔 (게임 전용, 밝음)
   scene.add(group);
 
   const rivalNames = ['민준', '서연', '지우'];
@@ -27,13 +28,13 @@ export function createRun100(ctx) {
     runners.push({
       i, isPlayer, x: LANES[i], z: 0, speed: 0, energy: 0, finished: false, finishTime: 0, place: 0,
       avatar: av, base: isPlayer ? 0 : 6.45 + i * 0.42, phase: Math.random() * 6, name: rName,
-      lane: i,
+      lane: i, pulse: 0,
     });
   }
   const player = runners[PLAYER_LANE];
   const rivals = runners.filter((r) => !r.isPlayer);
 
-  let phase = 'running'; // running | finishing | done
+  let phase = 'ready'; // ready | running | finishing | done
   let elapsed = 0;
   let finishDelay = 0;
   let holding = false;
@@ -41,45 +42,62 @@ export function createRun100(ctx) {
   let confetti = null;
   let finalRank = 0;
   let disposed = false;
+  let gate = null;
 
   function tap() {
+    if (!gate || gate.state !== 'done') return;
     if (phase !== 'running' || ctx.isPaused()) return;
-    player.energy = Math.min(1, player.energy + 0.15);
-    player.avatar.wave && (player._pulse = 1);
+    player.energy = Math.min(1, player.energy + 0.22);
+    player.speed = Math.min(13, player.speed + 1.05); // 누르는 즉시 치고 나가는 느낌
+    player.z = Math.max(-LENGTH, player.z - 0.12);
+    player.pulse = 1;
+    try { sfx.tap(); } catch (_) {}
   }
 
   // --- UI ---
   const ui = `
+    ${gateHtml({ emoji: '🏃', title: '100m 달리기', hint: '결승선까지 전력 질주! <b>달려요!</b> 버튼을 연타하거나 스페이스·↑·→ 키를 눌러요.', accent: '#ff6a4d' })}
     <div class="game-top-hud notranslate" translate="no">
       <div class="ghud-chip">⏱ <b id="g-timer">0.0초</b></div>
       <div class="ghud-chip">🏅 <b id="g-rank">1위</b></div>
       <div class="ghud-chip ghud-mobile-hide">💨 <b id="g-speed">0</b> km/h</div>
     </div>
     <div class="game-progress notranslate" translate="no"><div class="game-progress-fill" id="g-progress-fill"></div><span id="g-dist">0m / 100m</span></div>
+    <div class="game-tip notranslate" id="g-tip" translate="no">게임 시작을 누르고 <b>달려요!</b> 버튼을 빠르게 연타해요!</div>
     <div class="game-controls-row notranslate" translate="no">
-      <button type="button" class="game-big-btn btn-run" id="g-run-btn"><span class="gbb-emoji">🏃</span><span class="gbb-txt">달려요!<small>누르거나 빠르게 연타</small></span></button>
+      <button type="button" class="game-big-btn btn-run" id="g-run-btn"><span class="gbb-emoji">🏃</span><span class="gbb-txt">달려요!<small>누르거나 빠르게 연타 · 스페이스 / ↑ / →</small></span></button>
     </div>`;
 
   function bindUI(root) {
+    gate = createGate(root, { onStart: () => { phase = 'running'; elapsed = 0; setTip('출발! <b>달려요!</b> 버튼을 연타하거나 스페이스·↑·→ 키를 눌러요!'); } });
     const btn = root.querySelector('#g-run-btn');
-    const down = (e) => { e.preventDefault(); holding = true; holdTimer = 0; tap(); };
+    const down = (e) => { e.preventDefault(); unlockAudio(); holding = true; holdTimer = 0; tap(); };
     const up = () => { holding = false; };
     btn.addEventListener('pointerdown', down);
     btn.addEventListener('pointerup', up);
     btn.addEventListener('pointercancel', up);
     btn.addEventListener('pointerleave', up);
+    const RUN_KEYS = ['Space', 'ArrowUp', 'ArrowRight', 'KeyW', 'KeyD'];
     const onKeyDown = (e) => {
-      if (e.code === 'Space' && !e.repeat) { e.preventDefault(); holding = true; holdTimer = 0; tap(); }
+      if (!RUN_KEYS.includes(e.code)) return;
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (gate.state !== 'done') return;
+      e.preventDefault();
+      if (e.repeat) return;
+      unlockAudio();
+      holding = true; holdTimer = 0; tap();
     };
-    const onKeyUp = (e) => { if (e.code === 'Space') holding = false; };
+    const onKeyUp = (e) => { if (RUN_KEYS.includes(e.code)) holding = false; };
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
     root._cleanup = () => { window.removeEventListener('keydown', onKeyDown); window.removeEventListener('keyup', onKeyUp); };
   }
 
+  function setTip(html) { const el = document.getElementById('g-tip'); if (el) el.innerHTML = html; }
+
   function projectedTime(r) {
     if (r.finished) return r.finishTime;
-    const remain = r.z + LENGTH; // z는 음수, -100에서 끝
+    const remain = r.z + LENGTH;
     return elapsed + Math.max(0, remain) / Math.max(4, r.speed || r.base);
   }
 
@@ -89,6 +107,7 @@ export function createRun100(ctx) {
   }
 
   function finishRace() {
+    if (phase !== 'running') return;
     phase = 'finishing';
     finishDelay = 0;
     player.finished = true;
@@ -97,6 +116,8 @@ export function createRun100(ctx) {
     finalRank = 1 + rivals.filter((r) => r.finishTime < player.finishTime).length;
     confetti = makeConfetti(scene, player.x, 2.6, player.z, 46);
     player.avatar.wave();
+    try { sfx.finish(); } catch (_) {}
+    setTip('🏁 결승선 통과! 문제가 곧 시작돼요!');
   }
 
   async function endGame() {
@@ -113,19 +134,21 @@ export function createRun100(ctx) {
 
   function update(dt, t, paused) {
     if (disposed) return;
+    if (gate) gate.tick(dt);
     if (confetti && !confetti.update(dt)) { confetti.dispose(); confetti = null; }
 
     if (!paused && phase === 'running') {
       elapsed += dt;
       if (holding) {
         holdTimer += dt;
-        if (holdTimer >= 0.1) { holdTimer = 0; tap(); } // 꾹 누르면 자동 연타
+        if (holdTimer >= 0.095) { holdTimer = 0; tap(); } // 꾹 누르면 자동 연타
       }
       // 플레이어
-      player.energy = Math.max(0, player.energy - dt * 0.34);
-      const target = 3.9 + player.energy * 8.7;
-      player.speed += (target - player.speed) * Math.min(1, dt * 9);
+      player.energy = Math.max(0, player.energy - dt * 0.36);
+      const target = 4.1 + player.energy * 8.9;
+      player.speed += (target - player.speed) * Math.min(1, dt * 10);
       player.z -= player.speed * dt;
+      if (player.pulse > 0) player.pulse = Math.max(0, player.pulse - dt * 5);
       if (player.z <= -LENGTH) { player.z = -LENGTH; finishRace(); }
 
       // 라이벌
@@ -149,7 +172,7 @@ export function createRun100(ctx) {
 
     // 아바타 애니메이션
     runners.forEach((r) => {
-      r.avatar.group.position.set(r.x, 0, r.z);
+      r.avatar.group.position.set(r.x, r.isPlayer && r.pulse > 0 ? Math.sin(r.pulse * Math.PI) * 0.12 : 0, r.z);
       r.avatar.update(dt, { speed: phase === 'running' || phase === 'finishing' ? r.speed : 0, grounded: true, t });
     });
 
@@ -168,7 +191,7 @@ export function createRun100(ctx) {
       el('g-dist').textContent = `${dist}m / 100m`;
       el('g-progress-fill').style.width = `${Math.min(100, (dist / LENGTH) * 100)}%`;
       el('g-speed').textContent = Math.round(player.speed * 3.6);
-      const rank = phase === 'running' ? computeRank() : finalRank;
+      const rank = phase === 'running' ? computeRank() : finalRank || computeRank();
       el('g-rank').textContent = `${rank}위 / 4명`;
     }
   }
@@ -176,16 +199,19 @@ export function createRun100(ctx) {
   function dispose() {
     disposed = true;
     holding = false;
+    if (gate) gate.dispose();
     if (confetti) confetti.dispose();
     scene.remove(group);
   }
 
   return {
     id: 'run100', group, ui, bindUI, update, dispose,
+    getProgress() { return Math.min(1, Math.max(0, -player.z / LENGTH)); },
     get state() {
       return {
         phase, elapsed: +elapsed.toFixed(2), playerZ: +player.z.toFixed(2), speed: +player.speed.toFixed(2), energy: +player.energy.toFixed(2),
         rank: phase === 'running' ? computeRank() : finalRank, finalRank,
+        gate: gate ? gate.state : 'none',
         rivals: rivals.map((r) => ({ z: +r.z.toFixed(1), finished: r.finished, finishTime: +r.finishTime.toFixed(2) })),
       };
     },

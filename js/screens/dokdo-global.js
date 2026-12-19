@@ -1,25 +1,38 @@
-// PLAY ON 3D — 🇰🇷 독도 글로벌 체험관 (의왕시 × 의왕시 독도사랑회)
-// 3개 출발 코스 선택 → 미니게임 미션(공통 게임/퀴즈 엔진) → 울릉도 → 독도 최종 행사장(3D)
-//   행사장: 메인 무대 + LED 스크린 · 로고 자리(승인본 교체 슬롯) · 집결 광장 · 독도 홍보관 · 포토존 · 명예 방문 인증서 발급소
+// PLAY ON 3D — 독도 글로벌 체험관 (의왕시 × 의왕시 독도사랑회)
+// "당신은 어디서 출발하시겠습니까?" (인천공항 ✈️ · 제주도 🍊 · 부산 🌊)
+//   → 3개 구간: 이동 수단 → 관광지 → 미니게임(계단 오르기 · 방탈출 · 박 터뜨리기 · 장애물 · 달리기 · 계주) → 한국 상식 3문제 → [나가기 · 다음 관광지로] → …
+//   → 울릉도 → 독도 최종 행사장(3D: 메인 무대 + LED, 로고 자리, 집결 광장, 홍보관, 포토존, 인증서 발급소)
 import { THREE, createStage } from '../three/engine.js';
 import { buildWorld } from '../three/worlds.js';
-import { createAvatar, AVATAR_COLORS } from '../three/avatar.js';
+import { createAvatar } from '../three/avatar.js';
 import { DOKDO_COURSES, COURSE_MAP, COUNTRIES, DOKDO_FACTS, LICENSE_INFO, DOKDO_ROOM_CODE } from '../data/dokdo-global.js';
+import { BUILTIN_QUESTIONS, PLACE_LABEL } from '../data/questions.js';
 import { GAME_MAP } from '../data/games.js';
 import {
   getProfile, getLogos, saveLogo, clearLogo, getDokdoPlayer, startDokdoCourse, recordDokdoMission,
-  courseComplete, recordDokdoArrival, issueDokdoCertificate, recordGame, recordSession, recordVisit, getDokdoStats,
+  courseComplete, recordDokdoArrival, issueDokdoCertificate, recordGame, recordSession, recordVisit, getDokdoStats, getCustomQuestions,
 } from '../core/store.js';
-import { openQuiz, isQuizOpen } from '../core/quiz-engine.js';
-import { toast, esc, openModal, closeModal, isModalOpen, copyText, fmtDate } from '../core/ui.js';
+import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js';
+import { toast, esc, openModal, closeModal, isModalOpen, fmtDate } from '../core/ui.js';
+import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js';
+import { drawTaegeukgi } from '../core/flags.js';
 import { createRun100 } from '../games/run100.js';
 import { createHurdle } from '../games/hurdle.js';
 import { createRelay } from '../games/relay.js';
 import { createGourd } from '../games/gourd.js';
 import { createEscape } from '../games/escape.js';
+import { createClimb } from '../games/climb.js';
 
-const GAME_FACTORY = { run100: createRun100, hurdle: createHurdle, relay: createRelay, gourd: createGourd, escape: createEscape };
+const GAME_FACTORY = { run100: createRun100, hurdle: createHurdle, relay: createRelay, gourd: createGourd, escape: createEscape, climb: createClimb };
 const countryOf = (code) => COUNTRIES.find((c) => c.code === code) || COUNTRIES[0];
+
+// 관광지별 한국 상식 문제 은행 (해당 지역 문제 우선 + 내가 올린 문제)
+function bankForPlace(place) {
+  const custom = getCustomQuestions();
+  const placed = place ? BUILTIN_QUESTIONS.filter((q) => q.place === place) : [];
+  if (placed.length >= 3) return [...placed, ...custom];
+  return [...BUILTIN_QUESTIONS, ...custom];
+}
 
 function downloadDataUrl(dataUrl, filename) {
   const a = document.createElement('a');
@@ -37,11 +50,26 @@ function logoSuffix(key, title) {
   return `<div class="logo-slot"><div class="logo-ph"><b>${title} 로고 자리</b><small>[승인본 교체]</small></div><button type="button" class="logo-btn" data-logo-upload="${key}">📤 승인본 업로드</button></div>`;
 }
 
+// 캔버스에 태극기 + 글자를 나란히 그리기 (인증서 · 기념사진)
+function fillTextWithFlag(ctx, text, cx, y, font, color, flagSize) {
+  ctx.save();
+  ctx.font = font; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  const tw = ctx.measureText(text).width;
+  const gap = flagSize * 0.35;
+  const total = flagSize * 1.5 + gap + tw;
+  const x0 = cx - total / 2;
+  drawTaegeukgi(ctx, x0 + (flagSize * 1.5) / 2, y - flagSize * 0.28, flagSize * 1.5);
+  ctx.fillStyle = color;
+  ctx.fillText(text, x0 + flagSize * 1.5 + gap, y);
+  ctx.restore();
+}
+
 export function mountDokdoGlobal(root, app) {
   const profile0 = getProfile();
   let name = profile0.name || '명예 탐험가';
   let country = 'KR';
-  let mode = 'select'; // select | course | play | venue
+  let mode = 'select'; // select | course | play | travel | venue
+  let departOpen = false;
   let currentCourse = null;
   let currentMission = null;
   let game = null; let quizAgg = { asked: 0, correct: 0 }; let gameFinished = false; let gameStartedAt = 0;
@@ -52,6 +80,7 @@ export function mountDokdoGlobal(root, app) {
   let disposed = false;
   let loopRegistered = false;
   let venuePaused = false;
+  let travelTimer = 0;
   let logoTarget = null; // 파일 업로드 대상 key
   const keys = new Set();
   const joy = { x: 0, y: 0, active: false };
@@ -61,7 +90,7 @@ export function mountDokdoGlobal(root, app) {
   <div class="dg notranslate" translate="no" data-mode="select">
     <canvas id="dg-canvas" aria-label="독도 글로벌 체험관 3D"></canvas>
 
-    <!-- 일반 스크롤 화면 (코스 선택 · 코스 지도) -->
+    <!-- 일반 스크롤 화면 (출발지 선택 · 코스 지도) -->
     <div class="dg-scroll" id="dg-scroll">
       <header class="nav dg-nav">
         <a class="brand" href="#/"><span class="brand-mark">🎮</span><span class="brand-name">PLAY ON <b>3D</b></span></a>
@@ -79,45 +108,68 @@ export function mountDokdoGlobal(root, app) {
           <div class="dg-hero-copy">
             <div class="tag-row"><span class="tag tag-red">대표 특별 공간</span><span class="tag tag-yellow">의왕시 × 의왕시 독도사랑회</span></div>
             <h1>🇰🇷 독도 글로벌 체험관</h1>
-            <p>인천공항 · 제주 · 부산 <b>3개 출발 코스</b> 중 하나를 골라 미니게임 미션을 깨고, 울릉도를 거쳐 <b>독도 최종 행사장</b>에서 명예 방문 인증서를 받아요!</p>
+            <p>인천공항 · 제주도 · 부산, <b>당신이 출발하는 곳</b>에서 여행이 시작돼요. 전철을 타고 남산타워에 오르고, 경복궁·성산일출봉·해운대를 거쳐 울릉도, 그리고 <b>독도 최종 행사장</b>에서 명예 방문 인증서를 받아요!</p>
             <div class="dg-logo-row" id="dg-logo-row-select"></div>
           </div>
           <div class="dg-hero-route">
             <div class="dgr-plane">🛫</div>
-            <div class="dgr-line"><span>출발 코스</span><i>→</i><span>울릉도</span><i>→</i><span>독도 행사장</span></div>
-            <div class="dgr-box"><b>미션 3개</b> = 미니게임 성공 + 문제 3문항</div>
-            <div class="dgr-route-emojis">✈️ 🏯 🏝️ 🇰🇷</div>
+            <div class="dgr-line"><span>출발지 선택</span><i>→</i><span>관광지 3곳</span><i>→</i><span>울릉도</span><i>→</i><span>독도 행사장</span></div>
+            <div class="dgr-box">구간마다 <b>미니게임</b> + <b>한국 상식 3문제</b> · 총 3구간</div>
+            <div class="dgr-route-emojis">✈️ 🗼 🏯 🏝️ 🇰🇷</div>
           </div>
         </div>
 
-        <div class="dg-enter-card">
+        <div class="dg-enter-card" id="dg-enter-card">
           <div class="dg-enter-fields">
             <label>🙋 참가자 이름 <input type="text" id="dg-name" maxlength="16" value="${esc(name)}" placeholder="이름을 적어 주세요"></label>
-            <label>🌍 나라 선택 <select id="dg-country">${COUNTRIES.map((c) => `<option value="${c.code}" ${c.code === 'KR' ? 'selected' : ''}>${c.flag} ${c.name}</option>`).join('')}</select></label>
+            <label>🌍 나라 선택 <select id="dg-country">${COUNTRIES.map((c) => `<option value="${c.code}" ${c.code === 'KR' ? 'selected' : ''}>${esc(c.name)} (${c.code})</option>`).join('')}</select></label>
           </div>
-          <div class="dg-enter-note">이름과 나라는 <b>관리자 통계(국가별 참여 현황 · 인증서)</b>에 바로 반영돼요.</div>
+          <button type="button" class="btn btn-hero dg-join-btn" id="dg-join-btn">🎉 참여하기</button>
         </div>
 
-        <h2 class="dg-h2">🛫 출발 코스를 고르세요 <small>어느 코스든 울릉도를 거쳐 독도 행사장으로 집결!</small></h2>
-        <div class="dg-course-grid" id="dg-course-grid"></div>
+        <!-- 참여하기를 누르면 나타나는 출발지 선택 -->
+        <section id="dg-depart" class="dg-depart" hidden>
+          <h1 class="dg-depart-title">당신은 어디서 출발하시겠습니까?</h1>
+          <p class="dg-depart-sub">출발지를 고르면 <b>관광지 3곳</b>을 거쳐 울릉도, <b>독도 최종 행사장</b>까지 여행이 이어져요!</p>
+          <div class="dg-depart-grid" id="dg-depart-grid"></div>
+        </section>
 
         <div class="dg-quick-row">
           <button type="button" class="btn btn-white" id="dg-venue-direct">🇰🇷 독도 행사장 먼저 둘러보기</button>
           <button type="button" class="btn btn-white" id="dg-license-btn2">📜 라이선스 · 출처 안내</button>
           <button type="button" class="btn btn-white" id="dg-my-cert" hidden>🏅 내 인증서 보기</button>
         </div>
-        <div class="dg-note">🎫 모든 미션은 PLAY ON 3D의 <b>공통 미니게임 엔진 + 공통 퀴즈 엔진</b>(한국 상식 60문항)을 사용해요. 체험 기록은 <b>#/admin → 독도 체험관 탭</b>에서 실시간으로 확인되고 엑셀로도 받을 수 있어요.</div>
+        <div class="dg-note">🎫 모든 구간은 PLAY ON 3D의 <b>공통 미니게임 엔진 + 공통 퀴즈 엔진</b>(한국 상식·문화 문제)을 사용해요. 체험 기록은 <b>#/admin → 독도 체험관 탭</b>에서 실시간으로 확인되고 엑셀로도 받을 수 있어요.</div>
       </section>
 
       <section id="dg-course" class="dg-page" hidden></section>
     </div>
 
-    <!-- 3D 플레이/행사장 HUD -->
+    <!-- 3D 플레이 HUD -->
     <div class="dg-play-hud" id="dg-play-hud" hidden>
-      <div class="game-header"><div class="game-title" id="dg-game-title"></div><button type="button" class="game-quit" id="dg-game-quit">✕ 미션 나가기</button></div>
+      <div class="game-header">
+        <div class="game-title" id="dg-game-title"></div>
+        <div class="game-header-btns">
+          ${soundBtnHtml('dg-sound-btn', 'game-sound')}
+          <button type="button" class="game-quit" id="dg-game-quit">✕ 미션 나가기</button>
+        </div>
+      </div>
+      <div class="dg-journey" id="dg-journey">
+        <div class="dgj-top"><span class="dgj-step" id="dg-journey-step"></span><span class="dgj-route" id="dg-journey-route"></span></div>
+        <div class="dgj-bar"><div class="dgj-fill" id="dg-journey-fill"></div></div>
+      </div>
       <div class="game-hud" id="dg-game-hud"></div>
       <div class="game-controls" id="dg-game-controls"></div>
       <div class="world-joy" id="dg-joy" style="display:none"><div class="joy-ring"><div class="joy-knob" id="dg-joy-knob"></div></div><span class="joy-hint">이동</span></div>
+    </div>
+
+    <!-- 이동(다음 관광지) 전환 오버레이 -->
+    <div class="dg-travel" id="dg-travel" hidden>
+      <div class="dgt-card">
+        <div class="dgt-transport" id="dg-travel-transport">🚇 전철 타고</div>
+        <div class="dgt-place" id="dg-travel-place">서울 남산타워</div>
+        <div class="dgt-moving">다음 관광지로 이동 중 <span class="dgt-dots"><i></i><i></i><i></i></span></div>
+      </div>
     </div>
 
     <div class="dg-venue-hud" id="dg-venue-hud" hidden>
@@ -150,6 +202,8 @@ export function mountDokdoGlobal(root, app) {
   const $$ = (s) => Array.from(root.querySelectorAll(s));
   const canvas = $('#dg-canvas');
 
+  bindSoundBtn($('#dg-sound-btn'));
+
   function setMode(m) {
     mode = m;
     const el = root.querySelector('.dg');
@@ -158,8 +212,10 @@ export function mountDokdoGlobal(root, app) {
     $('#dg-course').hidden = m !== 'course';
     $('#dg-venue-hud').hidden = m !== 'venue';
     $('#dg-play-hud').hidden = m !== 'play';
+    $('#dg-travel').hidden = m !== 'travel';
     $('#dg-scroll').style.display = m === 'select' || m === 'course' ? '' : 'none';
     root.querySelector('.dg-nav').style.display = m === 'course' ? 'none' : '';
+    if (m !== 'select') { $('#dg-depart').hidden = true; }
   }
 
   function passwordlessRefreshPlayer() {
@@ -178,10 +234,9 @@ export function mountDokdoGlobal(root, app) {
       b.onclick = () => { logoTarget = b.dataset.logoUpload; $('#dg-logo-file').value = ''; $('#dg-logo-file').click(); };
     });
     document.querySelectorAll('[data-logo-clear]').forEach((b) => {
-      b.onclick = () => { clearLogo(b.dataset.logoClear); toast('로고를 플레이스홀더로 되돌렸어요', 'ok'); renderLogoSlots(); if (mode === 'venue') openModalAfterLogoChange(); };
+      b.onclick = () => { clearLogo(b.dataset.logoClear); toast('로고를 플레이스홀더로 되돌렸어요', 'ok'); renderLogoSlots(); };
     });
   }
-  function openModalAfterLogoChange() { /* 행사장 3D 보드 갱신은 다음 입장 때 반영 */ }
   $('#dg-logo-file').addEventListener('change', (e) => {
     const file = e.target.files && e.target.files[0];
     if (!file || !logoTarget) return;
@@ -195,33 +250,56 @@ export function mountDokdoGlobal(root, app) {
     fr.readAsDataURL(file);
   });
 
-  // ---------------- 코스 선택 화면 ----------------
+  // ---------------- 출발지 선택 화면 ----------------
   function renderSelect() {
     const p = passwordlessRefreshPlayer();
-    const grid = $('#dg-course-grid');
-    grid.innerHTML = DOKDO_COURSES.map((c) => {
-      const prog = p && p.course === c.id ? (p.missions || []).filter((m) => m.success).length : 0;
-      // 이전에 다른 코스로 진행 중이어도, 각 코스 미션 진행은 코스별로 독립 표시하지 않고 선택 시 새로 시작
-      return `<article class="dg-course-card" data-course="${c.id}" style="--cc:${c.color}">
-        <div class="dg-course-head">
-          <span class="dg-course-badge">${c.emoji} ${c.id}코스</span>
-          <h3>${esc(c.name.replace(/^[A-C]코스 · /, ''))}</h3>
-          <p>${esc(c.desc)}</p>
-        </div>
-        <div class="dg-stops">${c.stops.map((s, i) => `<div class="dg-stop ${i === 0 ? 'start' : i === c.stops.length - 1 ? 'end' : ''}"><span class="dg-stop-emoji">${s.emoji}</span><b>${esc(s.name)}</b></div>${i < c.stops.length - 1 ? '<span class="dg-stop-arrow">→</span>' : ''}`).join('')}</div>
-        <div class="dg-missions-preview">${c.missions.map((m) => `<span class="dg-mchip">${m.emoji} ${esc(m.title)}</span>`).join('')}</div>
-        <button type="button" class="btn btn-course-start" data-start-course="${c.id}" style="background:${c.color}">🚀 ${c.id}코스 출발! <small>미션 3개 · 문제 3문항씩</small></button>
-      </article>`;
-    }).join('');
-    grid.querySelectorAll('[data-start-course]').forEach((b) => b.addEventListener('click', () => beginCourse(b.dataset.startCourse, true)));
     const cert = p && p.cert;
     const myCert = $('#dg-my-cert');
     myCert.hidden = !cert;
     myCert.onclick = () => cert && showCertificateModal(cert, { justIssued: false });
-    // 이름/국가 입력값 반영
     $('#dg-name').value = name;
     $('#dg-country').value = country;
     renderLogoSlots();
+    renderDepart();
+  }
+
+  // "당신은 어디서 출발하시겠습니까?" 3개 큰 카드
+  function renderDepart() {
+    const grid = $('#dg-depart-grid');
+    if (!grid) return;
+    grid.innerHTML = DOKDO_COURSES.map((c) => {
+      const steps = c.missions.map((m, i) => `
+        <div class="dgd-seg" style="--sc:${m.accent || c.color}">
+          <span class="dgd-seg-no">${i + 1}</span>
+          <div class="dgd-seg-body">
+            <div class="dgd-transport">${m.transport}</div>
+            <div class="dgd-place">${m.emoji} ${esc(m.place)}</div>
+            <div class="dgd-game">🎮 ${esc(m.gameName)}</div>
+          </div>
+        </div>`).join('<div class="dgd-seg-arrow">↓</div>');
+      return `<article class="dg-depart-card" data-course="${c.id}" style="--cc:${c.color}">
+        <div class="dgd-head">
+          <span class="dgd-emoji">${c.emoji}</span>
+          <div>
+            <span class="dg-course-badge">${c.id}코스</span>
+            <h2>${esc(c.name)}</h2>
+            <small>${esc(c.desc)}</small>
+          </div>
+        </div>
+        <div class="dgd-segs">${steps}</div>
+        <div class="dgd-final">🚢 울릉도 항구 → 🇰🇷 독도 행사장</div>
+        <button type="button" class="btn btn-course-start" data-start-course="${c.id}">🚀 ${esc(c.name)}으로 출발! <small>3구간 · 구간마다 문제 3개</small></button>
+      </article>`;
+    }).join('');
+    grid.querySelectorAll('[data-start-course]').forEach((b) => b.addEventListener('click', () => { unlockAudio(); try { sfx.click(); } catch (_) {} beginCourse(b.dataset.startCourse, true); }));
+  }
+
+  function openDepart() {
+    readParticipant();
+    departOpen = true;
+    $('#dg-depart').hidden = false;
+    $('#dg-depart').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    try { sfx.click(); } catch (_) {}
   }
 
   function readParticipant() {
@@ -242,46 +320,90 @@ export function mountDokdoGlobal(root, app) {
     window.scrollTo(0, 0);
   }
 
+  function missionDoneMap() {
+    const p = getDokdoPlayer(profile0.pid) || { missions: [] };
+    return Object.fromEntries((p.missions || []).filter((m) => m.success).map((m) => [m.missionId, m]));
+  }
+  function currentSegmentIndex() {
+    if (!currentCourse) return 0;
+    const doneMap = missionDoneMap();
+    const idx = currentCourse.missions.findIndex((m) => !doneMap[m.id]);
+    return idx < 0 ? currentCourse.missions.length : idx;
+  }
+
   // ---------------- 코스 지도 화면 ----------------
   function renderCourse() {
     const c = currentCourse; if (!c) return;
     const p = getDokdoPlayer(profile0.pid) || { missions: [] };
-    const doneMap = Object.fromEntries((p.missions || []).filter((m) => m.success).map((m) => [m.missionId, m]));
+    const doneMap = missionDoneMap();
     const doneCount = c.missions.filter((m) => doneMap[m.id]).length;
     const allDone = doneCount >= c.missions.length;
+    const curIdx = allDone ? c.missions.length : c.missions.findIndex((m) => !doneMap[m.id]);
     const ct = countryOf(country);
-    const stopsHtml = c.stops.map((s, i) => {
-      const reached = i === 0 ? true : i <= doneCount ? true : (i === c.stops.length - 1 && allDone);
-      return `<div class="dg-track-stop ${reached ? 'on' : ''} ${i <= doneCount ? 'cur' : ''}"><span class="dgt-dot">${reached ? '✓' : i + 1}</span><span class="dgt-emoji">${s.emoji}</span><b>${esc(s.name)}</b></div>${i < c.stops.length - 1 ? `<div class="dg-track-line ${i < doneCount ? 'on' : ''}"></div>` : ''}`;
+
+    const journey = c.missions.map((m, i) => {
+      const done = !!doneMap[m.id];
+      const cur = i === curIdx;
+      return `<div class="dgc-seg ${done ? 'done' : ''} ${cur ? 'cur' : ''}" data-seg="${m.id}" style="--sc:${m.accent || c.color}">
+        <div class="dgc-seg-head"><span class="dgc-seg-no">${done ? '✓' : i + 1}</span><span class="dgc-seg-state">${done ? '완료' : cur ? '지금 여기' : '다음'}</span></div>
+        <div class="dgc-seg-transport">${m.transport}</div>
+        <div class="dgc-seg-place">${m.emoji} ${esc(m.place)}</div>
+        <div class="dgc-seg-game">🎮 ${esc(m.gameName)}</div>
+      </div>${i < c.missions.length - 1 ? '<div class="dgc-seg-line"></div>' : ''}`;
     }).join('');
+
+    const curM = curIdx < c.missions.length ? c.missions[curIdx] : null;
+    const curDone = curM ? doneMap[curM.id] : null;
+
     $('#dg-course').innerHTML = `
       <div class="dgc-head">
-        <button type="button" class="btn-mini" id="dgc-back">← 다른 코스 고르기</button>
+        <button type="button" class="btn-mini" id="dgc-back">← 다른 출발지 고르기</button>
         <div class="dgc-title" style="--cc:${c.color}"><span class="dg-course-badge">${c.emoji} ${c.id}코스</span><h2>${esc(c.name)}</h2><small>${ct.flag} ${esc(ct.name)} · ${esc(name)} 님의 독도 여정</small></div>
-        <div class="dgc-progress">미션 <b>${doneCount} / ${c.missions.length}</b> 완료</div>
+        <div class="dgc-progress">구간 <b>${doneCount} / ${c.missions.length}</b> 완료</div>
       </div>
-      <div class="dg-track">${stopsHtml}</div>
-      ${allDone ? `<div class="dg-clear-banner"><div class="dcb-emoji">🎉</div><div><b>울릉도 도착! 모든 미션을 완료했어요!</b><small>이제 배를 타고 독도 최종 행사장으로 출발해요.</small></div><button type="button" class="btn btn-hero" id="dg-go-venue">⛴️ 독도 행사장으로 출발 →</button></div>` : ''}
+      <div class="dgc-overall"><div class="dgc-overall-fill" style="width:${Math.round((doneCount / c.missions.length) * 100)}%;background:${c.color}"></div><span>${c.stops.map((s) => s.emoji + ' ' + s.name).join('  →  ')}</span></div>
+      <div class="dgc-journey">${journey}<div class="dgc-seg-line"></div><div class="dgc-seg end ${allDone ? 'done' : ''}"><div class="dgc-seg-head"><span class="dgc-seg-no">${allDone ? '✓' : '🏁'}</span><span class="dgc-seg-state">${allDone ? '도착!' : '최종'}</span></div><div class="dgc-seg-transport">🚢 울릉도 항구에서 배를 타고</div><div class="dgc-seg-place">🇰🇷 독도 행사장</div><div class="dgc-seg-game">🎓 명예 방문 인증서</div></div></div>
+
+      ${allDone ? `<div class="dg-clear-banner"><div class="dcb-emoji">🎉</div><div><b>모든 구간 완료! 울릉도에 도착했어요!</b><small>이제 배를 타고 독도 최종 행사장으로 출발해요.</small></div><button type="button" class="btn btn-hero" id="dg-go-venue">⛴️ 독도 행사장 입장! →</button></div>` : `
+      <div class="dgc-now" style="--sc:${curM.accent || c.color}">
+        <div class="dgc-now-top">
+          <span class="dgc-now-badge">지금 여행 중 · ${curIdx + 1} / ${c.missions.length} 구간</span>
+          <span class="dgc-now-transport">${curM.transport}</span>
+        </div>
+        <div class="dgc-now-main">
+          <div class="dgc-now-emoji">${curM.emoji}</div>
+          <div class="dgc-now-copy">
+            <h3>${esc(curM.place)}</h3>
+            <div class="dgc-now-game">🎮 ${esc(curM.gameName)}</div>
+            <p>${esc(curM.desc)}</p>
+          </div>
+          <button type="button" class="btn btn-hero dgc-now-start" id="dgc-now-start" data-start-mission="${curM.id}">${curDone ? '🔄 다시 하기' : '🎮 미션 시작'} →</button>
+        </div>
+        <div class="dgc-now-foot">게임 완료 → <b>한국 상식 3문제</b> → <b>[나가기 · 다음 관광지로]</b> 버튼으로 다음 관광지에 도착!</div>
+      </div>`}
+
       <div class="dg-mission-list">
         ${c.missions.map((m, i) => {
           const done = doneMap[m.id];
-          const gm = GAME_MAP[m.gameId];
-          return `<article class="dg-mission ${done ? 'done' : ''}" data-mission="${m.id}">
+          const gm = GAME_MAP[m.gameId] || { color: m.accent || c.color, name: m.gameName, emoji: m.emoji };
+          const isCur = i === curIdx;
+          return `<article class="dg-mission ${done ? 'done' : ''} ${isCur ? 'cur' : ''}" data-mission="${m.id}">
             <div class="dgm-no">${done ? '✅' : i + 1}</div>
-            <div class="dgm-art" style="--gc:${gm.color}"><span>${m.emoji}</span><small>${gm.name}</small></div>
+            <div class="dgm-art" style="--gc:${m.accent || gm.color}"><span>${m.emoji}</span><small>${esc(m.gameName)}</small></div>
             <div class="dgm-body">
-              <div class="dgm-stop">📍 ${esc(m.stop)}</div>
-              <h3>${esc(m.title)}</h3>
+              <div class="dgm-stop">${m.transport} → 📍 ${esc(m.place)}</div>
+              <h3>${esc(m.gameName)}</h3>
               <p>${esc(m.desc)}</p>
               ${done ? `<div class="dgm-done">완료 · 문제 ${done.correct}/${done.asked} 정답 · 게임 점수 ${done.score}점</div>` : ''}
             </div>
-            <button type="button" class="btn ${done ? 'btn-white' : 'btn-hero'} dgm-start" data-start-mission="${m.id}">${done ? '🔄 다시 하기' : '🎮 미션 시작'}</button>
+            <button type="button" class="btn ${done ? 'btn-white' : 'btn-hero'} dgm-start" data-start-mission="${m.id}" ${!done && !isCur ? 'data-anyway="1"' : ''}>${done ? '🔄 다시 하기' : isCur ? '🎮 미션 시작' : '▶ 미리 하기'}</button>
           </article>`;
         }).join('')}
       </div>
-      ${!allDone ? `<div class="dg-note">💡 미션을 완료하면 문제 <b>3문항</b>이 나와요. 3개 미션을 모두 마치면 독도 행사장으로 출발!</div>` : ''}`;
-    $('#dgc-back').addEventListener('click', () => { readParticipant(); setMode('select'); renderSelect(); });
-    $('#dg-course').querySelectorAll('[data-start-mission]').forEach((b) => b.addEventListener('click', () => startMission(b.dataset.startMission)));
+      ${!allDone ? `<div class="dg-note">💡 구간을 완료하면 <b>한국 상식 3문제</b>가 나와요. 세 구간을 모두 마치면 독도 행사장으로 출발!</div>` : ''}`;
+
+    $('#dgc-back').addEventListener('click', () => { readParticipant(); setMode('select'); renderSelect(); setTimeout(() => { $('#dg-depart').hidden = false; $('#dg-depart').scrollIntoView({ block: 'start' }); }, 30); });
+    $('#dg-course').querySelectorAll('[data-start-mission]').forEach((b) => b.addEventListener('click', () => { unlockAudio(); startMission(b.dataset.startMission); }));
     const go = $('#dg-go-venue');
     if (go) go.addEventListener('click', () => enterVenue('course'));
   }
@@ -295,8 +417,10 @@ export function mountDokdoGlobal(root, app) {
       loopRegistered = true;
       stage.addUpdate((dt, t) => {
         if (disposed) return;
-        if (mode === 'play' && game) { try { game.update(dt, t, isQuizOpen()); } catch (e) { console.error(e); } }
-        else if (mode === 'venue' && venueWorld) venueUpdate(dt, t);
+        if (mode === 'play' && game) {
+          try { game.update(dt, t, isQuizOpen()); } catch (e) { console.error(e); }
+          updateJourneyFill();
+        } else if (mode === 'venue' && venueWorld) venueUpdate(dt, t);
       });
     }
     return stage;
@@ -353,19 +477,41 @@ export function mountDokdoGlobal(root, app) {
   bindJoystick($('#dg-joy'), $('#dg-joy-knob'), { active: false });
   bindJoystick($('#dg-venue-joy'), $('#dg-venue-joy-knob'), { active: false });
 
+  // ---------------- 여행 HUD (현재 이동 수단 · 관광지 · 진행 바) ----------------
+  function updateJourneyHeader() {
+    if (!currentCourse || !currentMission) return;
+    const c = currentCourse; const m = currentMission;
+    const idx = c.missions.findIndex((x) => x.id === m.id);
+    $('#dg-journey-step').textContent = `${c.emoji} ${c.name} · ${idx + 1} / ${c.missions.length} 구간`;
+    $('#dg-journey-route').innerHTML = `<b>${m.transport}</b> <i>→</i> <b>${m.emoji} ${esc(m.place)}</b>`;
+    $('#dg-journey').style.setProperty('--jc', m.accent || c.color);
+  }
+  function updateJourneyFill() {
+    const fill = $('#dg-journey-fill');
+    if (!fill || !game) return;
+    let pct = 0;
+    try { pct = typeof game.getProgress === 'function' ? game.getProgress() : 0; } catch (_) { pct = 0; }
+    fill.style.width = `${Math.round(Math.min(1, Math.max(0, pct)) * 100)}%`;
+  }
+
   // ---------------- 미션 플레이 ----------------
   function startMission(missionId) {
     const c = currentCourse; if (!c) return;
     const m = c.missions.find((x) => x.id === missionId); if (!m) return;
+    // 이전 퀴즈가 남아 있으면 정리 (게임이 0.0초에 멈추는 문제 방지)
+    try { cancelQuiz(); } catch (_) {}
+    if (game) cleanupGame();
+    clearTimeout(travelTimer);
     currentMission = m;
-    const gm = GAME_MAP[m.gameId];
     ensureStage();
     canvas.style.display = 'block';
     setMode('play');
     const titleEl = $('#dg-game-title');
-    titleEl.innerHTML = `${m.emoji} ${esc(m.title)} <small>${gm.emoji} ${gm.name} · ${esc(c.id)}코스 ${esc(m.stop)}</small>`;
+    titleEl.innerHTML = `${m.emoji} ${esc(m.gameName)} <small>${m.transport} · ${esc(m.place)} · ${c.id}코스 ${c.missions.findIndex((x) => x.id === m.id) + 1}/${c.missions.length}</small>`;
+    updateJourneyHeader();
     const hud = $('#dg-game-hud'); const controls = $('#dg-game-controls');
     hud.innerHTML = ''; controls.innerHTML = '';
+    hud._cleanup = null;
     quizAgg = { asked: 0, correct: 0 };
     gameFinished = false; gameStartedAt = performance.now();
     $('#dg-joy').style.display = m.gameId === 'escape' ? '' : 'none';
@@ -374,10 +520,14 @@ export function mountDokdoGlobal(root, app) {
       scene: stage.scene, camera: stage.camera, canvas,
       avatarConfig: getProfile().avatar, avatarName: name,
       quizCount: 3,
+      theme: m.theme,
       isPaused: () => isQuizOpen(),
       getMove: () => getMove(),
       askQuiz: async (count, intro) => {
-        const res = await openQuiz({ count: count || 3, gameId: m.gameId, roomCode: DOKDO_ROOM_CODE, playerName: name, pid: profile0.pid, title: `${m.title} 문제`, intro: intro || '' });
+        const res = await openQuiz({
+          count: count || 3, gameId: m.gameId, roomCode: DOKDO_ROOM_CODE, playerName: name, pid: profile0.pid,
+          title: `${m.gameName} 문제`, intro: intro || '', bank: bankForPlace(m.quizPlace),
+        });
         if (res) { quizAgg.asked += res.asked; quizAgg.correct += res.correct; }
         return res;
       },
@@ -388,8 +538,10 @@ export function mountDokdoGlobal(root, app) {
     try { game.bindUI(hud); } catch (e) { console.error(e); }
     const row = hud.querySelector('.game-controls-row');
     if (row) controls.appendChild(row);
+    // 카메라 초기 위치 (게임 시작 전 미리보기)
     stage.camera.position.set(0, 4.8, 8.5); stage.camera.lookAt(0, 1.5, -4);
     try { stage.resize(); } catch (_) {}
+    updateJourneyFill();
     stage.start();
   }
 
@@ -403,8 +555,10 @@ export function mountDokdoGlobal(root, app) {
 
   $('#dg-game-quit').addEventListener('click', () => {
     if (!game) return;
+    try { cancelQuiz(); } catch (_) {}
     cleanupGame();
     try { stage.stop(); } catch (_) {}
+    canvas.style.display = 'none';
     setMode('course'); renderCourse();
     toast('미션을 나왔어요. 언제든 다시 도전할 수 있어요!', 'ok');
   });
@@ -414,33 +568,65 @@ export function mountDokdoGlobal(root, app) {
     gameFinished = true;
     const m = currentMission; const c = currentCourse;
     const activeMs = performance.now() - gameStartedAt;
-    recordGame({ roomCode: DOKDO_ROOM_CODE, playerName: name, pid: profile0.pid, gameId: m.gameId, success: result.success, gameScore: result.gameScore || 0, rank: result.rank ?? null, timeMs: result.timeMs || 0, meta: { dokdo: true, course: c.id, missionId: m.id, stop: m.stop } });
+    recordGame({ roomCode: DOKDO_ROOM_CODE, playerName: name, pid: profile0.pid, gameId: m.gameId, success: result.success, gameScore: result.gameScore || 0, rank: result.rank ?? null, timeMs: result.timeMs || 0, meta: { dokdo: true, course: c.id, missionId: m.id, stop: m.stop, place: m.place, gameName: m.gameName, theme: m.theme } });
     recordSession({ roomCode: DOKDO_ROOM_CODE, playerName: name, pid: profile0.pid, gameId: m.gameId, activeMs, quizCount: quizAgg.asked, correctCount: quizAgg.correct });
     recordDokdoMission(profile0.pid, { name, country, course: c.id, missionId: m.id, gameId: m.gameId, success: result.success, correct: quizAgg.correct, asked: quizAgg.asked, score: result.gameScore || 0 });
     const p = getDokdoPlayer(profile0.pid);
     const allDone = courseComplete(p);
+    const idx = c.missions.findIndex((x) => x.id === m.id);
+    const nextM = c.missions[idx + 1] || null;
     const acc = quizAgg.asked ? Math.round((quizAgg.correct / quizAgg.asked) * 100) : 0;
+    const doneCount = (p.missions || []).filter((x) => x.success && c.missions.some((mm) => mm.id === x.missionId)).length;
     openModal(`<div class="result-modal notranslate" translate="no">
       <div class="result-emoji">${result.success ? '🏆' : '💪'}</div>
-      <h2>${m.emoji} ${esc(m.title)} ${result.success ? '완료!' : '도전 완료!'}</h2>
-      <div class="result-grid">
+      <h2>${m.emoji} ${esc(m.gameName)} ${result.success ? '완료!' : '도전 완료!'}</h2>
+      <div class="res-grid">
         <div class="res-card res-game"><span>게임 점수</span><b>${result.gameScore || 0}</b><small>${result.rank ? result.rank + '위 · ' : ''}${((result.timeMs || 0) / 1000).toFixed(1)}초</small></div>
-        <div class="res-card res-learn"><span>학습 점수</span><b>+${quizAgg.correct * 10}</b><small>정답 ${quizAgg.correct} / ${quizAgg.asked} (${acc}%)</small></div>
+        <div class="res-card res-learn"><span>한국 상식</span><b>+${quizAgg.correct * 10}</b><small>정답 ${quizAgg.correct} / ${quizAgg.asked} (${acc}%)</small></div>
       </div>
-      <div class="res-note">${allDone ? '🎉 모든 미션 완료! 울릉도에 도착했어요. 이제 <b>독도 행사장</b>으로 출발!' : `미션 ${(p.missions || []).filter((x) => x.success).length} / ${c.missions.length} 완료 · 기록은 독도 체험관 관리자 통계에 저장됐어요.`}</div>
+      <div class="res-note">${result.success
+        ? (allDone ? '🎉 모든 구간 완료! 울릉도에 도착했어요. 이제 <b>독도 행사장</b>으로 출발!' : `📍 ${esc(m.place)} 완료! 다음은 <b>${nextM ? esc(nextM.transport + ' → ' + nextM.place) : ''}</b> 이에요. (구간 ${doneCount}/${c.missions.length})`)
+        : '아쉬워요! 다시 도전해서 멋진 기록을 남겨 보세요.'}</div>
       <div class="res-actions">
-        ${allDone ? '<button type="button" class="btn btn-hero" id="res-go-venue">⛴️ 독도 행사장으로 출발 →</button>' : '<button type="button" class="btn btn-hero" id="res-to-course">🗺️ 코스 지도로</button>'}
-        <button type="button" class="btn btn-white" id="res-retry">🔄 다시 하기</button>
+        ${result.success
+          ? (allDone
+            ? `<button type="button" class="btn btn-hero" id="res-go-venue">⛴️ 독도 행사장 입장! →</button><button type="button" class="btn btn-white" id="res-to-course">🗺️ 코스 지도</button><button type="button" class="btn btn-white" id="res-retry">🔄 다시 하기</button>`
+            : `<button type="button" class="btn btn-hero" id="res-next-sight">💾 나가기 · 다음 관광지로 →</button><button type="button" class="btn btn-white" id="res-retry">🔄 다시 하기</button><button type="button" class="btn btn-white" id="res-to-course">🗺️ 코스 지도</button>`)
+          : `<button type="button" class="btn btn-hero" id="res-retry">🔄 다시 하기</button><button type="button" class="btn btn-white" id="res-to-course">🗺️ 코스 지도</button>`}
       </div>
     </div>`, { dismissable: false, cls: 'modal-result' });
-    const goVenue = document.querySelector('#res-go-venue');
-    if (goVenue) goVenue.addEventListener('click', () => { closeModal(); leavePlay(); enterVenue('course'); });
-    const toCourse = document.querySelector('#res-to-course');
-    if (toCourse) toCourse.addEventListener('click', () => { closeModal(); leavePlay(); });
-    document.querySelector('#res-retry').addEventListener('click', () => { closeModal(); const mid = m.id; leavePlay(false); startMission(mid); });
+    document.querySelector('#res-retry')?.addEventListener('click', () => { closeModal(); goRetryMission(m.id); });
+    document.querySelector('#res-to-course')?.addEventListener('click', () => { closeModal(); leavePlay(); });
+    document.querySelector('#res-next-sight')?.addEventListener('click', () => { closeModal(); if (nextM) goNextSight(nextM); else leavePlay(); });
+    document.querySelector('#res-go-venue')?.addEventListener('click', () => { closeModal(); leavePlay(false); enterVenue('course'); });
+  }
+
+  function goRetryMission(missionId) {
+    cleanupGame();
+    try { stage.stop(); } catch (_) {}
+    startMission(missionId);
+  }
+
+  // [나가기 · 다음 관광지로] → 이동 전환 오버레이 → 다음 관광지 미션 바로 시작
+  function goNextSight(nextM) {
+    cleanupGame();
+    try { cancelQuiz(); } catch (_) {}
+    try { stage.stop(); } catch (_) {}
+    canvas.style.display = 'none';
+    keys.clear();
+    $('#dg-travel-transport').textContent = nextM.transport;
+    $('#dg-travel-place').textContent = `${nextM.emoji} ${nextM.place}`;
+    setMode('travel');
+    try { sfx.click(); } catch (_) {}
+    clearTimeout(travelTimer);
+    travelTimer = setTimeout(() => {
+      if (disposed) return;
+      startMission(nextM.id);
+    }, 1100);
   }
 
   function leavePlay(render = true) {
+    try { cancelQuiz(); } catch (_) {}
     cleanupGame();
     try { stage.stop(); } catch (_) {}
     canvas.style.display = 'none';
@@ -452,6 +638,9 @@ export function mountDokdoGlobal(root, app) {
   function enterVenue(from) {
     readParticipant();
     venueReturn = from || 'course';
+    // 이전 게임/퀴즈 정리
+    try { cancelQuiz(); } catch (_) {}
+    cleanupGame();
     ensureStage();
     // 도착 기록
     recordDokdoArrival(profile0.pid, { venue: true });
@@ -612,12 +801,12 @@ export function mountDokdoGlobal(root, app) {
   function openStageModal() {
     openModal(`<div class="stage-modal notranslate" translate="no">
       <h3>🎤 메인 무대 · LED 스크린</h3>
-      <div class="stage-led-preview"><b>🇰🇷 독도 글로벌 체험관</b><span>의왕시 × 의왕시 독도사랑회</span><small>인천공항 · 제주 · 부산 3개 코스 → 울릉도 → 독도 행사장</small></div>
+      <div class="stage-led-preview"><b>🇰🇷 독도 글로벌 체험관</b><span>의왕시 × 의왕시 독도사랑회</span><small>인천공항 · 제주도 · 부산 3개 출발지 → 관광지 3곳 → 울릉도 → 독도 행사장</small></div>
       <p class="lic-sub">메인 무대 LED 스크린에는 행사 문구와 홍보 안내가 흐르고, 무대 양옆에는 <b>의왕시</b>와 <b>의왕시 독도사랑회</b> 로고 자리가 마련되어 있어요.</p>
       <div class="prhall-logos">${logoMiniHtml()}</div>
       <div class="stage-program">
-        <div class="sp-row"><span>1부</span><b>3개 코스 출발 · 미니게임 미션</b><small>인천공항 ✈️ · 제주 🏝️ · 부산 🌊</small></div>
-        <div class="sp-row"><span>2부</span><b>울릉도 도착 · 독도행 배 탑승</b><small>문제 3문항 통과!</small></div>
+        <div class="sp-row"><span>1부</span><b>출발지 선택 · 관광지 미니게임 미션</b><small>인천공항 ✈️ · 제주도 🍊 · 부산 🌊</small></div>
+        <div class="sp-row"><span>2부</span><b>울릉도 도착 · 독도행 배 탑승</b><small>구간마다 문제 3문항 통과!</small></div>
         <div class="sp-row"><span>3부</span><b>독도 최종 행사장 집결 · 명예 방문 인증서</b><small>의왕시 × 의왕시 독도사랑회</small></div>
       </div>
       <button type="button" class="btn btn-hero" id="stage-close">닫기</button>
@@ -642,14 +831,13 @@ export function mountDokdoGlobal(root, app) {
     ctx.lineWidth = 22; ctx.strokeStyle = '#ff5fa2'; ctx.strokeRect(26, 26, 908, 588);
     ctx.lineWidth = 8; ctx.strokeStyle = '#ffd23c'; ctx.strokeRect(44, 44, 872, 552);
     // 텍스트
-    ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
-    ctx.font = '900 54px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif'; ctx.fillText('🇰🇷 독도 글로벌 체험관', 480, 110);
-    ctx.font = '900 40px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif'; ctx.fillStyle = '#fff6c9'; ctx.fillText('기념사진 포토존', 480, 162);
+    fillTextWithFlag(ctx, '독도 글로벌 체험관', 480, 110, '900 54px "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif', '#ffffff', 52);
+    ctx.font = '900 40px "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif'; ctx.fillStyle = '#fff6c9'; ctx.textAlign = 'center'; ctx.fillText('기념사진 포토존', 480, 162);
     ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(11,42,107,0.78)'; ctx.fillRect(60, 500, 840, 96);
-    ctx.fillStyle = '#ffffff'; ctx.font = '800 32px "Pretendard","Apple SD Gothic Neo",sans-serif';
-    ctx.fillText(`${ctry.flag} ${ctry.name} · ${name} 님`, 84, 540);
-    ctx.font = '700 24px "Pretendard","Apple SD Gothic Neo",sans-serif'; ctx.fillStyle = '#9fe8ff';
-    ctx.fillText(`${course ? course.id + '코스 · ' + course.name.split(' · ')[1] : '독도 행사장'} · ${new Date().toLocaleDateString('ko-KR')} · 의왕시 × 의왕시 독도사랑회`, 84, 578);
+    ctx.fillStyle = '#ffffff'; ctx.font = '800 32px "Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif';
+    ctx.fillText(`${ctry.code === 'KR' ? '' : ctry.flag + ' '}${ctry.name} · ${name} 님`, 84, 540);
+    ctx.font = '700 24px "Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif'; ctx.fillStyle = '#9fe8ff';
+    ctx.fillText(`${course ? course.id + '코스 · ' + course.name : '독도 행사장'} · ${new Date().toLocaleDateString('ko-KR')} · 의왕시 × 의왕시 독도사랑회`, 84, 578);
     return c;
   }
 
@@ -679,23 +867,24 @@ export function mountDokdoGlobal(root, app) {
     ctx.lineWidth = 16; ctx.strokeStyle = '#0e8f7a'; ctx.strokeRect(24, 24, 1052, 712);
     ctx.lineWidth = 4; ctx.strokeStyle = '#ffd23c'; ctx.strokeRect(42, 42, 1016, 676);
     ctx.fillStyle = '#0e8f7a'; ctx.fillRect(0, 0, 1100, 90);
-    ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.font = '900 38px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
-    ctx.fillText('🇰🇷 독도 글로벌 체험관 · 의왕시 × 의왕시 독도사랑회', 550, 58);
-    ctx.fillStyle = '#16224a'; ctx.font = '900 76px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+    fillTextWithFlag(ctx, '독도 글로벌 체험관 · 의왕시 × 의왕시 독도사랑회', 550, 58, '900 38px "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif', '#ffffff', 38);
+    ctx.fillStyle = '#16224a'; ctx.textAlign = 'center'; ctx.font = '900 76px "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
     ctx.fillText('명예 방문 인증서', 550, 210);
-    ctx.fillStyle = '#e8483c'; ctx.font = '900 30px "Pretendard","Apple SD Gothic Neo",sans-serif'; ctx.fillText('CERTIFICATE OF HONORARY VISIT', 550, 258);
-    ctx.fillStyle = '#243159'; ctx.font = '800 54px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
-    ctx.fillText(`${ct.flag}  ${cert.name}`, 550, 372);
-    ctx.fillStyle = '#3b4f85'; ctx.font = '700 30px "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
-    ctx.fillText(`위 사람은 ${course ? course.id + '코스(' + course.short + ' 출발)' : ''} 미션을 완주하고`, 550, 452);
+    ctx.fillStyle = '#e8483c'; ctx.font = '900 30px "Pretendard","Noto Sans KR",sans-serif'; ctx.fillText('CERTIFICATE OF HONORARY VISIT', 550, 258);
+    ctx.fillStyle = '#243159'; ctx.font = '800 54px "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+    const nm = `${ct.code === 'KR' ? '' : ct.flag + ' '}${ct.name}  ${cert.name}`;
+    if (ct.code === 'KR') fillTextWithFlag(ctx, nm.trim(), 550, 372, '800 54px "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif', '#243159', 50);
+    else ctx.fillText(nm, 550, 372);
+    ctx.fillStyle = '#3b4f85'; ctx.font = '700 30px "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+    ctx.fillText(`위 사람은 ${course ? course.id + '코스(' + course.short + ' 출발)' : ''} 구간 미션을 완주하고`, 550, 452);
     ctx.fillText('독도 글로벌 체험관 독도 최종 행사장에 방문하였음을 증명합니다.', 550, 500);
-    ctx.fillStyle = '#0e7a68'; ctx.font = '800 28px "Pretendard","Apple SD Gothic Neo",sans-serif';
+    ctx.fillStyle = '#0e7a68'; ctx.font = '800 28px "Pretendard","Noto Sans KR",sans-serif';
     ctx.fillText(`${new Date(cert.issuedAt).toLocaleDateString('ko-KR')} · 발급번호 ${cert.no}`, 550, 566);
-    ctx.fillStyle = '#16224a'; ctx.font = '900 32px "Pretendard","Apple SD Gothic Neo",sans-serif';
+    ctx.fillStyle = '#16224a'; ctx.font = '900 32px "Pretendard","Noto Sans KR",sans-serif';
     ctx.fillText('PLAY ON 3D · 의왕시 · 의왕시 독도사랑회', 550, 660);
     // 도장
     ctx.beginPath(); ctx.arc(930, 610, 62, 0, Math.PI * 2); ctx.fillStyle = 'rgba(232,72,60,0.9)'; ctx.fill();
-    ctx.fillStyle = '#ffffff'; ctx.font = '900 30px sans-serif'; ctx.fillText('독도', 930, 610); ctx.font = '900 20px sans-serif'; ctx.fillText('사랑', 930, 640);
+    ctx.fillStyle = '#ffffff'; ctx.font = '900 30px "Noto Sans KR",sans-serif'; ctx.fillText('독도', 930, 610); ctx.font = '900 20px "Noto Sans KR",sans-serif'; ctx.fillText('사랑', 930, 640);
     return c;
   }
 
@@ -731,17 +920,15 @@ export function mountDokdoGlobal(root, app) {
         <label>🙋 이름 <input type="text" id="cert-name-input" maxlength="16" value="${esc(name)}"></label>
         <div class="cert-info-row"><span>${ct.flag} ${esc(ct.name)}</span><span>${course ? esc(course.id) + '코스 · ' + esc(course.short) + ' 출발' : '자유 방문'}</span><span>미션 ${done} / 3 완료</span></div>
       </div>
-      ${done < 3 ? '<div class="cert-warn">💡 코스 미션을 모두 완료하고 오면 완주 기록과 함께 인증서가 발급돼요. 지금도 방문 인증서는 받을 수 있어요!</div>' : '<div class="cert-ok">✅ 모든 코스를 완주했어요! 명예 방문 인증서를 발급해 드려요.</div>'}
+      ${done < 3 ? '<div class="cert-warn">💡 코스 미션을 모두 완료하고 오면 완주 기록과 함께 인증서가 발급돼요. 지금도 방문 인증서는 받을 수 있어요!</div>' : '<div class="cert-ok">✅ 모든 구간을 완주했어요! 명예 방문 인증서를 발급해 드려요.</div>'}
       <button type="button" class="btn btn-hero" id="cert-issue-btn">🏅 명예 방문 인증서 발급받기</button>
     </div>`);
     document.querySelector('#cert-issue-btn').addEventListener('click', () => {
       const n = (document.querySelector('#cert-name-input').value || '').trim();
       if (!n) { toast('이름을 입력해 주세요', 'err'); return; }
       name = n;
-      if (currentCourse) { /* 코스 유지 */ }
       const updated = issueDokdoCertificate(profile0.pid, { name: n });
       const cert = updated.cert;
-      // course 미반영 시 현재 코스 기록
       if (!cert.course && currentCourse) cert.course = currentCourse.id;
       showCertificateModal(cert, { justIssued: true });
       $('#dg-my-cert').hidden = false;
@@ -752,6 +939,7 @@ export function mountDokdoGlobal(root, app) {
   // ---------------- 이벤트 연결 ----------------
   $('#dg-license-btn').addEventListener('click', openLicenseModal);
   $('#dg-license-btn2').addEventListener('click', openLicenseModal);
+  $('#dg-join-btn').addEventListener('click', openDepart);
   $('#dg-venue-direct').addEventListener('click', () => { readParticipant(); currentCourse = null; enterVenue('select'); });
 
   renderSelect();
@@ -761,18 +949,21 @@ export function mountDokdoGlobal(root, app) {
     dokdo: () => {
       const p = getDokdoPlayer(profile0.pid);
       return {
-        mode, name, country, course: currentCourse ? currentCourse.id : (p ? p.course : null),
-        mission: currentMission ? currentMission.id : null, activeGame: game ? game.id : null, gameState: game ? game.state : null, gameFinished,
-        quiz: null, player: p, arrived: !!(p && p.arrived), venue: !!(p && p.venue), cert: p ? p.cert : null,
+        mode, name, country, departOpen, course: currentCourse ? currentCourse.id : (p ? p.course : null),
+        mission: currentMission ? currentMission.id : null, missionGame: currentMission ? currentMission.gameId : null, missionGameName: currentMission ? currentMission.gameName : null,
+        activeGame: game ? game.id : null, gameState: game ? game.state : null, gameFinished,
+        gameProgress: game && game.getProgress ? +game.getProgress().toFixed(3) : 0,
+        quiz: getQuizState(), player: p, arrived: !!(p && p.arrived), venue: !!(p && p.venue), cert: p ? p.cert : null,
         venuePos: { x: +venuePos.x.toFixed(2), z: +venuePos.z.toFixed(2) }, venueNear: venueNear ? venueNear.id : null,
-        camera: stage ? { x: +stage.camera.position.x.toFixed(1), y: +stage.camera.position.y.toFixed(1), z: +stage.camera.position.z.toFixed(1) } : null,
+        camera: stage ? { x: +stage.camera.position.x.toFixed(1), y: +stage.camera.position.y.toFixed(1), z: +stage.camera.position.z.toFixed(1), fov: Math.round(stage.camera.fov) } : null,
         bigSprites: venueWorld ? (() => { const out = []; const v = new THREE.Vector3(); venueWorld.group.traverse((o) => { if (o.isSprite) { o.getWorldPosition(v); const sx = o.scale.x; if (sx > 4) out.push({ x: +v.x.toFixed(1), y: +v.y.toFixed(1), z: +v.z.toFixed(1), sx: +sx.toFixed(1), sy: +o.scale.y.toFixed(1) }); } }); return out; })() : null,
-        stats: null,
       };
     },
     dokdoActions: {
+      participate: () => openDepart(),
       startCourse: (id) => beginCourse(id, true),
       startMission: (id) => startMission(id),
+      nextSight: () => { const c = currentCourse; if (!c) return; const idx = c.missions.findIndex((x) => x.id === (currentMission && currentMission.id)); const nx = c.missions[idx + 1]; if (nx) goNextSight(nx); },
       enterVenue: (from) => enterVenue(from || 'course'),
       leaveVenue,
       venueInteract,
@@ -782,6 +973,8 @@ export function mountDokdoGlobal(root, app) {
 
   return () => {
     disposed = true;
+    clearTimeout(travelTimer);
+    try { cancelQuiz(); } catch (_) {}
     window.removeEventListener('keydown', onKeyDown);
     window.removeEventListener('keyup', onKeyUp);
     window.removeEventListener('resize', onResize);

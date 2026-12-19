@@ -1,8 +1,11 @@
 // GAME 05. 방탈출 — 방 안의 빛나는 열쇠 3개를 찾아 문제를 맞히고, 마지막 문을 열어 탈출!
 import { THREE, toon, basicMat, canvasTex, makeAvatar, makeConfetti, makeLabelSprite } from './common.js';
+import { gateHtml, createGate } from './gate.js';
+import { sfx, unlockAudio } from '../core/sfx.js';
 
 export function createEscape(ctx) {
   const { scene, camera, quizCount = 3 } = ctx;
+  const theme = ctx.theme || 'palace'; // palace(경복궁 광화문) | gamcheon(감천 골목)
   const group = new THREE.Group();
   scene.add(group);
   const HALF = 7.4;          // 방 벽 위치
@@ -11,8 +14,14 @@ export function createEscape(ctx) {
 
   // 바닥
   const floorTex = canvasTex(512, 512, (c, w, h) => {
-    c.fillStyle = '#c99a6b'; c.fillRect(0, 0, w, h);
-    for (let i = 0; i < 10; i++) { c.fillStyle = i % 2 ? 'rgba(255,255,255,0.10)' : 'rgba(90,50,20,0.10)'; c.fillRect(i * 52, 0, 48, h); c.fillStyle = 'rgba(70,40,15,0.3)'; c.fillRect(i * 52 + 48, 0, 4, h); }
+    if (theme === 'gamcheon') {
+      c.fillStyle = '#ffe3d0'; c.fillRect(0, 0, w, h);
+      const cols = ['#ffd6e5', '#d6ecff', '#fff2c2', '#d9f7e3'];
+      for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { c.fillStyle = cols[(i + j) % 4]; c.fillRect(j * 64 + 3, i * 64 + 3, 58, 58); }
+    } else {
+      c.fillStyle = '#c99a6b'; c.fillRect(0, 0, w, h);
+      for (let i = 0; i < 10; i++) { c.fillStyle = i % 2 ? 'rgba(255,255,255,0.10)' : 'rgba(90,50,20,0.10)'; c.fillRect(i * 52, 0, 48, h); c.fillStyle = 'rgba(70,40,15,0.3)'; c.fillRect(i * 52 + 48, 0, 4, h); }
+    }
   }, { repeat: [2, 2] });
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshToonMaterial({ map: floorTex, gradientMap: toon('#fff').gradientMap }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; group.add(floor);
@@ -21,7 +30,7 @@ export function createEscape(ctx) {
   const rugInner = new THREE.Mesh(new THREE.PlaneGeometry(5.4, 3.6), toon('#ffd23c')); rugInner.rotation.x = -Math.PI / 2; rugInner.position.set(0, 0.03, 0.6); group.add(rugInner);
 
   // 벽 (뒤·좌·우)
-  const wallC = '#ffe9c9';
+  const wallC = theme === 'gamcheon' ? '#ffe1ec' : '#ffe9c9';
   function wall(w, h, d, c, x, y, z) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), toon(c)); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; group.add(m); return m; }
   wall(15.4, 5.6, 0.5, wallC, 0, 2.8, -HALF);
   wall(0.5, 5.6, 15.4, '#ffe2b8', -HALF, 2.8, 0);
@@ -46,7 +55,7 @@ export function createEscape(ctx) {
   // 문 위 잠금 표시등
   const lampMatLocked = basicMat('#ff4b4b'); const lampMatOpen = basicMat('#35e07a');
   const doorLamp = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 8), lampMatLocked); doorLamp.position.set(0, 4.85, HALF - 0.2); group.add(doorLamp);
-  const doorSign = makeLabelSprite('🚪 출구 (열쇠 3개 필요)', { bg: '#ffffff', color: '#c8322a', border: '#e8483c', fontSize: 40, scale: 1.05 });
+  const doorSign = makeLabelSprite('🚪 출구 (열쇠 3개 필요)', { bg: '#ffffff', color: '#c8322a', border: '#e8483c', fontSize: 40, scale: 0.95, cap: { maxH: 0.1, maxW: 0.42 } });
   doorSign.position.set(0, 5.5, HALF - 0.2); group.add(doorSign);
   // 문 밖 빛
   const exitGlow = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 4.1), basicMat('#fff8c9')); exitGlow.position.set(0, 2.05, HALF + 1.6); exitGlow.rotation.y = Math.PI; group.add(exitGlow);
@@ -110,7 +119,7 @@ export function createEscape(ctx) {
     key.position.y = 2.0; p.add(key);
     // 반짝 링
     const glow = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.06, 6, 26), basicMat(d.color)); glow.rotation.x = Math.PI / 2; glow.position.y = 0.08; p.add(glow);
-    const label = makeLabelSprite(`열쇠 ${i + 1}`, { bg: '#ffffff', color: '#22315a', border: d.color, fontSize: 38, scale: 0.72 });
+    const label = makeLabelSprite(`열쇠 ${i + 1}`, { bg: '#ffffff', color: '#22315a', border: d.color, fontSize: 38, scale: 0.64, cap: { maxH: 0.09, maxW: 0.32 } });
     label.position.y = 3.05; p.add(label);
     p.position.set(d.x, 0, d.z);
     group.add(p);
@@ -119,12 +128,12 @@ export function createEscape(ctx) {
 
   // 플레이어
   const player = makeAvatar(ctx.avatarConfig || { color: '#ff8a5b', hair: 'short', outfit: 'tee', skin: '#ffd9b3' }, ctx.avatarName || '나');
-  const pos = { x: 0, z: 4.4 };
+  const pos = { x: 0, z: 3.4 };
   let facing = Math.PI;
   player.group.position.set(pos.x, 0, pos.z); player.group.rotation.y = facing;
   group.add(player.group);
 
-  let phase = 'explore'; // explore | escaping | done
+  let phase = 'ready'; // ready | explore | escaping | done
   let elapsed = 0;
   let keysGot = 0;
   let wrongCount = 0;
@@ -135,14 +144,16 @@ export function createEscape(ctx) {
   let finishDelay = 0;
   let confetti = null;
   let disposed = false;
+  let gate = null;
 
   const ui = `
+    ${gateHtml({ emoji: '🗝️', title: theme === 'gamcheon' ? '감천 골목 방탈출' : '광화문 문화 탐험', hint: '방 안에 빛나는 <b>열쇠 3개</b>를 찾아 문제를 맞히고, 마지막 문으로 탈출해요! 이동: <b>WASD / 방향키 / 조이스틱</b>', accent: '#7c5cff' })}
     <div class="game-top-hud notranslate" translate="no">
       <div class="ghud-chip">⏱ <b id="g-timer">0.0초</b></div>
       <div class="ghud-chip">🗝 <b id="g-keys">0 / 3</b></div>
       <div class="ghud-chip">🚪 <b id="g-door">잠김</b></div>
     </div>
-    <div class="game-tip notranslate" id="g-tip" translate="no">빛나는 <b>열쇠</b>에 다가가면 문제가 나와요! 이동: <b>WASD / 방향키 / 조이스틱</b></div>
+    <div class="game-tip notranslate" id="g-tip" translate="no">게임 시작을 누르고 빛나는 <b>열쇠</b>에 다가가면 문제가 나와요! 이동: <b>WASD / 방향키 / 조이스틱</b></div>
     <div class="game-controls-row notranslate" translate="no">
       <button type="button" class="game-big-btn btn-escape" id="g-escape-btn" style="display:none"><span class="gbb-emoji">🗝️</span><span class="gbb-txt" id="g-escape-label">열쇠 얻기<small>문제 풀기</small></span></button>
     </div>`;
@@ -159,12 +170,21 @@ export function createEscape(ctx) {
   }
 
   function bindUI(root) {
+    gate = createGate(root, { onStart: () => { phase = 'explore'; elapsed = 0; setTip('빛나는 <b>열쇠</b>에 다가가면 문제가 나와요! 이동: <b>WASD / 방향키 / 조이스틱</b> · <b>E</b> 키로 열쇠 얻기'); } });
     const btn = root.querySelector('#g-escape-btn');
-    btn.addEventListener('pointerdown', (e) => { e.preventDefault(); if (nearPed) tryPickup(nearPed); });
-    root._cleanup = () => {};
+    btn.addEventListener('pointerdown', (e) => { e.preventDefault(); unlockAudio(); if (nearPed) tryPickup(nearPed); });
+    const kd = (e) => {
+      if (e.code !== 'KeyE' && e.code !== 'Enter') return;
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (!gate || gate.state !== 'done') return;
+      if (nearPed) { e.preventDefault(); unlockAudio(); tryPickup(nearPed); }
+    };
+    window.addEventListener('keydown', kd);
+    root._cleanup = () => { window.removeEventListener('keydown', kd); };
   }
 
   async function tryPickup(p) {
+    if (!gate || gate.state !== 'done') return;
     if (!p || p.claimed || p.busy || askBusy || phase !== 'explore' || ctx.isPaused()) return;
     p.busy = true; askBusy = true;
     refreshActionBtn();
@@ -173,7 +193,7 @@ export function createEscape(ctx) {
       p.busy = false; askBusy = false;
       if (disposed) return;
       if (res && res.correct > 0) claimKey(p);
-      else { wrongCount += 1; p.retryAt = elapsed + 1.6; setTip('아쉬워요! 잠시 뒤 다시 도전해요 — 다른 열쇠부터 찾아도 돼요!'); }
+      else { wrongCount += 1; p.wrongOnce = true; setTip('아쉬워요! 아래 <b>열쇠 얻기</b> 버튼(또는 <b>E</b>)을 눌러 다시 도전하거나 다른 열쇠부터 찾아보세요!'); }
     } else {
       p.busy = false; askBusy = false;
       claimKey(p);
@@ -185,13 +205,15 @@ export function createEscape(ctx) {
     p.claimed = true; keysGot += 1;
     p.key.visible = false; p.label.visible = false;
     p.glow.material = basicMat('#35e07a');
+    try { sfx.pickup(); } catch (_) {}
     const c = makeConfetti(scene, p.x, 2.2, p.z, 22);
     setTimeout(() => c.dispose(), 2300);
     if (keysGot >= 3) {
       phase = 'escaping';
+      try { sfx.go(); } catch (_) {}
       doorLamp.material = lampMatOpen;
       doorSign.material.map?.dispose?.();
-      const ns = makeLabelSprite('🚪 문이 열렸어요! 탈출하세요!', { bg: '#eafff2', color: '#0f8a45', border: '#35e07a', fontSize: 42, scale: 1.15 });
+      const ns = makeLabelSprite('🚪 문이 열렸어요! 탈출하세요!', { bg: '#eafff2', color: '#0f8a45', border: '#35e07a', fontSize: 42, scale: 0.95, cap: { maxH: 0.1, maxW: 0.42 } });
       ns.position.set(0, 5.5, HALF - 0.2); group.add(ns); doorSign.visible = false; group.userData.openSign = ns;
       setTip('🎉 열쇠 3개 완성! 이제 <b>출구 문</b>으로 나가면 탈출 성공!');
     } else {
@@ -215,8 +237,9 @@ export function createEscape(ctx) {
 
   function update(dt, t, paused) {
     if (disposed) return;
+    if (gate) gate.tick(dt);
     if (confetti && !confetti.update(dt)) { confetti.dispose(); confetti = null; }
-    if (doorOpenT < 1 && phase !== 'explore') { doorOpenT = Math.min(1, doorOpenT + dt * 0.9); door.position.y = doorOpenT * 4.15; }
+    if (doorOpenT < 1 && (phase === 'escaping' || phase === 'done')) { doorOpenT = Math.min(1, doorOpenT + dt * 0.9); door.position.y = doorOpenT * 4.15; }
 
     let moving = 0;
     if (!paused && (phase === 'explore' || phase === 'escaping') && !askBusy) {
@@ -253,10 +276,10 @@ export function createEscape(ctx) {
       pedestals.forEach((p) => { if (p.claimed) return; const d = Math.hypot(pos.x - p.x, pos.z - p.z); if (d < best) { best = d; ped = d < 1.75 ? p : null; } });
       nearPed = ped;
       refreshActionBtn();
-      if (ped && !ped.busy && !askBusy && elapsed >= ped.retryAt) tryPickup(ped);
+      if (ped && !ped.busy && !askBusy && !ped.wrongOnce && elapsed >= ped.retryAt) tryPickup(ped);
       // 탈출 판정
       if (phase === 'escaping' && pos.z >= 7.5) {
-        if (!confetti) confetti = makeConfetti(scene, 0, 2.4, 8.2, 70);
+        if (!confetti) { confetti = makeConfetti(scene, 0, 2.4, 8.2, 70); try { sfx.finish(); } catch (_) {} }
         player.wave();
         finishDelay += dt;
         if (finishDelay > 0.7) endEscape();
@@ -279,12 +302,14 @@ export function createEscape(ctx) {
     chH.rotation.z = -t * 0.12; chM.rotation.z = -t * 1.1;
     doorLamp.scale.setScalar(1 + Math.sin(t * 4) * 0.08);
 
-    // 카메라
-    const cx = pos.x * 0.55; const cy = 4.9; const cz = pos.z + 7.4;
+    // 카메라 (탐색 중에는 닫힌 문 밖으로 나가지 않게 제한 — 문이 시야를 가리던 문제 수정)
+    const escapingNow = phase === 'escaping' || phase === 'done';
+    const cx = pos.x * 0.55; const cy = 4.6;
+    const cz = Math.min(pos.z + 7.5, escapingNow ? 11.0 : HALF - 0.8);
     camera.position.x += (cx - camera.position.x) * Math.min(1, dt * 4);
     camera.position.y += (cy - camera.position.y) * Math.min(1, dt * 4);
     camera.position.z += (cz - camera.position.z) * Math.min(1, dt * 4);
-    camera.lookAt(pos.x * 0.7, 1.5, pos.z - 2.2);
+    camera.lookAt(pos.x * 0.7, 1.4, pos.z - 2.4);
 
     const el = (id) => document.getElementById(id);
     if (el('g-timer')) {
@@ -296,18 +321,24 @@ export function createEscape(ctx) {
 
   function dispose() {
     disposed = true;
+    if (gate) gate.dispose();
     if (confetti) confetti.dispose();
     scene.remove(group);
   }
 
   return {
     id: 'escape', group, ui, bindUI, update, dispose,
+    getProgress() {
+      if (phase === 'done') return 1;
+      if (phase === 'escaping') return Math.min(1, 0.8 + doorOpenT * 0.2);
+      return Math.min(0.8, (keysGot / 3) * 0.8);
+    },
     get state() {
       return {
         phase, elapsed: +elapsed.toFixed(2), pos: { x: +pos.x.toFixed(2), z: +pos.z.toFixed(2) }, keysGot, wrongCount, askBusy,
-        nearPed: nearPed ? nearPed.idx : null,
-        keys: pedestals.map((p) => ({ idx: p.idx, x: p.x, z: p.z, claimed: p.claimed, quiz: p.quiz, retryAt: +p.retryAt.toFixed(1) })),
-        doorOpen: phase !== 'explore', doorOpenT: +doorOpenT.toFixed(2),
+        nearPed: nearPed ? nearPed.idx : null, gate: gate ? gate.state : 'none',
+        keys: pedestals.map((p) => ({ idx: p.idx, x: p.x, z: p.z, claimed: p.claimed, quiz: p.quiz, wrongOnce: !!p.wrongOnce })),
+        doorOpen: phase !== 'explore' && phase !== 'ready', doorOpenT: +doorOpenT.toFixed(2),
       };
     },
   };

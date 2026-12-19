@@ -6,6 +6,7 @@ import { mountAdmin } from './screens/admin.js';
 import { mountRentals } from './screens/rentals.js';
 import { mountDokdoGlobal } from './screens/dokdo-global.js';
 import { closeModal } from './core/ui.js';
+import { installFlagify } from './core/flags.js';
 import * as store from './core/store.js';
 import * as quiz from './core/quiz-engine.js';
 
@@ -35,6 +36,8 @@ function render() {
   if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
   debug = {};
   try { closeModal(); } catch (_) {}
+  // 화면을 옴길 때 열려 있던 퀴즈 세션을 반드시 정리 (남아 있으면 게임이 0.0초에 멈춤)
+  try { quiz.cancelQuiz(); } catch (_) {}
   document.body.classList.remove('quiz-open');
   const r = parseHash();
   currentRoute = r;
@@ -72,5 +75,7 @@ window.__playon3d = {
 };
 
 render();
+// Windows/Linux Chrome에서 🇰🇷 이모지가 'KR' 문자로 보이는 문제 → 인라인 SVG 태극기로 자동 교체 (모달·토스트 포함)
+try { installFlagify(document.body); } catch (e) { console.warn('[flagify]', e && e.message); }
 const boot = document.getElementById('boot-loading');
 if (boot) boot.remove();

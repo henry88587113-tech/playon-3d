@@ -44,20 +44,22 @@ export function buildTrack({ length = 100, width = 13, startZ = 2 } = {}) {
   const track = new THREE.Mesh(new THREE.PlaneGeometry(width, length + 4), new THREE.MeshToonMaterial({ map: trackTex, gradientMap: toon('#fff').gradientMap }));
   track.rotation.x = -Math.PI / 2; track.position.set(0, 0.01, startZ - length / 2); track.receiveShadow = true; g.add(track);
 
-  // 시작/결승 아치
+  // 시작/결승 아치 — 시작 아치는 카메라 바로 앞을 가려 HUD를 덮던 문제 때문에 없앴다.
+  // 시작선은 바닥 체크무늬로 표시하고, 결승선 아치만 트랙 끝에 둔다.
   function arch(z, color, text) {
     const a = new THREE.Group();
     [-1, 1].forEach((s) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 5.4, 10), toon(color)); p.position.set(s * (width / 2 + 0.4), 2.7, 0); p.castShadow = true; a.add(p); });
     const top = new THREE.Mesh(new THREE.BoxGeometry(width + 2.2, 0.5, 0.5), toon(color)); top.position.y = 5.4; top.castShadow = true; a.add(top);
-    const sign = makeLabelSprite(text, { bg: '#ffffff', color: '#22315a', border: color, fontSize: 56, scale: 1.7 });
+    const sign = makeLabelSprite(text, { bg: '#ffffff', color: '#22315a', border: color, fontSize: 56, scale: 1.25, cap: { maxH: 0.11, maxW: 0.4 } });
     sign.position.set(0, 6.25, 0); a.add(sign);
     a.position.z = z; return a;
   }
-  if (startZ !== null) g.add(arch(startZ + 1.2, '#4f9dff', '🏁 출발'));
   g.add(arch(startZ - length, '#ffd23c', '🏆 결승선'));
 
-  // 결승선 체크 무늬
+  // 시작선 체크 무늬
   const checkTex = canvasTex(256, 64, (ctx, w, h) => { for (let y = 0; y < 4; y++) for (let x = 0; x < 16; x++) { ctx.fillStyle = (x + y) % 2 ? '#ffffff' : '#22315a'; ctx.fillRect(x * 16, y * 16, 16, 16); } });
+  const startLine = new THREE.Mesh(new THREE.PlaneGeometry(width, 0.9), new THREE.MeshBasicMaterial({ map: checkTex }));
+  startLine.rotation.x = -Math.PI / 2; startLine.position.set(0, 0.03, startZ); g.add(startLine);
   const finish = new THREE.Mesh(new THREE.PlaneGeometry(width, 1.4), new THREE.MeshBasicMaterial({ map: checkTex }));
   finish.rotation.x = -Math.PI / 2; finish.position.set(0, 0.03, startZ - length); g.add(finish);
 

@@ -969,3 +969,122 @@ button.w-chip{cursor:pointer}
   .dg-play-hud .world-joy{left:12px;bottom:20px}
   .dg-venue-right{margin-left:0}
 }
+
+/* =========================================================
+   2026-12-19 개편 — 태극기 SVG · 시작 게이트 · 여행 흐름 · 출발지 선택
+   ========================================================= */
+/* 인라인 SVG 태극기 (Windows/Linux에서 🇰🇷 → 'KR' 깨짐 해결) */
+.flag-inline{width:1.15em;height:.77em;display:inline-block;vertical-align:-0.08em;border-radius:2px;overflow:hidden;flex:none;box-shadow:0 0 0 1px rgba(20,30,60,.14)}
+.flag-wrap{display:inline-flex;align-items:center;vertical-align:-0.08em;margin:0 .1em}
+
+/* 모든 미니게임 공통: [게임 시작] → 카운트다운 3·2·1·출발! → 즉시 시작 */
+.game-gate{position:fixed;left:0;right:0;top:62px;bottom:0;z-index:44;display:grid;place-items:center;background:rgba(12,24,58,.42);backdrop-filter:blur(3px);pointer-events:auto}
+.gg-card{background:#fff;border-radius:28px;padding:26px 30px 22px;box-shadow:0 24px 60px rgba(8,20,60,.4);text-align:center;max-width:min(540px,92vw);display:flex;flex-direction:column;align-items:center;gap:8px;border:4px solid #fff}
+.gg-emoji{font-size:54px;line-height:1}
+.gg-title{font-size:clamp(24px,3vw,32px);font-weight:900;letter-spacing:-.02em;color:var(--navy)}
+.gg-hint{font-size:14.5px;font-weight:700;color:#43527c;line-height:1.55}
+.gg-hint b{color:#d9480f}
+.gg-btn{margin-top:8px;font-size:22px;padding:16px 34px;border-radius:999px}
+.gg-keys{font-size:12px;color:var(--muted);font-weight:700}
+.gg-keys kbd{background:#eef3ff;border:1px solid #cfdaf5;border-radius:6px;padding:1px 6px;font-family:inherit;font-weight:800}
+.gg-count{font-size:clamp(96px,22vw,190px);font-weight:900;color:#fff;text-shadow:0 8px 0 rgba(20,40,100,.35),0 16px 40px rgba(0,0,0,.35);animation:ggPop .44s ease;line-height:1}
+.gg-count[data-step="go"]{color:#ffe066;font-size:clamp(72px,16vw,140px)}
+@keyframes ggPop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+.game-sound{background:rgba(255,255,255,.95);border:2px solid #fff;border-radius:999px;width:42px;height:42px;display:grid;place-items:center;font-size:19px;box-shadow:var(--shadow-s);cursor:pointer;flex:none}
+.game-sound.is-muted{opacity:.75}
+.game-header-btns{display:flex;align-items:center;gap:8px;flex:none}
+.game-controls-row.two .game-big-btn{padding:12px 28px 12px 16px;font-size:21px}
+.game-controls-row.two .gbb-emoji{font-size:30px}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+
+/* 여행 HUD (현재 이동 수단 · 관광지 · 진행 바) */
+.dg-journey{position:absolute;left:50%;top:62px;transform:translateX(-50%);width:min(640px,92vw);z-index:12;background:rgba(255,255,255,.95);border-radius:18px;padding:8px 14px 10px;box-shadow:var(--shadow-s);border:3px solid #fff}
+.dgj-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;font-weight:900;color:#3159e0}
+.dgj-step{background:#eef4ff;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.dgj-route{color:var(--navy);font-size:14px}
+.dgj-route i{color:#9db6ee;font-style:normal;margin:0 2px}
+.dgj-bar{height:9px;border-radius:999px;background:#e6eeff;margin-top:6px;overflow:hidden}
+.dgj-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--jc,#4f7cff),#5fe0ff);border-radius:999px;transition:width .15s}
+.dg-play-hud .game-hud{top:134px}
+.dg-play-hud .game-top-hud{padding-top:0}
+
+/* 참여하기 → 출발지 선택 */
+.dg-enter-card .dg-join-btn{padding:15px 30px;font-size:19px;border-radius:999px;flex:none}
+.dg-depart{scroll-margin-top:96px;margin:8px 0 24px;padding:26px 22px 28px;background:linear-gradient(160deg,#e9f6ff,#f3fbff 45%,#fff8e6);border:3px solid #fff;border-radius:32px;box-shadow:0 20px 44px rgba(30,90,160,.14)}
+.dg-depart-title{text-align:center;font-size:clamp(28px,4vw,46px);font-weight:900;letter-spacing:-.035em;margin:6px 0 8px;color:#12224e}
+.dg-depart-sub{text-align:center;font-size:15.5px;font-weight:700;color:#43527c;margin:0 0 22px}
+.dg-depart-sub b{color:#0e8f7a}
+.dg-depart-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dg-depart-card{background:#fff;border-radius:26px;padding:20px 18px 18px;box-shadow:0 14px 30px rgba(30,60,120,.12);border:3px solid #fff;border-top:10px solid var(--cc,#4f7cff);display:flex;flex-direction:column;gap:12px;transition:transform .15s,box-shadow .15s}
+.dg-depart-card:hover{transform:translateY(-5px);box-shadow:0 24px 44px rgba(30,60,120,.2)}
+.dgd-head{display:flex;gap:12px;align-items:flex-start}
+.dgd-emoji{font-size:46px;line-height:1}
+.dgd-head h2{margin:6px 0 4px;font-size:24px;letter-spacing:-.02em}
+.dgd-head small{font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.45;display:block}
+.dgd-segs{display:flex;flex-direction:column;gap:4px;background:#f7faff;border-radius:16px;padding:10px 12px;border:1px solid #e3ecff}
+.dgd-seg{display:flex;gap:10px;align-items:flex-start}
+.dgd-seg-no{flex:none;width:24px;height:24px;border-radius:50%;background:var(--sc,#4f7cff);color:#fff;font-weight:900;font-size:12.5px;display:grid;place-items:center;margin-top:2px}
+.dgd-seg-body{display:flex;flex-direction:column;gap:1px}
+.dgd-transport{font-size:12px;font-weight:900;color:var(--sc,#4f7cff)}
+.dgd-place{font-size:15.5px;font-weight:900;color:var(--navy)}
+.dgd-game{font-size:12px;font-weight:700;color:var(--muted)}
+.dgd-seg-arrow{text-align:center;color:#b4c6ea;font-weight:900;font-size:12px;line-height:1}
+.dgd-final{background:#e8fbf4;border:1px dashed #9ee0cf;border-radius:12px;padding:8px 10px;font-size:12.5px;font-weight:900;color:#0e6f5f;text-align:center}
+
+/* 코스 지도: 구간 여정 */
+.dgc-overall{position:relative;height:40px;background:#fff;border-radius:999px;box-shadow:var(--shadow-s);margin-bottom:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.dgc-overall-fill{position:absolute;left:0;top:0;bottom:0;opacity:.18;transition:width .3s}
+.dgc-overall span{position:relative;font-weight:900;font-size:12.5px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 14px}
+.dgc-journey{display:flex;align-items:stretch;gap:6px;background:#fff;border-radius:22px;padding:14px;box-shadow:var(--shadow-s);margin-bottom:14px;overflow-x:auto}
+.dgc-seg{flex:1;min-width:150px;background:#f7faff;border:2px solid #e3ecff;border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.dgc-seg.done{background:#f1fbf6;border-color:#a8e8c8}
+.dgc-seg.cur{background:#fff;border-color:var(--sc,#4f7cff);box-shadow:0 0 0 3px rgba(79,124,255,.14)}
+.dgc-seg.end{min-width:130px;background:#fff9ea;border-color:#ffe08a}
+.dgc-seg-line{flex:none;width:18px;display:flex;align-items:center;justify-content:center}
+.dgc-seg-line::before{content:'→';color:#a9bde6;font-weight:900}
+.dgc-seg-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.dgc-seg-no{width:24px;height:24px;border-radius:50%;background:var(--sc,#4f7cff);color:#fff;font-weight:900;font-size:12px;display:grid;place-items:center}
+.dgc-seg.done .dgc-seg-no{background:#22b573}
+.dgc-seg-state{font-size:11px;font-weight:900;color:var(--muted)}
+.dgc-seg.cur .dgc-seg-state{color:var(--sc,#4f7cff)}
+.dgc-seg-transport{font-size:11.5px;font-weight:900;color:var(--sc,#4f7cff);margin-top:4px}
+.dgc-seg-place{font-size:14.5px;font-weight:900;color:var(--navy)}
+.dgc-seg-game{font-size:11.5px;font-weight:700;color:var(--muted)}
+.dgc-now{background:linear-gradient(135deg,#fff,#f4f9ff);border:3px solid var(--sc,#4f7cff);border-radius:24px;padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow-s)}
+.dgc-now-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.dgc-now-badge{background:var(--sc,#4f7cff);color:#fff;border-radius:999px;padding:4px 12px;font-weight:900;font-size:12.5px}
+.dgc-now-transport{font-weight:900;font-size:15px;color:var(--navy);background:#fff;border-radius:999px;padding:4px 12px;border:2px solid #e3ecff}
+.dgc-now-main{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.dgc-now-emoji{font-size:46px;flex:none}
+.dgc-now-copy{flex:1;min-width:220px}
+.dgc-now-copy h3{margin:0 0 2px;font-size:24px}
+.dgc-now-game{font-weight:900;color:var(--sc,#4f7cff);font-size:15px;margin-bottom:4px}
+.dgc-now-copy p{margin:0;color:var(--muted);font-weight:600;font-size:13.5px;line-height:1.5}
+.dgc-now-start{flex:none;padding:15px 26px;font-size:18px;border-radius:18px}
+.dgc-now-foot{margin-top:10px;font-size:12.5px;font-weight:700;color:#4a5a84;background:#eef5ff;border-radius:10px;padding:7px 12px}
+.dg-mission.cur{border-color:var(--sc,#4f7cff)}
+
+/* 다음 관광지 이동 오버레이 */
+.dg-travel{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:linear-gradient(135deg,#0e8f7a,#1b74d8);color:#fff}
+.dgt-card{text-align:center;padding:20px;animation:ggPop .45s ease}
+.dgt-transport{font-size:clamp(22px,3vw,34px);font-weight:900;opacity:.92;margin-bottom:8px}
+.dgt-place{font-size:clamp(40px,7vw,84px);font-weight:900;letter-spacing:-.03em;text-shadow:0 8px 24px rgba(0,0,0,.25)}
+.dgt-moving{margin-top:16px;font-weight:800;font-size:15px;opacity:.9}
+.dgt-dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ffe066;margin:0 2px;animation:dgtBounce 1s infinite}
+.dgt-dots i:nth-child(2){animation-delay:.15s}.dgt-dots i:nth-child(3){animation-delay:.3s}
+@keyframes dgtBounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-6px);opacity:1}}
+
+@media (max-width:1080px){ .dg-depart-grid{grid-template-columns:1fr} }
+@media (max-width:760px){
+  .game-gate{top:56px}
+  .dg-journey{top:54px;padding:6px 10px 8px}
+  .dgj-route{font-size:12.5px}
+  .dg-play-hud .game-hud{top:142px}
+  .game-controls-row.two{flex-wrap:wrap;gap:8px}
+  .game-controls-row.two .game-big-btn{padding:10px 18px 10px 12px;font-size:17px}
+  .gg-card{padding:20px 16px 18px}
+  .dgc-now-start{width:100%}
+  .dgc-journey{padding:10px}
+  .dgc-seg{min-width:126px}
+  .res-grid{grid-template-columns:1fr 1fr;gap:8px}
+}

@@ -43,4 +43,9 @@ export const GAMES = [
   },
 ];
 
-export const GAME_MAP = Object.fromEntries(GAMES.map((g) => [g.id, g]));
+// 여행 코스(독도 글로벌 체험관) 전용 게임 — 방 만들기 목록(5종)에는 넣지 않고, 이름 표시·통계용으로만 사용
+export const EXTRA_GAMES = [
+  { id: 'climb', name: '계단·산 오르기', emoji: '🪜', color: '#39b3ff', tagline: '계단을 빠르게 올라 정상까지!', desc: '버튼을 연타하고 점프하며 계단을 올라 정상에 도착하면 문제가 나와요.', controls: 'PC: 스페이스·↑·→ / 모바일: 올라가기 버튼 연타', booth: '계단' },
+];
+
+export const GAME_MAP = Object.fromEntries([...GAMES, ...EXTRA_GAMES].map((g) => [g.id, g]));

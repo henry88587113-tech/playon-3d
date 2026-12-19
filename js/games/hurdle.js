@@ -1,5 +1,7 @@
 // GAME 02. 장애물 달리기 — 달리며 허들 점프 + 허들마다 공통 퀴즈 통과 (정답이면 허들 사라짐)
 import { THREE, toon, makeAvatar, randomAvatarConfig, buildTrack, makeConfetti } from './common.js';
+import { gateHtml, createGate } from './gate.js';
+import { sfx, unlockAudio } from '../core/sfx.js';
 
 export function createHurdle(ctx) {
   const { scene, camera, quizCount = 3 } = ctx;
@@ -42,12 +44,12 @@ export function createHurdle(ctx) {
     av.group.position.set(LANES[i], 0, 0);
     av.group.rotation.y = Math.PI;
     group.add(av.group);
-    runners.push({ i, isPlayer, x: LANES[i], z: 0, y: 0, vy: 0, speed: isPlayer ? 0 : 6.2 + i * 0.3, cruise: isPlayer ? 6.4 : 6.15 + i * 0.32, finished: false, finishTime: 0, avatar: av, stun: 0, lane: i });
+    runners.push({ i, isPlayer, x: LANES[i], z: 0, y: 0, vy: 0, speed: isPlayer ? 0 : 6.2 + i * 0.3, cruise: isPlayer ? 6.55 : 6.15 + i * 0.32, finished: false, finishTime: 0, avatar: av, stun: 0, lane: i });
   }
   const player = runners[PLAYER_LANE];
   const rivals = runners.filter((r) => !r.isPlayer);
 
-  let phase = 'running';
+  let phase = 'ready'; // ready | running | finishing | done
   let elapsed = 0;
   let finishDelay = 0;
   let correctBoost = 0;
@@ -56,13 +58,17 @@ export function createHurdle(ctx) {
   let finalRank = 0;
   let confetti = null;
   let disposed = false;
+  let gate = null;
+  let tipTimer = 0;
 
   function jump() {
+    if (!gate || gate.state !== 'done') return;
     if (phase !== 'running' || awaiting || ctx.isPaused()) return;
-    if (player.y <= 0.001) { player.vy = 8.4; player.y = 0.02; }
+    if (player.y <= 0.001) { player.vy = 8.4; player.y = 0.02; try { sfx.jump(); } catch (_) {} }
   }
 
   const ui = `
+    ${gateHtml({ emoji: '🚧', title: '장애물 달리기', hint: '다가오는 허들을 <b>점프!</b> 로 넘고, 허들 앞 문제를 맞혀서 허들을 사라지게 해요!', accent: '#ffa62b' })}
     <div class="game-top-hud notranslate" translate="no">
       <div class="ghud-chip">⏱ <b id="g-timer">0.0초</b></div>
       <div class="ghud-chip">🏅 <b id="g-rank">1위</b></div>
@@ -71,13 +77,22 @@ export function createHurdle(ctx) {
     <div class="game-progress notranslate" translate="no"><div class="game-progress-fill" id="g-progress-fill"></div><span id="g-dist">0m / 64m</span></div>
     <div class="game-tip notranslate" id="g-tip" translate="no">다가오는 허들 앞에서 <b>점프!</b> 문제가 나오면 맞혀서 통과!</div>
     <div class="game-controls-row notranslate" translate="no">
-      <button type="button" class="game-big-btn btn-jump" id="g-jump-btn"><span class="gbb-emoji">🦘</span><span class="gbb-txt">점프!<small>스페이스 / 버튼</small></span></button>
+      <button type="button" class="game-big-btn btn-jump" id="g-jump-btn"><span class="gbb-emoji">🦘</span><span class="gbb-txt">점프!<small>스페이스 / ↑ / 버튼</small></span></button>
     </div>`;
 
   function bindUI(root) {
+    gate = createGate(root, { onStart: () => { phase = 'running'; elapsed = 0; flashTip('출발! 허들 앞에서 <b>점프!</b> 문제가 나오면 맞혀서 통과!'); } });
     const btn = root.querySelector('#g-jump-btn');
-    btn.addEventListener('pointerdown', (e) => { e.preventDefault(); jump(); });
-    const onKey = (e) => { if (e.code === 'Space' && !e.repeat) { e.preventDefault(); jump(); } };
+    btn.addEventListener('pointerdown', (e) => { e.preventDefault(); unlockAudio(); jump(); });
+    const JUMP_KEYS = ['Space', 'ArrowUp', 'KeyW'];
+    const onKey = (e) => {
+      if (!JUMP_KEYS.includes(e.code)) return;
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (gate.state !== 'done') return;
+      e.preventDefault();
+      if (e.repeat) return;
+      unlockAudio(); jump();
+    };
     window.addEventListener('keydown', onKey);
     root._cleanup = () => window.removeEventListener('keydown', onKey);
   }
@@ -93,6 +108,7 @@ export function createHurdle(ctx) {
   }
 
   async function triggerQuiz(h) {
+    if (h.quizBusy || h.quizDone) return;
     h.quizBusy = true; awaiting = true;
     const res = await ctx.askQuiz(1, '허들 앞에서 문제를 맞히면 허들이 사라져요!');
     h.quizBusy = false; awaiting = false;
@@ -103,25 +119,28 @@ export function createHurdle(ctx) {
       correctBoost = Math.min(3.4, correctBoost + 1.1);
       player.speed = Math.min(10.5, player.speed + 1.6);
       flashTip('정답! 허들이 사라졌어요 ✨');
+      try { sfx.pickup(); } catch (_) {}
     } else {
       flashTip('아쉬워요! 이 허들은 점프로 넘어야 해요 🦘');
       player.cruise = Math.max(5.0, player.cruise - 0.4);
     }
   }
-  let tipTimer = 0;
   function flashTip(msg) {
     const el = document.getElementById('g-tip');
     if (!el) return;
-    el.innerHTML = msg; el.classList.add('hot'); tipTimer = 2.2;
+    el.innerHTML = msg; el.classList.add('hot'); tipTimer = 2.4;
   }
 
   function finishRace() {
+    if (phase !== 'running') return;
     phase = 'finishing'; finishDelay = 0;
     player.finished = true; player.finishTime = elapsed;
     rivals.forEach((r) => { if (!r.finished) r.finishTime = projectedTime(r); });
     finalRank = 1 + rivals.filter((r) => r.finishTime < player.finishTime).length;
     confetti = makeConfetti(scene, player.x, 2.6, player.z, 40);
     player.avatar.wave();
+    try { sfx.finish(); } catch (_) {}
+    flashTip('🏁 결승선 통과! 문제가 곧 시작돼요!');
   }
 
   async function endGame() {
@@ -140,6 +159,7 @@ export function createHurdle(ctx) {
 
   function update(dt, t, paused) {
     if (disposed) return;
+    if (gate) gate.tick(dt);
     if (confetti && !confetti.update(dt)) { confetti.dispose(); confetti = null; }
     if (tipTimer > 0) { tipTimer -= dt; if (tipTimer <= 0) { const el = document.getElementById('g-tip'); if (el) { el.classList.remove('hot'); el.textContent = '다가오는 허들 앞에서 점프! 문제가 나오면 맞혀서 통과!'; } } }
 
@@ -155,9 +175,10 @@ export function createHurdle(ctx) {
       }
       // 점프 물리
       if (player.y > 0 || player.vy > 0) {
+        const wasAir = player.y > 0;
         player.vy -= 18 * dt;
         player.y += player.vy * dt;
-        if (player.y <= 0) { player.y = 0; player.vy = 0; }
+        if (player.y <= 0) { player.y = 0; player.vy = 0; if (wasAir) { try { sfx.land(); } catch (_) {} } }
       }
       // 허들 충돌/퀴즈 판정
       hurdles.forEach((h) => {
@@ -172,6 +193,7 @@ export function createHurdle(ctx) {
           player.speed = Math.min(player.speed, 2.6);
           player.cruise = Math.max(4.2, player.cruise - 0.9);
           flashTip('앗! 허들에 걸렸어요! 💥 다시 달려요!');
+          try { sfx.hit(); } catch (_) {}
         }
       });
       if (player.z <= -LENGTH) { player.z = -LENGTH; finishRace(); }
@@ -212,7 +234,7 @@ export function createHurdle(ctx) {
     });
     runners.forEach((r) => {
       r.avatar.group.position.set(r.x, r.y, r.z);
-      r.avatar.update(dt, { speed: r.isPlayer && awaiting ? 0 : r.speed, grounded: r.y <= 0.001, t });
+      r.avatar.update(dt, { speed: r.isPlayer && (awaiting || phase === 'ready') ? 0 : r.speed, grounded: r.y <= 0.001, t });
     });
 
     const camZ = player.z + 8.8;
@@ -227,15 +249,16 @@ export function createHurdle(ctx) {
       const dist = Math.min(LENGTH, Math.round(-player.z));
       el('g-dist').textContent = `${dist}m / ${LENGTH}m`;
       el('g-progress-fill').style.width = `${Math.min(100, (dist / LENGTH) * 100)}%`;
-      const cleared = hurdles.filter((h) => h.ask && (h.passed || h.hit || player.z < h.z - 0.8) || h.passed).length;
+      const cleared = hurdles.filter((h) => h.passed || h.hit || (h.ask && player.z < h.z - 0.8)).length;
       el('g-hurdles').textContent = `${cleared} / ${hurdles.length}`;
-      const rank = phase === 'running' ? computeRank() : finalRank;
+      const rank = phase === 'running' ? computeRank() : finalRank || computeRank();
       el('g-rank').textContent = `${rank}위 / 4명`;
     }
   }
 
   function dispose() {
     disposed = true;
+    if (gate) gate.dispose();
     if (confetti) confetti.dispose();
     scene.remove(group);
   }
@@ -243,12 +266,14 @@ export function createHurdle(ctx) {
   return {
     id: 'hurdle', group, ui, bindUI, update, dispose,
     jump,
+    getProgress() { return Math.min(1, Math.max(0, -player.z / LENGTH)); },
     get state() {
       let next = null;
       for (const h of hurdles) { if (!h.passed && player.z > h.z - 0.6) { next = { idx: h.idx, z: h.z, dist: +(player.z - h.z).toFixed(2), quiz: h.quiz, quizDone: h.quizDone, passed: h.passed, hit: h.hit }; break; } }
       return {
         phase, elapsed: +elapsed.toFixed(2), playerZ: +player.z.toFixed(2), y: +player.y.toFixed(2), speed: +player.speed.toFixed(2),
         awaiting, correctBoost: +correctBoost.toFixed(1), hitCount, rank: phase === 'running' ? computeRank() : finalRank, finalRank,
+        gate: gate ? gate.state : 'none',
         hurdles: hurdles.map((h) => ({ z: h.z, quiz: h.quiz, quizDone: h.quizDone, passed: h.passed, hit: h.hit })),
         next,
       };

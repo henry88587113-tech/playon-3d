@@ -1,5 +1,7 @@
 // GAME 03. 계주 달리기 — 1번 주자(나)가 45m 달려 바통 구간에서 퀴즈 → 2번 주자에게 바통 전달 → 팀 승부
 import { THREE, toon, makeAvatar, randomAvatarConfig, buildTrack, makeConfetti, makeLabelSprite } from './common.js';
+import { gateHtml, createGate } from './gate.js';
+import { sfx, unlockAudio } from '../core/sfx.js';
 
 export function createRelay(ctx) {
   const { scene, camera, quizCount = 3 } = ctx;
@@ -16,9 +18,9 @@ export function createRelay(ctx) {
   // 바통 교환 구간 표시
   const zone = new THREE.Mesh(new THREE.PlaneGeometry(12.5, 3.2), new THREE.MeshBasicMaterial({ color: '#ffe066', transparent: true, opacity: 0.55 }));
   zone.rotation.x = -Math.PI / 2; zone.position.set(0, 0.03, -LEG); group.add(zone);
-  const zoneSign = makeLabelSprite('🤝 바통 전달 구간', { bg: '#fff8d6', color: '#8a5a00', border: '#ffb400', fontSize: 44, scale: 1.15 });
-  zoneSign.position.set(-6.2, 2.6, -LEG); group.add(zoneSign);
-  const zonePost = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 2.6, 6), toon('#ffb400')); zonePost.position.set(-4.2, 1.3, -LEG); group.add(zonePost);
+  const zoneSign = makeLabelSprite('🤝 바통 전달 구간', { bg: '#fff8d6', color: '#8a5a00', border: '#ffb400', fontSize: 44, scale: 1.0, cap: { maxH: 0.1, maxW: 0.42 } });
+  zoneSign.position.set(-3.4, 3.0, -LEG); group.add(zoneSign);
+  const zonePost = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 2.6, 6), toon('#ffb400')); zonePost.position.set(-2.4, 1.3, -LEG); group.add(zonePost);
 
   const mkBaton = () => {
     const b = new THREE.Group();
@@ -31,7 +33,7 @@ export function createRelay(ctx) {
     const av = makeAvatar(cfg, name);
     av.group.position.set(x, 0, z); av.group.rotation.y = ry;
     group.add(av.group);
-    return { avatar: av, x, z, speed: 0, finished: false, finishTime: 0 };
+    return { avatar: av, x, z, speed: 0, finished: false, finishTime: 0, pulse: 0 };
   }
   // 우리 팀: 1번(나) → 2번(팀원)
   const player = mkRunner(ctx.avatarConfig || { color: '#ff8a5b', hair: 'short', outfit: 'tee', skin: '#ffd9b3' }, ctx.avatarName || '나', LANE_A, 0, Math.PI);
@@ -42,7 +44,7 @@ export function createRelay(ctx) {
   const baton = mkBaton(); player.avatar.group.add(baton);
   const rivalBaton = mkBaton(); rival1.avatar.group.add(rivalBaton);
 
-  let phase = 'leg1'; // leg1 | exchange | leg2 | finishing | done
+  let phase = 'ready'; // ready | leg1 | exchange | leg2 | finishing | done
   let elapsed = 0;
   let legStart = 0;
   let energy = 0;
@@ -55,34 +57,51 @@ export function createRelay(ctx) {
   let teamRank = 1;
   let confetti = null;
   let disposed = false;
+  let gate = null;
 
   function tap() {
+    if (!gate || gate.state !== 'done') return;
     if (phase !== 'leg1' || awaiting || ctx.isPaused()) return;
-    energy = Math.min(1, energy + 0.15);
+    energy = Math.min(1, energy + 0.22);
+    player.speed = Math.min(13, player.speed + 1.05);
+    player.z = Math.max(-LEG, player.z - 0.12);
+    player.pulse = 1;
+    try { sfx.tap(); } catch (_) {}
   }
 
   const ui = `
+    ${gateHtml({ emoji: '🏅', title: '계주 달리기', hint: '1번 주자로 달려 바통 구간에서 문제를 맞히고, 2번 주자에게 바통을 넘겨요!', accent: '#4f9dff' })}
     <div class="game-top-hud notranslate" translate="no">
       <div class="ghud-chip">⏱ <b id="g-timer">0.0초</b></div>
       <div class="ghud-chip">🏅 <b id="g-rank">1위 / 2팀</b></div>
       <div class="ghud-chip">🔄 <b id="g-leg">1번 주자</b></div>
     </div>
     <div class="game-progress notranslate" translate="no"><div class="game-progress-fill" id="g-progress-fill"></div><span id="g-dist">0m / 90m</span></div>
-    <div class="game-tip notranslate" id="g-tip" translate="no">1번 주자 출발! <b>달리기 버튼</b>을 연타해 바통 구간까지 달려요!</div>
+    <div class="game-tip notranslate" id="g-tip" translate="no">게임 시작을 누르고 <b>달려요!</b> 버튼을 연타해요!</div>
     <div class="game-controls-row notranslate" translate="no">
-      <button type="button" class="game-big-btn btn-run" id="g-run-btn"><span class="gbb-emoji">🏃</span><span class="gbb-txt">달려요!<small>누르거나 빠르게 연타</small></span></button>
+      <button type="button" class="game-big-btn btn-run" id="g-run-btn"><span class="gbb-emoji">🏃</span><span class="gbb-txt">달려요!<small>누르거나 빠르게 연타 · 스페이스 / ↑ / →</small></span></button>
     </div>`;
 
   function bindUI(root) {
+    gate = createGate(root, { onStart: () => { phase = 'leg1'; elapsed = 0; setTip('1번 주자 출발! <b>달려요!</b> 버튼을 연타해 바통 구간까지 달려요!'); } });
     const btn = root.querySelector('#g-run-btn');
-    const down = (e) => { e.preventDefault(); holding = true; holdTimer = 0; tap(); };
+    const down = (e) => { e.preventDefault(); unlockAudio(); holding = true; holdTimer = 0; tap(); };
     const up = () => { holding = false; };
     btn.addEventListener('pointerdown', down);
     btn.addEventListener('pointerup', up);
     btn.addEventListener('pointercancel', up);
     btn.addEventListener('pointerleave', up);
-    const kd = (e) => { if (e.code === 'Space' && !e.repeat) { e.preventDefault(); holding = true; holdTimer = 0; tap(); } };
-    const ku = (e) => { if (e.code === 'Space') holding = false; };
+    const RUN_KEYS = ['Space', 'ArrowUp', 'ArrowRight', 'KeyW', 'KeyD'];
+    const kd = (e) => {
+      if (!RUN_KEYS.includes(e.code)) return;
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (gate.state !== 'done') return;
+      e.preventDefault();
+      if (e.repeat) return;
+      unlockAudio();
+      holding = true; holdTimer = 0; tap();
+    };
+    const ku = (e) => { if (RUN_KEYS.includes(e.code)) holding = false; };
     window.addEventListener('keydown', kd); window.addEventListener('keyup', ku);
     root._cleanup = () => { window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku); };
   }
@@ -107,7 +126,8 @@ export function createRelay(ctx) {
     mateDelay = exchangeCorrect ? 0.35 : 1.8;
     mate.z = -LEG; mate.speed = 0;
     mate.cruise = exchangeCorrect ? 9.0 : 7.9;
-    setTip(exchangeCorrect ? '🎉 정답! 바통을 받아 2번 주자가 힘차게 달려요!' : '아쉬워요! 다시 힘내서 2번 주자 출발!');
+    setTip(exchangeCorrect ? '🎉 정답! 바통을 받아 2번 주자가 힘차게 달려요!' : '아쉬워요! 2번 주자가 다시 힘내서 달려요!');
+    try { sfx.jump(); } catch (_) {}
   }
 
   function projectedTeamFinish(run, curZ, curSpeed) {
@@ -119,7 +139,7 @@ export function createRelay(ctx) {
   function computeRank() {
     // 우리 팀 완주 예상 시간 vs 라이벌 팀 완주 예상 시간
     let ours, theirs;
-    if (phase === 'leg1' || phase === 'exchange') {
+    if (phase === 'leg1' || phase === 'exchange' || phase === 'ready') {
       const pTime = elapsed + Math.max(0, player.z + LEG) / Math.max(4, player.speed || 6);
       ours = pTime + LEG / 8.6;
       const r1Time = rival1.finished ? rival1.finishTime : elapsed + Math.max(0, rival1.z + LEG) / Math.max(4, rival1.speed || 7.2);
@@ -134,6 +154,7 @@ export function createRelay(ctx) {
   }
 
   function finishRace() {
+    if (phase === 'finishing' || phase === 'done') return;
     phase = 'finishing'; finishDelay = 0;
     mate.finished = true; mate.finishTime = elapsed;
     // 라이벌 완주 시간 확정
@@ -143,6 +164,8 @@ export function createRelay(ctx) {
     teamRank = mate.finishTime <= Math.max(rival1.finishTime, rival2.finishTime) ? 1 : 2;
     confetti = makeConfetti(scene, mate.x, 2.6, mate.z, 44);
     mate.avatar.wave();
+    try { sfx.finish(); } catch (_) {}
+    setTip('🏁 우리 팀 완주! 문제가 곧 시작돼요!');
   }
 
   async function endGame() {
@@ -161,6 +184,7 @@ export function createRelay(ctx) {
 
   function update(dt, t, paused) {
     if (disposed) return;
+    if (gate) gate.tick(dt);
     if (confetti && !confetti.update(dt)) { confetti.dispose(); confetti = null; }
 
     if (!paused && (phase === 'leg1' || phase === 'exchange' || phase === 'leg2' || phase === 'finishing')) {
@@ -185,11 +209,12 @@ export function createRelay(ctx) {
       }
 
       if (phase === 'leg1') {
-        if (holding) { holdTimer += dt; if (holdTimer >= 0.1) { holdTimer = 0; tap(); } }
-        energy = Math.max(0, energy - dt * 0.34);
-        const target = 4.0 + energy * 8.5;
-        player.speed += (target - player.speed) * Math.min(1, dt * 9);
+        if (holding) { holdTimer += dt; if (holdTimer >= 0.095) { holdTimer = 0; tap(); } }
+        energy = Math.max(0, energy - dt * 0.36);
+        const target = 4.1 + energy * 8.9;
+        player.speed += (target - player.speed) * Math.min(1, dt * 10);
         player.z -= player.speed * dt;
+        if (player.pulse > 0) player.pulse = Math.max(0, player.pulse - dt * 5);
         if (player.z <= -LEG) { player.z = -LEG; doExchange(); }
       } else if (phase === 'leg2') {
         if (mateDelay > 0) { mateDelay -= dt; }
@@ -208,15 +233,15 @@ export function createRelay(ctx) {
     }
 
     const active = phase === 'leg2' || phase === 'finishing' ? mate : player;
-    player.avatar.group.position.set(player.x, 0, player.z);
+    player.avatar.group.position.set(player.x, phase === 'leg1' && player.pulse > 0 ? Math.sin(player.pulse * Math.PI) * 0.12 : 0, player.z);
     mate.avatar.group.position.set(mate.x, 0, mate.z);
     rival1.avatar.group.position.set(rival1.x, 0, rival1.z);
     rival2.avatar.group.position.set(rival2.x, 0, rival2.z);
     // 달리기 방향은 트랙 진행 방향(-Z)
     const showActive = phase !== 'leg2' && phase !== 'finishing';
-    player.avatar.update(dt, { speed: showActive && !awaiting ? player.speed : 0, grounded: true, t });
+    player.avatar.update(dt, { speed: showActive && !awaiting && phase !== 'ready' ? player.speed : 0, grounded: true, t });
     mate.avatar.update(dt, { speed: !showActive && mateDelay <= 0 ? mate.speed : 0, grounded: true, t });
-    rival1.avatar.update(dt, { speed: rival1.finished ? 0 : rival1.speed, grounded: true, t });
+    rival1.avatar.update(dt, { speed: rival1.finished || phase === 'ready' ? 0 : rival1.speed, grounded: true, t });
     rival2.avatar.update(dt, { speed: rivalLeg2Started && !rival2.finished ? rival2.speed : 0, grounded: true, t });
 
     const camZ = active.z + 8.6;
@@ -228,29 +253,35 @@ export function createRelay(ctx) {
     const el = (id) => document.getElementById(id);
     if (el('g-timer')) {
       el('g-timer').textContent = `${elapsed.toFixed(1)}초`;
-      const done = phase === 'leg1' || phase === 'exchange' ? Math.min(LEG, Math.round(-player.z)) : Math.min(LENGTH, LEG + Math.round(-mate.z));
+      const done = phase === 'leg2' || phase === 'finishing' ? Math.min(LENGTH, Math.round(-mate.z)) : Math.min(LEG, Math.round(-player.z));
       el('g-dist').textContent = `${done}m / ${LENGTH}m`;
       el('g-progress-fill').style.width = `${Math.min(100, (done / LENGTH) * 100)}%`;
-      el('g-leg').textContent = phase === 'leg1' || phase === 'exchange' ? '1번 주자 (나)' : '2번 주자 (팀원)';
-      const rank = phase === 'running' ? computeRank() : (phase === 'leg1' || phase === 'exchange' || phase === 'leg2') ? computeRank() : teamRank;
+      el('g-leg').textContent = phase === 'leg2' || phase === 'finishing' ? '2번 주자 (팀원)' : '1번 주자 (나)';
+      const rank = phase === 'finishing' || phase === 'done' ? teamRank : computeRank();
       el('g-rank').textContent = `${rank}위 / 2팀`;
     }
   }
 
   function dispose() {
     disposed = true; holding = false;
+    if (gate) gate.dispose();
     if (confetti) confetti.dispose();
     scene.remove(group);
   }
 
   return {
     id: 'relay', group, ui, bindUI, update, dispose,
+    getProgress() {
+      if (phase === 'leg2' || phase === 'finishing' || phase === 'done') return Math.min(1, Math.max(0, -mate.z / LENGTH));
+      return Math.min(1, Math.max(0, -player.z / LENGTH));
+    },
     get state() {
       return {
         phase, elapsed: +elapsed.toFixed(2), playerZ: +player.z.toFixed(2), playerSpeed: +player.speed.toFixed(2), energy: +energy.toFixed(2),
         mateZ: +mate.z.toFixed(2), mateSpeed: +mate.speed.toFixed(2), mateDelay: +mateDelay.toFixed(2),
         rival1Z: +rival1.z.toFixed(2), rival2Z: +rival2.z.toFixed(2), rivalLeg2Started,
         awaiting, rank: computeRank(), teamRank, leg: phase === 'leg1' || phase === 'exchange' ? 1 : 2,
+        gate: gate ? gate.state : 'none',
       };
     },
   };
