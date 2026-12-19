@@ -1420,3 +1420,49 @@ a.live-card:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(47
 
 /* 상단 메뉴(리뷰·학습 효과 등)로 스크롤할 때 제목이 고정 헤더에 가리지 않도록 여백 확보 */
 #spaces, #games, #research, #reviews, #live-venues, #how, #dokdo, #dokdo-global-banner { scroll-margin-top: 80px; }
+
+/* =========================================================
+   2026-12-20 미니게임 고도화 — 별 3개 평가 · 난이도 선택 · 최고 기록 · 타격감 연출
+   ========================================================= */
+/* 시작 게이트: 난이도 칩 + 최고 기록 */
+.game-gate .gg-card{gap:7px}
+.gg-diff{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:4px}
+.gg-diff-label{font-size:12.5px;font-weight:900;color:#5c6b93;margin-right:2px}
+.gg-diff-btn{appearance:none;border:2px solid #dbe5fb;background:#f6f9ff;color:#3a4a78;border-radius:999px;padding:7px 13px;font-weight:900;font-size:13.5px;cursor:pointer;transition:transform .1s,border-color .12s,background .12s,color .12s;white-space:nowrap;font-family:inherit}
+.gg-diff-btn:hover{border-color:#9db6ee;transform:translateY(-1px)}
+.gg-diff-btn.on{background:linear-gradient(135deg,#4f7cff,#2f5be0);border-color:#2f5be0;color:#fff;box-shadow:0 5px 12px rgba(47,91,224,.32)}
+.gg-diff-btn:active{transform:scale(.96)}
+.gg-best{min-height:20px;font-size:12.5px;font-weight:800;color:#6a7699;display:flex;align-items:center;gap:5px;justify-content:center;flex-wrap:wrap}
+.gg-best .gg-best-stars{color:#e09600;font-size:15px;letter-spacing:1px;text-shadow:0 1px 0 rgba(180,120,0,.25)}
+.gg-best small{font-size:12px;font-weight:800;color:#8a6b00}
+
+/* 결과 화면: 난이도 배지 · 별 3개 팝 애니메이션 · 최고 기록 · 다음 별 조건 */
+.res-diff-row{display:flex;justify-content:center;margin:-6px 0 4px}
+.res-diff{background:#eef3ff;border:2px solid #d5e0fa;color:#3159e0;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:900}
+.res-stars{display:flex;justify-content:center;align-items:center;gap:12px;margin:8px 0 4px;min-height:66px}
+.res-star{display:inline-block;font-size:58px;line-height:1;transform:scale(0);opacity:0;animation:starPop .58s cubic-bezier(.2,1.55,.4,1) forwards}
+.res-star.on{color:#ffb400;text-shadow:0 3px 0 #e08e00,0 9px 16px rgba(255,170,0,.42)}
+.res-star.off{font-size:46px;color:#d3dbec;text-shadow:none;animation:starPopOff .58s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes starPop{0%{transform:scale(0) rotate(-40deg);opacity:0}58%{transform:scale(1.35) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes starPopOff{0%{transform:scale(0);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:.72}}
+.res-best{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;background:#fff9e6;border:2px solid #ffe08a;border-radius:999px;padding:6px 14px;margin:2px auto 8px;font-size:13px;font-weight:900;color:#7a5b00;width:fit-content;max-width:100%}
+.res-best .res-best-stars{color:#b87400;font-size:15px;letter-spacing:1px}
+.res-best small{font-size:12.5px;font-weight:800;color:#8a6b00}
+.res-best.is-new{background:linear-gradient(135deg,#fff3b8,#ffe27a);border-color:#ffc93c;animation:bestGlow 1.2s ease}
+.res-new{background:#ff5fa2;color:#fff;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:900;letter-spacing:.04em;animation:pop .5s ease}
+@keyframes bestGlow{0%{box-shadow:0 0 0 0 rgba(255,201,60,.75)}100%{box-shadow:0 0 0 16px rgba(255,201,60,0)}}
+.res-next{font-size:12.5px;font-weight:800;color:#5c6b93;background:#f4f7ff;border-radius:14px;padding:7px 12px;margin:0 auto 10px;line-height:1.5}
+.res-next.perfect{background:#eafff2;color:#0f8a45;font-weight:900}
+
+/* 게임 화면 미세 흔들림 (골 · 스트라이크 · 완성 · 클리어 순간) */
+#world-canvas.p3d-shake{animation:p3dShake .38s ease}
+#world-canvas.p3d-shake-strong{animation:p3dShakeStrong .46s ease}
+@keyframes p3dShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-3px,1px)}80%{transform:translate(2px,-1px)}}
+@keyframes p3dShakeStrong{0%,100%{transform:translate(0,0)}15%{transform:translate(-7px,3px)}30%{transform:translate(7px,-3px)}45%{transform:translate(-5px,2px)}60%{transform:translate(5px,-2px)}75%{transform:translate(-3px,1px)}}
+.ghud-diff b{color:#7a4bd6}
+@media (max-width:760px){
+  .gg-diff-btn{padding:6px 10px;font-size:12px}
+  .gg-diff-label{display:none}
+  .res-star{font-size:46px}
+  .res-star.off{font-size:38px}
+}

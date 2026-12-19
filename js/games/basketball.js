@@ -3,6 +3,8 @@ import { THREE, toon, makeLabelSprite, sceneBase, bigButton, lerpCamera, progres
 import { makeAvatar, makeConfetti } from './common.js';
 import { gateHtml, createGate } from './gate.js';
 import { sfx, unlockAudio } from '../core/sfx.js';
+import { DIFF3, diffIdx, getDifficulty } from '../core/stars.js';
+import { screenShake } from '../core/fx.js';
 import { t } from '../core/i18n.js';
 
 export function createBasketball(ctx) {
@@ -44,10 +46,11 @@ export function createBasketball(ctx) {
   let phase = 'ready'; // ready | aim | flying | done
   let marker = 0; let dir = 1; let shot = 0; let made = 0; let attempts = 0; let elapsed = 0;
   let message = ''; let confetti = null; let gate = null; let disposed = false;
-  const TARGET = 0.5; const WINDOW = 0.16;
+  let difficulty = getDifficulty('basketball');
+  const TARGET = 0.5; const WINDOW = 0.16; // WINDOW: 보통 기준 (난이도별로 DIFF3.basketballWindow 사용)
 
   const ui = `
-    ${gateHtml({ emoji: '🏀', title: t('농구 슛'), hint: t('초록 구간에 맞춰 <b>슛!</b>을 눌러요. 3번 중 2번 넣으면 성공!'), accent: '#ff7a1a' })}
+    ${gateHtml({ gameId: 'basketball', emoji: '🏀', title: t('농구 슛'), hint: t('초록 구간에 맞춰 <b>슛!</b>을 눌러요. 3번 중 2번 넣으면 성공!'), accent: '#ff7a1a' })}
     ${progressHtml(t('0 / 2 성공'))}
     <div class="mg-meter notranslate" translate="no" id="mg-meter"><div class="mg-meter-zone"></div><div class="mg-meter-mark" id="mg-mark"></div></div>
     <div class="game-tip notranslate" id="g-tip" translate="no">${t('초록 구간에서 슛을 누르면 들어가요!')}</div>
@@ -59,7 +62,7 @@ export function createBasketball(ctx) {
     if (phase !== 'aim' || ctx.isPaused()) return;
     attempts += 1; phase = 'flying';
     const acc = Math.abs(marker - TARGET);
-    const good = acc <= WINDOW;
+    const good = acc <= DIFF3.basketballWindow[diffIdx(difficulty)];
     try { sfx.tap(); } catch (_) {}
     ball.userData.fly = { t: 0, good };
   }
@@ -67,11 +70,12 @@ export function createBasketball(ctx) {
   function finishShot(good) {
     if (good) {
       made += 1; shot += 1;
-      try { sfx.finish(); } catch (_) {}
+      try { sfx.finish(); sfx.cheer(); sfx.applause(); sfx.combo(made + (attempts === made ? 1 : 0)); screenShake(1.1); } catch (_) {}
       confetti = makeConfetti(scene, 0, 3.4, -5.6, 46);
       setTip(`🎉 ${t('골인!')} (${made} / 2)`);
       setProgress((made / 2) * 100, t(`${made} / 2 성공`));
     } else {
+      try { sfx.wrong(); screenShake(0.4); } catch (_) {}
       setTip(`😅 ${t('아깝다!')} ${t('다시 초록 구간에서!')} (${t('시도')} ${attempts})`);
     }
     ball.position.set(0, 1.15, 0.5);
@@ -84,14 +88,15 @@ export function createBasketball(ctx) {
   async function endGame() {
     if (endGame._sent) return; endGame._sent = true;
     const timeSec = +elapsed.toFixed(2);
-    const gameScore = 600 + made * 250 + Math.max(0, Math.round(150 - timeSec * 6));
+    const perfect = made >= 2 && attempts === made;
+    const gameScore = 600 + made * 250 + (perfect ? 80 : 0) + Math.max(0, Math.round(150 - timeSec * 6));
     const quiz = quizCount > 0 ? await ctx.askQuiz(quizCount, t('농구 슛 완료!')) : null;
     if (disposed) return;
-    ctx.finish({ success: made >= 2, gameScore, rank: 1, timeMs: timeSec * 1000, detail: { made, attempts, timeSec }, quiz });
+    ctx.finish({ success: made >= 2, gameScore, rank: made >= 2 ? 1 : null, timeMs: timeSec * 1000, difficulty, detail: { made, attempts, perfect, timeSec, difficulty }, quiz });
   }
 
   function bindUI(root) {
-    gate = createGate(root, { onStart: () => { phase = 'aim'; attempts = 0; made = 0; marker = 0; setTip(t('초록 구간에서 슛을 누르면 들어가요!')); } });
+    gate = createGate(root, { gameId: 'basketball', onStart: (d) => { difficulty = d; phase = 'aim'; attempts = 0; made = 0; marker = 0; elapsed = 0; setTip(t('초록 구간에서 슛을 누르면 들어가요!')); } });
     root.querySelector('#mg-shoot')?.addEventListener('click', () => { unlockAudio(); shoot(); });
     const kd = (e) => { if (e.code === 'Space') { e.preventDefault(); if (phase === 'ready') { root.querySelector('[data-gate-start]')?.click(); } else shoot(); } };
     window.addEventListener('keydown', kd);
@@ -105,7 +110,7 @@ export function createBasketball(ctx) {
     if (!paused && (phase === 'aim' || phase === 'flying')) elapsed += dt;
     // 타이밍 게이지
     if (phase === 'aim') {
-      marker += dir * dt * 0.85;
+      marker += dir * dt * DIFF3.basketballSpeed[diffIdx(difficulty)];
       if (marker > 1) { marker = 1; dir = -1; }
       if (marker < 0) { marker = 0; dir = 1; }
     }
@@ -136,6 +141,6 @@ export function createBasketball(ctx) {
   return {
     id: 'basketball', group, ui, bindUI, update, dispose,
     getProgress() { return Math.min(1, made / 2); },
-    get state() { return { phase, marker: +marker.toFixed(2), made, attempts, gate: gate ? gate.state : 'none' }; },
+    get state() { return { phase, marker: +marker.toFixed(2), made, attempts, difficulty, gate: gate ? gate.state : 'none' }; },
   };
 }

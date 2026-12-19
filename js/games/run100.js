@@ -3,8 +3,10 @@ import { THREE, makeAvatar, randomAvatarConfig, buildTrack, easeOutBack, makeCon
 import { makeSky } from '../three/engine.js';
 import { enhanceHaeundae } from '../three/landmarks.js';
 import { t as tr, tf } from '../core/i18n.js';
-import { gateHtml, createGate } from './gate.js';
+import { gateHtml, createGate, setDiffHud } from './gate.js';
 import { sfx, unlockAudio } from '../core/sfx.js';
+import { DIFF3, diffIdx, diffBadge, getDifficulty } from '../core/stars.js';
+import { screenShake } from '../core/fx.js';
 
 export function createRun100(ctx) {
   const { scene, camera, quizCount = 3 } = ctx;
@@ -49,10 +51,14 @@ export function createRun100(ctx) {
   let finalRank = 0;
   let disposed = false;
   let gate = null;
+  let difficulty = getDifficulty('run100');
+  let comboCount = 0;
 
   function tap() {
     if (!gate || gate.state !== 'done') return;
     if (phase !== 'running' || ctx.isPaused()) return;
+    comboCount += 1;
+    if (comboCount % 8 === 0) { try { sfx.combo(comboCount / 8); } catch (_) {} }
     player.energy = Math.min(1, player.energy + 0.22);
     player.speed = Math.min(13, player.speed + 1.05); // 누르는 즉시 치고 나가는 느낌
     player.z = Math.max(-LENGTH, player.z - 0.12);
@@ -62,10 +68,11 @@ export function createRun100(ctx) {
 
   // --- UI ---
   const ui = `
-    ${gateHtml({ emoji: '🏃', title: '100m 달리기', hint: '결승선까지 전력 질주! <b>달려요!</b> 버튼을 연타하거나 스페이스·↑·→ 키를 눌러요.', accent: '#ff6a4d' })}
+    ${gateHtml({ gameId: 'run100', emoji: '🏃', title: '100m 달리기', hint: '결승선까지 전력 질주! <b>달려요!</b> 버튼을 연타하거나 스페이스·↑·→ 키를 눌러요.', accent: '#ff6a4d' })}
     <div class="game-top-hud notranslate" translate="no">
       <div class="ghud-chip">⏱ <b id="g-timer">0.0초</b></div>
       <div class="ghud-chip">🏅 <b id="g-rank">1위</b></div>
+      <div class="ghud-chip ghud-diff">🎚 <b id="g-diff">${diffBadge(difficulty)}</b></div>
       <div class="ghud-chip ghud-mobile-hide">💨 <b id="g-speed">0</b> km/h</div>
     </div>
     <div class="game-progress notranslate" translate="no"><div class="game-progress-fill" id="g-progress-fill"></div><span id="g-dist">0m / 100m</span></div>
@@ -75,7 +82,7 @@ export function createRun100(ctx) {
     </div>`;
 
   function bindUI(root) {
-    gate = createGate(root, { onStart: () => { phase = 'running'; elapsed = 0; setTip('출발! <b>달려요!</b> 버튼을 연타하거나 스페이스·↑·→ 키를 눌러요!'); } });
+    gate = createGate(root, { gameId: 'run100', onStart: (d) => { difficulty = d; setDiffHud(d); phase = 'running'; elapsed = 0; setTip('출발! <b>달려요!</b> 버튼을 연타하거나 스페이스·↑·→ 키를 눌러요!'); } });
     const btn = root.querySelector('#g-run-btn');
     const down = (e) => { e.preventDefault(); unlockAudio(); holding = true; holdTimer = 0; tap(); };
     const up = () => { holding = false; };
@@ -122,8 +129,8 @@ export function createRun100(ctx) {
     finalRank = 1 + rivals.filter((r) => r.finishTime < player.finishTime).length;
     confetti = makeConfetti(scene, player.x, 2.6, player.z, 46);
     player.avatar.wave();
-    try { sfx.finish(); } catch (_) {}
-    setTip('🏁 결승선 통과! 문제가 곧 시작돼요!');
+    try { sfx.finish(); sfx.cheer(); if (finalRank === 1) sfx.applause(); screenShake(finalRank === 1 ? 1.1 : 0.6); } catch (_) {}
+    setTip(finalRank === 1 ? '🥇 1위로 골인! 문제가 곧 시작돼요!' : '🏁 결승선 통과! 문제가 곧 시작돼요!');
   }
 
   async function endGame() {
@@ -135,7 +142,7 @@ export function createRun100(ctx) {
     const gameScore = base + timeBonus;
     const quiz = quizCount > 0 ? await ctx.askQuiz(quizCount, '100m 달리기 완주!') : null;
     if (disposed) return;
-    ctx.finish({ success: true, gameScore, rank: finalRank, timeMs: timeSec * 1000, detail: { timeSec, rank: finalRank, base, timeBonus }, quiz });
+    ctx.finish({ success: true, gameScore, rank: finalRank, timeMs: timeSec * 1000, difficulty, detail: { timeSec, rank: finalRank, base, timeBonus, difficulty }, quiz });
   }
 
     updaters.forEach((fn) => { try { fn(dt, t); } catch (_) {} });
@@ -162,7 +169,7 @@ export function createRun100(ctx) {
       rivals.forEach((r) => {
         if (r.finished) return;
         r.phase += dt * 3;
-        let sp = r.base + Math.sin(r.phase + r.i) * 0.35;
+        let sp = r.base * DIFF3.rival[diffIdx(difficulty)] + Math.sin(r.phase + r.i) * 0.35;
         const diff = player.z - r.z; // 음수면 라이벌이 앞
         if (diff > 7) sp *= 1.05; else if (diff < -7) sp *= 0.95; // 살짝 따라붙기
         r.speed += (sp - r.speed) * Math.min(1, dt * 4);
@@ -217,7 +224,7 @@ export function createRun100(ctx) {
     get state() {
       return {
         phase, elapsed: +elapsed.toFixed(2), playerZ: +player.z.toFixed(2), speed: +player.speed.toFixed(2), energy: +player.energy.toFixed(2),
-        rank: phase === 'running' ? computeRank() : finalRank, finalRank,
+        rank: phase === 'running' ? computeRank() : finalRank, finalRank, difficulty,
         gate: gate ? gate.state : 'none',
         rivals: rivals.map((r) => ({ z: +r.z.toFixed(1), finished: r.finished, finishTime: +r.finishTime.toFixed(2) })),
       };

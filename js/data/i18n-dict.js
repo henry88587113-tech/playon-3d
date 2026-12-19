@@ -7112,6 +7112,150 @@ export const DICT = {
 "Dù là lần đầu nhưng tôi có thể làm theo ngay mà không cần giải thích.",
 "Walau baru pertama kali, saya bisa langsung mengikuti tanpa penjelasan.",
 "Aunque era la primera vez, pude seguirlo sin ninguna explicación."
+],
+"난이도": [
+"Difficulty",
+"難易度",
+"难度",
+"Độ khó",
+"Tingkat kesulitan",
+"Dificultad"
+],
+"쉬움": [
+"Easy",
+"かんたん",
+"简单",
+"Dễ",
+"Mudah",
+"Fácil"
+],
+"보통": [
+"Normal",
+"ふつう",
+"普通",
+"Thường",
+"Sedang",
+"Normal"
+],
+"어려움": [
+"Hard",
+"むずかしい",
+"困难",
+"Khó",
+"Sulit",
+"Difícil"
+],
+"최고 기록": [
+"Best record",
+"最高記録",
+"最高纪录",
+"Kỷ lục cao nhất",
+"Rekor terbaik",
+"Mejor récord"
+],
+"아직 기록이 없어요 — 첫 별을 모아 보세요!": [
+"No record yet — collect your first star!",
+"まだ記録がありません — 最初の星を集めましょう！",
+"还没有记录——来收集第一颗星吧！",
+"Chưa có kỷ lục — hãy thu thập ngôi sao đầu tiên!",
+"Belum ada rekor — kumpulkan bintang pertamamu!",
+"Aún no hay récord: ¡consigue tu primera estrella!"
+],
+"점": [
+" pts",
+"点",
+"分",
+" điểm",
+" poin",
+" pts"
+],
+"점수": [
+"Score",
+"スコア",
+"分数",
+"Điểm số",
+"Skor",
+"Puntuación"
+],
+"초 이내": [
+"s or less",
+"秒以内",
+"秒以内",
+" giây trở xuống",
+" dtk atau kurang",
+" s o menos"
+],
+"별 3개 평가": [
+"3-star rating",
+"星3つ評価",
+"三星评价",
+"Đánh giá 3 sao",
+"Penilaian 3 bintang",
+"Calificación de 3 estrellas"
+],
+"다음 별 조건": [
+"Next star goal",
+"次の星の条件",
+"下一颗星条件",
+"Điều kiện sao tiếp theo",
+"Syarat bintang berikutnya",
+"Condición para la siguiente estrella"
+],
+"최고 별을 모두 모았어요!": [
+"You collected every star!",
+"最高の星をすべて集めました！",
+"已收集全部星星！",
+"Bạn đã thu thập tất cả các sao!",
+"Kamu telah mengumpulkan semua bintang!",
+"¡Has conseguido todas las estrellas!"
+],
+"다시 도전하면 별을 받을 수 있어요!": [
+"Try again to earn stars!",
+"もう一度挑戦して星を獲得しよう！",
+"再次挑战即可获得星星！",
+"Thử lại để nhận sao nhé!",
+"Coba lagi untuk mendapatkan bintang!",
+"¡Inténtalo de nuevo para ganar estrellas!"
+],
+"방향을 고르고 파워를 맞춰 굴려요. 목표 핀을 넘어뜨리면 성공!": [
+"Choose a direction and power, then roll. Knock down enough pins to win!",
+"方向とパワーを合わせて転がします。目標の本数以上倒せば成功！",
+"选好方向和力度后投球。击倒目标数量的球瓶就成功！",
+"Chọn hướng và lực rồi lăn bóng. Đổ đủ số pin mục tiêu là thắng!",
+"Pilih arah dan kekuatan lalu gulirkan. Jatuhkan pin sesuai target untuk menang!",
+"Elige dirección y fuerza y lanza. ¡Derriba los bolos del objetivo para ganar!"
+],
+"목표": [
+"Goal",
+"目標",
+"目标",
+"Mục tiêu",
+"Target",
+"Objetivo"
+],
+"🟢 LIVE 4 · 🛠 준비 중 1": [
+"🟢 LIVE 4 · 🛠 Coming soon 1",
+"🟢 LIVE 4・🛠 準備中1",
+"🟢 LIVE 4 · 🛠 准备中1",
+"🟢 LIVE 4 · 🛠 Đang chuẩn bị 1",
+"🟢 LIVE 4 · 🛠 Segera 1",
+"🟢 LIVE 4 · 🛠 Próximamente 1"
+],
+"🔁 각 3D 체험관 오른쪽 위에는 ← PLAY ON 3D 허브 버튼이 들어가도록 맞추고 있어요. (독도·말문클릭·영고학원·한겨레중 적용, 의왕수련관은 오픈과 함께 적용)": [
+"🔁 Each 3D pavilion has a ← PLAY ON 3D Hub button in the top corner (Dokdo, Malmun Click, Younggo and Hangyeore Middle School applied; Uiwang Youth Center at launch).",
+"🔁 各3D体験館の右上に← PLAY ON 3Dハブボタンを設置しています（独島・マルムンクリック・ヨンゴ学院・ハンギョレ中は適用済み、義王修練館はオープン時に適用）。",
+"🔁 每个3D体验馆右上角都有 ← PLAY ON 3D 枢纽按钮（独岛、말문클릭、永高学院、韩겨레中已应用，议旺修炼馆随开放应用）。",
+"🔁 Mỗi nhà 3D đều có nút ← Hub PLAY ON 3D ở góc phải (Dokdo, Malmun Click, Younggo, THCS Hangyeore đã áp dụng; Trung tâm Uiwang khi mở).",
+"🔁 Setiap paviliun 3D punya tombol ← Hub PLAY ON 3D di kanan atas (Dokdo, Malmun Click, Younggo, SMP Hangyeore sudah; Pusat Uiwang saat dibuka).",
+"🔁 Cada pabellón 3D tiene un botón ← Hub PLAY ON 3D arriba a la derecha (Dokdo, Malmun Click, Younggo e Instituto Hangyeore ya; Centro de Uiwang al abrir)."
+],
+"게임을 고르면 고른 공간에 트랙·부스·비밀의 문이 자동으로 생겨요. 요리·편의점 계산·농구·축구·수영·볼링까지 11종, 게임을 성공하면 같은 문제가 나와요! 게임마다 🟢 쉬움 · 🟡 보통 · 🔴 어려움 난이도와 ⭐ 별 3개 평가, 최고 기록 저장까지!": [
+"Pick a game and a track, booth or secret door appears in your space automatically. Cooking, convenience store, basketball, soccer, swimming, bowling — 11 games in all — and winning a game brings up the same questions! Every game has Easy / Normal / Hard difficulty, a 3-star rating and best-record saving!",
+"ゲームを選ぶと、選んだ空間にトラック・ブース・秘密の扉が自動で現れます。料理・コンビニ計算・バスケ・サッカー・水泳・ボウリングまで11種、ゲームをクリアすると同じ問題が出ます！ゲームごとに🟢 かんたん・🟡 ふつう・🔴 むずかしいの難易度と、⭐ 星3つ評価、最高記録の保存まで！",
+"选择游戏后，所选空间里会自动出现跑道、摊位或密室之门。料理、便利店计算、篮球、足球、游泳、保龄球共11种，游戏成功后会出同样的题目！每个游戏都有🟢 简单 · 🟡 普通 · 🔴 困难难度和 ⭐ 三星评价，还会保存最高纪录！",
+"Chọn trò chơi là đường đua, quầy hoặc cửa bí mật tự xuất hiện. Nấu ăn, tính tiền cửa hàng, bóng rổ, bóng đá, bơi, bowling — 11 game — thắng game sẽ ra đúng câu hỏi đó! Mỗi game có độ khó 🟢 Dễ · 🟡 Thường · 🔴 Khó, đánh giá ⭐ 3 sao và lưu kỷ lục!",
+"Pilih game, trek, stan, atau pintu rahasia muncul otomatis. Memasak, kasir minimarket, basket, sepak bola, renang, bowling — 11 game — menang game akan memunculkan soal yang sama! Setiap game punya tingkat 🟢 Mudah · 🟡 Sedang · 🔴 Sulit, penilaian ⭐ 3 bintang dan simpan rekor!",
+"Elige un juego y en tu espacio aparecen pista, puesto o puerta secreta. Cocina, caja de tienda, baloncesto, fútbol, natación, bolos: ¡11 juegos! Si ganas, salen las mismas preguntas. Cada juego tiene dificultad 🟢 Fácil · 🟡 Normal · 🔴 Difícil, calificación ⭐ de 3 estrellas y guarda tu mejor récord."
 ]
 };
 

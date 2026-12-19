@@ -3,6 +3,8 @@ import { THREE, toon, basicMat, makeLabelSprite, sceneBase, bigButton, lerpCamer
 import { makeAvatar, makeConfetti } from './common.js';
 import { gateHtml, createGate } from './gate.js';
 import { sfx, unlockAudio } from '../core/sfx.js';
+import { DIFF3, diffIdx, getDifficulty } from '../core/stars.js';
+import { screenShake } from '../core/fx.js';
 import { t, tf } from '../core/i18n.js';
 
 const DISHES = {
@@ -87,11 +89,12 @@ export function createCooking(ctx) {
   hat.position.y = 2.34; chef.group.add(hat);
 
   let phase = 'ready'; // ready | cooking | done
-  let step = 0; let elapsed = 0; let wrongFlash = 0; let confetti = null; let gate = null; let disposed = false;
+  let step = 0; let elapsed = 0; let wrongFlash = 0; let wrongCount = 0; let confetti = null; let gate = null; let disposed = false;
+  let difficulty = getDifficulty('cooking');
 
   const stepsHtml = D.steps.map((s, i) => `<span class="mg-recipe-step" data-step="${i}">${i + 1}. ${s.emoji} ${s.label}</span>`).join('<i class="mg-recipe-arrow">→</i>');
   const ui = `
-    ${gateHtml({ emoji: '🍳', title: `${D.emoji} ${t('요리하기')}`, hint: t('레시피 순서대로 재료를 톡톡 눌러 K-요리를 완성해요! 완성하면 문제가 나와요.'), accent: '#ff8a3c' })}
+    ${gateHtml({ gameId: 'cooking', emoji: '🍳', title: `${D.emoji} ${t('요리하기')}`, hint: t('레시피 순서대로 재료를 톡톡 눌러 K-요리를 완성해요! 완성하면 문제가 나와요.'), accent: '#ff8a3c' })}
     <div class="mg-recipe notranslate" translate="no"><b>${t('레시피')}</b> ${stepsHtml}</div>
     ${progressHtml(t(`0 / ${D.steps.length} 재료`))}
     <div class="game-tip notranslate" id="g-tip" translate="no">${t('반짝이는 재료를 순서대로 눌러요!')}</div>
@@ -106,10 +109,10 @@ export function createCooking(ctx) {
     const it = items[i];
     if (!it || it.done) return;
     if (i !== step) { // 순서가 아니면 살짝 흔들기
-      wrongFlash = 1; try { sfx.wrong(); } catch (_) {} setTip(`🙂 ${t('순서대로 넣어요!')} → <b>${t(D.steps[step].label)}</b>`); return;
+      wrongFlash = 1; wrongCount += 1; try { sfx.wrong(); } catch (_) {} setTip(`🙂 ${t('순서대로 넣어요!')} → <b>${t(D.steps[step].label)}</b>`); return;
     }
     it.done = true; step += 1;
-    try { sfx.tap(); } catch (_) {}
+    try { sfx.tap(); sfx.combo(step); } catch (_) {}
     setProgress((step / D.steps.length) * 100, t(`${step} / ${D.steps.length} 재료`));
     // 재료가 냄비로 날아간다
     const startPos = it.g.position.clone();
@@ -123,7 +126,7 @@ export function createCooking(ctx) {
     plate.visible = true; plate.scale.setScalar(0.1);
     pot.visible = false;
     confetti = makeConfetti(scene, 0.4, 3.2, -1.0, 60);
-    try { sfx.finish(); } catch (_) {}
+    try { sfx.finish(); sfx.cheer(); sfx.applause(); screenShake(1.1); } catch (_) {}
     setTip(`🎉 <b>${D.emoji} ${t(D.name)}</b> ${t('완성!')} ${t('정말 맛있어 보여요!')}`);
   }
 
@@ -137,7 +140,7 @@ export function createCooking(ctx) {
   };
 
   function bindUI(root) {
-    gate = createGate(root, { onStart: () => { phase = 'cooking'; elapsed = 0; step = 0; setTip(t('반짝이는 재료를 순서대로 눌러요!')); } });
+    gate = createGate(root, { gameId: 'cooking', onStart: (d) => { difficulty = d; phase = 'cooking'; elapsed = 0; step = 0; wrongCount = 0; wrongFlash = 0; setTip(t('반짝이는 재료를 순서대로 눌러요!')); } });
     D.steps.forEach((s, i) => {
       const b = root.querySelector(`#mg-item-${i}`);
       if (b) b.addEventListener('click', () => { unlockAudio(); addIngredient(i); });
@@ -150,10 +153,11 @@ export function createCooking(ctx) {
     if (phase === 'done' && endGame._sent) return;
     endGame._sent = true;
     const timeSec = +elapsed.toFixed(2);
-    const gameScore = 900 + Math.max(0, Math.round(280 - timeSec * 12)) - wrongFlash * 20;
+    const penalty = DIFF3.wrongPen[diffIdx(difficulty)];
+    const gameScore = 900 + Math.max(0, Math.round(280 - timeSec * 12)) - wrongCount * penalty;
     const quiz = quizCount > 0 ? await ctx.askQuiz(quizCount, t('요리 완성!')) : null;
     if (disposed) return;
-    ctx.finish({ success: true, gameScore: Math.max(400, gameScore), rank: 1, timeMs: timeSec * 1000, detail: { dish: D.name, timeSec }, quiz });
+    ctx.finish({ success: true, gameScore: Math.max(400, gameScore), rank: 1, timeMs: timeSec * 1000, difficulty, detail: { dish: D.name, timeSec, wrongCount, penalty, difficulty }, quiz });
   }
 
   function update(dt, tw, paused) {
@@ -168,7 +172,7 @@ export function createCooking(ctx) {
       it.ring.material.opacity = active ? 0.55 + Math.sin(tw * 5) * 0.35 : 0;
       it.g.position.y = it.base.y + (active ? Math.sin(tw * 3) * 0.08 : 0);
       if (it.flying) {
-        it.flying.t = Math.min(1, it.flying.t + dt * 2.4);
+        it.flying.t = Math.min(1, it.flying.t + dt * DIFF3.cookFly[diffIdx(difficulty)]);
         const k = it.flying.t;
         it.g.position.lerpVectors(it.flying.from, it.flying.to, k);
         it.g.position.y += Math.sin(Math.PI * k) * 1.6;
@@ -192,6 +196,6 @@ export function createCooking(ctx) {
   return {
     id: 'cooking', group, ui, bindUI, update, dispose,
     getProgress() { return Math.min(1, step / D.steps.length); },
-    get state() { return { phase, step, steps: D.steps.length, dish: dishKey, gate: gate ? gate.state : 'none' }; },
+    get state() { return { phase, step, steps: D.steps.length, dish: dishKey, wrongCount, difficulty, gate: gate ? gate.state : 'none' }; },
   };
 }

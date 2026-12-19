@@ -3,8 +3,10 @@ import { THREE, toon, basicMat, canvasTex, makeAvatar, makeConfetti, makeLabelSp
 import { makeSky } from '../three/engine.js';
 import { enhanceUlleung } from '../three/landmarks.js';
 import { t as tr, tf } from '../core/i18n.js';
-import { gateHtml, createGate } from './gate.js';
+import { gateHtml, createGate, setDiffHud } from './gate.js';
 import { sfx, unlockAudio } from '../core/sfx.js';
+import { DIFF3, diffIdx, diffBadge, getDifficulty } from '../core/stars.js';
+import { screenShake } from '../core/fx.js';
 
 export function createGourd(ctx) {
   const { scene, camera, quizCount = 3, canvas } = ctx;
@@ -86,6 +88,7 @@ export function createGourd(ctx) {
   let confetti = null;
   let disposed = false;
   let gate = null;
+  let difficulty = getDifficulty('gourd');
   const raycaster = new THREE.Raycaster();
   const tmpV = new THREE.Vector2();
 
@@ -125,20 +128,20 @@ export function createGourd(ctx) {
       brokenCount += 1;
       score += 150;
       g.group.visible = false;
-      try { sfx.smash(); } catch (_) {}
+      try { sfx.smash(); sfx.combo(hitCount); screenShake(1.2); } catch (_) {}
       const c = makeConfetti(scene, g.group.position.x, g.group.position.y, g.group.position.z, 26);
       setTimeout(() => c.dispose(), 2400);
       if (brokenCount >= 2 && phase !== 'success' && phase !== 'done') {
         phase = 'success'; delay = 0.75;
         confetti = makeConfetti(scene, 0, 3.4, -2, 70);
         player.wave();
-        try { sfx.finish(); } catch (_) {}
+        try { sfx.finish(); sfx.cheer(); sfx.applause(); screenShake(1.5); } catch (_) {}
         setTip('🎉 성공! 박을 터뜨렸어요! 문제가 나와요!');
       }
     } else {
       g.crack.visible = true;
       score += 20;
-      try { sfx.hit(); } catch (_) {}
+      try { sfx.hit(); sfx.combo(hitCount); screenShake(0.5); } catch (_) {}
       setTip('💥 맞았어요! 한 번 더 맞히면 박이 터져요!');
       // 살짝 기울
       g.body.rotation.z = 0.25;
@@ -169,9 +172,10 @@ export function createGourd(ctx) {
   }
 
   const ui = `
-    ${gateHtml({ emoji: '🎈', title: '박 터뜨리기', hint: '박을 클릭하거나 <b>공 던지기!</b> 버튼을 눌러 공을 던져요. 박을 2번 맞히면 펑!', accent: '#ff5fa2' })}
+    ${gateHtml({ gameId: 'gourd', emoji: '🎈', title: '박 터뜨리기', hint: '박을 클릭하거나 <b>공 던지기!</b> 버튼을 눌러 공을 던져요. 박을 2번 맞히면 펑!', accent: '#ff5fa2' })}
     <div class="game-top-hud notranslate" translate="no">
       <div class="ghud-chip">🎈 공 <b id="g-balls">10개</b></div>
+      <div class="ghud-chip ghud-diff">🎚 <b id="g-diff">${diffBadge(difficulty)}</b></div>
       <div class="ghud-chip">🎯 터뜨린 박 <b id="g-broken">0 / 2</b></div>
       <div class="ghud-chip">⭐ <b id="g-score">0점</b></div>
     </div>
@@ -181,7 +185,7 @@ export function createGourd(ctx) {
     </div>`;
 
   function bindUI(root) {
-    gate = createGate(root, { onStart: () => { phase = 'aim'; elapsed = 0; setTip('박을 <b>누르거나</b> <b>공 던지기</b> 버튼을 누르면 공이 날아가요! 박을 2번 맞히면 펑!'); } });
+    gate = createGate(root, { gameId: 'gourd', onStart: (d) => { difficulty = d; setDiffHud(d); ballsLeft = DIFF3.gourdBalls[diffIdx(d)]; phase = 'aim'; elapsed = 0; setTip(`박을 <b>누르거나</b> <b>공 던지기</b> 버튼을 누르면 공이 날아가요! 공 ${ballsLeft}개 안에 박을 2번 맞히면 펑!`); } });
     const btn = root.querySelector('#g-throw-btn');
     btn.addEventListener('pointerdown', (e) => { e.preventDefault(); unlockAudio(); throwAt(null); });
     canvas.addEventListener('pointerdown', onPointerDown);
@@ -206,12 +210,13 @@ export function createGourd(ctx) {
     const gameScore = score + bonus;
     const quiz = quizCount > 0 ? await ctx.askQuiz(quizCount, '박 터뜨리기 성공!') : null;
     if (disposed) return;
-    ctx.finish({ success: true, gameScore, rank: 1, timeMs: timeSec * 1000, detail: { broken: brokenCount, hits: hitCount, ballsLeft, bonus }, quiz });
+    ctx.finish({ success: true, gameScore, rank: 1, timeMs: timeSec * 1000, difficulty, detail: { broken: brokenCount, hits: hitCount, ballsLeft, bonus, difficulty }, quiz });
   }
   function endFail() {
     if (phase === 'done') return;
     phase = 'done';
-    ctx.finish({ success: false, gameScore: score, rank: null, timeMs: elapsed * 1000, detail: { broken: brokenCount, hits: hitCount, ballsLeft: 0 }, quiz: null });
+    try { sfx.fail(); } catch (_) {}
+    ctx.finish({ success: false, gameScore: score, rank: null, timeMs: elapsed * 1000, difficulty, detail: { broken: brokenCount, hits: hitCount, ballsLeft: 0, difficulty }, quiz: null });
   }
 
     updaters.forEach((fn) => { try { fn(dt, t); } catch (_) {} });
@@ -221,10 +226,11 @@ export function createGourd(ctx) {
     if (confetti && !confetti.update(dt)) { confetti.dispose(); confetti = null; }
     if (!paused && phase !== 'ready') elapsed += dt;
 
-    // 박 흔들림
+    // 박 흔들림 (어려울수록 더 빠르게 흔들려요)
+    const swayFreq = [1.5, 1.8, 2.3][diffIdx(difficulty)];
     gourds.forEach((g) => {
       if (g.broken) return;
-      const sway = Math.sin(t * 1.8 + g.phase) * 0.12;
+      const sway = Math.sin(t * swayFreq + g.phase) * 0.12;
       g.group.position.x = g.base.x + sway * 0.4;
       g.group.rotation.z = sway * 0.5;
       if (g.shake > 0 && !paused) {
@@ -296,7 +302,7 @@ export function createGourd(ctx) {
     getProgress() { return Math.min(1, Math.max(0, brokenCount / 2)); },
     get state() {
       return {
-        phase, ballsLeft, brokenCount, hitCount, score, elapsed: +elapsed.toFixed(1), aimIdx: nextTarget(),
+        phase, ballsLeft, brokenCount, hitCount, score, elapsed: +elapsed.toFixed(1), aimIdx: nextTarget(), difficulty,
         gourds: gourds.map((g) => ({ x: g.base.x, y: g.base.y, z: g.base.z, hits: g.hits, broken: g.broken })),
         flying: !!flight, gate: gate ? gate.state : 'none',
       };

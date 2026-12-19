@@ -78,7 +78,44 @@ export const sfx = {
   smash() { noise({ dur: 0.2, vol: 0.16, freq: 1600 }); tone({ freq: 520, to: 180, dur: 0.2, type: 'triangle', vol: 0.1 }); },
   pickup() { tone({ freq: 660, dur: 0.08, type: 'sine', vol: 0.09 }); tone({ freq: 880, dur: 0.1, type: 'sine', vol: 0.09, delay: 0.07 }); },
   count() { tone({ freq: 520, dur: 0.11, type: 'sine', vol: 0.1 }); },
+  // 카운트다운 비프: 3 → 2 → 1 로 갈수록 음이 높아집니다 (Web Audio 0원)
+  countBeep(step = 1) {
+    const n = Math.max(1, Math.min(3, Number(step) || 1));
+    const f = 520 + (3 - n) * 120;
+    tone({ freq: f, dur: 0.13, type: 'sine', vol: 0.13 });
+    tone({ freq: f * 2, dur: 0.07, type: 'triangle', vol: 0.04 });
+  },
+  // 출발! 휘슬 겸 팡파레
+  goBeep() {
+    tone({ freq: 880, to: 1320, dur: 0.18, type: 'sawtooth', vol: 0.06 });
+    tone({ freq: 1046, dur: 0.26, type: 'sine', vol: 0.12, delay: 0.03 });
+    tone({ freq: 1568, dur: 0.2, type: 'sine', vol: 0.07, delay: 0.08 });
+    noise({ dur: 0.2, vol: 0.045, freq: 2400, q: 2.2 });
+  },
   go() { tone({ freq: 780, dur: 0.16, type: 'sine', vol: 0.12 }); tone({ freq: 1040, dur: 0.22, type: 'sine', vol: 0.11, delay: 0.05 }); },
+  // 콤보 상승음: 연속 성공할수록 음이 계단식으로 올라갑니다
+  combo(n = 1) {
+    const k = Math.min(Math.max(1, Number(n) || 1), 12);
+    const base = 560 * Math.pow(1.07, k - 1);
+    tone({ freq: base, dur: 0.07, type: 'triangle', vol: 0.085 });
+    tone({ freq: base * 1.5, dur: 0.1, type: 'sine', vol: 0.07, delay: 0.055 });
+  },
+  // 관중 환호: 필터 통과 노이즈 스웰 + 높은 함성 톤
+  cheer() {
+    noise({ dur: 0.6, vol: 0.095, freq: 1050, q: 0.55 });
+    noise({ dur: 0.48, vol: 0.065, freq: 1850, q: 0.8, delay: 0.09 });
+    tone({ freq: 640, to: 1480, dur: 0.34, type: 'sine', vol: 0.045, delay: 0.04 });
+    tone({ freq: 900, to: 1700, dur: 0.28, type: 'triangle', vol: 0.03, delay: 0.12 });
+  },
+  // 박수: 짧은 노이즈 타격을 잔물결처럼 여러 번
+  applause() {
+    for (let i = 0; i < 10; i++) noise({ dur: 0.045, vol: 0.05 + Math.random() * 0.03, freq: 2100 + Math.random() * 1000, q: 1.5, delay: 0.02 + i * 0.052 });
+  },
+  whistle() {
+    tone({ freq: 2100, to: 2450, dur: 0.2, type: 'square', vol: 0.035 });
+    tone({ freq: 2400, to: 2000, dur: 0.15, type: 'square', vol: 0.03, delay: 0.12 });
+  },
+  fail() { tone({ freq: 340, to: 150, dur: 0.34, type: 'sawtooth', vol: 0.07 }); },
   correct() { tone({ freq: 660, dur: 0.09, type: 'sine', vol: 0.1 }); tone({ freq: 880, dur: 0.1, type: 'sine', vol: 0.1, delay: 0.08 }); tone({ freq: 1100, dur: 0.16, type: 'sine', vol: 0.09, delay: 0.16 }); },
   wrong() { tone({ freq: 300, to: 190, dur: 0.2, type: 'sawtooth', vol: 0.07 }); },
   finish() { [523, 659, 784, 1046].forEach((f, i) => tone({ freq: f, dur: 0.2, type: 'triangle', vol: 0.1, delay: i * 0.11 })); },

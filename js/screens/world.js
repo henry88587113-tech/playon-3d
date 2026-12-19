@@ -14,6 +14,7 @@ import { t } from '../core/i18n.js';
 import { soundBtnHtml, bindSoundBtn, unlockAudio } from '../core/sfx.js';
 import { buildRankings, rankingTableHtml } from '../core/ranking.js';
 import { toast, esc, openModal, closeModal, isModalOpen, fmtTime, copyText } from '../core/ui.js';
+import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js';
 import { inviteUrl, roomLinkPayload } from '../core/store.js';
 import { qrSvg } from '../core/qr.js';
 import { createRun100 } from '../games/run100.js';
@@ -340,15 +341,31 @@ export function mountWorld(root, app, params = {}) {
     const g = GAME_MAP[gameId];
     const activeMs = performance.now() - gameStartedAt;
     const prof = getProfile();
-    recordGame({ roomCode: room.code, playerName: prof.name, pid: prof.pid, gameId, success: result.success, gameScore: result.gameScore || 0, rank: result.rank ?? null, timeMs: result.timeMs || 0, meta: result.detail || {} });
+    const difficulty = result.difficulty || 'normal';
+    // ⭐ 별 3개 평가 (완료 시간 · 게임 점수 · 퀴즈 정확도) + 최고 별 기록 저장(localStorage)
+    const starInfo = computeStars(gameId, difficulty, result, { asked: quizAgg.asked, correct: quizAgg.correct });
+    const best = saveBest(gameId, difficulty, { stars: starInfo.stars, score: result.gameScore || 0, timeSec: (result.timeMs || 0) / 1000 });
+    const nb = best.best;
+    recordGame({ roomCode: room.code, playerName: prof.name, pid: prof.pid, gameId, success: result.success, gameScore: result.gameScore || 0, rank: result.rank ?? null, timeMs: result.timeMs || 0, meta: { ...(result.detail || {}), difficulty, stars: starInfo.stars } });
     recordSession({ roomCode: room.code, playerName: prof.name, pid: prof.pid, gameId, activeMs, quizCount: quizAgg.asked, correctCount: quizAgg.correct });
     updatePoints();
     const acc = quizAgg.asked ? Math.round((quizAgg.correct / quizAgg.asked) * 100) : 0;
     const timeSec = ((result.timeMs || 0) / 1000).toFixed(1);
+    const starCells = [1, 2, 3].map((n) => `<span class="res-star ${n <= starInfo.stars ? 'on' : 'off'}" style="animation-delay:${(0.15 + n * 0.24).toFixed(2)}s">★</span>`).join('');
+    const bestStars = nb.stars > 0 ? '★'.repeat(nb.stars) : '—';
+    const nextHtml = starInfo.next
+      ? (starInfo.next.stars === 1
+        ? `<div class="res-next">💡 ${t('다시 도전하면 별을 받을 수 있어요!')}</div>`
+        : `<div class="res-next">★ ${t('다음 별 조건')} · ${t('점수')} ${starInfo.next.score.toLocaleString()}+${starInfo.next.acc != null ? ` · ${t('정답률')} ${starInfo.next.acc}%+` : ''}${starInfo.next.time != null ? ` · ${starInfo.next.time}${t('초 이내')}` : ''}</div>`)
+      : `<div class="res-next perfect">🌟 ${t('최고 별을 모두 모았어요!')}</div>`;
     openModal(`
-      <div class="result-modal notranslate" translate="no">
+      <div class="result-modal notranslate" translate="no" data-stars="${starInfo.stars}" data-difficulty="${esc(difficulty)}">
         <div class="result-emoji">${result.success ? '🏆' : '💪'}</div>
         <h2>${g.emoji} ${esc(g.name)} ${result.success ? '성공!' : '도전 완료!'}</h2>
+        <div class="res-diff-row"><span class="res-diff">${DIFF_EMOJI[difficulty] || DIFF_EMOJI.normal} ${t('난이도')} · ${diffLabel(difficulty)}</span></div>
+        <div class="res-stars" data-stars="${starInfo.stars}" aria-label="${t('별 3개 평가')}">${starCells}</div>
+        <div class="res-best${best.isNew && starInfo.stars > 0 ? ' is-new' : ''}">${best.isNew && starInfo.stars > 0 ? '<span class="res-new">NEW</span>' : ''}<span>${t('최고 기록')}</span> <b class="res-best-stars">${bestStars}</b> <small>${nb.stars > 0 ? `${Number(nb.score || 0).toLocaleString()}${t('점')}` : '—'}</small></div>
+        ${nextHtml}
         <div class="result-grid">
           <div class="res-card res-game"><span>게임 점수</span><b>${result.gameScore || 0}</b><small>${result.rank ? `${result.rank}위 · ` : ''}${timeSec}초</small></div>
           <div class="res-card res-learn"><span>학습 점수</span><b>+${quizAgg.correct * 10}</b><small>정답 ${quizAgg.correct} / ${quizAgg.asked} (${acc}%)</small></div>

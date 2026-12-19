@@ -1,8 +1,10 @@
 // GAME 10. ⚽ 축구 슛 — 골대 방향을 고르고 슛! 골키퍼를 피해 골인 (터치 한 번 · 완성 후 자동 문제)
-import { THREE, toon, makeLabelSprite, sceneBase, bigButton, lerpCamera, progressHtml, setProgress } from './mini.js';
+import { THREE, toon, canvasTex, makeLabelSprite, sceneBase, bigButton, lerpCamera, progressHtml, setProgress } from './mini.js';
 import { makeAvatar, makeConfetti } from './common.js';
 import { gateHtml, createGate } from './gate.js';
 import { sfx, unlockAudio } from '../core/sfx.js';
+import { DIFF3, diffIdx, getDifficulty } from '../core/stars.js';
+import { screenShake } from '../core/fx.js';
 import { t } from '../core/i18n.js';
 
 export function createSoccer(ctx) {
@@ -43,10 +45,11 @@ export function createSoccer(ctx) {
   let phase = 'ready'; // ready | aim | flying | done
   let goals = 0; let attempts = 0; let elapsed = 0; let dirChoice = 1; // -1 left, 0 center, 1 right
   let keeperX = 0; let keeperDir = 1; let confetti = null; let gate = null; let disposed = false;
+  let difficulty = getDifficulty('soccer');
   const SHOT_DIRS = [-2.6, 0, 2.6];
 
   const ui = `
-    ${gateHtml({ emoji: '⚽', title: t('축구 슛'), hint: t('골대 방향을 고르고 <b>슛!</b>을 눌러요. 골키퍼를 피해 2골을 넣으면 성공!'), accent: '#1b7a35' })}
+    ${gateHtml({ gameId: 'soccer', emoji: '⚽', title: t('축구 슛'), hint: t('골대 방향을 고르고 <b>슛!</b>을 눌러요. 골키퍼를 피해 2골을 넣으면 성공!'), accent: '#1b7a35' })}
     ${progressHtml(t('0 / 2 골'))}
     <div class="mg-aim notranslate" translate="no" id="mg-aim-row">
       <button type="button" class="mg-aim-btn" data-dir="-1">↙</button>
@@ -65,25 +68,27 @@ export function createSoccer(ctx) {
     ball.userData.fly = { t: 0, toX: SHOT_DIRS[dirChoice + 1], keeperAt: keeperX };
   }
   function finishShot(good) {
-    if (good) { goals += 1; try { sfx.finish(); } catch (_) {} confetti = makeConfetti(scene, 0, 2.6, -7.6, 48); setTip(`⚽ ${t('골인!')} (${goals} / 2)`); setProgress((goals / 2) * 100, t(`${goals} / 2 골`)); }
-    else { setTip(`🧤 ${t('골키퍼가 막았어요!')} ${t('다시 도전!')}`); }
+    if (good) { goals += 1; try { sfx.finish(); sfx.cheer(); sfx.applause(); sfx.combo(goals + (attempts === goals ? 1 : 0)); screenShake(1.1); } catch (_) {} confetti = makeConfetti(scene, 0, 2.6, -7.6, 48); setTip(`⚽ ${t('골인!')} (${goals} / 2)`); setProgress((goals / 2) * 100, t(`${goals} / 2 골`)); }
+    else { try { sfx.wrong(); screenShake(0.4); } catch (_) {} setTip(`🧤 ${t('골키퍼가 막았어요!')} ${t('다시 도전!')}`); }
     ball.position.set(0, 0.36, -1.8); ball.rotation.set(0, 0, 0); ball.userData.fly = null;
     if (goals >= 2) { phase = 'done'; setTimeout(() => { if (!disposed) endGame(); }, 1000); return; }
-    if (attempts >= 4) { phase = 'done'; setTip(`💪 ${t('도전 완료!')} ${t('기록')} ${goals} / 4`); setTimeout(() => { if (!disposed) endGame(); }, 1000); return; }
+    const maxAtt = DIFF3.soccerAttempts[diffIdx(difficulty)];
+    if (attempts >= maxAtt) { phase = 'done'; setTip(`💪 ${t('도전 완료!')} ${t('기록')} ${goals} / ${maxAtt}`); setTimeout(() => { if (!disposed) endGame(); }, 1000); return; }
     phase = 'aim';
   }
 
   async function endGame() {
     if (endGame._sent) return; endGame._sent = true;
     const timeSec = +elapsed.toFixed(2);
-    const gameScore = 620 + goals * 240 + Math.max(0, Math.round(160 - timeSec * 6));
+    const perfect = goals >= 2 && attempts === goals;
+    const gameScore = 620 + goals * 240 + (perfect ? 80 : 0) + Math.max(0, Math.round(160 - timeSec * 6));
     const quiz = quizCount > 0 ? await ctx.askQuiz(quizCount, t('축구 슛 완료!')) : null;
     if (disposed) return;
-    ctx.finish({ success: goals >= 2, gameScore, rank: 1, timeMs: timeSec * 1000, detail: { goals, attempts, timeSec }, quiz });
+    ctx.finish({ success: goals >= 2, gameScore, rank: goals >= 2 ? 1 : null, timeMs: timeSec * 1000, difficulty, detail: { goals, attempts, perfect, timeSec, difficulty }, quiz });
   }
 
   function bindUI(root) {
-    gate = createGate(root, { onStart: () => { phase = 'aim'; goals = 0; attempts = 0; pickDir(1); setTip(t('왼쪽 · 가운데 · 오른쪽 중 골대 방향을 고른 뒤 슛!')); } });
+    gate = createGate(root, { gameId: 'soccer', onStart: (d) => { difficulty = d; phase = 'aim'; goals = 0; attempts = 0; elapsed = 0; pickDir(1); setTip(t('왼쪽 · 가운데 · 오른쪽 중 골대 방향을 고른 뒤 슛!')); } });
     root.querySelectorAll('[data-dir]').forEach((b) => b.addEventListener('click', () => { unlockAudio(); pickDir(Number(b.dataset.dir)); }));
     root.querySelector('#mg-shoot')?.addEventListener('click', () => { unlockAudio(); shoot(); });
   }
@@ -94,7 +99,7 @@ export function createSoccer(ctx) {
     if (confetti && !confetti.update(dt)) { confetti.dispose(); confetti = null; }
     if (!paused && (phase === 'aim' || phase === 'flying')) elapsed += dt;
     // 골키퍼 좌우 이동
-    keeperX += keeperDir * dt * 2.3;
+    keeperX += keeperDir * dt * DIFF3.soccerKeeper[diffIdx(difficulty)];
     if (keeperX > 2.7) { keeperX = 2.7; keeperDir = -1; }
     if (keeperX < -2.7) { keeperX = -2.7; keeperDir = 1; }
     keeper.position.x += (keeperX - keeper.position.x) * Math.min(1, dt * 8);
@@ -108,7 +113,7 @@ export function createSoccer(ctx) {
       ball.position.y = 0.36 + Math.sin(Math.PI * k) * 1.4;
       ball.rotation.x -= dt * 14;
       if (k >= 1) {
-        const saved = Math.abs(f.toX - f.keeperAt) < 1.25;
+        const saved = Math.abs(f.toX - f.keeperAt) < DIFF3.soccerCatch[diffIdx(difficulty)];
         finishShot(!saved && Math.abs(f.toX) <= 2.9);
       }
     } else if (phase === 'aim') {
@@ -125,6 +130,6 @@ export function createSoccer(ctx) {
   return {
     id: 'soccer', group, ui, bindUI, update, dispose,
     getProgress() { return Math.min(1, goals / 2); },
-    get state() { return { phase, goals, attempts, keeperX: +keeperX.toFixed(2), gate: gate ? gate.state : 'none' }; },
+    get state() { return { phase, goals, attempts, keeperX: +keeperX.toFixed(2), difficulty, gate: gate ? gate.state : 'none' }; },
   };
 }

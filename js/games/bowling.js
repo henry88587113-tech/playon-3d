@@ -3,6 +3,8 @@ import { THREE, toon, makeLabelSprite, sceneBase, bigButton, lerpCamera, progres
 import { makeAvatar, makeConfetti } from './common.js';
 import { gateHtml, createGate } from './gate.js';
 import { sfx, unlockAudio } from '../core/sfx.js';
+import { DIFF3, diffIdx, getDifficulty } from '../core/stars.js';
+import { screenShake } from '../core/fx.js';
 import { t } from '../core/i18n.js';
 
 export function createBowling(ctx) {
@@ -40,9 +42,12 @@ export function createBowling(ctx) {
   let phase = 'ready'; // ready | aimDir | aimPower | rolling | done
   let dir = 0; let power = 0; let powerDir = 1; let elapsed = 0; let knocked = 0; let throws = 0;
   let confetti = null; let gate = null; let disposed = false;
+  let difficulty = getDifficulty('bowling');
+  const targetPins = () => DIFF3.bowlTarget[diffIdx(difficulty)];
+  const maxThrows = () => DIFF3.bowlThrows[diffIdx(difficulty)];
 
   const ui = `
-    ${gateHtml({ emoji: '🎳', title: t('볼링'), hint: t('방향을 고르고 파워를 맞춰 굴려요. 1번에 7개 이상 넘어뜨리면 성공!'), accent: '#4f5bd5' })}
+    ${gateHtml({ gameId: 'bowling', emoji: '🎳', title: t('볼링'), hint: t('방향을 고르고 파워를 맞춰 굴려요. 목표 핀을 넘어뜨리면 성공!'), accent: '#4f5bd5' })}
     ${progressHtml(t('0 / 7 핀'))}
     <div class="mg-aim notranslate" translate="no" id="mg-aim-row">
       <button type="button" class="mg-aim-btn" data-dir="-1">↙</button>
@@ -67,24 +72,27 @@ export function createBowling(ctx) {
   }
 
   function resolveThrow(info) {
-    // 파워가 너무 약하거나 방향이 크게 벗어나면 적게 쓰러짐
+    // 파워가 너무 약하거나 방향이 크게 벗어나면 적게 쓰러짐 (난이도별로 관대함이 달라요)
+    const di = diffIdx(difficulty);
     const powerOk = info.power > 0.45;
     const dirErr = Math.abs(info.dir);
-    const base = powerOk ? 10 - dirErr * 3.5 - Math.abs(info.power - 0.78) * 6 : Math.max(0, 4 - dirErr * 2);
+    const base = powerOk ? 10 - dirErr * DIFF3.bowlDirPen[di] - Math.abs(info.power - 0.78) * 6 * DIFF3.bowlPowerTol[di] : Math.max(0, 4 - dirErr * 2);
     let count = Math.max(0, Math.min(10, Math.round(base)));
     const targets = pins.filter((p) => !p.down);
     targets.sort((a, b) => Math.abs(a.x - info.dir * 1.4) - Math.abs(b.x - info.dir * 1.4));
     targets.slice(0, count).forEach((p) => { p.down = true; p.fall = 0; });
     knocked = pins.filter((p) => p.down).length;
-    setProgress(Math.min(100, (knocked / 7) * 100), t(`${knocked} / 7 핀`));
-    if (knocked >= 7) {
+    const target = targetPins();
+    setProgress(Math.min(100, (knocked / target) * 100), t(`${knocked} / ${target} 핀`));
+    if (knocked >= target) {
       phase = 'done';
-      try { sfx.finish(); } catch (_) {}
+      try { sfx.finish(); sfx.cheer(); sfx.applause(); sfx.combo(Math.max(1, Math.round(knocked / 3))); screenShake(1.3); } catch (_) {}
       confetti = makeConfetti(scene, 0, 1.6, -20, 60);
       setTip(`🎳 ${count >= 10 ? t('스트라이크!') : t('성공!')} ${t('핀')} ${knocked}${t('개!')}`);
       setTimeout(() => { if (!disposed) endGame(); }, 1200);
-    } else if (throws >= 2) {
+    } else if (throws >= maxThrows()) {
       phase = 'done';
+      try { sfx.fail(); } catch (_) {}
       setTip(`💪 ${t('도전 완료!')} ${t('핀')} ${knocked}${t('개')}`);
       setTimeout(() => { if (!disposed) endGame(); }, 1200);
     } else {
@@ -101,11 +109,15 @@ export function createBowling(ctx) {
     const gameScore = 600 + knocked * 90 + Math.max(0, Math.round(160 - timeSec * 6));
     const quiz = quizCount > 0 ? await ctx.askQuiz(quizCount, t('볼링 완료!')) : null;
     if (disposed) return;
-    ctx.finish({ success: knocked >= 7, gameScore, rank: 1, timeMs: timeSec * 1000, detail: { knocked, throws, timeSec }, quiz });
+    ctx.finish({ success: knocked >= targetPins(), gameScore, rank: knocked >= targetPins() ? 1 : null, timeMs: timeSec * 1000, difficulty, detail: { knocked, throws, timeSec, target: targetPins(), difficulty }, quiz });
   }
 
   function bindUI(root) {
-    gate = createGate(root, { onStart: () => { phase = 'aimDir'; knocked = 0; throws = 0; power = 0; pickDir(0); setTip(t('방향을 고르고 파워를 맞춰 톡!')); } });
+    gate = createGate(root, { gameId: 'bowling', onStart: (d) => {
+      difficulty = d; phase = 'aimDir'; knocked = 0; throws = 0; power = 0; elapsed = 0; pickDir(0);
+      setProgress(0, t(`0 / ${targetPins()} 핀`));
+      setTip(`${t('방향을 고르고 파워를 맞춰 톡!')} · ${t('목표')} ${targetPins()}${t('핀')}`);
+    } });
     root.querySelectorAll('[data-dir]').forEach((b) => b.addEventListener('click', () => { unlockAudio(); pickDir(Number(b.dataset.dir)); }));
     root.querySelector('#mg-roll')?.addEventListener('click', () => { unlockAudio(); pressRoll(); });
   }
@@ -147,7 +159,7 @@ export function createBowling(ctx) {
 
   return {
     id: 'bowling', group, ui, bindUI, update, dispose,
-    getProgress() { return Math.min(1, knocked / 7); },
-    get state() { return { phase, knocked, throws, power: +power.toFixed(2), gate: gate ? gate.state : 'none' }; },
+    getProgress() { return Math.min(1, knocked / targetPins()); },
+    get state() { return { phase, knocked, throws, power: +power.toFixed(2), target: targetPins(), difficulty, gate: gate ? gate.state : 'none' }; },
   };
 }

@@ -3,8 +3,10 @@ import { THREE, toon, basicMat, canvasTex, makeAvatar, makeConfetti, makeLabelSp
 import { makeSky } from '../three/engine.js';
 import { enhanceEscapeTheme } from '../three/landmarks.js';
 import { t as tr, tf } from '../core/i18n.js';
-import { gateHtml, createGate } from './gate.js';
+import { gateHtml, createGate, setDiffHud } from './gate.js';
 import { sfx, unlockAudio } from '../core/sfx.js';
+import { DIFF3, diffIdx, diffBadge, getDifficulty } from '../core/stars.js';
+import { screenShake } from '../core/fx.js';
 
 export function createEscape(ctx) {
   const { scene, camera, quizCount = 3 } = ctx;
@@ -151,11 +153,14 @@ export function createEscape(ctx) {
   let confetti = null;
   let disposed = false;
   let gate = null;
+  let difficulty = getDifficulty('escape');
+  let timeLimit = DIFF3.escapeLimit[diffIdx(difficulty)];
 
   const ui = `
-    ${gateHtml({ emoji: '🗝️', title: theme === 'gamcheon' ? '감천 골목 방탈출' : '광화문 문화 탐험', hint: '방 안에 빛나는 <b>열쇠 3개</b>를 찾아 문제를 맞히고, 마지막 문으로 탈출해요! 이동: <b>WASD / 방향키 / 조이스틱</b>', accent: '#7c5cff' })}
+    ${gateHtml({ gameId: 'escape', emoji: '🗝️', title: theme === 'gamcheon' ? '감천 골목 방탈출' : '광화문 문화 탐험', hint: '방 안에 빛나는 <b>열쇠 3개</b>를 찾아 문제를 맞히고, 마지막 문으로 탈출해요! 이동: <b>WASD / 방향키 / 조이스틱</b>', accent: '#7c5cff' })}
     <div class="game-top-hud notranslate" translate="no">
-      <div class="ghud-chip">⏱ <b id="g-timer">0.0초</b></div>
+      <div class="ghud-chip">⏱ <b id="g-timer">${timeLimit.toFixed(1)}초</b></div>
+      <div class="ghud-chip ghud-diff">🎚 <b id="g-diff">${diffBadge(difficulty)}</b></div>
       <div class="ghud-chip">🗝 <b id="g-keys">0 / 3</b></div>
       <div class="ghud-chip">🚪 <b id="g-door">잠김</b></div>
     </div>
@@ -176,7 +181,7 @@ export function createEscape(ctx) {
   }
 
   function bindUI(root) {
-    gate = createGate(root, { onStart: () => { phase = 'explore'; elapsed = 0; setTip('빛나는 <b>열쇠</b>에 다가가면 문제가 나와요! 이동: <b>WASD / 방향키 / 조이스틱</b> · <b>E</b> 키로 열쇠 얻기'); } });
+    gate = createGate(root, { gameId: 'escape', onStart: (d) => { difficulty = d; setDiffHud(d); timeLimit = DIFF3.escapeLimit[diffIdx(d)]; phase = 'explore'; elapsed = 0; setTip(`⏳ 제한 시간 <b>${timeLimit}초</b>! 빛나는 <b>열쇠</b>에 다가가면 문제가 나와요! 이동: <b>WASD / 방향키 / 조이스틱</b> · <b>E</b> 키로 열쇠 얻기`); } });
     const btn = root.querySelector('#g-escape-btn');
     btn.addEventListener('pointerdown', (e) => { e.preventDefault(); unlockAudio(); if (nearPed) tryPickup(nearPed); });
     const kd = (e) => {
@@ -211,12 +216,12 @@ export function createEscape(ctx) {
     p.claimed = true; keysGot += 1;
     p.key.visible = false; p.label.visible = false;
     p.glow.material = basicMat('#35e07a');
-    try { sfx.pickup(); } catch (_) {}
+    try { sfx.pickup(); sfx.combo(keysGot); } catch (_) {}
     const c = makeConfetti(scene, p.x, 2.2, p.z, 22);
     setTimeout(() => c.dispose(), 2300);
     if (keysGot >= 3) {
       phase = 'escaping';
-      try { sfx.go(); } catch (_) {}
+      try { sfx.go(); sfx.cheer(); screenShake(0.7); } catch (_) {}
       doorLamp.material = lampMatOpen;
       doorSign.material.map?.dispose?.();
       const ns = makeLabelSprite('🚪 문이 열렸어요! 탈출하세요!', { bg: '#eafff2', color: '#0f8a45', border: '#35e07a', fontSize: 42, scale: 0.95, cap: { maxH: 0.1, maxW: 0.42 } });
@@ -237,8 +242,17 @@ export function createEscape(ctx) {
     if (extra > 0) { await new Promise((r) => setTimeout(r, 400)); quiz = await ctx.askQuiz(extra, '방탈출 성공!'); }
     if (disposed) return;
     const timeScore = Math.max(100, Math.round(1200 - timeSec * 12));
-    const gameScore = timeScore + keysGot * 100 - wrongCount * 20;
-    ctx.finish({ success: true, gameScore: Math.max(50, gameScore), rank: 1, timeMs: timeSec * 1000, detail: { escapeTime: timeSec, keyQuizN, wrongCount }, quiz });
+    const penalty = DIFF3.escapeWrong[diffIdx(difficulty)];
+    const gameScore = timeScore + keysGot * 100 - wrongCount * penalty;
+    ctx.finish({ success: true, gameScore: Math.max(50, gameScore), rank: 1, timeMs: timeSec * 1000, difficulty, detail: { escapeTime: timeSec, keyQuizN, wrongCount, penalty, difficulty }, quiz });
+  }
+
+  function timeUp() {
+    if (phase === 'done') return;
+    phase = 'done';
+    try { sfx.fail(); } catch (_) {}
+    setTip('⏰ 시간 초과! 다시 도전해 보세요!');
+    ctx.finish({ success: false, gameScore: Math.max(0, keysGot * 80), rank: null, timeMs: elapsed * 1000, difficulty, detail: { timeout: true, keysGot, wrongCount, difficulty }, quiz: null });
   }
 
     updaters.forEach((fn) => { try { fn(dt, t); } catch (_) {} });
@@ -251,6 +265,7 @@ export function createEscape(ctx) {
     let moving = 0;
     if (!paused && (phase === 'explore' || phase === 'escaping') && !askBusy) {
       elapsed += dt;
+      if (elapsed >= timeLimit) { elapsed = timeLimit; timeUp(); return; }
       const mv = ctx.getMove ? ctx.getMove() : { mx: 0, mz: 0 };
       let dx = mv.mx || 0; let dz = -(mv.mz || 0);
       const len = Math.hypot(dx, dz);
@@ -286,7 +301,7 @@ export function createEscape(ctx) {
       if (ped && !ped.busy && !askBusy && !ped.wrongOnce && elapsed >= ped.retryAt) tryPickup(ped);
       // 탈출 판정
       if (phase === 'escaping' && pos.z >= 7.5) {
-        if (!confetti) { confetti = makeConfetti(scene, 0, 2.4, 8.2, 70); try { sfx.finish(); } catch (_) {} }
+        if (!confetti) { confetti = makeConfetti(scene, 0, 2.4, 8.2, 70); try { sfx.finish(); sfx.cheer(); sfx.applause(); screenShake(1.2); } catch (_) {} }
         player.wave();
         finishDelay += dt;
         if (finishDelay > 0.7) endEscape();
@@ -320,7 +335,7 @@ export function createEscape(ctx) {
 
     const el = (id) => document.getElementById(id);
     if (el('g-timer')) {
-      el('g-timer').textContent = tr(`${elapsed.toFixed(1)}초`);
+      el('g-timer').textContent = tr(`${Math.max(0, timeLimit - elapsed).toFixed(1)}초`);
       el('g-keys').textContent = `${keysGot} / 3`;
       el('g-door').textContent = phase === 'explore' ? tr(`잠김 (열쇠 ${keysGot}/3)`) : tr(phase === 'escaping' ? '열림!' : '탈출!');
     }
@@ -342,7 +357,7 @@ export function createEscape(ctx) {
     },
     get state() {
       return {
-        phase, elapsed: +elapsed.toFixed(2), pos: { x: +pos.x.toFixed(2), z: +pos.z.toFixed(2) }, keysGot, wrongCount, askBusy,
+        phase, elapsed: +elapsed.toFixed(2), timeLimit, remaining: +Math.max(0, timeLimit - elapsed).toFixed(2), pos: { x: +pos.x.toFixed(2), z: +pos.z.toFixed(2) }, keysGot, wrongCount, askBusy, difficulty,
         nearPed: nearPed ? nearPed.idx : null, gate: gate ? gate.state : 'none',
         keys: pedestals.map((p) => ({ idx: p.idx, x: p.x, z: p.z, claimed: p.claimed, quiz: p.quiz, wrongOnce: !!p.wrongOnce })),
         doorOpen: phase !== 'explore' && phase !== 'ready', doorOpenT: +doorOpenT.toFixed(2),

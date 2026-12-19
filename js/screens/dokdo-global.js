@@ -14,6 +14,7 @@ import {
 } from '../core/store.js';
 import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js';
 import { toast, esc, openModal, closeModal, isModalOpen, fmtDate } from '../core/ui.js';
+import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js';
 import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js';
 import { drawTaegeukgi } from '../core/flags.js';
 import { createRun100 } from '../games/run100.js';
@@ -602,9 +603,17 @@ export function mountDokdoGlobal(root, app) {
     const nextM = c.missions[idx + 1] || null;
     const acc = quizAgg.asked ? Math.round((quizAgg.correct / quizAgg.asked) * 100) : 0;
     const doneCount = (p.missions || []).filter((x) => x.success && c.missions.some((mm) => mm.id === x.missionId)).length;
-    openModal(`<div class="result-modal notranslate" translate="no">
+    const difficulty = result.difficulty || 'normal';
+    const starInfo = computeStars(m.gameId, difficulty, result, { asked: quizAgg.asked, correct: quizAgg.correct });
+    const best = saveBest(m.gameId, difficulty, { stars: starInfo.stars, score: result.gameScore || 0, timeSec: (result.timeMs || 0) / 1000 });
+    const nb = best.best;
+    const starCells = [1, 2, 3].map((n) => `<span class="res-star ${n <= starInfo.stars ? 'on' : 'off'}" style="animation-delay:${(0.15 + n * 0.24).toFixed(2)}s">★</span>`).join('');
+    openModal(`<div class="result-modal notranslate" translate="no" data-stars="${starInfo.stars}" data-difficulty="${esc(difficulty)}">
       <div class="result-emoji">${result.success ? '🏆' : '💪'}</div>
       <h2>${m.emoji} ${esc(m.gameName)} ${result.success ? '완료!' : '도전 완료!'}</h2>
+      <div class="res-diff-row"><span class="res-diff">${DIFF_EMOJI[difficulty] || DIFF_EMOJI.normal} ${t('난이도')} · ${diffLabel(difficulty)}</span></div>
+      <div class="res-stars" data-stars="${starInfo.stars}" aria-label="${t('별 3개 평가')}">${starCells}</div>
+      <div class="res-best${best.isNew && starInfo.stars > 0 ? ' is-new' : ''}">${best.isNew && starInfo.stars > 0 ? '<span class="res-new">NEW</span>' : ''}<span>${t('최고 기록')}</span> <b class="res-best-stars">${nb.stars > 0 ? '★'.repeat(nb.stars) : '—'}</b> <small>${nb.stars > 0 ? `${Number(nb.score || 0).toLocaleString()}${t('점')}` : '—'}</small></div>
       <div class="res-grid">
         <div class="res-card res-game"><span>게임 점수</span><b>${result.gameScore || 0}</b><small>${result.rank ? result.rank + '위 · ' : ''}${((result.timeMs || 0) / 1000).toFixed(1)}초</small></div>
         <div class="res-card res-learn"><span>한국 상식</span><b>+${quizAgg.correct * 10}</b><small>정답 ${quizAgg.correct} / ${quizAgg.asked} (${acc}%)</small></div>

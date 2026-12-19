@@ -3,6 +3,8 @@ import { THREE, toon, makeLabelSprite, sceneBase, bigButton, lerpCamera, progres
 import { makeAvatar, makeConfetti } from './common.js';
 import { gateHtml, createGate } from './gate.js';
 import { sfx, unlockAudio } from '../core/sfx.js';
+import { DIFF3, diffIdx, getDifficulty } from '../core/stars.js';
+import { screenShake } from '../core/fx.js';
 import { t } from '../core/i18n.js';
 
 const LEN = 25;
@@ -49,9 +51,11 @@ export function createSwimming(ctx) {
   let phase = 'ready'; // ready | swim | done
   let z = 2.6; let elapsed = 0; let stroke = 0; let lastSide = 0; let speed = 0; let rank = 1;
   let confetti = null; let gate = null; let disposed = false;
+  let difficulty = getDifficulty('swimming');
+  let swimFinished = false; // 수정: 아바타 객체에는 userData가 없어서 완주 판정이 멈추던 문제 해결
 
   const ui = `
-    ${gateHtml({ emoji: '🏊', title: t('수영 레이스'), hint: t('왼쪽 · 오른쪽 버튼을 번갈아 톡톡! 25m 결승선을 먼저 통과해요.'), accent: '#1b64d6' })}
+    ${gateHtml({ gameId: 'swimming', emoji: '🏊', title: t('수영 레이스'), hint: t('왼쪽 · 오른쪽 버튼을 번갈아 톡톡! 25m 결승선을 먼저 통과해요.'), accent: '#1b64d6' })}
     ${progressHtml(t('0m / 25m'))}
     <div class="game-tip notranslate" id="g-tip" translate="no">${t('왼쪽 · 오른쪽을 번갈아 누르면 헤엄쳐요!')}</div>
     <div class="game-controls-row two notranslate" translate="no">
@@ -67,7 +71,7 @@ export function createSwimming(ctx) {
     const alternate = side !== lastSide;
     lastSide = side;
     speed = Math.min(9.5, speed + (alternate ? 1.35 : 0.45));
-    try { sfx.tap(); } catch (_) {}
+    try { sfx.tap(); if (stroke % 6 === 0) sfx.combo(stroke / 6 + 1); } catch (_) {}
     if (stroke % 2 === 0) setTip(`${t('힘차게!')} ${Math.max(0, LEN - z).toFixed(0)}m ${t('남았어요!')}`);
   }
 
@@ -77,11 +81,18 @@ export function createSwimming(ctx) {
     const gameScore = 900 + (rank === 1 ? 320 : rank === 2 ? 200 : 120) + Math.max(0, Math.round(200 - timeSec * 8));
     const quiz = quizCount > 0 ? await ctx.askQuiz(quizCount, t('수영 완주!')) : null;
     if (disposed) return;
-    ctx.finish({ success: true, gameScore, rank, timeMs: timeSec * 1000, detail: { timeSec, rank }, quiz });
+    ctx.finish({ success: true, gameScore, rank, timeMs: timeSec * 1000, difficulty, detail: { timeSec, rank, difficulty }, quiz });
   }
 
   function bindUI(root) {
-    gate = createGate(root, { onStart: () => { phase = 'swim'; z = 2.6; speed = 0; stroke = 0; lastSide = 0; setTip(t('왼쪽 · 오른쪽을 번갈아 누르면 헤엄쳐요!')); } });
+    gate = createGate(root, { gameId: 'swimming', onStart: (d) => {
+      difficulty = d;
+      const sp = DIFF3.swimRivals[diffIdx(d)];
+      rivals[0].speed = sp[0]; rivals[1].speed = sp[1];
+      phase = 'swim'; z = 2.6; speed = 0; stroke = 0; lastSide = 0; elapsed = 0; swimFinished = false;
+      rivals.forEach((r) => { r.z = 2.6; r.done = false; r.finish = 0; r.av.group.position.z = 2.6; });
+      setTip(t('왼쪽 · 오른쪽을 번갈아 누르면 헤엄쳐요!'));
+    } });
     root.querySelector('#mg-left')?.addEventListener('click', () => { unlockAudio(); push(-1); });
     root.querySelector('#mg-right')?.addEventListener('click', () => { unlockAudio(); push(1); });
     const kd = (e) => {
@@ -101,7 +112,7 @@ export function createSwimming(ctx) {
       elapsed += dt;
       speed = Math.max(0, speed - dt * 1.55);
       z -= speed * dt * 0.55;
-      if (z <= -LEN && !swimmer.userData.finished) { swimmer.userData.finished = true; phase = 'done'; rank = 1 + rivals.filter((r) => r.done).length; try { sfx.finish(); } catch (_) {} confetti = makeConfetti(scene, 0, 1.6, z, 50); setTip(`🏁 ${t('결승선 통과!')} ${t('순위')} ${rank}${t('위')}`); setProgress(100, t('25m / 25m')); setTimeout(() => { if (!disposed) endGame(); }, 1100); }
+      if (z <= -LEN && !swimFinished) { swimFinished = true; phase = 'done'; rank = 1 + rivals.filter((r) => r.done).length; try { sfx.finish(); sfx.cheer(); if (rank === 1) sfx.applause(); screenShake(rank === 1 ? 1.1 : 0.6); } catch (_) {} confetti = makeConfetti(scene, 0, 1.6, z, 50); setTip(`🏁 ${t('결승선 통과!')} ${t('순위')} ${rank}${t('위')}`); setProgress(100, t('25m / 25m')); setTimeout(() => { if (!disposed) endGame(); }, 1100); }
       setProgress(Math.min(100, ((2.6 - z) / (2.6 + LEN)) * 100), `${Math.max(0, Math.min(LEN, 2.6 - z)).toFixed(0)}m / 25m`);
     }
     // 라이벌 이동
@@ -129,6 +140,6 @@ export function createSwimming(ctx) {
   return {
     id: 'swimming', group, ui, bindUI, update, dispose,
     getProgress() { return Math.min(1, (2.6 - z) / (2.6 + LEN)); },
-    get state() { return { phase, z: +z.toFixed(2), speed: +speed.toFixed(2), strokes: stroke, gate: gate ? gate.state : 'none' }; },
+    get state() { return { phase, z: +z.toFixed(2), speed: +speed.toFixed(2), strokes: stroke, difficulty, gate: gate ? gate.state : 'none' }; },
   };
 }

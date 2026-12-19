@@ -69,11 +69,11 @@ export function mountRentals(root, app) {
           <div class="hub-meta"><span class="hub-tag">영어학원</span><h3>영고 · 영어 3D 방탈출</h3><div class="hub-foot"><span>외부 라이브 주소 · 통계는 해당 사이트</span><span class="hub-go">입장하기 →</span></div></div>
         </a>
         <a class="hub-card" href="https://henry88587113-tech.github.io/hangyeore-3d-school/" target="_blank" rel="noopener noreferrer">
-          <div class="hub-thumb" style="--c1:#0f7a4f;--c2:#8fe3b0"><img class="hub-img" src="./assets/hub/hangyeore.jpg" alt="한겨레중 3D" loading="lazy"><span class="hub-state soon">🛠 곧 오픈</span><div class="hub-thumb-title">한겨레중 1~3층 반탈출</div></div>
-          <div class="hub-meta"><span class="hub-tag">중학교 · 1~3층</span><h3>한겨레중학교</h3><div class="hub-foot"><span>hangyeore-3d-school · 배포 즉시 연결</span><span class="hub-go soon">곧 오픈</span></div></div>
+          <div class="hub-thumb" style="--c1:#0f7a4f;--c2:#8fe3b0"><img class="hub-img" src="./assets/hub/hangyeore.jpg" alt="한겨레중 3D" loading="lazy"><span class="hub-state live">🟢 LIVE</span><div class="hub-thumb-title">한겨레중 1~3층 반탈출</div></div>
+          <div class="hub-meta"><span class="hub-tag">중학교 · 1~3층</span><h3>한겨레중학교</h3><div class="hub-foot"><span>외부 라이브 주소 · 통계는 해당 사이트</span><span class="hub-go">입장하기 →</span></div></div>
         </a>
         <a class="hub-card" href="#/rentals">
-          <div class="hub-thumb" style="--c1:#8f2340;--c2:#ffb3c4"><img class="hub-img" src="./assets/hub/uiwang.jpg" alt="의왕시청소년수련관 3D" loading="lazy"><span class="hub-state plan">📅 예정</span><div class="hub-thumb-title">의왕시청소년수련관 3D</div></div>
+          <div class="hub-thumb" style="--c1:#8f2340;--c2:#ffb3c4"><img class="hub-img" src="./assets/hub/uiwang.jpg" alt="의왕시청소년수련관 3D" loading="lazy"><span class="hub-state soon">🛠 준비 중</span><div class="hub-thumb-title">의왕시청소년수련관 3D</div></div>
           <div class="hub-meta"><span class="hub-tag">청소년수련관</span><h3>의왕시청소년수련관</h3><div class="hub-foot"><span>상담 후 개설 · 새 대여 공간으로 준비</span><span class="hub-go plan">준비 중</span></div></div>
         </a>
       </div>

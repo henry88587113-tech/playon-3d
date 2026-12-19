@@ -3,6 +3,8 @@ import { THREE, toon, makeLabelSprite, sceneBase, bigButton, lerpCamera, progres
 import { makeAvatar, makeConfetti } from './common.js';
 import { gateHtml, createGate } from './gate.js';
 import { sfx, unlockAudio } from '../core/sfx.js';
+import { DIFF3, diffIdx, getDifficulty } from '../core/stars.js';
+import { screenShake } from '../core/fx.js';
 import { t } from '../core/i18n.js';
 
 const ITEMS = [
@@ -84,9 +86,11 @@ export function createConvenience(ctx) {
   let phase = 'ready'; // ready | scan | change | done
   let scanned = 0; let total = 0; let elapsed = 0; let confetti = null; let gate = null; let disposed = false;
   let options = []; let changeAnswer = 0;
+  let difficulty = getDifficulty('convenience');
+  let wrongPicks = 0;
 
   const ui = `
-    ${gateHtml({ emoji: '🏪', title: t('편의점 계산'), hint: t('바구니 물건을 하나씩 눌러 계산하고, 거스름돈까지 맞혀요!'), accent: '#1b64d6' })}
+    ${gateHtml({ gameId: 'convenience', emoji: '🏪', title: t('편의점 계산'), hint: t('바구니 물건을 하나씩 눌러 계산하고, 거스름돈까지 맞혀요!'), accent: '#1b64d6' })}
     ${progressHtml(t('0 / 3 물건 담기'))}
     <div class="game-tip notranslate" id="g-tip" translate="no">${t('바구니 물건을 순서대로 톡톡 눌러 계산해요!')}</div>
     <div class="game-controls-row three notranslate" id="mg-scan-row" translate="no">
@@ -104,7 +108,7 @@ export function createConvenience(ctx) {
     const it = items[i];
     if (!it || it.done) return;
     it.done = true; scanned += 1; total += it.it.price;
-    try { sfx.tap(); } catch (_) {}
+    try { sfx.tap(); sfx.combo(scanned); } catch (_) {}
     setProgress((scanned / 3) * 100, t(`${scanned} / 3 물건 담기`));
     drawTotal(total);
     // 물건이 바구니로 들어감
@@ -116,7 +120,9 @@ export function createConvenience(ctx) {
   function askChange() {
     phase = 'change';
     changeAnswer = PAY - total;
-    const wrongs = [changeAnswer + 1000, changeAnswer - 1000, changeAnswer + 2000].filter((v) => v > 0 && v !== changeAnswer).slice(0, 2);
+    const pool = [changeAnswer + 1000, changeAnswer - 1000, changeAnswer + 2000, changeAnswer - 500, changeAnswer + 500];
+    const want = difficulty === 'hard' ? 3 : 2; // 어려울수록 보기가 많아요
+    const wrongs = [...new Set(pool)].filter((v) => v > 0 && v !== changeAnswer).slice(0, want);
     options = [changeAnswer, ...wrongs].sort(() => Math.random() - 0.5);
     const row = document.getElementById('mg-scan-row'); if (row) row.hidden = true;
     const crow = document.getElementById('mg-change-row'); if (crow) crow.hidden = false;
@@ -134,13 +140,14 @@ export function createConvenience(ctx) {
     if (phase !== 'change') return;
     if (v === changeAnswer) {
       phase = 'done'; btn?.classList.add('correct');
-      try { sfx.correct(); sfx.finish(); } catch (_) {}
+      try { sfx.correct(); sfx.finish(); sfx.cheer(); sfx.applause(); screenShake(1.0); } catch (_) {}
       confetti = makeConfetti(scene, 0, 3.6, 0, 50);
       setTip(`🎉 ${t('정답!')} ${t('거스름돈은')} <b>${changeAnswer.toLocaleString()}원</b> ${t('이에요!')}`);
       setTimeout(() => { if (!disposed) endGame(); }, 1200);
     } else {
       btn?.classList.add('wrong');
-      try { sfx.wrong(); } catch (_) {}
+      wrongPicks += 1;
+      try { sfx.wrong(); screenShake(0.5); } catch (_) {}
       setTip(`😅 ${t('다시 계산해 볼까요?')} ${t('합계')} ${total.toLocaleString()}원, ${t('낸 돈')} ${PAY.toLocaleString()}원`);
     }
   }
@@ -155,7 +162,7 @@ export function createConvenience(ctx) {
   };
 
   function bindUI(root) {
-    gate = createGate(root, { onStart: () => { phase = 'scan'; setTip(t('바구니 물건을 순서대로 톡톡 눌러 계산해요!')); } });
+    gate = createGate(root, { gameId: 'convenience', onStart: (d) => { difficulty = d; wrongPicks = 0; phase = 'scan'; setTip(t('바구니 물건을 순서대로 톡톡 눌러 계산해요!')); } });
     ITEMS.forEach((it, i) => root.querySelector(`#mg-scan-${i}`)?.addEventListener('click', () => { unlockAudio(); scan(i); }));
     ctx.canvas.addEventListener('click', onCanvasClick);
     root._cleanup = () => ctx.canvas.removeEventListener('click', onCanvasClick);
@@ -164,10 +171,11 @@ export function createConvenience(ctx) {
   async function endGame() {
     if (endGame._sent) return; endGame._sent = true;
     const timeSec = +elapsed.toFixed(2);
-    const gameScore = 900 + Math.max(0, Math.round(280 - timeSec * 14));
+    const penalty = DIFF3.wrongPen[diffIdx(difficulty)];
+    const gameScore = 900 + Math.max(0, Math.round(280 - timeSec * 14)) - wrongPicks * penalty;
     const quiz = quizCount > 0 ? await ctx.askQuiz(quizCount, t('계산 완료!')) : null;
     if (disposed) return;
-    ctx.finish({ success: true, gameScore, rank: 1, timeMs: timeSec * 1000, detail: { total, change: changeAnswer, timeSec }, quiz });
+    ctx.finish({ success: true, gameScore: Math.max(300, gameScore), rank: 1, timeMs: timeSec * 1000, difficulty, detail: { total, change: changeAnswer, timeSec, wrongPicks, penalty, difficulty }, quiz });
   }
 
   function update(dt, tw, paused) {
@@ -187,6 +195,6 @@ export function createConvenience(ctx) {
   return {
     id: 'convenience', group, ui, bindUI, update, dispose,
     getProgress() { return phase === 'done' ? 1 : scanned / 3; },
-    get state() { return { phase, scanned, total, gate: gate ? gate.state : 'none' }; },
+    get state() { return { phase, scanned, total, wrongPicks, difficulty, gate: gate ? gate.state : 'none' }; },
   };
 }

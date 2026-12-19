@@ -3,8 +3,10 @@ import { THREE, toon, makeAvatar, randomAvatarConfig, buildTrack, makeConfetti, 
 import { makeSky } from '../three/engine.js';
 import { enhanceUlleung } from '../three/landmarks.js';
 import { t as tr, tf } from '../core/i18n.js';
-import { gateHtml, createGate } from './gate.js';
+import { gateHtml, createGate, setDiffHud } from './gate.js';
 import { sfx, unlockAudio } from '../core/sfx.js';
+import { DIFF3, diffIdx, diffBadge, getDifficulty } from '../core/stars.js';
+import { screenShake } from '../core/fx.js';
 
 export function createRelay(ctx) {
   const { scene, camera, quizCount = 3 } = ctx;
@@ -64,6 +66,8 @@ export function createRelay(ctx) {
   let confetti = null;
   let disposed = false;
   let gate = null;
+  let difficulty = getDifficulty('relay');
+  let tapCombo = 0;
 
   function tap() {
     if (!gate || gate.state !== 'done') return;
@@ -72,14 +76,17 @@ export function createRelay(ctx) {
     player.speed = Math.min(13, player.speed + 1.05);
     player.z = Math.max(-LEG, player.z - 0.12);
     player.pulse = 1;
+    tapCombo += 1;
+    if (tapCombo % 8 === 0) { try { sfx.combo(tapCombo / 8); } catch (_) {} }
     try { sfx.tap(); } catch (_) {}
   }
 
   const ui = `
-    ${gateHtml({ emoji: '🏅', title: '계주 달리기', hint: '1번 주자로 달려 바통 구간에서 문제를 맞히고, 2번 주자에게 바통을 넘겨요!', accent: '#4f9dff' })}
+    ${gateHtml({ gameId: 'relay', emoji: '🏅', title: '계주 달리기', hint: '1번 주자로 달려 바통 구간에서 문제를 맞히고, 2번 주자에게 바통을 넘겨요!', accent: '#4f9dff' })}
     <div class="game-top-hud notranslate" translate="no">
       <div class="ghud-chip">⏱ <b id="g-timer">0.0초</b></div>
       <div class="ghud-chip">🏅 <b id="g-rank">1위 / 2팀</b></div>
+      <div class="ghud-chip ghud-diff">🎚 <b id="g-diff">${diffBadge(difficulty)}</b></div>
       <div class="ghud-chip">🔄 <b id="g-leg">1번 주자</b></div>
     </div>
     <div class="game-progress notranslate" translate="no"><div class="game-progress-fill" id="g-progress-fill"></div><span id="g-dist">0m / 90m</span></div>
@@ -89,7 +96,7 @@ export function createRelay(ctx) {
     </div>`;
 
   function bindUI(root) {
-    gate = createGate(root, { onStart: () => { phase = 'leg1'; elapsed = 0; setTip('1번 주자 출발! <b>달려요!</b> 버튼을 연타해 바통 구간까지 달려요!'); } });
+    gate = createGate(root, { gameId: 'relay', onStart: (d) => { difficulty = d; setDiffHud(d); phase = 'leg1'; elapsed = 0; setTip('1번 주자 출발! <b>달려요!</b> 버튼을 연타해 바통 구간까지 달려요!'); } });
     const btn = root.querySelector('#g-run-btn');
     const down = (e) => { e.preventDefault(); unlockAudio(); holding = true; holdTimer = 0; tap(); };
     const up = () => { holding = false; };
@@ -133,7 +140,7 @@ export function createRelay(ctx) {
     mate.z = -LEG; mate.speed = 0;
     mate.cruise = exchangeCorrect ? 9.0 : 7.9;
     setTip(exchangeCorrect ? '🎉 정답! 바통을 받아 2번 주자가 힘차게 달려요!' : '아쉬워요! 2번 주자가 다시 힘내서 달려요!');
-    try { sfx.jump(); } catch (_) {}
+    try { if (exchangeCorrect) { sfx.correct(); sfx.cheer(); screenShake(0.7); } else { sfx.wrong(); } } catch (_) {}
   }
 
   function projectedTeamFinish(run, curZ, curSpeed) {
@@ -144,16 +151,17 @@ export function createRelay(ctx) {
 
   function computeRank() {
     // 우리 팀 완주 예상 시간 vs 라이벌 팀 완주 예상 시간
+    const rm = DIFF3.rival[diffIdx(difficulty)];
     let ours, theirs;
     if (phase === 'leg1' || phase === 'exchange' || phase === 'ready') {
       const pTime = elapsed + Math.max(0, player.z + LEG) / Math.max(4, player.speed || 6);
       ours = pTime + LEG / 8.6;
-      const r1Time = rival1.finished ? rival1.finishTime : elapsed + Math.max(0, rival1.z + LEG) / Math.max(4, rival1.speed || 7.2);
-      theirs = r1Time + LEG / 7.8;
+      const r1Time = rival1.finished ? rival1.finishTime : elapsed + Math.max(0, rival1.z + LEG) / Math.max(4, rival1.speed || 7.2 * rm);
+      theirs = r1Time + LEG / (7.8 * rm);
     } else {
       ours = mate.finished ? mate.finishTime : elapsed + Math.max(0, mate.z + LENGTH) / Math.max(4, mate.speed || 8);
-      const r1Time = rival1.finished ? rival1.finishTime : elapsed + Math.max(0, rival1.z + LEG) / Math.max(4, rival1.speed || 7.2);
-      const r2Time = rival2.finished ? rival2.finishTime : (rivalLeg2Started ? elapsed + Math.max(0, rival2.z + LENGTH) / Math.max(4, rival2.speed || 7.6) : r1Time + LEG / 7.6);
+      const r1Time = rival1.finished ? rival1.finishTime : elapsed + Math.max(0, rival1.z + LEG) / Math.max(4, rival1.speed || 7.2 * rm);
+      const r2Time = rival2.finished ? rival2.finishTime : (rivalLeg2Started ? elapsed + Math.max(0, rival2.z + LENGTH) / Math.max(4, rival2.speed || 7.6 * rm) : r1Time + LEG / (7.6 * rm));
       theirs = r2Time;
     }
     return ours <= theirs ? 1 : 2;
@@ -170,8 +178,8 @@ export function createRelay(ctx) {
     teamRank = mate.finishTime <= Math.max(rival1.finishTime, rival2.finishTime) ? 1 : 2;
     confetti = makeConfetti(scene, mate.x, 2.6, mate.z, 44);
     mate.avatar.wave();
-    try { sfx.finish(); } catch (_) {}
-    setTip('🏁 우리 팀 완주! 문제가 곧 시작돼요!');
+    try { sfx.finish(); sfx.cheer(); if (teamRank === 1) sfx.applause(); screenShake(teamRank === 1 ? 1.1 : 0.6); } catch (_) {}
+    setTip(teamRank === 1 ? '🥇 우리 팀 1위 완주! 문제가 곧 시작돼요!' : '🏁 우리 팀 완주! 문제가 곧 시작돼요!');
   }
 
   async function endGame() {
@@ -185,7 +193,7 @@ export function createRelay(ctx) {
     const base = teamRank === 1 ? 1000 : 500;
     const timeBonus = Math.max(0, Math.round(260 - timeSec * 8));
     const correctBonus = exchangeCorrect ? 120 : 0;
-    ctx.finish({ success: true, gameScore: base + timeBonus + correctBonus, rank: teamRank, timeMs: timeSec * 1000, detail: { timeSec, teamRank, exchangeCorrect, correctBonus }, quiz });
+    ctx.finish({ success: true, gameScore: base + timeBonus + correctBonus, rank: teamRank, timeMs: timeSec * 1000, difficulty, detail: { timeSec, teamRank, exchangeCorrect, correctBonus, difficulty }, quiz });
   }
 
     updaters.forEach((fn) => { try { fn(dt, t); } catch (_) {} });
@@ -197,9 +205,10 @@ export function createRelay(ctx) {
     if (!paused && (phase === 'leg1' || phase === 'exchange' || phase === 'leg2' || phase === 'finishing')) {
       elapsed += dt;
 
-      // 라이벌 팀 (항상 자동)
+      // 라이벌 팀 (항상 자동 · 난이도별 속도)
+      const rm = DIFF3.rival[diffIdx(difficulty)];
       if (!rival1.finished) {
-        const sp = 7.15 + Math.sin(elapsed * 1.7) * 0.25;
+        const sp = 7.15 * rm + Math.sin(elapsed * 1.7) * 0.25;
         rival1.speed += (sp - rival1.speed) * Math.min(1, dt * 3);
         rival1.z -= rival1.speed * dt;
         if (rival1.z <= -LEG) {
@@ -209,7 +218,7 @@ export function createRelay(ctx) {
         }
       }
       if (rivalLeg2Started && !rival2.finished) {
-        const sp = 7.7 + Math.sin(elapsed * 1.9) * 0.25;
+        const sp = 7.7 * rm + Math.sin(elapsed * 1.9) * 0.25;
         rival2.speed += (sp - rival2.speed) * Math.min(1, dt * 3);
         rival2.z -= rival2.speed * dt;
         if (rival2.z <= -LENGTH) { rival2.z = -LENGTH; rival2.finished = true; rival2.finishTime = elapsed; }
@@ -287,7 +296,7 @@ export function createRelay(ctx) {
         phase, elapsed: +elapsed.toFixed(2), playerZ: +player.z.toFixed(2), playerSpeed: +player.speed.toFixed(2), energy: +energy.toFixed(2),
         mateZ: +mate.z.toFixed(2), mateSpeed: +mate.speed.toFixed(2), mateDelay: +mateDelay.toFixed(2),
         rival1Z: +rival1.z.toFixed(2), rival2Z: +rival2.z.toFixed(2), rivalLeg2Started,
-        awaiting, rank: computeRank(), teamRank, leg: phase === 'leg1' || phase === 'exchange' ? 1 : 2,
+        awaiting, rank: computeRank(), teamRank, leg: phase === 'leg1' || phase === 'exchange' ? 1 : 2, difficulty,
         gate: gate ? gate.state : 'none',
       };
     },
