@@ -458,6 +458,53 @@ export function recordSession({ roomCode, playerName, pid, gameId, activeMs = 0,
 }
 export function resetRecords() { write(K.records, EMPTY_RECORDS()); }
 
+// ---------------- 관리자 데모(샘플) 데이터 — 실제 기록과 섞이지 않게 demo:true 로 표시 ----------------
+const DEMO_PEOPLE = [
+  ['김민준','KR','A'], ['이서연','KR','B'], ['박지우','KR','C'], ['최도윤','KR','A'], ['정하은','KR','B'],
+  ['강시우','KR','C'], ['윤지호','KR','A'], ['임하린','KR','B'], ['한예준','KR','C'], ['오채원','KR','A'],
+  ['Sofia','ES','B'], ['Liam','US','A'], ['Yuki','JP','C'], ['Mei','CN','B'], ['An','VN','A'],
+  ['Dewi','ID','C'], ['Arif','ID','B'], ['Hana','JP','A'], ['Linh','VN','C'], ['Carlos','ES','B'],
+  ['Mina','KR','A'], ['Jun','KR','C'], ['Nara','KR','B'], ['Ethan','US','C'],
+];
+const DEMO_GAMES = ['run100','hurdle','relay','gourd','escape','cooking','convenience','basketball','soccer','swimming','bowling'];
+export function seedDemoSessions(min = 24) {
+  const r = getRecords();
+  const demoCount = r.sessions.filter((x) => x.demo).length;
+  if (demoCount >= min) return r;
+  const now = Date.now();
+  const add = [];
+  DEMO_PEOPLE.forEach(([name, country, course], i) => {
+    const rounds = 2 + (i % 3);
+    for (let k = 0; k < rounds; k++) {
+      const g = DEMO_GAMES[(i + k) % DEMO_GAMES.length];
+      const quizCount = 3 + ((i + k) % 4);
+      const correct = Math.max(1, quizCount - ((i + k) % 3));
+      const ts = now - (i * 3 + k) * 3600_000 - (i % 5) * 60_000;
+      add.push({ id: uid('sd_'), ts, code: 'DEMO', name, pid: 'demo-' + (i + 1), gameId: g, activeMs: (55 + ((i * 7 + k * 13) % 90)) * 1000, quizCount, correctCount: correct, demo: true, country, course });
+    }
+  });
+  r.sessions = [...r.sessions, ...add].slice(-3000);
+  write(K.records, r);
+  return r;
+}
+export function clearDemoSessions() {
+  const r = getRecords();
+  r.sessions = r.sessions.filter((x) => !x.demo);
+  write(K.records, r);
+  return r;
+}
+export function demoSummary() {
+  const r = getRecords();
+  const d = r.sessions.filter((x) => x.demo);
+  const byCountry = {}; const byCourse = {}; let ms = 0; let q = 0; let c = 0;
+  d.forEach((x) => {
+    byCountry[x.country || 'KR'] = (byCountry[x.country || 'KR'] || 0) + 1;
+    byCourse[x.course || 'A'] = (byCourse[x.course || 'A'] || 0) + 1;
+    ms += x.activeMs || 0; q += x.quizCount || 0; c += x.correctCount || 0;
+  });
+  return { count: d.length, people: new Set(d.map((x) => x.name)).size, avgMin: d.length ? Math.round(ms / d.length / 6000) / 10 : 0, accuracy: q ? Math.round((c / q) * 100) : 0, byCountry, byCourse };
+}
+
 // -------- 데모 학생(문서 17장 교실 예시) — 실제 기록과 구분해 표시 --------
 export const DEMO_STUDENTS = [
   { pid: 'demo-1', name: '김민준', demo: true, visits: 5, lastSeenMinAgo: 3, online: true, games: { run100: [4, 4], hurdle: [3, 3], relay: [2, 2], gourd: [5, 4], escape: [3, 2] }, subjects: { '한국 상식': [8, 7], '한국 역사': [4, 4], '한국어': [6, 5], '영어': [4, 3], '한국 문화': [3, 3] }, learningMs: 41 * 60000 },

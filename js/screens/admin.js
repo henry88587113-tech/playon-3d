@@ -1,6 +1,6 @@
 // PLAY ON 3D — 공간 대여자 전용 관리자 페이지 (#/admin)
 // 실제 플레이 기록(이 기기 저장) + 데모 학생을 합쳐 핵심 지표 · 과목별 정답률 · 미션 상태 · 엑셀 다운로드를 제공
-import { buildAdminStats, studentTotals, missionStatus, GOAL, onStoreChange, resetRecords, getCustomQuestions, getRentalByCode, getDokdoStats } from '../core/store.js';
+import { buildAdminStats, studentTotals, missionStatus, GOAL, onStoreChange, resetRecords, getCustomQuestions, getRentalByCode, getDokdoStats, seedDemoSessions, clearDemoSessions, demoSummary } from '../core/store.js';
 import { DOKDO_COURSES, COURSE_MAP } from '../data/dokdo-global.js';
 import { GAME_MAP } from '../data/games.js';
 import { BUILTIN_QUESTIONS } from '../data/questions.js';
@@ -19,6 +19,7 @@ export function mountAdmin(root, app, params = {}) {
   let openPid = null;
   let rankTab = 'total';
   let offStore = null;
+  if (!rental) { try { seedDemoSessions(24); } catch (_) {} }
   let raf = 0;
 
   root.innerHTML = `
@@ -38,11 +39,15 @@ export function mountAdmin(root, app, params = {}) {
           <p>방문 · 게임 참여/성공 · 과목별 정답률 · 유효 학습시간 · 미션 상태(초록/노랑/빨강)를 확인하고, 학습 결과를 엑셀로 내려받아요.</p>
         </div>
         <div class="adm-actions">
+          <span class="demo-badge" title="실제 기록과 구분되는 샘플 데이터">샘플 데이터</span>
+          <button type="button" class="btn btn-white" id="adm-demo-reset">샘플 초기화</button>
           <label class="adm-toggle"><input type="checkbox" id="adm-demo-toggle" ${includeDemo ? 'checked' : ''}> <span>데모 학생 포함</span></label>
           <button type="button" class="btn btn-excel" id="adm-excel">⬇ 학습 결과 엑셀(.xlsx) 다운로드</button>
           <button type="button" class="btn btn-white" id="adm-sample">⬇ 문제 샘플 양식</button>
         </div>
       </section>
+
+      <section class="adm-demo-strip" id="adm-demo-strip"></section>
 
       <div class="adm-tabs">
         <button type="button" class="adm-tab" data-adm-tab="study">📚 일반 학습 현황</button>
@@ -330,5 +335,26 @@ export function mountAdmin(root, app, params = {}) {
   render();
   offStore = onStoreChange(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(render); });
   app.setDebug({ admin: () => ({ includeDemo, tab, kpi: JSON.parse(root.dataset.kpi || '{}') }) });
+  // 샘플 데이터 요약(국가·코스·평균 플레이·정답률) + 초기화
+  function renderDemoStrip() {
+    const box = document.getElementById('adm-demo-strip');
+    if (!box) return;
+    const d = demoSummary();
+    if (!d.count) { box.innerHTML = ''; return; }
+    const flag = { KR: '🇰🇷', US: '🇺🇸', JP: '🇯🇵', CN: '🇨🇳', VN: '🇻🇳', ID: '🇮🇩', ES: '🇪🇸' };
+    const courseName = { A: '인천공항 코스', B: '제주 코스', C: '부산 코스' };
+    const chips = Object.entries(d.byCountry).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span class="adm-demo-chip">${flag[k] || k} ${k} <b>${v}</b></span>`).join('');
+    const courses = Object.entries(d.byCourse).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span class="adm-demo-chip">${courseName[k] || k} <b>${v}</b></span>`).join('');
+    box.innerHTML = `<div class="adm-demo-head"><b>샘플 데이터</b><span>실제 참가 기록과 섞이지 않는 데모예요 · ${d.people}명 · 세션 ${d.count}건</span></div>
+      <div class="adm-demo-kpis"><div><b>${d.people}명</b><span>참가자</span></div><div><b>${d.avgMin}분</b><span>평균 플레이</span></div><div><b>${d.accuracy}%</b><span>정답률</span></div><div><b>${d.count}건</b><span>세션</span></div></div>
+      <div class="adm-demo-chips"><span class="adm-demo-label">국가</span>${chips}</div>
+      <div class="adm-demo-chips"><span class="adm-demo-label">코스</span>${courses}</div>`;
+  }
+  renderDemoStrip();
+  document.getElementById('adm-demo-reset')?.addEventListener('click', () => {
+    clearDemoSessions(); seedDemoSessions(24);
+    toast('샘플 데이터를 다시 채웠어요', 'ok');
+    renderDemoStrip();
+  });
   return () => { if (offStore) offStore(); cancelAnimationFrame(raf); };
 }
