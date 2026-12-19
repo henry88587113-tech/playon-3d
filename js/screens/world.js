@@ -60,10 +60,11 @@ export function mountWorld(root, app, params = {}) {
         <button type="button" class="w-chip" id="w-invite-btn">🔗 <span class="hide-sm">초대</span></button>
         <a class="w-chip" href="#/admin" id="w-admin-link">📊 <span class="hide-sm">관리자</span></a>
       </div>
+      <div class="world-subrow">
+        <div class="world-game-chips" id="w-game-chips"></div>
+        <div class="world-dokdo-hud" id="w-dokdo-hud" hidden>🇰🇷 독도 스탬프 <b id="w-stamp">0</b> / 3</div>
+      </div>
     </header>
-
-    <div class="world-game-chips" id="w-game-chips"></div>
-    <div class="world-dokdo-hud" id="w-dokdo-hud" hidden>🇰🇷 독도 스탬프 <b id="w-stamp">0</b> / 3</div>
 
     <button type="button" class="world-prompt" id="w-prompt" hidden></button>
 

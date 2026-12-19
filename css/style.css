@@ -271,8 +271,13 @@ kbd{background:#eef3ff;border:1px solid #c9d7ff;border-bottom-width:2px;border-r
 .world{position:fixed;inset:0;overflow:hidden;background:#bde6ff;user-select:none;-webkit-user-select:none;touch-action:none}
 .world-stage{position:absolute;inset:0}
 #world-canvas{width:100%;height:100%;display:block;touch-action:none}
-.world-top{position:absolute;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 14px;pointer-events:none;flex-wrap:wrap}
+.world-top{position:absolute;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;gap:8px 10px;padding:10px 14px;pointer-events:none;flex-wrap:wrap}
 .world-top>*{pointer-events:auto}
+.world-top-left{order:1}
+.world-top-right{order:2;margin-left:auto}
+.world-top-center{order:3;flex:1 1 100%;justify-content:flex-start}
+.world-subrow{order:4;flex:1 1 100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap;pointer-events:none}
+.world-subrow>*{pointer-events:auto}
 .world-top-left{display:flex;align-items:center;gap:8px}
 .w-chip{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.94);border:2px solid #fff;border-radius:999px;padding:8px 13px;font-weight:800;font-size:14px;color:var(--navy);box-shadow:var(--shadow-s);white-space:nowrap}
 button.w-chip{cursor:pointer}
@@ -282,15 +287,15 @@ button.w-chip{cursor:pointer}
 .w-room b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .w-code{background:#e8f0ff;color:#3159e0;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:900}
 .w-points{background:#fff7d6;border-color:#ffe680;color:#6b4a00}
-.world-top-center{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+.world-top-center{display:flex;gap:6px;justify-content:flex-start;flex-wrap:wrap}
 .space-tab{background:rgba(255,255,255,.9);border:2px solid #fff;border-radius:999px;padding:8px 15px;font-weight:800;font-size:14px;color:var(--ink);box-shadow:var(--shadow-s);white-space:nowrap}
 .space-tab.on{background:linear-gradient(135deg,#4f7cff,#3aa2ff);color:#fff;border-color:#fff;box-shadow:0 8px 18px rgba(79,124,255,.4)}
 .world-top-right{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.world-game-chips{position:absolute;left:14px;top:64px;z-index:18;display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:min(560px,72vw)}
+.world-game-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:100%}
 .wgc-label{background:rgba(22,34,74,.72);color:#fff;font-weight:800;font-size:12px;border-radius:999px;padding:5px 10px}
 .wgc-chip{background:#fff;border:2px solid var(--gc,#4f7cff);color:var(--navy);border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px;box-shadow:var(--shadow-s)}
 .wgc-chip:hover{background:var(--gc,#4f7cff);color:#fff}
-.world-dokdo-hud{position:absolute;left:50%;transform:translateX(-50%);top:118px;z-index:18;background:#fff;border:3px solid #e8483c;border-radius:999px;padding:8px 18px;font-weight:900;font-size:15px;color:#c8322a;box-shadow:var(--shadow)}
+.world-dokdo-hud{background:#fff;border:3px solid #e8483c;border-radius:999px;padding:6px 14px;font-weight:900;font-size:14px;color:#c8322a;box-shadow:var(--shadow-s)}
 .world-dokdo-hud b{font-size:19px;color:#e8483c}
 .world-prompt{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);z-index:22;background:#fff;border:3px solid var(--pc,#4f7cff);border-radius:999px;padding:12px 22px;font-weight:800;font-size:15px;color:var(--navy);box-shadow:0 14px 30px rgba(20,40,100,.28);display:flex;align-items:center;gap:8px;animation:bouncePrompt 1.1s ease-in-out infinite;max-width:92vw}
 .world-prompt small{font-weight:700;color:var(--muted);font-size:12px}
@@ -586,13 +591,13 @@ button.w-chip{cursor:pointer}
   /* 월드 모바일 */
   .world-top{padding:8px;gap:6px}
   .w-room{max-width:40vw;padding:6px 10px;font-size:12.5px}
-  .world-top-center{order:3;flex-basis:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+  .world-top-center{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
   .space-tab{padding:6px 12px;font-size:13px}
   .w-chip{padding:6px 10px;font-size:13px}
   .hide-sm{display:none}
-  .world-game-chips{top:104px;left:8px;max-width:70vw;gap:4px}
+  .world-game-chips{gap:4px}
   .wgc-chip{padding:5px 9px;font-size:12px}
-  .world-dokdo-hud{top:150px;font-size:13px;padding:6px 13px}
+  .world-dokdo-hud{font-size:12.5px;padding:5px 11px}
   .world-prompt{bottom:190px;font-size:13.5px;padding:10px 16px;flex-wrap:wrap;justify-content:center;border-radius:22px}
   .world-joy{left:12px;bottom:20px}
   .joy-ring{width:110px;height:110px}
