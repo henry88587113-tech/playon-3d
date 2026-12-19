@@ -7256,6 +7256,38 @@ export const DICT = {
 "Chọn trò chơi là đường đua, quầy hoặc cửa bí mật tự xuất hiện. Nấu ăn, tính tiền cửa hàng, bóng rổ, bóng đá, bơi, bowling — 11 game — thắng game sẽ ra đúng câu hỏi đó! Mỗi game có độ khó 🟢 Dễ · 🟡 Thường · 🔴 Khó, đánh giá ⭐ 3 sao và lưu kỷ lục!",
 "Pilih game, trek, stan, atau pintu rahasia muncul otomatis. Memasak, kasir minimarket, basket, sepak bola, renang, bowling — 11 game — menang game akan memunculkan soal yang sama! Setiap game punya tingkat 🟢 Mudah · 🟡 Sedang · 🔴 Sulit, penilaian ⭐ 3 bintang dan simpan rekor!",
 "Elige un juego y en tu espacio aparecen pista, puesto o puerta secreta. Cocina, caja de tienda, baloncesto, fútbol, natación, bolos: ¡11 juegos! Si ganas, salen las mismas preguntas. Cada juego tiene dificultad 🟢 Fácil · 🟡 Normal · 🔴 Difícil, calificación ⭐ de 3 estrellas y guarda tu mejor récord."
+],
+"🟢 LIVE 5 · 전체 체험관 오픈!": [
+"🟢 LIVE 5 · All pavilions open!",
+"🟢 LIVE 5・全体験館オープン！",
+"🟢 LIVE 5 · 全部体验馆开放！",
+"🟢 LIVE 5 · Mở cửa toàn bộ nhà trải nghiệm!",
+"🟢 LIVE 5 · Semua paviliun dibuka!",
+"🟢 LIVE 5 · ¡Todos los pabellones abiertos!"
+],
+"4개 체험 존 · 스탬프 10개 EXIT 탈출": [
+"4 experience zones · 10 stamps to EXIT",
+"4つの体験ゾーン · スタンプ10個でEXIT脱出",
+"4个体验区 · 集满10个印章EXIT逃脱",
+"4 khu trải nghiệm · 10 tem để thoát EXIT",
+"4 zona pengalaman · 10 stempel untuk keluar EXIT",
+"4 zonas de experiencia · 10 sellos para escapar por EXIT"
+],
+"사진 출처 · 독도·말문클릭·의왕수련관 = 실제 3D 캡처 / 영고·한겨레중 = Wikimedia Commons CC0 (제작자: Wikideas1 · TheCatalyst31)": [
+"Photo credits · Dokdo, Malmun Click, Uiwang Youth Center = real 3D captures / Younggo, Hangyeore Middle School = Wikimedia Commons CC0 (authors: Wikideas1 · TheCatalyst31)",
+"写真出典 · 独島・マルムンクリック・義王修練館 = 実際の3Dキャプチャ / ヨンゴ・ハンギョレ中 = Wikimedia Commons CC0（作者: Wikideas1 · TheCatalyst31）",
+"照片来源 · 独岛·말문클릭·议旺修炼馆 = 实际3D截图 / 永高·韩겨레中 = Wikimedia Commons CC0（作者：Wikideas1 · TheCatalyst31）",
+"Nguồn ảnh · Dokdo, Malmun Click, Trung tâm Uiwang = ảnh chụp 3D thực tế / Younggo, THCS Hangyeore = Wikimedia Commons CC0 (tác giả: Wikideas1 · TheCatalyst31)",
+"Sumber foto · Dokdo, Malmun Click, Pusat Uiwang = tangkapan 3D asli / Younggo, SMP Hangyeore = Wikimedia Commons CC0 (pembuat: Wikideas1 · TheCatalyst31)",
+"Créditos de fotos · Dokdo, Malmun Click, Centro de Uiwang = capturas 3D reales / Younggo, Instituto Hangyeore = Wikimedia Commons CC0 (autores: Wikideas1 · TheCatalyst31)"
+],
+"🔁 각 3D 체험관 오른쪽 위에는 ← PLAY ON 3D 허브 버튼이 들어가도록 맞추고 있어요. (독도·말문클릭·영고학원·한겨레중·의왕수련관 5곳 모두 적용)": [
+"🔁 Every 3D pavilion has a <b>← PLAY ON 3D Hub</b> button in the top corner (applied to all 5: Dokdo, Malmun Click, Younggo, Hangyeore Middle School and Uiwang Youth Center).",
+"🔁 各3D体験館の右上に<b>← PLAY ON 3Dハブ</b>ボタンを設置しています（独島・マルムンクリック・ヨンゴ学院・ハンギョレ中・義王修練館の5か所すべて適用済み）。",
+"🔁 每个3D体验馆右上角都有 <b>← PLAY ON 3D 枢纽</b>按钮（独岛、말문클릭、永高学院、韩겨레中、议旺修炼馆5处均已应用）。",
+"🔁 Mỗi nhà 3D đều có nút <b>← Hub PLAY ON 3D</b> ở góc phải (đã áp dụng cho cả 5 nơi: Dokdo, Malmun Click, Younggo, THCS Hangyeore và Trung tâm Uiwang).",
+"🔁 Setiap paviliun 3D punya tombol <b>← Hub PLAY ON 3D</b> di kanan atas (sudah diterapkan di 5 tempat: Dokdo, Malmun Click, Younggo, SMP Hangyeore dan Pusat Uiwang).",
+"🔁 Cada pabellón 3D tiene un botón <b>← Hub PLAY ON 3D</b> arriba a la derecha (aplicado en los 5: Dokdo, Malmun Click, Younggo, Instituto Hangyeore y Centro de Uiwang)."
 ]
 };
 

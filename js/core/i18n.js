@@ -135,6 +135,9 @@ function isLeafBlock(el) {
       if (!INLINE_OK.has(g.tagName) || g.id || (g.dataset && Object.keys(g.dataset).length)) return false;
     }
   }
+  // 이미 사전으로 통째 번역된 블록(recEl 기록 있음)은 언어를 바꿀 때도 통째로 다시 번역해야 합니다.
+  // (번역문에는 한글이 없어져 위 검사에서 빠지는 문제 방지)
+  if (recEl.get(el)) return true;
   // 자식 요소마다 따로 문구가 있는 경우(예: <span>1부</span><b>제목</b>)는 자식별로 번역하는 편이 정확합니다.
   return Array.from(el.childNodes).some((n) => n.nodeType === 3 && /[가-힣]/.test(n.textContent));
 }
