@@ -193,7 +193,10 @@ export function mountWorld(root, app, params = {}) {
   }
 
   function renderSpaceTabs() {
-    $('#w-space-tabs').innerHTML = room.spaces.map((id) => {
+    const wrap = $('#w-space-tabs');
+    if (room.spaces.length <= 1) { wrap.innerHTML = ''; wrap.style.display = 'none'; return; }
+    wrap.style.display = '';
+    wrap.innerHTML = room.spaces.map((id) => {
       const s = SPACE_MAP[id] || { emoji: '🌍', name: id };
       return `<button type="button" class="space-tab ${id === currentSpace ? 'on' : ''}" data-space="${id}">${s.emoji} ${esc(s.name)}</button>`;
     }).join('');
@@ -590,6 +593,7 @@ export function mountWorld(root, app, params = {}) {
     world: () => ({
       code: room.code, roomName: room.name, spaces: room.spaces, games: room.games, quizCount: room.quizCount,
       space: currentSpace, pos: { x: +player.x.toFixed(2), z: +player.z.toFixed(2), y: +player.y.toFixed(2) },
+      camera: { fov: Math.round(stage.camera.fov), aspect: +stage.camera.aspect.toFixed(2) },
       facing: +player.facing.toFixed(2), near: nearTarget ? { type: nearTarget.type, id: nearTarget.id } : null,
       activeGame: activeGame ? activeGame.id : null, gameState: activeGame ? activeGame.state : null, gameFinished,
       quiz: getQuizState(), stamps, paused,

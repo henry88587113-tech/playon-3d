@@ -183,6 +183,8 @@ export function createStage(canvas, { shadowSize = 2048, pixelRatioCap = 2 } = {
     const h = Math.max(1, parent.clientHeight || window.innerHeight);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
+    // 세로가 긴 모바일 화면은 가로 화각이 좁아 캐릭터가 너무 크게 보이므로 화각을 넓힌다
+    camera.fov = camera.aspect < 0.8 ? 66 : 52;
     camera.updateProjectionMatrix();
   }
 
