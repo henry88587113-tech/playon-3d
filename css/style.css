@@ -1278,3 +1278,14 @@ a.live-card:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(47
 .hub-go.plan { color: #a34567; }
 @media (max-width: 960px) { .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
 @media (max-width: 600px) { .hub-grid { grid-template-columns: 1fr; } .hub-thumb-title { font-size: 15px; } }
+
+/* 카드 실사/3D 캡처 썸네일 */
+.hub-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.card-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tpl-art, .game-art, .dokdo-art { position: relative; overflow: hidden; }
+.tpl-art .card-img, .game-art .card-img, .dokdo-art .card-img { border-radius: inherit; }
+.game-art-badge { position: absolute; right: 8px; bottom: 8px; font-size: 10px; font-weight: 900; color: #1f2f5c; background: rgba(255,255,255,0.9); border-radius: 999px; padding: 2px 7px; }
+.hub-credit { margin: 8px 0 0; font-size: 11px; color: #97a3bd; }
+.hub-thumb::after { z-index: 1; }
+.hub-state { z-index: 3; }
+.hub-thumb-title { z-index: 3; }

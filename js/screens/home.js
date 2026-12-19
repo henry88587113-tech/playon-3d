@@ -2,6 +2,23 @@
 import { SPACES, SPACE_MAP } from '../data/spaces.js';
 import { GAMES, GAME_MAP } from '../data/games.js';
 import { spaceArt, gameArt } from '../core/art.js';
+
+// 실제 3D 캡처 썸네일 (없으면 기존 SVG 아트로 자동 폴백)
+const SPACE_IMG = {
+  school: './assets/spaces/school.png', park: './assets/spaces/park.png', beach: './assets/spaces/beach.png',
+  kitchen: './assets/spaces/kitchen.png', office: './assets/spaces/office.png', dokdo: './assets/spaces/dokdo.png',
+};
+const GAME_IMG = {
+  run100: './assets/games/run100.png', hurdle: './assets/games/hurdle.png', relay: './assets/games/relay.png',
+  gourd: './assets/games/gourd.png', escape: './assets/games/escape.png', cooking: './assets/games/cooking.png',
+  convenience: './assets/games/convenience.png', basketball: './assets/games/basketball.png',
+  soccer: './assets/games/soccer.png', swimming: './assets/games/swimming.png', bowling: './assets/games/bowling.png',
+};
+const HUB_IMG = {
+  dokdo: './assets/hub/dokdo.jpg', malmun: './assets/hub/malmun.jpg', younggo: './assets/hub/younggo.jpg',
+  hangyeore: './assets/hub/hangyeore.jpg', uiwang: './assets/hub/uiwang.jpg',
+};
+function thumb(img, art, alt) { return img ? `<img class="card-img" src="${img}" alt="${alt}" loading="lazy">` : art; }
 import { createStage, THREE } from '../three/engine.js';
 import { buildWorld } from '../three/worlds.js';
 import { createAvatar } from '../three/avatar.js';
@@ -79,8 +96,8 @@ export function mountHome(root, app) {
       </div>
       <div class="hub-grid">
         <a class="hub-card" href="#/dokdo-global">
-          <div class="hub-thumb" style="--c1:#0e8f7a;--c2:#6fe0c8">
-            <span class="hub-thumb-emoji">🇰🇷</span>
+          <div class="hub-thumb" data-hub="dokdo" style="--c1:#0e8f7a;--c2:#6fe0c8">
+            <img class="hub-img" src="./assets/hub/dokdo.jpg" alt="독도 글로벌 체험관 3D" loading="lazy">
             <span class="hub-state live">🟢 LIVE</span>
             <div class="hub-thumb-title">독도 글로벌 체험관</div>
           </div>
@@ -91,8 +108,8 @@ export function mountHome(root, app) {
           </div>
         </a>
         <a class="hub-card" href="https://henry88587113-tech.github.io/malmun-3d-town/" target="_blank" rel="noopener noreferrer">
-          <div class="hub-thumb" style="--c1:#8a4b1f;--c2:#f3b06a">
-            <span class="hub-thumb-emoji">☕</span>
+          <div class="hub-thumb" data-hub="malmun" style="--c1:#8a4b1f;--c2:#f3b06a">
+            <img class="hub-img" src="./assets/hub/malmun.jpg" alt="말문클릭 3D 카페 탈출" loading="lazy">
             <span class="hub-state live">🟢 LIVE</span>
             <div class="hub-thumb-title">말문클릭 3D · 카페 탈출</div>
           </div>
@@ -103,8 +120,8 @@ export function mountHome(root, app) {
           </div>
         </a>
         <a class="hub-card" href="https://henry88587113-tech.github.io/younggo-3d-escape/" target="_blank" rel="noopener noreferrer">
-          <div class="hub-thumb" style="--c1:#20408f;--c2:#7fb4ff">
-            <span class="hub-thumb-emoji">🏫</span>
+          <div class="hub-thumb" data-hub="younggo" style="--c1:#20408f;--c2:#7fb4ff">
+            <img class="hub-img" src="./assets/hub/younggo.jpg" alt="영고학원 3D 영어 방탈출" loading="lazy">
             <span class="hub-state soon">🛠 곧 오픈</span>
             <div class="hub-thumb-title">영고학원 3D 영어 방탈출</div>
           </div>
@@ -115,8 +132,8 @@ export function mountHome(root, app) {
           </div>
         </a>
         <a class="hub-card" href="https://henry88587113-tech.github.io/hangyeore-3d-school/" target="_blank" rel="noopener noreferrer">
-          <div class="hub-thumb" style="--c1:#0f7a4f;--c2:#8fe3b0">
-            <span class="hub-thumb-emoji">🏫</span>
+          <div class="hub-thumb" data-hub="hangyeore" style="--c1:#0f7a4f;--c2:#8fe3b0">
+            <img class="hub-img" src="./assets/hub/hangyeore.jpg" alt="한겨레중학교 1~3층 3D" loading="lazy">
             <span class="hub-state soon">🛠 곧 오픈</span>
             <div class="hub-thumb-title">한겨레중 1~3층 반탈출</div>
           </div>
@@ -127,8 +144,8 @@ export function mountHome(root, app) {
           </div>
         </a>
         <a class="hub-card" href="#/rentals">
-          <div class="hub-thumb" style="--c1:#8f2340;--c2:#ffb3c4">
-            <span class="hub-thumb-emoji">🏛️</span>
+          <div class="hub-thumb" data-hub="uiwang" style="--c1:#8f2340;--c2:#ffb3c4">
+            <img class="hub-img" src="./assets/hub/uiwang.jpg" alt="의왕시청소년수련관 3D" loading="lazy">
             <span class="hub-state plan">📅 예정</span>
             <div class="hub-thumb-title">의왕시청소년수련관 3D</div>
           </div>
@@ -139,6 +156,7 @@ export function mountHome(root, app) {
           </div>
         </a>
       </div>
+      <p class="hub-credit">사진 출처 · 독도·말문클릭 = 실제 3D 캡처 / 영고·한겨레중·의왕수련관 = Wikimedia Commons CC0 (제작자: Wikideas1 · TheCatalyst31 · Higa4)</p>
       <p class="hub-note">🔁 각 3D 체험관 오른쪽 위에는 <b>← PLAY ON 3D 허브</b> 버튼이 들어가도록 맞추고 있어요. (독도·말문클릭은 적용, 신규 3곳은 오픈과 함께 적용)</p>
     </section>
 
@@ -152,7 +170,7 @@ export function mountHome(root, app) {
           <a class="btn btn-white" href="#/create?space=dokdo">이 공간으로 방 만들기</a>
         </div>
       </div>
-      <div class="dokdo-art">${spaceArt('dokdo')}<span class="live-pill">🟢 지금 입장 가능</span></div>
+      <div class="dokdo-art">${thumb(SPACE_IMG.dokdo, spaceArt('dokdo'), '독도 글로벌 체험관 3D')}<span class="live-pill">🟢 지금 입장 가능</span></div>
     </section>
 
     <section class="section" id="spaces">
@@ -166,7 +184,7 @@ export function mountHome(root, app) {
       <div class="space-grid">
         ${SPACES.map((s) => `
           <article class="tpl-card ${s.sample ? 'is-sample' : ''}" data-space="${s.id}">
-            <div class="tpl-art">${spaceArt(s.id)}<span class="tpl-emoji">${s.emoji}</span>${s.sample ? '<span class="tpl-ribbon">추천 샘플</span>' : ''}</div>
+            <div class="tpl-art">${thumb(SPACE_IMG[s.id], spaceArt(s.id), s.name)}<span class="tpl-emoji">${s.emoji}</span>${s.sample ? '<span class="tpl-ribbon">추천 샘플</span>' : ''}</div>
             <div class="tpl-body">
               <h3>${s.name}</h3>
               <p>${s.tagline}</p>
@@ -191,7 +209,7 @@ export function mountHome(root, app) {
       <div class="game-row">
         ${GAMES.map((g) => `
           <article class="game-card" data-game="${g.id}" style="--gc:${g.color}">
-            <div class="game-art">${gameArt(g.id)}<span class="game-emoji">${g.emoji}</span></div>
+            <div class="game-art">${thumb(GAME_IMG[g.id], gameArt(g.id), g.name)}<span class="game-emoji">${g.emoji}</span>${GAME_IMG[g.id] ? '' : '<span class="game-art-badge">3D 아트</span>'}</div>
             <div class="game-body">
               <h3>${g.name}</h3>
               <p class="game-tag">${g.tagline}</p>
