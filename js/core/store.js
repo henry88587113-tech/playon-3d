@@ -87,7 +87,7 @@ export function createRoom(cfg) {
     spaces: Array.from(new Set(cfg.spaces || ['school'])),
     games: Array.from(new Set(cfg.games || ['run100'])),
     quizCount: Math.max(1, Math.min(6, Number(cfg.quizCount) || 3)),
-    mode: cfg.mode === 'event' ? 'event' : 'school',
+    mode: ['event', 'quiz'].includes(cfg.mode) ? cfg.mode : 'school',
     createdAt: Date.now(),
     adapter: 'local',
   };
@@ -126,7 +126,7 @@ export function roomFromInvite(code, payloadB64) {
       try {
         const d = JSON.parse(json);
         if (!room || (room.createdAt || 0) === 0) {
-          room = { code, name: d.n, spaces: d.s, games: d.g, quizCount: d.q, mode: d.m === 'event' ? 'event' : 'school', createdAt: Date.now(), adapter: 'local', fromLink: true };
+          room = { code, name: d.n, spaces: d.s, games: d.g, quizCount: d.q, mode: ['event', 'quiz'].includes(d.m) ? d.m : 'school', createdAt: Date.now(), adapter: 'local', fromLink: true };
           saveRoom(room);
         }
       } catch (_) {}

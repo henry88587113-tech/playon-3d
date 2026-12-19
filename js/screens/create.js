@@ -106,6 +106,11 @@ export function mountCreate(root, app) {
             <span class="mode-body"><b>이벤트 · 행사 모드</b><small>기본 한국 상식 문제로 축제처럼 즐겨요</small></span>
             <span class="mode-check">✓</span>
           </button>
+          <button type="button" class="mode-card" data-mode="quiz">
+            <span class="mode-emoji">📝</span>
+            <span class="mode-body"><b>문제 풀이만</b><small>미니게임 없이 문제만 집중해서 풀어요</small></span>
+            <span class="mode-check">✓</span>
+          </button>
         </div>
 
         <div class="q-section">
@@ -219,7 +224,7 @@ export function mountCreate(root, app) {
     if (!el) return;
     if (state.step === 1) el.textContent = s ? `선택한 공간 ${s}개 · 다음: 미니게임 고르기` : '공간을 하나 이상 골라 주세요';
     else if (state.step === 2) el.textContent = g ? `공간 ${s}개 · 게임 ${g}개 자동 연결 준비 완료!` : '게임을 하나 이상 골라 주세요';
-    else el.textContent = `공간 ${s}개 · 게임 ${g}개 · ${state.mode === 'school' ? '🏫 학교·학원' : '🎉 이벤트·행사'} 모드`;
+    else el.textContent = `공간 ${s}개 · 게임 ${g}개 · ${state.mode === 'school' ? '🏫 학교·학원' : state.mode === 'quiz' ? '📝 문제 풀이만' : '🎉 이벤트·행사'} 모드`;
     $('#wiz-next').disabled = (state.step === 1 && s === 0) || (state.step === 2 && g === 0);
     $('#wiz-next').classList.toggle('disabled', $('#wiz-next').disabled);
   }
@@ -410,10 +415,10 @@ export function mountCreate(root, app) {
   });
 
   $$('.mode-card').forEach((b) => b.addEventListener('click', () => {
-    state.mode = b.dataset.mode === 'event' ? 'event' : 'school';
+    state.mode = ['event', 'quiz'].includes(b.dataset.mode) ? b.dataset.mode : 'school';
     $$('.mode-card').forEach((x) => x.classList.toggle('on', x === b));
     updateSummary();
-    toast(state.mode === 'school' ? '🏫 학교 · 학원 모드로 설정했어요' : '🎉 이벤트 · 행사 모드로 설정했어요', 'ok');
+    toast(state.mode === 'school' ? '🏫 학교 · 학원 모드로 설정했어요' : state.mode === 'quiz' ? '📝 문제 풀이만 모드로 설정했어요' : '🎉 이벤트 · 행사 모드로 설정했어요', 'ok');
   }));
 
   refreshSpaces(); refreshGames(); renderCustomList(); setStep(1);

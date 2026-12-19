@@ -885,9 +885,9 @@ export const DICT = {
 "🇰🇷 Dokdo Global Pavilion",
 "🇰🇷 独島グローバル体験館",
 "🇰🇷 独岛全球体验馆",
-"🇰🇷 Nhà trải nghiệm Dokdo toàn cầu",
+"🇰🇷 Nhà Dokdo Toàn cầu",
 "🇰🇷 Paviliun Global Dokdo",
-"🇰🇷 Pabellón Global de Dokdo"
+"🇰🇷 Pabellón Global Dokdo"
 ],
 "인천공항 · 제주도 · 부산, 당신이 출발하는 곳에서 여행이 시작돼요. 전철을 타고 남산타워에 오르고, 경복궁·성산일출봉·해운대를 거쳐 울릉도, 그리고 독도 최종 행사장에서 명예 방문 인증서를 받아요!": [
 "The journey begins where you depart: Incheon Airport, Jeju, or Busan. Ride the train up Namsan Tower, pass Gyeongbokgung · Seongsan Ilchulbong · Haeundae, reach Ulleungdo, and receive your honorary visit certificate at the Dokdo final venue!",
@@ -6240,6 +6240,206 @@ export const DICT = {
 "Không gian thoát lớp học qua phòng học và hành lang tầng 1–3.",
 "Ruang kabur kelas melewati kelas dan koridor lantai 1–3.",
 "Espacio de escape por clases en aulas y pasillos de los pisos 1–3."
+],
+"🌐 PLAY ON 3D 통합 허브 — 모든 3D 체험관 한 곳에서": [
+"🌐 PLAY ON 3D Hub — every 3D pavilion in one place",
+"🌐 PLAY ON 3D統合ハブ — すべての3D体験館を一か所に",
+"🌐 PLAY ON 3D 统合枢纽 — 所有3D体验馆一处进入",
+"🌐 Trung tâm PLAY ON 3D — mọi nhà 3D ở một nơi",
+"🌐 Hub PLAY ON 3D — semua paviliun 3D di satu tempat",
+"🌐 Hub PLAY ON 3D — todos los pabellones 3D en un lugar"
+],
+"이 페이지 하나만 열면 <b>독도 · 말문클릭 · 영고 · 한겨레중 · 의왕수련관</b> 3D 체험관으로 바로 들어갈 수 있어요. 각 체험관에는 <b>← PLAY ON 3D 허브로 돌아가기</b> 동선을 연결합니다.": [
+"Open just this page to enter the <b>Dokdo · Malmun Click · Younggo · Han-gyeore · Uiwang</b> 3D pavilions. Each pavilion gets a <b>← Back to PLAY ON 3D Hub</b> path.",
+"このページ1つで<b>独島・マルムンクリック・ヨンゴ・ハンギョレ中・義王修練館</b>の3D体験館へすぐ入れます。各体験館には<b>← PLAY ON 3Dハブに戻る</b>動線をつなぎます。",
+"打开这一页即可进入<b>独岛·말문클릭·永高·韩겨레中·议旺修炼馆</b>3D体验馆。每个体验馆都连上<b>← 返回 PLAY ON 3D 枢纽</b>的动线。",
+"Mở trang này để vào các nhà 3D <b>Dokdo · Malmun Click · Younggo · Han-gyeore · Uiwang</b>. Mỗi nơi có đường dẫn <b>← Về trung tâm PLAY ON 3D</b>.",
+"Buka halaman ini untuk masuk paviliun 3D <b>Dokdo · Malmun Click · Younggo · Han-gyeore · Uiwang</b>. Setiap paviliun punya jalur <b>← Kembali ke Hub PLAY ON 3D</b>.",
+"Abre esta página para entrar en los pabellones 3D <b>Dokdo · Malmun Click · Younggo · Han-gyeore · Uiwang</b>. Cada uno tendrá <b>← Volver al Hub PLAY ON 3D</b>."
+],
+"🟢 LIVE 2 · 🛠 준비 중 3": [
+"🟢 LIVE 2 · 🛠 Coming soon 3",
+"🟢 LIVE 2・🛠 準備中3",
+"🟢 LIVE 2 · 🛠 准备中3",
+"🟢 LIVE 2 · 🛠 Đang chuẩn bị 3",
+"🟢 LIVE 2 · 🛠 Segera 3",
+"🟢 LIVE 2 · 🛠 Próximamente 3"
+],
+"🟢 LIVE · 이 사이트": [
+"🟢 LIVE · on this site",
+"🟢 LIVE・このサイト",
+"🟢 LIVE · 本站",
+"🟢 LIVE · trang này",
+"🟢 LIVE · situs ini",
+"🟢 LIVE · este sitio"
+],
+"🟢 LIVE · 새 창": [
+"🟢 LIVE · new window",
+"🟢 LIVE・新しいウィンドウ",
+"🟢 LIVE · 新窗口",
+"🟢 LIVE · cửa sổ mới",
+"🟢 LIVE · jendela baru",
+"🟢 LIVE · ventana nueva"
+],
+"인천공항 · 제주 · 부산 출발 코스에서 울릉도를 거쳐 독도 최종 행사장까지, 미션과 명예 방문 인증서.": [
+"Courses from Incheon Airport, Jeju and Busan via Ulleungdo to the Dokdo venue, with missions and an honorary visit certificate.",
+"仁川空港・済州・釜山の出発コースから鬱陵島を経て独島最終会場まで、ミッションと名誉訪問認定書。",
+"从仁川机场·济州·釜山出发路线，经郁陵岛到独岛最终会场，任务与名誉访问证书。",
+"Lộ trình từ sân bay Incheon, Jeju, Busan qua Ulleungdo đến nhà Dokdo, kèm nhiệm vụ và chứng nhận.",
+"Rute dari Bandara Incheon, Jeju, Busan melalui Ulleungdo ke paviliun Dokdo, dengan misi dan sertifikat.",
+"Rutas desde el aeropuerto de Incheon, Jeju y Busan vía Ulleungdo hasta el pabellón Dokdo, con misiones y certificado."
+],
+"🛠 곧 오픈": [
+"🛠 Opening soon",
+"🛠 近日オープン",
+"🛠 即将开放",
+"🛠 Sắp mở",
+"🛠 Segera dibuka",
+"🛠 Próxima apertura"
+],
+"🏫 영고학원 3D 영어 방탈출": [
+"🏫 Younggo Academy 3D English Escape",
+"🏫 ヨンゴ学院3D英語脱出",
+"🏫 永高学院3D英语逃脱",
+"🏫 Học viện Younggo 3D thoát tiếng Anh",
+"🏫 Akademi Younggo 3D pelarian Inggris",
+"🏫 Academia Younggo 3D escape en inglés"
+],
+"학원 상담·영업용 영어 3D 방탈출. 배포되면 이 카드가 그대로 라이브로 연결돼요.": [
+"An English 3D escape room for academy consultations and sales. This card goes live as soon as it deploys.",
+"学院の相談・営業用英語3D脱出。公開されるとこのカードがそのままライブになります。",
+"学院咨询·销售用英语3D逃脱。上线后此卡片直接变为可用。",
+"Phòng giải cứu 3D tiếng Anh cho tư vấn, bán hàng học viện. Khi phát hành, thẻ này sẽ hoạt động.",
+"Ruang pelarian 3D bahasa Inggris untuk konsultasi dan penjualan akademi. Kartu ini aktif setelah dirilis.",
+"Escape room 3D en inglés para consultas y ventas. La tarjeta se activa al publicarse."
+],
+"오픈 알림 →": [
+"Notify me →",
+"オープン通知 →",
+"开放提醒 →",
+"Thông báo mở →",
+"Notifikasi buka →",
+"Aviso de apertura →"
+],
+"🏫 한겨레중학교 1~3층 반별 3D 반탈출": [
+"🏫 Han-gyeore Middle School · Floors 1–3 Class Escape",
+"🏫 ハンギョレ中学校1～3階クラス脱出",
+"🏫 韩겨레中学1~3层班级逃脱",
+"🏫 Trường Han-gyeore · Thoát lớp tầng 1–3",
+"🏫 SMP Han-gyeore · Kabur Kelas Lantai 1–3",
+"🏫 Instituto Han-gyeore · Escape por clases 1–3"
+],
+"1~3층 교실·복도·계단을 누비는 학교 반별 반탈출.": [
+"A class-by-class escape across classrooms, corridors and stairs on floors 1–3.",
+"1～3階の教室・廊下・階段をめぐるクラス別脱出。",
+"穿梭1~3层教室·走廊·楼梯的班级逃脱。",
+"Thoát theo lớp qua phòng học, hành lang, cầu thang tầng 1–3.",
+"Kabur per kelas melewati kelas, koridor, tangga lantai 1–3.",
+"Escape por clases en aulas, pasillos y escaleras de los pisos 1–3."
+],
+"📅 예정": [
+"📅 Planned",
+"📅 予定",
+"📅 预计",
+"📅 Dự kiến",
+"📅 Rencana",
+"📅 Previsto"
+],
+"🏛️ 의왕시청소년수련관 3D 체험관": [
+"🏛️ Uiwang Youth Center 3D Pavilion",
+"🏛️ 義王市青少年修練館3D体験館",
+"🏛️ 议旺市青少年修炼馆3D体验馆",
+"🏛️ Nhà 3D Trung tâm Thanh thiếu niên Uiwang",
+"🏛️ Paviliun 3D Pusat Pemuda Uiwang",
+"🏛️ Pabellón 3D del Centro Juvenil de Uiwang"
+],
+"청소년수련관 3D 공간에서 펼쳐지는 미션. 대여 공간에서 상담·개설 문의.": [
+"Missions in a 3D youth center. Ask about setup in Rental spaces.",
+"青少年修練館の3D空間で繰り広げられるミッション。レンタルスペースで相談・開設の問い合わせ。",
+"在青少年修炼馆3D空间展开的任务。可在租赁空间咨询开设。",
+"Nhiệm vụ trong không gian 3D trung tâm thanh thiếu niên. Liên hệ mục cho thuê để mở.",
+"Misi di ruang 3D pusat pemuda. Tanyakan pembuatan di Ruang Sewa.",
+"Misiones en un espacio 3D del centro juvenil. Consulta en Espacios en alquiler."
+],
+"대여 공간 보기 →": [
+"View rental spaces →",
+"レンタルスペースを見る →",
+"查看租赁空间 →",
+"Xem không gian cho thuê →",
+"Lihat ruang sewa →",
+"Ver espacios en alquiler →"
+],
+"🔁 각 3D 체험관 오른쪽 위에는 <b>← PLAY ON 3D 허브</b> 버튼이 들어가도록 맞추고 있어요. (독도·말문클릭은 적용, 신규 3곳은 오픈과 함께 적용)": [
+"🔁 Each 3D pavilion is being fitted with a <b>← PLAY ON 3D Hub</b> button in the top corner (Dokdo and Malmun Click applied; the three new ones at launch).",
+"🔁 各3D体験館の右上に<b>← PLAY ON 3Dハブ</b>ボタンを入れるよう調整中です（独島・マルムンクリックは適用済み、新規3つはオープン時に適用）。",
+"🔁 每个3D体验馆右上角都会加入<b>← PLAY ON 3D 枢纽</b>按钮（独岛·말문클릭已应用，新增3处随开放应用）。",
+"🔁 Mỗi nhà 3D sẽ có nút <b>← Hub PLAY ON 3D</b> ở góc phải (Dokdo và Malmun Click đã áp dụng; 3 nơi mới khi mở).",
+"🔁 Setiap paviliun 3D akan punya tombol <b>← Hub PLAY ON 3D</b> di kanan atas (Dokdo & Malmun Click sudah; 3 baru saat dibuka).",
+"🔁 Cada pabellón 3D tendrá un botón <b>← Hub PLAY ON 3D</b> arriba a la derecha (Dokdo y Malmun Click ya; los tres nuevos al abrir)."
+],
+"← PLAY ON 3D 허브로 돌아가기": [
+"← Back to PLAY ON 3D Hub",
+"← PLAY ON 3Dハブに戻る",
+"← 返回 PLAY ON 3D 枢纽",
+"← Về Hub PLAY ON 3D",
+"← Kembali ke Hub PLAY ON 3D",
+"← Volver al Hub PLAY ON 3D"
+],
+"🟢 LIVE 2 · 🛠 5곳 중 2곳 운영 중": [
+"🟢 2 of 5 live now",
+"🟢 5か所中2か所運営中",
+"🟢 5处中2处运营中",
+"🟢 2/5 đang hoạt động",
+"🟢 2 dari 5 aktif",
+"🟢 2 de 5 en vivo"
+],
+"문제 풀이만": [
+"Quiz only",
+"問題演習のみ",
+"只做题目",
+"Chỉ giải đề",
+"Hanya soal",
+"Solo preguntas"
+],
+"📝 문제 풀이만": [
+"📝 Quiz only",
+"📝 問題演習のみ",
+"📝 只做题目",
+"📝 Chỉ giải đề",
+"📝 Hanya soal",
+"📝 Solo preguntas"
+],
+"미니게임 없이 문제만 집중해서 풀어요": [
+"Skip the mini games and focus on questions",
+"ミニゲームなしで問題だけに集中します",
+"跳过小游戏，专注做题",
+"Bỏ qua mini game, tập trung giải đề",
+"Lewati mini game, fokus ke soal",
+"Sin minijuegos, solo preguntas"
+],
+"미니게임 없이 문제만 풀어요!": [
+"Solve questions only, no mini games!",
+"ミニゲームなしで問題だけ解きます！",
+"不玩小游戏，只做题目！",
+"Chỉ giải đề, không mini game!",
+"Hanya soal, tanpa mini game!",
+"¡Solo preguntas, sin minijuegos!"
+],
+"📝 문제 풀이만 모드로 바꿨어요": [
+"📝 Switched to Quiz only mode",
+"📝 問題演習のみモードに変えました",
+"📝 已切换到只做题目模式",
+"📝 Đã chuyển sang chế độ chỉ giải đề",
+"📝 Beralih ke mode hanya soal",
+"📝 Cambiado a modo solo preguntas"
+],
+"📝 문제 풀이만 모드로 설정했어요": [
+"📝 Set to Quiz only mode",
+"📝 問題演習のみモードに設定しました",
+"📝 已设为只做题目模式",
+"📝 Đã đặt chế độ chỉ giải đề",
+"📝 Diatur ke mode hanya soal",
+"📝 Configurado en modo solo preguntas"
 ]
 };
 

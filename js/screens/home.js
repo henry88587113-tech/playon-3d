@@ -72,34 +72,74 @@ export function mountHome(root, app) {
     <section class="section live-venues" id="live-venues">
       <div class="section-head">
         <div>
-          <h2>🌐 지금 바로 들어가는 라이브 3D 체험관</h2>
-          <p>PLAY ON 3D 가족 사이트에서 <b>지금 열려 있는 3D 공간</b>이에요. 카드를 누르면 새 창에서 바로 시작해요.</p>
+          <h2>🌐 PLAY ON 3D 통합 허브 — 모든 3D 체험관 한 곳에서</h2>
+          <p>이 페이지 하나만 열면 <b>독도 · 말문클릭 · 영고 · 한겨레중 · 의왕수련관</b> 3D 체험관으로 바로 들어갈 수 있어요. 각 체험관에는 <b>← PLAY ON 3D 허브로 돌아가기</b> 동선을 연결합니다.</p>
         </div>
-        <span class="soft-badge">🟢 LIVE · 새 창에서 열림</span>
+        <span class="soft-badge">🟢 LIVE 2 · 🛠 준비 중 3</span>
       </div>
-      <div class="live-grid">
-        <a class="live-card is-live" href="https://henry88587113-tech.github.io/malmun-3d-town/" target="_blank" rel="noopener noreferrer">
-          <div class="live-art" style="--lc:#c9772e">☕</div>
-          <div class="live-body">
-            <span class="live-pill">🟢 지금 입장 가능</span>
-            <h3>☕ 말문클릭 3D · 카페 탈출</h3>
-            <p>장소별 3D 방탈출로 한국어를 배우는 라이브 체험관. 카페·식당·병원 등 장소마다 미션과 문제가 이어져요.</p>
-            <span class="live-cta">입장하기 →</span>
+      <div class="hub-grid">
+        <a class="hub-card" href="#/dokdo-global">
+          <div class="hub-thumb" style="--c1:#0e8f7a;--c2:#6fe0c8">
+            <span class="hub-thumb-emoji">🇰🇷</span>
+            <span class="hub-state live">🟢 LIVE</span>
+            <div class="hub-thumb-title">독도 글로벌 체험관</div>
+          </div>
+          <div class="hub-meta">
+            <span class="hub-tag">지자체 · 행사</span>
+            <h3>의왕시 × 의왕시 독도사랑회</h3>
+            <div class="hub-foot"><span>공항·제주·부산 → 울릉도 → 독도</span><span class="hub-go">입장하기 →</span></div>
           </div>
         </a>
-        <div class="live-card is-soon">
-          <div class="live-art" style="--lc:#4f7cff">🏫</div>
-          <div class="live-body"><span class="live-pill soon">🛠 준비 중</span><h3>🏫 영고학원 3D <small>(영어 영업용)</small></h3><p>학원 영업·상담용 영어 3D 체험 공간.</p><span class="live-cta muted">곧 공개</span></div>
-        </div>
-        <div class="live-card is-soon">
-          <div class="live-art" style="--lc:#1fb573">🏫</div>
-          <div class="live-body"><span class="live-pill soon">🛠 준비 중</span><h3>🏫 한겨레중학교 1~3층 반탈출</h3><p>교실·복도·계단을 누비는 학교 층별 반탈출.</p><span class="live-cta muted">곧 공개</span></div>
-        </div>
-        <div class="live-card is-soon">
-          <div class="live-art" style="--lc:#e8483c">🏛️</div>
-          <div class="live-body"><span class="live-pill soon">🛠 준비 중</span><h3>🏛️ 의왕시청소년수련관</h3><p>청소년수련관 3D 공간에서 펼쳐지는 미션.</p><span class="live-cta muted">곧 공개</span></div>
-        </div>
+        <a class="hub-card" href="https://henry88587113-tech.github.io/malmun-3d-town/" target="_blank" rel="noopener noreferrer">
+          <div class="hub-thumb" style="--c1:#8a4b1f;--c2:#f3b06a">
+            <span class="hub-thumb-emoji">☕</span>
+            <span class="hub-state live">🟢 LIVE</span>
+            <div class="hub-thumb-title">말문클릭 3D · 카페 탈출</div>
+          </div>
+          <div class="hub-meta">
+            <span class="hub-tag">한국어 · 카페</span>
+            <h3>코리언클릭 국제교육원</h3>
+            <div class="hub-foot"><span>장소별 3D 방탈출 · 한국어</span><span class="hub-go">입장하기 →</span></div>
+          </div>
+        </a>
+        <a class="hub-card" href="https://henry88587113-tech.github.io/younggo-3d-escape/" target="_blank" rel="noopener noreferrer">
+          <div class="hub-thumb" style="--c1:#20408f;--c2:#7fb4ff">
+            <span class="hub-thumb-emoji">🏫</span>
+            <span class="hub-state soon">🛠 곧 오픈</span>
+            <div class="hub-thumb-title">영고학원 3D 영어 방탈출</div>
+          </div>
+          <div class="hub-meta">
+            <span class="hub-tag">영어학원</span>
+            <h3>영고 · 영어 3D 방탈출</h3>
+            <div class="hub-foot"><span>학원 상담 · 영업용</span><span class="hub-go soon">곧 오픈</span></div>
+          </div>
+        </a>
+        <a class="hub-card" href="https://henry88587113-tech.github.io/hangyeore-3d-school/" target="_blank" rel="noopener noreferrer">
+          <div class="hub-thumb" style="--c1:#0f7a4f;--c2:#8fe3b0">
+            <span class="hub-thumb-emoji">🏫</span>
+            <span class="hub-state soon">🛠 곧 오픈</span>
+            <div class="hub-thumb-title">한겨레중 1~3층 반탈출</div>
+          </div>
+          <div class="hub-meta">
+            <span class="hub-tag">중학교 · 1~3층</span>
+            <h3>한겨레중학교</h3>
+            <div class="hub-foot"><span>교실 · 복도 · 계단 반별 탈출</span><span class="hub-go soon">곧 오픈</span></div>
+          </div>
+        </a>
+        <a class="hub-card" href="#/rentals">
+          <div class="hub-thumb" style="--c1:#8f2340;--c2:#ffb3c4">
+            <span class="hub-thumb-emoji">🏛️</span>
+            <span class="hub-state plan">📅 예정</span>
+            <div class="hub-thumb-title">의왕시청소년수련관 3D</div>
+          </div>
+          <div class="hub-meta">
+            <span class="hub-tag">청소년수련관</span>
+            <h3>의왕시청소년수련관</h3>
+            <div class="hub-foot"><span>3D 체험관 · 미션</span><span class="hub-go plan">대여 공간 보기 →</span></div>
+          </div>
+        </a>
       </div>
+      <p class="hub-note">🔁 각 3D 체험관 오른쪽 위에는 <b>← PLAY ON 3D 허브</b> 버튼이 들어가도록 맞추고 있어요. (독도·말문클릭은 적용, 신규 3곳은 오픈과 함께 적용)</p>
     </section>
 
     <section class="dokdo-banner" id="dokdo">

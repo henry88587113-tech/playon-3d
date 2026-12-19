@@ -67,7 +67,7 @@ export function mountWorld(root, app, params = {}) {
         <span class="lang-slot" data-lang-slot></span>
         <span class="w-chip w-points" id="w-points">⭐ 0</span>
         <button type="button" class="w-chip" id="w-avatar-btn">🧑 <span class="hide-sm">아바타</span></button>
-        <button type="button" class="w-chip w-mode-chip" id="w-mode-chip">${room.mode === 'event' ? '🎉 ' + t('이벤트·행사') : '🏫 ' + t('학교·학원')}</button>
+        <button type="button" class="w-chip w-mode-chip" id="w-mode-chip">${room.mode === 'event' ? '🎉 ' + t('이벤트·행사') : room.mode === 'quiz' ? '📝 ' + t('문제 풀이만') : '🏫 ' + t('학교·학원')}</button>
         <button type="button" class="w-chip" id="w-rank-btn">🏆 <span class="hide-sm">랭킹</span></button>
         <button type="button" class="w-chip" id="w-invite-btn">🔗 <span class="hide-sm">초대</span></button>
         <a class="w-chip" href="#/admin" id="w-admin-link">📊 <span class="hide-sm">관리자</span></a>
@@ -240,7 +240,21 @@ export function mountWorld(root, app, params = {}) {
   }
 
   // ---------------- 게임 시작/종료 ----------------
+  // 📝 문제 풀이만 모드: 미니게임 없이 바로 문제 풀이 (중복 없이 10문제)
+  async function startQuizOnly() {
+    if (isQuizOpen()) return;
+    unlockAudio();
+    const res = await openQuiz({
+      count: 10, gameId: 'quizOnly', roomCode: room.code, playerName: getProfile().name, pid: getProfile().pid,
+      title: t('문제 풀이'), intro: t('미니게임 없이 문제만 풀어요!'), unique: true,
+    });
+    if (res) {
+      toast(`📝 ${res.correct} / ${res.asked} ${t('정답')} · ${t('수고했어요!')}`, 'ok');
+    }
+    if (room.mode === 'quiz') setTimeout(() => { if (!isQuizOpen() && !activeGame) startQuizOnly(); }, 600);
+  }
   function startGame(gameId) {
+    if (room.mode === 'quiz') { startQuizOnly(); return; }
     if (activeGame || isQuizOpen()) return;
     const g = GAME_MAP[gameId]; if (!g || !GAME_FACTORY[gameId]) return;
     try { cancelQuiz(); } catch (_) {}
@@ -425,19 +439,24 @@ export function mountWorld(root, app, params = {}) {
       <p class="mode-modal-sub">${t('미니게임을 성공하면 이 모드의 문제가 자동으로 나와요.')}</p>
       ${card('school', '🏫', t('학교 · 학원 모드'), t('업로드한 수업 문제 · 교과 퀴즈로 풀어요'))}
       ${card('event', '🎉', t('이벤트 · 행사 모드'), t('기본 한국 상식 문제로 축제처럼 즐겨요'))}
+      ${card('quiz', '📝', t('문제 풀이만'), t('미니게임 없이 문제만 집중해서 풀어요'))}
       <button type="button" class="btn btn-white" id="mode-close">${t('닫기')}</button>
     </div>`, { cls: 'modal-mode' });
     document.querySelectorAll('[data-set-mode]').forEach((b) => b.addEventListener('click', () => {
-      room.mode = b.dataset.setMode === 'event' ? 'event' : 'school';
+      room.mode = ['event', 'quiz'].includes(b.dataset.setMode) ? b.dataset.setMode : 'school';
       try { saveRoom(room); } catch (_) {}
       const chip = document.querySelector('#w-mode-chip');
       if (chip) chip.textContent = room.mode === 'event' ? `🎉 ${t('이벤트·행사')}` : `🏫 ${t('학교·학원')}`;
-      toast(room.mode === 'event' ? '🎉 이벤트 · 행사 모드로 바꿨어요' : '🏫 학교 · 학원 모드로 바꿨어요', 'ok');
       closeModal();
+      toast(room.mode === 'event' ? '🎉 이벤트 · 행사 모드로 바꿨어요' : room.mode === 'quiz' ? '📝 문제 풀이만 모드로 바꿨어요' : '🏫 학교 · 학원 모드로 바꿨어요', 'ok');
+      const chip2 = document.querySelector('#w-mode-chip');
+      if (chip2) chip2.textContent = room.mode === 'event' ? `🎉 ${t('이벤트·행사')}` : room.mode === 'quiz' ? `📝 ${t('문제 풀이만')}` : `🏫 ${t('학교·학원')}`;
+      if (room.mode === 'quiz') setTimeout(() => { if (!isQuizOpen()) startQuizOnly(); }, 400);
     }));
     document.querySelector('#mode-close')?.addEventListener('click', closeModal);
   }
   $('#w-mode-chip').addEventListener('click', openModeModal);
+  if (room.mode === 'quiz') setTimeout(() => { if (!isQuizOpen() && !activeGame) startQuizOnly(); }, 900);
   $('#w-invite-btn').addEventListener('click', openInviteModal);
 
   function openInviteModal() {

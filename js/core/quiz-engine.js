@@ -79,7 +79,7 @@ export function getQuizState() {
 export function openQuiz(opts = {}) {
   const {
     count = 3, gameId = 'quiz', roomCode = '', playerName = '나', pid = '',
-    title = '교육 문제', intro = '', bank = null, onDone = null,
+    title = '교육 문제', intro = '', bank = null, onDone = null, unique = false,
   } = opts;
   if (session) {
     // 모달 없이 남은 유령 세션이면 정리하고 새로 연다
@@ -87,7 +87,18 @@ export function openQuiz(opts = {}) {
     cancelQuiz();
   }
 
-  const questions = pickQuestions(count, bank);
+  let questions = pickQuestions(count, bank);
+  // 📝 문제 풀이만: 같은 브라우저에서 이미 푼 문제는 뒤로 미뤄 '중복 0건'에 가깝게 출제
+  if (unique) {
+    try {
+      const seen = new Set(JSON.parse(localStorage.getItem('playon3d_seen_q') || '[]'));
+      const fresh = questions.filter((q) => !seen.has(q.id));
+      const used = questions.filter((q) => seen.has(q.id));
+      questions = [...fresh, ...used];
+      const mark = new Set([...seen, ...questions.map((q) => q.id)]).size > 300 ? questions.map((q) => q.id) : [...seen, ...questions.map((q) => q.id)];
+      localStorage.setItem('playon3d_seen_q', JSON.stringify([...mark].slice(-300)));
+    } catch (_) {}
+  }
   if (!questions.length) {
     if (onDone) onDone({ asked: 0, correct: 0, results: [], durationMs: 0 });
     return Promise.resolve({ asked: 0, correct: 0, results: [], durationMs: 0 });
