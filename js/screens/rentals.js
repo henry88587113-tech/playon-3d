@@ -65,8 +65,8 @@ export function mountRentals(root, app) {
           <div class="hub-meta"><span class="hub-tag">한국어 · 카페</span><h3>코리언클릭 국제교육원</h3><div class="hub-foot"><span>외부 라이브 주소 · 통계는 해당 사이트</span><span class="hub-go">입장하기 →</span></div></div>
         </a>
         <a class="hub-card" href="https://henry88587113-tech.github.io/younggo-3d-escape/" target="_blank" rel="noopener noreferrer">
-          <div class="hub-thumb" style="--c1:#20408f;--c2:#7fb4ff"><img class="hub-img" src="./assets/hub/younggo.jpg" alt="영고학원 3D" loading="lazy"><span class="hub-state soon">🛠 곧 오픈</span><div class="hub-thumb-title">영고학원 3D 영어 방탈출</div></div>
-          <div class="hub-meta"><span class="hub-tag">영어학원</span><h3>영고 · 영어 3D 방탈출</h3><div class="hub-foot"><span>younggo-3d-escape · 배포 즉시 연결</span><span class="hub-go soon">곧 오픈</span></div></div>
+          <div class="hub-thumb" style="--c1:#20408f;--c2:#7fb4ff"><img class="hub-img" src="./assets/hub/younggo.jpg" alt="영고학원 3D" loading="lazy"><span class="hub-state live">🟢 LIVE</span><div class="hub-thumb-title">영고학원 3D 영어 방탈출</div></div>
+          <div class="hub-meta"><span class="hub-tag">영어학원</span><h3>영고 · 영어 3D 방탈출</h3><div class="hub-foot"><span>외부 라이브 주소 · 통계는 해당 사이트</span><span class="hub-go">입장하기 →</span></div></div>
         </a>
         <a class="hub-card" href="https://henry88587113-tech.github.io/hangyeore-3d-school/" target="_blank" rel="noopener noreferrer">
           <div class="hub-thumb" style="--c1:#0f7a4f;--c2:#8fe3b0"><img class="hub-img" src="./assets/hub/hangyeore.jpg" alt="한겨레중 3D" loading="lazy"><span class="hub-state soon">🛠 곧 오픈</span><div class="hub-thumb-title">한겨레중 1~3층 반탈출</div></div>

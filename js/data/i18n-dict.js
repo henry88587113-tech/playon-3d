@@ -6440,6 +6440,678 @@ export const DICT = {
 "📝 Đã đặt chế độ chỉ giải đề",
 "📝 Diatur ke mode hanya soal",
 "📝 Configurado en modo solo preguntas"
+],
+"리뷰": [
+"Reviews",
+"レビュー",
+"评价",
+"Đánh giá",
+"Ulasan",
+"Reseñas"
+],
+"사용자 키워드 리뷰": [
+"User Keyword Reviews",
+"ユーザーキーワードレビュー",
+"用户关键词评价",
+"Đánh giá theo từ khóa",
+"Ulasan Kata Kunci Pengguna",
+"Reseñas por palabras clave"
+],
+"💬 사용자 키워드 리뷰": [
+"💬 User Keyword Reviews",
+"💬 ユーザーキーワードレビュー",
+"💬 用户关键词评价",
+"💬 Đánh giá theo từ khóa",
+"💬 Ulasan Kata Kunci Pengguna",
+"💬 Reseñas por palabras clave"
+],
+"대여 공간을 체험한 분들이 많이 고른 키워드예요. 공간별 탭을 눌러 리뷰를 확인하고, 3초 만에 나만의 리뷰도 남겨 보세요.": [
+"These are the keywords most chosen by people who tried the rental spaces. Tap a space tab to see its reviews, and leave your own in just 3 seconds.",
+"レンタルスペースを体験した方々が多く選んだキーワードです。スペース別のタブでレビューを確認し、3秒で自分のレビューも残してみましょう。",
+"这是体验过租赁空间的用户最常选择的关键词。点击各空间标签查看评价，3秒就能留下你的评价。",
+"Đây là những từ khóa được nhiều người trải nghiệm không gian thuê lựa chọn nhất. Nhấn tab từng không gian để xem đánh giá và để lại đánh giá của riêng bạn chỉ trong 3 giây.",
+"Ini adalah kata kunci yang paling banyak dipilih oleh pengguna ruang sewa. Ketuk tab ruang untuk melihat ulasan, dan tinggalkan ulasan Anda dalam 3 detik.",
+"Estas son las palabras clave más elegidas por quienes probaron los espacios de alquiler. Toca una pestaña para ver sus reseñas y deja la tuya en solo 3 segundos."
+],
+"🧪 예시·샘플 후기": [
+"🧪 Example / sample reviews",
+"🧪 例・サンプルレビュー",
+"🧪 示例·样本评价",
+"🧪 Đánh giá ví dụ / mẫu",
+"🧪 Ulasan contoh / sampel",
+"🧪 Reseñas de ejemplo / muestra"
+],
+"예시·샘플 후기": [
+"Example / sample reviews",
+"例・サンプルレビュー",
+"示例·样本评价",
+"Đánh giá ví dụ / mẫu",
+"Ulasan contoh / sampel",
+"Reseñas de ejemplo / muestra"
+],
+"대여 공간별 리뷰 탭": [
+"Reviews by rental space tabs",
+"スペース別レビュータブ",
+"按租赁空间查看评价标签",
+"Tab đánh giá theo không gian thuê",
+"Tab ulasan per ruang sewa",
+"Pestañas de reseñas por espacio de alquiler"
+],
+"전체": [
+"All",
+"全体",
+"全部",
+"Tất cả",
+"Semua",
+"Todos"
+],
+"독도 체험관": [
+"Dokdo Experience Hall",
+"独島体験館",
+"独岛体验馆",
+"Phòng trải nghiệm Dokdo",
+"Aula Pengalaman Dokdo",
+"Sala de Experiencia Dokdo"
+],
+"말문클릭 카페": [
+"Malmun Click Cafe",
+"マルムンクリックカフェ",
+"Malmun Click 咖啡厅",
+"Quán cà phê Malmun Click",
+"Kafe Malmun Click",
+"Café Malmun Click"
+],
+"영고학원": [
+"Younggo Academy",
+"ヨンゴ学院",
+"英高学院",
+"Học viện Younggo",
+"Akademi Younggo",
+"Academia Younggo"
+],
+"한겨레중": [
+"Hangyeore Middle School",
+"ハンギョレ中学校",
+"韩民族中学",
+"Trường THCS Hangyeore",
+"SMP Hangyeore",
+"Instituto Hangyeore"
+],
+"의왕수련관": [
+"Uiwang Youth Center",
+"義王研修館",
+"义王青少年修炼馆",
+"Trung tâm Thanh thiếu niên Uiwang",
+"Pusat Pemuda Uiwang",
+"Centro Juvenil Uiwang"
+],
+"게임하면서 공부하니 재미있어요": [
+"Studying through games is fun",
+"ゲームしながら勉強できるので楽しいです",
+"边玩游戏边学习，很有意思",
+"Vừa chơi game vừa học nên rất vui",
+"Belajar sambil bermain game jadi menyenangkan",
+"Estudiar jugando es muy divertido"
+],
+"초보자도 쉽게 따라갈 수 있어요": [
+"Even beginners can follow along easily",
+"初心者でも簡単について行けます",
+"初学者也能轻松跟上",
+"Người mới cũng dễ dàng theo kịp",
+"Pemula pun mudah mengikutinya",
+"Hasta los principiantes pueden seguirlo fácilmente"
+],
+"말하기·듣기 연습에 도움돼요": [
+"Helps practice speaking and listening",
+"話す・聞く練習に役立ちます",
+"有助于口语和听力练习",
+"Giúp luyện nói và luyện nghe",
+"Membantu latihan berbicara dan mendengarkan",
+"Ayuda a practicar hablar y escuchar"
+],
+"수업·행사 분위기가 확 살아요": [
+"Liven up the class or event atmosphere",
+"授業やイベントの雰囲気が一気に盛り上がります",
+"课堂和活动气氛一下子活跃起来",
+"Không khí lớp học, sự kiện bùng nổ ngay lập tức",
+"Suasana kelas dan acara langsung hidup",
+"Anima enseguida el ambiente de la clase o el evento"
+],
+"선생님 문제 올리기·통계가 편해요": [
+"Easy for teachers to upload questions and check stats",
+"先生の問題アップロード・統計が便利です",
+"老师上传题目、查看统计都很方便",
+"Giáo viên tải câu hỏi lên và xem thống kê rất tiện",
+"Guru mudah mengunggah soal dan melihat statistik",
+"Para el profesor es fácil subir preguntas y ver estadísticas"
+],
+"방문자 리뷰": [
+"Visitor Reviews",
+"訪問者レビュー",
+"访客评价",
+"Đánh giá của khách",
+"Ulasan Pengunjung",
+"Reseñas de visitantes"
+],
+"3초 리뷰 남기기": [
+"Leave a review in 3 seconds",
+"3秒でレビューを書く",
+"3秒留下评价",
+"Để lại đánh giá trong 3 giây",
+"Tinggalkan ulasan dalam 3 detik",
+"Deja tu reseña en 3 segundos"
+],
+"로그인 없이 키워드만 콕콕 눌러도 돼요!": [
+"No login needed — just tap the keywords!",
+"ログイン不要、キーワードをポンと押すだけ！",
+"无需登录，点选关键词即可！",
+"Không cần đăng nhập, chỉ cần nhấn từ khóa!",
+"Tanpa login, cukup ketuk kata kunci!",
+"Sin iniciar sesión: ¡solo toca las palabras clave!"
+],
+"✍️ 3초 리뷰 남기기": [
+"✍️ Leave a review in 3 seconds",
+"✍️ 3秒でレビューを書く",
+"✍️ 3秒留下评价",
+"✍️ Để lại đánh giá trong 3 giây",
+"✍️ Tinggalkan ulasan dalam 3 detik",
+"✍️ Deja tu reseña en 3 segundos"
+],
+"로그인 없이 3초면 충분해요. 키워드를 콕콕 눌러 주세요!": [
+"No login needed — 3 seconds is enough. Just tap the keywords!",
+"ログイン不要、3秒で十分。キーワードをポンと押してください！",
+"无需登录，3秒就够。点选关键词吧！",
+"Không cần đăng nhập, 3 giây là đủ. Hãy nhấn các từ khóa nhé!",
+"Tanpa login, 3 detik cukup. Ketuk kata kuncinya ya!",
+"Sin iniciar sesión, 3 segundos bastan. ¡Toca las palabras clave!"
+],
+"체험한 공간": [
+"Space you tried",
+"体験した空間",
+"体验的空间",
+"Không gian bạn đã trải nghiệm",
+"Ruang yang Anda coba",
+"Espacio que probaste"
+],
+"어떤 점이 좋았나요?": [
+"What did you like?",
+"どんなところが良かったですか？",
+"哪些地方让你满意？",
+"Bạn thích điều gì nhất?",
+"Apa yang Anda sukai?",
+"¿Qué te gustó?"
+],
+"1~5개 선택": [
+"Choose 1–5",
+"1～5個選択",
+"选择1~5个",
+"Chọn 1–5 mục",
+"Pilih 1–5",
+"Elige de 1 a 5"
+],
+"닉네임": [
+"Nickname",
+"ニックネーム",
+"昵称",
+"Biệt danh",
+"Nama panggilan",
+"Apodo"
+],
+"(선택)": [
+"(optional)",
+"（任意）",
+"（可选）",
+"(không bắt buộc)",
+"(opsional)",
+"(opcional)"
+],
+"예: 초등학교 선생님": [
+"e.g. Elementary school teacher",
+"例：小学校の先生",
+"例：小学老师",
+"VD: Giáo viên tiểu học",
+"Contoh: Guru SD",
+"Ej.: Profesor de primaria"
+],
+"한 줄 후기": [
+"One-line review",
+"ひとことレビュー",
+"一句话评价",
+"Đánh giá một dòng",
+"Ulasan satu baris",
+"Reseña en una línea"
+],
+"예: 아이들이 게임이라서 더 집중했어요!": [
+"e.g. The kids focused more because it was a game!",
+"例：子どもたちがゲームなのでもっと集中しました！",
+"例：孩子们因为是游戏更专注了！",
+"VD: Bọn trẻ tập trung hơn vì đây là trò chơi!",
+"Contoh: Anak-anak lebih fokus karena ini game!",
+"Ej.: ¡Los niños se concentraron más porque era un juego!"
+],
+"등록하기": [
+"Submit",
+"登録する",
+"提交",
+"Đăng",
+"Kirim",
+"Enviar"
+],
+"키워드를 1개 이상 선택해 주세요.": [
+"Please select at least one keyword.",
+"キーワードを1つ以上選んでください。",
+"请至少选择一个关键词。",
+"Vui lòng chọn ít nhất 1 từ khóa.",
+"Pilih minimal satu kata kunci.",
+"Selecciona al menos una palabra clave."
+],
+"리뷰가 등록됐어요! 🎉": [
+"Review posted! 🎉",
+"レビューを投稿しました！🎉",
+"评价已发布！🎉",
+"Đã đăng đánh giá! 🎉",
+"Ulasan terkirim! 🎉",
+"¡Reseña publicada! 🎉"
+],
+"내 리뷰": [
+"My review",
+"自分のレビュー",
+"我的评价",
+"Đánh giá của tôi",
+"Ulasan saya",
+"Mi reseña"
+],
+"방문자": [
+"Visitor",
+"訪問者",
+"访客",
+"Khách",
+"Pengunjung",
+"Visitante"
+],
+"아직 이 공간의 리뷰가 없어요. 첫 리뷰를 남겨 보세요!": [
+"No reviews for this space yet. Be the first to leave one!",
+"まだこの空間のレビューはありません。最初のレビューを書いてみましょう！",
+"这个空间还没有评价，快来留下第一条吧！",
+"Chưa có đánh giá cho không gian này. Hãy là người đầu tiên!",
+"Belum ada ulasan untuk ruang ini. Jadilah yang pertama!",
+"Aún no hay reseñas para este espacio. ¡Sé el primero!"
+],
+"※ 위 후기는 화면 구성을 보여 드리기 위한 예시(샘플) 후기이며 실제 이용자 후기가 아니에요. 내가 남긴 리뷰는 이 브라우저에만 저장돼요.": [
+"※ The reviews above are example (sample) reviews to show the layout and are not real user reviews. Reviews you leave are saved only in this browser.",
+"※ 上記のレビューは画面構成を示すための例（サンプル）であり、実際のユーザーレビューではありません。自分が残したレビューはこのブラウザにのみ保存されます。",
+"※ 以上评价为展示页面效果的示例（样本）评价，并非真实用户评价。你留下的评价只保存在本浏览器中。",
+"※ Các đánh giá trên là đánh giá ví dụ (mẫu) để minh họa giao diện, không phải đánh giá thật. Đánh giá bạn để lại chỉ được lưu trên trình duyệt này.",
+"※ Ulasan di atas adalah ulasan contoh (sampel) untuk menunjukkan tata letak dan bukan ulasan pengguna nyata. Ulasan yang Anda kirim hanya disimpan di browser ini.",
+"※ Las reseñas anteriores son ejemplos (muestras) para mostrar el diseño y no son reseñas reales de usuarios. Las reseñas que dejes se guardan solo en este navegador."
+],
+"학부모": [
+"Parent",
+"保護者",
+"家长",
+"Phụ huynh",
+"Orang tua",
+"Padre/Madre"
+],
+"초등 교사": [
+"Elementary teacher",
+"小学校教諭",
+"小学教师",
+"Giáo viên tiểu học",
+"Guru SD",
+"Profesor de primaria"
+],
+"중학생": [
+"Middle school student",
+"中学生",
+"初中生",
+"Học sinh THCS",
+"Siswa SMP",
+"Estudiante de secundaria"
+],
+"행사 진행자": [
+"Event host",
+"イベント進行役",
+"活动主持人",
+"Người điều hành sự kiện",
+"Pembawa acara",
+"Presentador del evento"
+],
+"대학생": [
+"University student",
+"大学生",
+"大学生",
+"Sinh viên đại học",
+"Mahasiswa",
+"Estudiante universitario"
+],
+"한국어 교사": [
+"Korean teacher",
+"韓国語教師",
+"韩语教师",
+"Giáo viên tiếng Hàn",
+"Guru bahasa Korea",
+"Profesor de coreano"
+],
+"한국어 학습자": [
+"Korean learner",
+"韓国語学習者",
+"韩语学习者",
+"Người học tiếng Hàn",
+"Pembelajar bahasa Korea",
+"Estudiante de coreano"
+],
+"학원 원장": [
+"Academy director",
+"学院長",
+"学院院长",
+"Giám đốc học viện",
+"Direktur akademi",
+"Director de academia"
+],
+"영어 교사": [
+"English teacher",
+"英語教師",
+"英语教师",
+"Giáo viên tiếng Anh",
+"Guru bahasa Inggris",
+"Profesor de inglés"
+],
+"중학교 교사": [
+"Middle school teacher",
+"中学校教諭",
+"初中教师",
+"Giáo viên THCS",
+"Guru SMP",
+"Profesor de secundaria"
+],
+"청소년 지도사": [
+"Youth leader",
+"青少年指導士",
+"青少年指导师",
+"Hướng dẫn viên thanh thiếu niên",
+"Pembina remaja",
+"Monitor juvenil"
+],
+"기관 담당자": [
+"Institution staff",
+"機関担当者",
+"机构负责人",
+"Nhân viên cơ quan",
+"Staf institusi",
+"Responsable de la institución"
+],
+"학원생": [
+"Academy student",
+"塾生",
+"补习班学生",
+"Học viên",
+"Siswa akademi",
+"Estudiante de academia"
+],
+"초등학생": [
+"Elementary student",
+"小学生",
+"小学生",
+"Học sinh tiểu học",
+"Siswa SD",
+"Estudiante de primaria"
+],
+"아이가 독도 문제를 골든벨처럼 풀어서 끝까지 집중했어요.": [
+"My child solved the Dokdo questions like a golden bell quiz and stayed focused to the end.",
+"子どもが独島の問題をゴールデンベルクイズのように解いて、最後まで集中していました。",
+"孩子像参加黄金钟问答一样解答独岛题目，一直专注到最后。",
+"Con tôi giải các câu hỏi về Dokdo như trò chơi chuông vàng và tập trung đến cuối cùng.",
+"Anak saya menjawab soal Dokdo seperti kuis lonceng emas dan fokus sampai akhir.",
+"Mi hijo respondió las preguntas sobre Dokdo como un concurso de campana y estuvo concentrado hasta el final."
+],
+"설치 없이 링크만 보내면 돼서 행사 준비가 5분 만에 끝났어요.": [
+"I just sent a link with no installation, so event prep was done in 5 minutes.",
+"インストール不要でリンクを送るだけなので、イベント準備が5分で終わりました。",
+"无需安装，只要发个链接，活动准备5分钟就搞定了。",
+"Không cần cài đặt, chỉ gửi liên kết nên việc chuẩn bị sự kiện xong trong 5 phút.",
+"Tanpa instalasi, cukup kirim tautan, persiapan acara selesai dalam 5 menit.",
+"Sin instalar nada, solo envié un enlace y la preparación del evento terminó en 5 minutos."
+],
+"인천공항 코스에서 울릉도 거쳐 독도까지 가는 게 진짜 여행 같아요.": [
+"Going from Incheon Airport via Ulleungdo to Dokdo on this course feels like a real trip.",
+"仁川空港コースから鬱陵島を経て独島まで行くのが本当の旅行みたいです。",
+"从仁川机场路线经郁陵岛到独岛，感觉像真的去旅行一样。",
+"Đi từ sân bay Incheon qua đảo Ulleung đến Dokdo theo lộ trình này cứ như một chuyến du lịch thật.",
+"Perjalanan dari Bandara Incheon lewat Ulleungdo sampai Dokdo di rute ini terasa seperti wisata sungguhan.",
+"Hacer el recorrido desde el aeropuerto de Incheon pasando por Ulleungdo hasta Dokdo se siente como un viaje real."
+],
+"단체로 들어와도 화면이 끊기지 않고 분위기가 확 살아났어요.": [
+"Even with a large group joining, the screen didn't lag and the mood really came alive.",
+"団体で入っても画面が途切れず、雰囲気が一気に盛り上がりました。",
+"即使团体一起进入，画面也不卡，气氛一下子活跃起来。",
+"Dù cả nhóm cùng vào, màn hình vẫn không giật và không khí bùng nổ hẳn.",
+"Meski masuk rombongan, layar tidak tersendat dan suasana langsung hidup.",
+"Aunque entró todo el grupo, la pantalla no se cortó y el ambiente se animó muchísimo."
+],
+"미리 만든 문제를 올리니 게임 끝날 때마다 퀴즈가 자동으로 나와요.": [
+"I uploaded questions I'd prepared, and a quiz pops up automatically after every game.",
+"あらかじめ作った問題をアップすると、ゲームが終わるたびにクイズが自動で出ます。",
+"上传提前准备的题目后，每局游戏结束都会自动弹出测验。",
+"Tôi tải câu hỏi đã chuẩn bị sẵn lên, và cứ mỗi lần chơi xong là câu đố tự động hiện ra.",
+"Saya mengunggah soal yang sudah disiapkan, dan kuis muncul otomatis setiap kali game selesai.",
+"Subí las preguntas que había preparado y después de cada juego aparece un cuestionario automáticamente."
+],
+"아이랑 같이 독도 상식을 다시 배우는 시간이 됐어요.": [
+"It was a nice time to relearn Dokdo facts together with my child.",
+"子どもと一緒に独島の知識をもう一度学ぶ時間になりました。",
+"和孩子一起重新学习了独岛知识，很有意义。",
+"Đây là dịp để tôi và con cùng ôn lại kiến thức về Dokdo.",
+"Jadi kesempatan belajar lagi pengetahuan tentang Dokdo bersama anak.",
+"Fue un buen momento para repasar datos sobre Dokdo junto a mi hijo."
+],
+"인증서까지 받으니 행사에 온 기분이 제대로 났어요.": [
+"Getting the certificate really made it feel like being at an event.",
+"認定証まで受け取れて、イベントに来た気分がしっかり味わえました。",
+"还拿到了证书，真有种置身活动现场的感觉。",
+"Được nhận cả chứng nhận nên cảm giác như đang dự sự kiện thật sự.",
+"Sampai dapat sertifikat, rasanya benar-benar seperti ikut acara.",
+"Recibir el certificado me hizo sentir de verdad en el evento."
+],
+"카페 메뉴를 읽고 주문하는 상황이라 외국인 학생들이 바로 말을 걸어요.": [
+"Because it's about reading a cafe menu and ordering, international students speak up right away.",
+"カフェのメニューを読んで注文する場面なので、外国人学生がすぐに話しかけてきます。",
+"因为要读咖啡厅菜单并点单，外国学生马上就开口说了。",
+"Vì tình huống là đọc thực đơn quán cà phê rồi gọi món nên học viên nước ngoài nói ngay.",
+"Karena situasinya membaca menu kafe lalu memesan, siswa asing langsung berbicara.",
+"Como la situación es leer el menú de un café y pedir, los estudiantes extranjeros hablan de inmediato."
+],
+"한국어로 말하면 아바타가 대답해 줘서 부담이 없어요.": [
+"When I speak in Korean, the avatar answers me, so there's no pressure.",
+"韓国語で話すとアバターが答えてくれるので、気軽に話せます。",
+"说韩语时头像会回应，完全没有压力。",
+"Nói tiếng Hàn là avatar trả lời nên không thấy áp lực.",
+"Kalau bicara dalam bahasa Korea, avatarnya menjawab, jadi tidak terbebani.",
+"Cuando hablo en coreano el avatar me responde, así que no siento presión."
+],
+"단어를 몰라도 그림을 보고 말하면 돼서 초보자도 쉽게 따라와요.": [
+"You can just look at the pictures and speak even without knowing the words, so beginners follow along easily.",
+"単語を知らなくても絵を見て話せばいいので、初心者も簡単について来られます。",
+"不认识单词也没关系，看着图说就行，初学者也能轻松跟上。",
+"Không biết từ cũng chỉ cần nhìn hình mà nói nên người mới theo kịp dễ dàng.",
+"Tak tahu kosakatanya pun cukup lihat gambar lalu bicara, jadi pemula mudah mengikuti.",
+"Aunque no sepas las palabras, basta con mirar las imágenes y hablar, así que los principiantes siguen fácil."
+],
+"카페 탈출 게임이라 지루할 틈이 없어요. 계속 말하게 돼요.": [
+"It's a cafe escape game, so there's no time to get bored. You keep talking.",
+"カフェ脱出ゲームなので退屈する暇がありません。ずっと話してしまいます。",
+"因为是咖啡厅逃脱游戏，根本没时间无聊，会一直说下去。",
+"Vì là trò chơi thoát khỏi quán cà phê nên không có lúc nào chán. Cứ phải nói liên tục.",
+"Karena ini game lolos dari kafe, tidak ada waktu bosan. Terus saja bicara.",
+"Es un juego de escape de café, así que no hay tiempo para aburrirse. Hablas todo el rato."
+],
+"수업에 바로 쓸 수 있어서 반 분위기가 확 살아요.": [
+"I can use it right away in class, and it really wakes up the room.",
+"授業ですぐ使えるので、クラスの雰囲気が一気に盛り上がります。",
+"课上马上就能用，班级气氛一下子活跃起来。",
+"Có thể dùng ngay trong lớp nên không khí lớp học bừng lên hẳn.",
+"Bisa langsung dipakai di kelas, suasana kelas langsung hidup.",
+"Se puede usar directamente en clase y el ambiente del aula se anima enseguida."
+],
+"주문하기 표현을 게임으로 익히니 실제 카페에서도 써먹었어요.": [
+"I learned ordering expressions through the game and actually used them at a real cafe.",
+"注文の表現をゲームで覚えたので、実際のカフェでも使えました。",
+"用游戏学会了点单表达，在真实咖啡厅也用上啦。",
+"Học cách gọi món qua trò chơi nên ra quán cà phê thật tôi đã dùng được.",
+"Belajar ungkapan memesan lewat game, dan benar-benar saya pakai di kafe sungguhan.",
+"Aprendí las expresiones para pedir con el juego y las usé en un café de verdad."
+],
+"학생들이 먼저 한 번 더 하자고 할 정도로 반응이 좋았어요.": [
+"The response was so good that students asked to go again first.",
+"生徒たちから「もう一回やろう」と言うほど反応が良かったです。",
+"反应太好了，学生们主动要求再来一次。",
+"Phản hồi tốt đến mức học viên chủ động xin chơi thêm lần nữa.",
+"Sambutannya sangat bagus sampai siswa minta main sekali lagi.",
+"La respuesta fue tan buena que los estudiantes pidieron repetir."
+],
+"상담 자리에서 바로 보여 주니 학부모 반응이 확 달라요.": [
+"Showing it right during the consultation makes parents react completely differently.",
+"相談の場ですぐ見せると、保護者の反応が一気に変わります。",
+"在咨询时当场演示，家长的反应马上就不同了。",
+"Cho xem ngay tại buổi tư vấn khiến phụ huynh phản ứng khác hẳn.",
+"Menunjukkannya langsung saat konsultasi membuat reaksi orang tua langsung berubah.",
+"Mostrarlo en la propia consulta cambia por completo la reacción de los padres."
+],
+"영어로 말해야 문이 열려서 계속 소리 내어 말하게 돼요.": [
+"The door only opens when you speak in English, so you keep speaking out loud.",
+"英語で話さないとドアが開かないので、ずっと声に出して話します。",
+"必须用英语说门才会开，所以会一直开口说。",
+"Phải nói tiếng Anh thì cửa mới mở nên cứ phải nói thành tiếng.",
+"Pintu hanya terbuka kalau bicara bahasa Inggris, jadi terus berbicara keras.",
+"La puerta solo se abre si hablas en inglés, así que hablas en voz alta todo el tiempo."
+],
+"학생들이 단어만 외우지 않고 듣고 말하는 연습을 자연스럽게 해요.": [
+"Students naturally practice listening and speaking instead of just memorizing words.",
+"生徒たちは単語を暗記するだけでなく、聞く・話す練習を自然にできます。",
+"学生们不只是背单词，还能自然地练习听和说。",
+"Học viên không chỉ học thuộc từ mà còn luyện nghe và nói một cách tự nhiên.",
+"Siswa tidak hanya menghafal kata, tetapi juga berlatih mendengar dan berbicara secara alami.",
+"Los estudiantes practican de forma natural escuchar y hablar, no solo memorizar palabras."
+],
+"10개 미션을 깨는 게 게임 같아서 시간 가는 줄 몰라요.": [
+"Clearing the 10 missions feels like a game, so you lose track of time.",
+"10個のミッションをクリアするのがゲームみたいで、時間を忘れます。",
+"完成10个任务就像玩游戏一样，不知不觉时间就过去了。",
+"Vượt qua 10 nhiệm vụ cứ như chơi game nên quên cả thời gian.",
+"Menyelesaikan 10 misi terasa seperti bermain game sampai lupa waktu.",
+"Superar las 10 misiones se siente como un juego y no te das cuenta de cómo pasa el tiempo."
+],
+"우리 학원 이름과 공간으로 보여 줄 수 있어 상담에 바로 써먹었어요.": [
+"I could show it with our academy's name and space, so I used it right away in consultations.",
+"うちの学院の名前と空間で見せられるので、相談ですぐ活用できました。",
+"可以用我们学院的名字和空间来展示，咨询时马上就用上了。",
+"Có thể trình bày bằng tên và không gian của học viện mình nên tôi dùng ngay khi tư vấn.",
+"Bisa ditampilkan dengan nama dan ruang akademi kami, jadi langsung saya pakai saat konsultasi.",
+"Pude mostrarlo con el nombre y el espacio de nuestra academia, así que lo usé en las consultas."
+],
+"영어 듣기 연습에 도움이 돼요. 스탬프 모으는 재미도 있어요.": [
+"It helps with English listening practice, and collecting stamps is fun too.",
+"英語のリスニング練習に役立ちます。スタンプを集める楽しみもあります。",
+"对英语听力练习有帮助，收集印章也很有趣。",
+"Giúp luyện nghe tiếng Anh. Thu thập con dấu cũng rất vui.",
+"Membantu latihan mendengarkan bahasa Inggris. Mengumpulkan stempel juga seru.",
+"Ayuda a practicar la comprensión auditiva en inglés. Y coleccionar sellos es divertido."
+],
+"필요한 문제를 올리면 바로 게임 안에 들어가서 준비가 편해요.": [
+"Upload the questions you need and they go straight into the game, which makes prep easy.",
+"必要な問題をアップすればすぐゲームに入るので、準備が楽です。",
+"上传需要的题目就会直接进入游戏，准备起来很方便。",
+"Tải câu hỏi cần thiết lên là vào ngay trong game, chuẩn bị rất tiện.",
+"Unggah soal yang dibutuhkan dan langsung masuk ke game, persiapannya jadi mudah.",
+"Subes las preguntas que necesitas y entran directo al juego, así que prepararlo es fácil."
+],
+"1층부터 3층까지 교실을 돌아다니면서 탈출하니 체육시간 같아요.": [
+"Escaping while moving through classrooms from the 1st to the 3rd floor feels like PE class.",
+"1階から3階まで教室を回りながら脱出するので、体育の時間みたいです。",
+"从1楼到3楼穿梭教室逃脱，就像上体育课一样。",
+"Vừa chạy qua các lớp từ tầng 1 đến tầng 3 vừa giải đố cứ như giờ thể dục.",
+"Kabur sambil berkeliling kelas dari lantai 1 sampai 3 terasa seperti jam olahraga.",
+"Escapar recorriendo aulas del piso 1 al 3 se siente como clase de educación física."
+],
+"반별로 방이 따로 있어서 우리 반만의 문제로 반탈출을 진행했어요.": [
+"Each class has its own room, so we ran a class escape with questions just for our class.",
+"クラスごとに部屋が分かれているので、自分たちのクラスだけの問題で脱出を進めました。",
+"每个班有独立的房间，所以用我们班自己的题目进行了班级逃脱。",
+"Mỗi lớp có phòng riêng nên chúng tôi tổ chức giải đố thoát hiểm bằng câu hỏi riêng của lớp mình.",
+"Tiap kelas punya ruangan sendiri, jadi kami menjalankan permainan lolos kelas dengan soal khusus kelas kami.",
+"Cada clase tiene su propia sala, así que hicimos un escape de clase con preguntas solo de nuestro grupo."
+],
+"복도와 계단까지 3D라서 진짜 학교에 있는 느낌이에요.": [
+"Even the hallways and stairs are 3D, so it really feels like being in school.",
+"廊下や階段まで3Dなので、本当に学校にいるみたいです。",
+"连走廊和楼梯都是3D的，感觉真的在学校里。",
+"Cả hành lang và cầu thang đều là 3D nên cứ như đang ở trường thật.",
+"Koridor dan tangga pun 3D, jadi rasanya benar-benar seperti di sekolah.",
+"Hasta los pasillos y las escaleras son 3D, así que de verdad parece que estás en el colegio."
+],
+"수업 시작 전에 분위기를 띄우는 데 딱이었어요.": [
+"It was perfect for warming up the mood before class started.",
+"授業が始まる前に雰囲気を盛り上げるのにぴったりでした。",
+"上课前用来活跃气氛再合适不过了。",
+"Thật hoàn hảo để khuấy động không khí trước khi vào tiết học.",
+"Cocok banget untuk menghidupkan suasana sebelum pelajaran dimulai.",
+"Fue perfecto para animar el ambiente antes de empezar la clase."
+],
+"처음엔 어려웠는데 하다 보니 초보자도 금방 익숙해져요.": [
+"It was hard at first, but even beginners get used to it quickly.",
+"最初は難しかったですが、やっているうちに初心者でもすぐ慣れます。",
+"一开始有点难，但玩着玩着，初学者也很快就熟悉了。",
+"Lúc đầu khó nhưng chơi một lúc thì người mới cũng quen rất nhanh.",
+"Awalnya sulit, tapi lama-lama pemula pun cepat terbiasa.",
+"Al principio costó, pero con la práctica hasta los principiantes se acostumbran rápido."
+],
+"문제를 한 번만 올리면 여러 반에서 같이 쓸 수 있어 좋아요.": [
+"I love that I can upload questions once and several classes can use them together.",
+"問題を一度アップするだけで、複数のクラスで一緒に使えるのがいいです。",
+"题目只上传一次，多个班就能共用，很方便。",
+"Chỉ cần tải câu hỏi lên một lần là nhiều lớp cùng dùng được, rất thích.",
+"Cukup unggah soal sekali, beberapa kelas bisa memakainya bersama — praktis.",
+"Me gusta que basta subir las preguntas una vez para que varias clases las usen."
+],
+"수련관 행사에서 단체로 체험하니 분위기가 확 살았어요.": [
+"Trying it as a group at the center's event really brought the mood to life.",
+"研修館のイベントで団体で体験したら、雰囲気が一気に盛り上がりました。",
+"在修炼馆活动中大家一起体验，气氛一下子热闹起来。",
+"Cả nhóm cùng trải nghiệm tại sự kiện của trung tâm nên không khí bừng lên hẳn.",
+"Mencobanya ramai-ramai di acara pusat kegiatan benar-benar menghidupkan suasana.",
+"Probarlo en grupo en el evento del centro animó muchísimo el ambiente."
+],
+"게임이 재미있어서 친구랑 누가 먼저 깨나 경쟁했어요.": [
+"The game was so fun that my friend and I raced to see who would clear it first.",
+"ゲームが面白くて、友達とどちらが先にクリアするか競争しました。",
+"游戏太有趣了，和朋友比赛看谁先通关。",
+"Trò chơi vui quá nên tôi với bạn thi xem ai vượt qua trước.",
+"Gamenya seru, jadi saya dan teman berlomba siapa yang lebih dulu menamatkan.",
+"El juego era tan divertido que competí con mi amigo por ver quién lo superaba primero."
+],
+"준비물 없이 링크만 있으면 돼서 진행이 편했어요.": [
+"No supplies needed, just a link, so running it was easy.",
+"準備物なしでリンクだけあればいいので、進行が楽でした。",
+"不需要任何准备物品，有个链接就行，组织起来很轻松。",
+"Không cần chuẩn bị gì, chỉ cần liên kết nên việc triển khai rất tiện.",
+"Tanpa perlengkapan, cukup tautan saja, jadi mudah dijalankan.",
+"Sin materiales, solo con un enlace, así que fue fácil de organizar."
+],
+"우리 기관 공간으로 대여해서 상설 체험관처럼 운영했어요.": [
+"We rented it as our own institution's space and ran it like a permanent experience hall.",
+"私たちの機関の空間としてレンタルし、常設の体験館のように運営しました。",
+"我们以机构专属空间租用，像常设体验馆一样运营。",
+"Chúng tôi thuê làm không gian riêng của cơ quan và vận hành như phòng trải nghiệm thường trực.",
+"Kami menyewanya sebagai ruang institusi kami dan mengelolanya seperti aula pengalaman tetap.",
+"Lo alquilamos como espacio propio de nuestra institución y lo gestionamos como una sala de experiencia permanente."
+],
+"처음 해 봤는데도 설명 없이 바로 따라할 수 있었어요.": [
+"Even trying it for the first time, I could follow right along without any explanation.",
+"初めてでも説明なしですぐにできました。",
+"虽然是第一次玩，不用说明也能马上上手。",
+"Dù là lần đầu nhưng tôi có thể làm theo ngay mà không cần giải thích.",
+"Walau baru pertama kali, saya bisa langsung mengikuti tanpa penjelasan.",
+"Aunque era la primera vez, pude seguirlo sin ninguna explicación."
 ]
 };
 
