@@ -1,0 +1,10 @@
+{
+  "name": "playon-3d",
+  "version": "1.0.0",
+  "description": "PLAY ON 3D — 1분 만에 만드는 3D 교육 게임 월드 (Three.js, 무료 오픈소스)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "serve": "python3 -m http.server 8787"
+  }
+}

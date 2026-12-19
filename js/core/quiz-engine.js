@@ -1,0 +1,282 @@
+// PLAY ON 3D — 공통 교육 퀴즈 엔진 (5개 게임 모두 이 모달 하나를 재사용)
+// 객관식·OX·빈칸·단어배열을 지원하고, 문항별 정오와 유효 학습시간을 기록합니다.
+import { getActiveBank, TYPE_LABEL } from './question-bank.js';
+import { recordAnswer, normalizeText, uid } from './store.js';
+import { openModal, closeModal, esc, fmtTime } from './ui.js';
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+export function pickQuestions(count, bank = null) {
+  const all = bank && bank.length ? bank : getActiveBank();
+  const custom = shuffle(all.filter((q) => q.custom));
+  const base = shuffle(all.filter((q) => !q.custom));
+  const n = Math.max(1, Math.min(count, all.length));
+  const picked = [];
+  const used = new Set();
+  // 업로드/직접 추가한 문제를 최소 절반(최소 1개)은 반드시 출제 → 어떤 게임에서도 내 문제가 바로 쓰임
+  const customQuota = Math.min(custom.length, Math.max(1, Math.round(n / 2)));
+  for (const q of custom.slice(0, customQuota)) { picked.push(q); used.add(q.id); }
+  for (const q of [...custom, ...base]) {
+    if (picked.length >= n) break;
+    if (used.has(q.id)) continue;
+    picked.push(q); used.add(q.id);
+  }
+  // OX 답이 연달아 나오지 않도록 가볍게 섞기
+  return picked;
+}
+
+let session = null;
+
+export function isQuizOpen() { return !!session; }
+export function getQuizState() {
+  if (!session) return null;
+  const q = session.questions[session.index] || null;
+  return {
+    open: true, index: session.index, total: session.questions.length, correct: session.correct,
+    qid: q ? q.id : null, type: q ? q.type : null, question: q ? q.q : null,
+    options: q && q.options ? q.options.slice() : null, answer: q ? q.answer : null, tokens: q && q.tokens ? q.tokens.slice() : null,
+    answered: session.answered, custom: !!(q && q.custom), title: session.title,
+  };
+}
+
+export function openQuiz(opts = {}) {
+  const {
+    count = 3, gameId = 'quiz', roomCode = '', playerName = '나', pid = '',
+    title = '교육 문제', intro = '', bank = null, onDone = null,
+  } = opts;
+  if (session) return Promise.resolve(null);
+
+  const questions = pickQuestions(count, bank);
+  if (!questions.length) {
+    if (onDone) onDone({ asked: 0, correct: 0, results: [], durationMs: 0 });
+    return Promise.resolve({ asked: 0, correct: 0, results: [], durationMs: 0 });
+  }
+
+  session = {
+    questions, index: 0, correct: 0, results: [],
+    startedAt: performance.now(), qStartedAt: performance.now(),
+    gameId, roomCode, playerName, pid, title, intro, onDone, answered: false, picked: [],
+  };
+  document.body.classList.add('quiz-open');
+  return new Promise((resolve) => { session.resolve = resolve; render(); });
+}
+
+function progressDots() {
+  return session.questions.map((_, i) => {
+    const cls = i < session.index ? (session.results[i]?.correct ? 'done-ok' : 'done-no') : i === session.index ? 'now' : '';
+    return `<span class="qdot ${cls}"></span>`;
+  }).join('');
+}
+
+function render() {
+  const s = session;
+  const q = s.questions[s.index];
+  const n = s.questions.length;
+  s.answered = false;
+  s.picked = [];
+  s.qStartedAt = performance.now();
+
+  let body = '';
+  if (q.type === 'mcq') {
+    const opts = q.options.map((o, i) => `<button type="button" class="opt-btn" data-opt="${esc(o)}" data-i="${i}"><span class="opt-num">${i + 1}</span><span class="opt-txt">${esc(o)}</span></button>`).join('');
+    body = `<div class="opt-grid">${opts}</div>`;
+  } else if (q.type === 'ox') {
+    body = `<div class="ox-row"><button type="button" class="ox-btn ox-o" data-opt="O">⭕ <b>O</b></button><button type="button" class="ox-btn ox-x" data-opt="X">❌ <b>X</b></button></div>`;
+  } else if (q.type === 'blank') {
+    body = `<div class="blank-row"><input type="text" class="blank-input" id="quiz-blank" placeholder="정답을 입력하세요" autocomplete="off" enterkeyhint="done"><button type="button" class="btn btn-primary quiz-submit" id="quiz-submit">확인</button></div>`;
+  } else if (q.type === 'order') {
+    const tokens = shuffle(q.tokens);
+    s.orderTokens = tokens;
+    body = `<div class="order-answer" id="order-answer"><span class="order-hint">단어를 차례대로 눌러 문장을 만드세요</span></div>
+      <div class="order-bank" id="order-bank">${tokens.map((t, i) => `<button type="button" class="order-token" data-token="${esc(t)}" data-i="${i}">${esc(t)}</button>`).join('')}</div>
+      <button type="button" class="btn btn-primary quiz-submit" id="quiz-submit" disabled>확인</button>`;
+  }
+
+  openModal(`
+    <div class="quiz-modal notranslate" translate="no" data-quiz-index="${s.index}" data-qid="${esc(q.id)}" data-qtype="${q.type}">
+      <div class="quiz-head">
+        <div class="quiz-title"><span class="quiz-icon">🧠</span> ${esc(s.title)} <span class="quiz-count">${s.index + 1} / ${n}</span></div>
+        <div class="quiz-dots">${progressDots()}</div>
+      </div>
+      <div class="quiz-meta">
+        <span class="chip chip-subject">${esc(q.subject || '기타')}</span>
+        <span class="chip chip-type">${TYPE_LABEL[q.type] || q.type}</span>
+        ${q.custom ? '<span class="chip chip-custom">내가 올린 문제</span>' : ''}
+        ${s.intro ? `<span class="quiz-intro">${esc(s.intro)}</span>` : ''}
+      </div>
+      <div class="quiz-question">${esc(q.q)}</div>
+      <div class="quiz-body">${body}</div>
+      <div class="quiz-feedback" id="quiz-feedback" hidden></div>
+      <div class="quiz-foot">
+        <span class="quiz-time" id="quiz-time">00:00</span>
+        <button type="button" class="btn btn-success quiz-next" id="quiz-next" hidden>다음 문제 →</button>
+      </div>
+    </div>`, { dismissable: false, cls: 'modal-quiz' });
+
+  const timeEl = document.getElementById('quiz-time');
+  s.timer = setInterval(() => {
+    if (!session) return;
+    const t = (performance.now() - session.startedAt) / 1000;
+    if (timeEl) timeEl.textContent = `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+  }, 250);
+
+  const modal = document.querySelector('.quiz-modal');
+  if (q.type === 'mcq' || q.type === 'ox') {
+    modal.querySelectorAll('[data-opt]').forEach((btn) => {
+      btn.addEventListener('click', () => submitAnswer(btn.dataset.opt, btn));
+    });
+  } else if (q.type === 'blank') {
+    const input = document.getElementById('quiz-blank');
+    const sub = document.getElementById('quiz-submit');
+    const go = () => submitAnswer(input.value);
+    sub.addEventListener('click', go);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+    setTimeout(() => { try { input.focus(); } catch (_) {} }, 60);
+  } else if (q.type === 'order') {
+    setupOrder();
+  }
+  const next = document.getElementById('quiz-next');
+  next.addEventListener('click', nextQuestion);
+
+  // 키보드: 객관식 1~4, OX는 O/X 키
+  s.keyHandler = (e) => {
+    if (!session || session.answered) return;
+    if (session.questions[session.index].type === 'mcq' && /^[1-6]$/.test(e.key)) {
+      const btn = modal.querySelector(`[data-i="${Number(e.key) - 1}"]`);
+      if (btn) btn.click();
+    }
+  };
+  document.addEventListener('keydown', s.keyHandler);
+}
+
+function setupOrder() {
+  const s = session;
+  const q = s.questions[s.index];
+  const bankEl = document.getElementById('order-bank');
+  const ansEl = document.getElementById('order-answer');
+  const sub = document.getElementById('quiz-submit');
+  const refresh = () => {
+    ansEl.innerHTML = s.picked.length
+      ? s.picked.map((t, i) => `<button type="button" class="order-token placed" data-pick="${i}">${esc(t)}</button>`).join('')
+      : '<span class="order-hint">단어를 차례대로 눌러 문장을 만드세요</span>';
+    ansEl.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => {
+      if (s.answered) return;
+      const idx = Number(b.dataset.pick);
+      const tok = s.picked.splice(idx, 1)[0];
+      const orig = [...bankEl.querySelectorAll('.order-token')].find((x) => x.dataset.token === tok && x.hidden);
+      if (orig) { orig.hidden = false; orig.disabled = false; }
+      refresh();
+    }));
+    sub.disabled = s.picked.length !== q.tokens.length;
+  };
+  bankEl.querySelectorAll('.order-token').forEach((b) => b.addEventListener('click', () => {
+    if (s.answered || b.hidden) return;
+    s.picked.push(b.dataset.token);
+    b.hidden = true;
+    refresh();
+  }));
+  sub.addEventListener('click', () => submitAnswer(s.picked.join(' ')));
+  refresh();
+}
+
+function isCorrect(q, given) {
+  if (q.type === 'mcq' || q.type === 'ox') return normalizeText(given) === normalizeText(q.answer);
+  if (q.type === 'blank') {
+    const accepts = Array.isArray(q.answer) ? q.answer : [q.answer];
+    return accepts.some((a) => normalizeText(a) === normalizeText(given));
+  }
+  if (q.type === 'order') return normalizeText(given) === normalizeText(q.answer);
+  return false;
+}
+
+function submitAnswer(given, btnEl) {
+  const s = session;
+  if (!s || s.answered) return;
+  const q = s.questions[s.index];
+  const givenStr = String(given ?? '').trim();
+  if (q.type === 'blank' && !givenStr) return;
+  if (q.type === 'order' && s.picked.length !== q.tokens.length) return;
+  s.answered = true;
+  const ok = isCorrect(q, givenStr);
+  const timeMs = performance.now() - s.qStartedAt;
+  if (ok) s.correct += 1;
+  s.results.push({ qid: q.id, q: q.q, type: q.type, subject: q.subject, correct: ok, given: givenStr, expected: Array.isArray(q.answer) ? q.answer[0] : q.answer, timeMs });
+  try {
+    recordAnswer({ roomCode: s.roomCode, playerName: s.playerName, pid: s.pid, gameId: s.gameId, q, correct: ok, given: givenStr, timeMs });
+  } catch (_) {}
+
+  const modal = document.querySelector('.quiz-modal');
+  // 버튼 상태 표시
+  modal.querySelectorAll('.opt-btn, .ox-btn').forEach((b) => {
+    b.disabled = true;
+    const val = b.dataset.opt;
+    if (q.type === 'ox') { if (val === q.answer) b.classList.add('correct'); else if (b === btnEl) b.classList.add('wrong'); }
+    else { if (val === q.answer) b.classList.add('correct'); else if (b === btnEl) b.classList.add('wrong'); }
+  });
+  const blank = document.getElementById('quiz-blank');
+  if (blank) { blank.disabled = true; const sub = document.getElementById('quiz-submit'); if (sub) sub.disabled = true; blank.classList.add(ok ? 'correct' : 'wrong'); }
+  const orderSub = document.getElementById('quiz-submit');
+  if (q.type === 'order' && orderSub) orderSub.disabled = true;
+
+  const fb = document.getElementById('quiz-feedback');
+  fb.hidden = false;
+  fb.className = `quiz-feedback ${ok ? 'ok' : 'no'}`;
+  fb.innerHTML = `
+    <div class="fb-title">${ok ? '🎉 정답이에요!' : '😅 아쉬워요, 다시 기억해요!'}</div>
+    <div class="fb-answer">정답: <b>${esc(Array.isArray(q.answer) ? q.answer[0] : q.answer)}</b></div>
+    ${q.explain ? `<div class="fb-explain">${esc(q.explain)}</div>` : ''}
+  `;
+  const nextBtn = document.getElementById('quiz-next');
+  nextBtn.hidden = false;
+  nextBtn.textContent = s.index + 1 >= s.questions.length ? '결과 보기 →' : '다음 문제 →';
+  nextBtn.focus({ preventScroll: true });
+}
+
+function nextQuestion() {
+  const s = session;
+  if (!s) return;
+  s.index += 1;
+  if (s.index >= s.questions.length) { finish(); return; }
+  render();
+}
+
+function finish() {
+  const s = session;
+  clearInterval(s.timer);
+  document.removeEventListener('keydown', s.keyHandler);
+  const durationMs = performance.now() - s.startedAt;
+  const asked = s.questions.length;
+  const correct = s.correct;
+  const accuracy = asked ? Math.round((correct / asked) * 100) : 0;
+  const result = { asked, correct, wrong: asked - correct, accuracy, results: s.results.slice(), durationMs, gameId: s.gameId };
+
+  openModal(`
+    <div class="quiz-modal quiz-summary notranslate" translate="no">
+      <div class="summary-emoji">${accuracy >= 80 ? '🏆' : accuracy >= 50 ? '🌟' : '💪'}</div>
+      <h3>문제 ${asked}개 중 <b>${correct}개</b> 정답!</h3>
+      <div class="summary-stats">
+        <div class="sum-stat"><span>정답률</span><b>${accuracy}%</b></div>
+        <div class="sum-stat"><span>걸린 시간</span><b>${fmtTime(durationMs)}</b></div>
+        <div class="sum-stat"><span>학습 점수</span><b>+${correct * 10}점</b></div>
+      </div>
+      <div class="summary-note">게임 점수와 학습 점수는 따로 저장돼요. 학습 점수는 문제 정답으로 쌓여요.</div>
+      <button type="button" class="btn btn-primary btn-xl" id="quiz-finish-btn">계속하기</button>
+    </div>`, { dismissable: false, cls: 'modal-quiz' });
+
+  document.getElementById('quiz-finish-btn').addEventListener('click', () => {
+    closeModal();
+    document.body.classList.remove('quiz-open');
+    const cb = s.onDone;
+    const resolve = s.resolve;
+    session = null;
+    if (cb) { try { cb(result); } catch (_) {} }
+    if (resolve) resolve(result);
+  });
+}
