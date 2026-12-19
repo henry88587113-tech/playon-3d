@@ -1,5 +1,8 @@
 // GAME 02. 장애물 달리기 — 달리며 허들 점프 + 허들마다 공통 퀴즈 통과 (정답이면 허들 사라짐)
 import { THREE, toon, makeAvatar, randomAvatarConfig, buildTrack, makeConfetti } from './common.js';
+import { makeSky } from '../three/engine.js';
+import { enhanceOlle } from '../three/landmarks.js';
+import { t as tr, tf } from '../core/i18n.js';
 import { gateHtml, createGate } from './gate.js';
 import { sfx, unlockAudio } from '../core/sfx.js';
 
@@ -13,6 +16,9 @@ export function createHurdle(ctx) {
 
   const group = new THREE.Group();
   scene.add(group);
+  const updaters = [];
+  if (ctx.theme) group.add(makeSky('#5cc2ff', '#f3fbff'));
+  if (ctx.theme === 'olle') enhanceOlle(group, updaters, { length: LENGTH });
   const track = buildTrack({ length: LENGTH, width: 13, startZ: 0 });
   group.add(track.group);
 
@@ -157,6 +163,7 @@ export function createHurdle(ctx) {
     ctx.finish({ success: true, gameScore: base + timeBonus + cleanBonus, rank: finalRank, timeMs: timeSec * 1000, detail: { timeSec, rank: finalRank, hitCount, cleanBonus }, quiz });
   }
 
+    updaters.forEach((fn) => { try { fn(dt, t); } catch (_) {} });
   function update(dt, t, paused) {
     if (disposed) return;
     if (gate) gate.tick(dt);
@@ -245,14 +252,14 @@ export function createHurdle(ctx) {
 
     const el = (id) => document.getElementById(id);
     if (el('g-timer')) {
-      el('g-timer').textContent = `${(phase === 'running' ? elapsed : player.finishTime).toFixed(1)}초`;
+      el('g-timer').textContent = tr(`${(phase === 'running' ? elapsed : player.finishTime).toFixed(1)}초`);
       const dist = Math.min(LENGTH, Math.round(-player.z));
       el('g-dist').textContent = `${dist}m / ${LENGTH}m`;
       el('g-progress-fill').style.width = `${Math.min(100, (dist / LENGTH) * 100)}%`;
       const cleared = hurdles.filter((h) => h.passed || h.hit || (h.ask && player.z < h.z - 0.8)).length;
       el('g-hurdles').textContent = `${cleared} / ${hurdles.length}`;
       const rank = phase === 'running' ? computeRank() : finalRank || computeRank();
-      el('g-rank').textContent = `${rank}위 / 4명`;
+      el('g-rank').textContent = tr(`${rank}위 / 4명`);
     }
   }
 

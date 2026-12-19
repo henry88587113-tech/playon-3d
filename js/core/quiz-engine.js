@@ -4,6 +4,8 @@ import { getActiveBank, TYPE_LABEL } from './question-bank.js';
 import { recordAnswer, normalizeText, uid } from './store.js';
 import { openModal, closeModal, esc, fmtTime } from './ui.js';
 import { sfx } from './sfx.js';
+import { isKo, t, tf, getLang } from './i18n.js';
+import { QEN } from '../data/questions-en.js';
 
 function shuffle(arr) {
   const a = arr.slice();
@@ -30,7 +32,19 @@ export function pickQuestions(count, bank = null) {
     picked.push(q); used.add(q.id);
   }
   // 보기 순서 섞기 (정답이 항상 1번 보기에 오지 않도록 · 정답은 그대로 하나)
-  return picked.map((q) => (q.type === 'mcq' && Array.isArray(q.options) ? { ...q, options: shuffle(q.options.slice()) } : q));
+  return picked.map((q) => localizeQuestion(q.type === 'mcq' && Array.isArray(q.options) ? { ...q, options: shuffle(q.options.slice()) } : q));
+}
+
+// 내장 문제를 현재 언어로 번역합니다. (영어 번역 + JA·ZH·VI·ID·ES는 영어로 폴백)
+export function localizeQuestion(q) {
+  if (!q || isKo() || q.custom) return q;
+  const en = QEN[q.id];
+  if (!en) return q;
+  const [txQ, txOpts, txAns, txExplain] = en;
+  const out = { ...q, q: txQ || q.q, explain: txExplain || q.explain, enFallback: getLang() !== 'en' };
+  if (q.type === 'mcq' && Array.isArray(txOpts)) { out.options = txOpts.slice(); out.answer = txAns; }
+  else if (q.type === 'blank' && Array.isArray(txAns)) { out.answer = Array.from(new Set([...txAns, ...(Array.isArray(q.answer) ? q.answer : [q.answer])])); out.answerDisplay = txAns[0]; }
+  return out;
 }
 
 let session = null;

@@ -1,0 +1,334 @@
+// PLAY ON 3D — 0원 자체 다국어(i18n) 엔진 (KO · EN · JA · ZH · VI · ID · ES)
+// · 브라우저 자동번역(notranslate)은 그대로 잠가 두고, 우리 사전으로만 번역합니다.
+// · 화면이 그려진 뒤(DOM) + 나중에 뜨는 모달·퀴즈·토스트(MutationObserver)까지 자동 번역합니다.
+// · 한국어 원문을 기억해 두었다가 언어를 바꾸면 원문에서 다시 번역하므로 전환이 즉시·정확합니다.
+import { DICT, DYN_RULES, PHRASE_EXTRA } from '../data/i18n-dict.js';
+
+export const LANGS = [
+  { code: 'ko', label: 'KO', name: '한국어', htmlLang: 'ko' },
+  { code: 'en', label: 'EN', name: 'English', htmlLang: 'en' },
+  { code: 'ja', label: 'JA', name: '日本語', htmlLang: 'ja' },
+  { code: 'zh', label: 'ZH', name: '中文', htmlLang: 'zh-CN' },
+  { code: 'vi', label: 'VI', name: 'Tiếng Việt', htmlLang: 'vi' },
+  { code: 'id', label: 'ID', name: 'Bahasa Indonesia', htmlLang: 'id' },
+  { code: 'es', label: 'ES', name: 'Español', htmlLang: 'es' },
+];
+const IDX = { en: 0, ja: 1, zh: 2, vi: 3, id: 4, es: 5 };
+const LS_KEY = 'playon3d_lang_v1';
+const listeners = new Set();
+
+function detectLang() {
+  try {
+    const saved = localStorage.getItem(LS_KEY);
+    if (saved && LANGS.some((l) => l.code === saved)) return saved;
+  } catch (_) {}
+  return 'ko';
+}
+let lang = detectLang();
+
+export function getLang() { return lang; }
+export function isKo() { return lang === 'ko'; }
+export function langInfo(code = lang) { return LANGS.find((l) => l.code === code) || LANGS[0]; }
+
+function pick(row) {
+  if (!row) return null;
+  if (typeof row === 'string') return row;
+  if (lang === 'ko') return row[0];
+  return row[IDX[lang]] || row[0] || null;
+}
+
+// 정확 일치(사전) 또는 숫자·날짜 동적 규칙으로 번역. 없으면 null
+function lookupExact(src) {
+  if (lang === 'ko' || !src) return null;
+  const s = String(src);
+  const row = DICT[s];
+  if (row) { const v = pick(row); if (v) return v; }
+  for (let i = 0; i < DYN_RULES.length; i++) {
+    const rule = DYN_RULES[i];
+    const m = re0(rule[0]).exec(s);
+    if (m) {
+      let tpl = rule[1][IDX[lang]] || rule[1][0];
+      return tpl.replace(/\$(\d+)/g, (_, n) => m[Number(n)] ?? '');
+    }
+  }
+  return null;
+}
+const _ruleCache = new Map();
+function re0(pat) { let r = _ruleCache.get(pat); if (!r) { r = new RegExp(pat); _ruleCache.set(pat, r); } return r; }
+
+// 한 줄 번역 (코드에서 동적으로 만드는 문구용)
+export function t(ko) {
+  if (lang === 'ko' || !ko) return ko;
+  const s = String(ko);
+  const ex = lookupExact(s);
+  if (ex != null) return ex;
+  return phraseTranslate(s);
+}
+
+// 숫자·이름이 섞인 동적 문구: 템플릿의 조각을 번역해서 이어 붙입니다.
+export function tf(parts) {
+  // 예) tf(['구간 ', n, ' / ', total, ' 완료']) → 조각마다 t() 적용
+  return parts.map((p) => (typeof p === 'string' ? t(p) : String(p))).join('');
+}
+
+let _re = null; let _reLang = null;
+function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function getRe() {
+  if (_re && _reLang === lang) return _re;
+  const keys = Object.keys(DICT).filter((k) => k.length >= 2 && !/[\n<>]/.test(k));
+  keys.sort((a, b) => b.length - a.length);
+  _re = new RegExp(keys.map(escapeRe).join('|'), 'g');
+  _reLang = lang;
+  return _re;
+}
+export function phraseTranslate(str) {
+  if (lang === 'ko' || !str || !/[가-힣]/.test(str)) return str;
+  const ex = lookupExact(str);
+  if (ex != null) return ex;
+  const re = getRe();
+  re.lastIndex = 0;
+  return str.replace(re, (m) => {
+    const row = DICT[m];
+    if (!row) return m;
+    const v = pick(row);
+    return (v && v !== m) ? v : m;
+  });
+}
+
+export function setLang(code) {
+  if (!LANGS.some((l) => l.code === code)) return;
+  if (code === lang) { renderSwitches(); return; }
+  lang = code;
+  try { localStorage.setItem(LS_KEY, code); } catch (_) {}
+  document.documentElement.lang = langInfo().htmlLang;
+  retranslateAll();
+  renderSwitches();
+  listeners.forEach((fn) => { try { fn(code); } catch (e) { console.warn('[i18n listener]', e); } });
+}
+
+export function onLangChange(fn) { listeners.add(fn); return () => listeners.delete(fn); }
+
+// ---------------- DOM 번역 엔진 ----------------
+const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'CANVAS', 'TEXTAREA', 'CODE', 'PRE']);
+const INLINE_OK = new Set(['B', 'STRONG', 'EM', 'I', 'SMALL', 'SPAN', 'BR', 'KBD', 'SUP', 'SUB', 'U', 'MARK', 'SVG', 'PATH', 'CIRCLE', 'RECT', 'LINE', 'G', 'POLYGON', 'TSPAN']);
+const ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
+const recEl = new WeakMap(); // el -> { src, out, kind:'leaf'|'block' }
+const recAttr = new WeakMap(); // el -> { attr: {src, out} }
+let selfChanging = false;
+
+function norm(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+
+function unwrapHtml(html) {
+  const d = document.createElement('div');
+  d.innerHTML = html;
+  return norm(d.textContent);
+}
+
+function isLeafBlock(el) {
+  const kids = Array.from(el.children);
+  if (!kids.length) return true;
+  for (const c of kids) {
+    if (!INLINE_OK.has(c.tagName)) return false;
+    if (c.id) return false;
+    if (c.dataset && Object.keys(c.dataset).length) return false;
+    for (const g of c.querySelectorAll('*')) {
+      if (!INLINE_OK.has(g.tagName) || g.id || (g.dataset && Object.keys(g.dataset).length)) return false;
+    }
+  }
+  // 자식 요소마다 따로 문구가 있는 경우(예: <span>1부</span><b>제목</b>)는 자식별로 번역하는 편이 정확합니다.
+  return Array.from(el.childNodes).some((n) => n.nodeType === 3 && /[가-힣]/.test(n.textContent));
+}
+
+function setHtmlSafe(el, html) {
+  selfChanging = true;
+  try { el.innerHTML = html; } finally { selfChanging = false; }
+}
+function setTextSafe(el, text) {
+  selfChanging = true;
+  try { el.textContent = text; } finally { selfChanging = false; }
+}
+
+function processAttrs(el) {
+  let store = recAttr.get(el);
+  for (const a of ATTRS) {
+    if (!el.hasAttribute || !el.hasAttribute(a)) continue;
+    const cur = el.getAttribute(a);
+    if (!cur) continue;
+    if (cur && noHangul(cur)) continue;
+    const prev = store && store[a];
+    // 외부 코드가 값을 새로 쓴 경우
+    let src = cur;
+    if (prev && prev.out === cur) src = prev.src;
+    if (lang === 'ko') { if (prev && prev.out === cur) el.setAttribute(a, prev.src); continue; }
+    if (!/[가-힣]/.test(src)) continue;
+    const row = DICT[src] || DICT[norm(src)];
+    const out = row ? (pick(row) || src) : phraseTranslate(src);
+    if (out !== cur) el.setAttribute(a, out);
+    if (!store) { store = {}; recAttr.set(el, store); }
+    store[a] = { src, out };
+  }
+}
+
+function noHangul(s) { return !/[가-힣]/.test(s); }
+
+function processElement(el) {
+  if (!el || el.nodeType !== 1) return;
+  const tag = el.tagName;
+  if (SKIP.has(tag)) return;
+  if (el.closest && el.closest('svg') && tag !== 'svg') return;
+  if (el.getAttribute && el.getAttribute('data-i18n-skip') === '1') return;
+  processAttrs(el);
+  if (!isLeafBlock(el)) { Array.from(el.children).forEach(processElement); return; }
+
+  const hasKids = el.children.length > 0;
+  const rec = recEl.get(el);
+  const curHtml = el.innerHTML;
+  const curText = el.textContent;
+  let src, kind;
+  if (hasKids) {
+    kind = 'block';
+    if (rec && rec.kind === 'block' && rec.out === curHtml) src = rec.src;
+    else src = curHtml;
+  } else {
+    kind = 'leaf';
+    if (rec && rec.kind === 'leaf' && rec.out === curText) src = rec.src;
+    else src = curText;
+  }
+  const key = hasKids ? unwrapHtml(src) : norm(src);
+  if (lang === 'ko') {
+    if (rec && ((rec.kind === 'block' && rec.out === curHtml) || (rec.kind === 'leaf' && rec.out === curText))) {
+      if (rec.kind === 'block') setHtmlSafe(el, rec.src); else setTextSafe(el, rec.src);
+      recEl.delete(el);
+    }
+    return;
+  }
+  if (!key || noHangul(key)) return;
+  const row = DICT[key];
+  let outHtml = null;
+  if (row) {
+    outHtml = pick(row);
+  } else if (lookupExact(key) != null) {
+    outHtml = lookupExact(key);
+  } else if (hasKids) {
+    outHtml = phraseTranslateHtml(src);
+  } else {
+    outHtml = phraseTranslate(src);
+  }
+  if (!outHtml || outHtml === src) return;
+  if (hasKids) {
+    if (outHtml !== curHtml) setHtmlSafe(el, outHtml);
+    recEl.set(el, { kind: 'block', src, out: el.innerHTML });
+  } else {
+    if (outHtml !== curText) setHtmlSafe(el, outHtml);
+    recEl.set(el, { kind: 'leaf', src, out: el.textContent });
+  }
+}
+
+function phraseTranslateHtml(html) {
+  // 태그 바깥의 텍스트만 번역
+  return html.split(/(<[^>]+>)/g).map((part) => (part.startsWith('<') ? part : phraseTranslate(part))).join('');
+}
+
+export function applyI18n(root = document.body) {
+  if (!root) return;
+  if (root.nodeType === 1) processElement(root);
+  else if (root.nodeType === 3 && root.parentElement) processElement(root.parentElement);
+}
+
+function retranslateAll() {
+  selfChanging = true;
+  try {
+    ['app', 'modal-root'].forEach((id) => { const r = document.getElementById(id); if (r) processElement(r); });
+    if (document.title) {
+      if (!window.__koTitle) window.__koTitle = document.title;
+      document.title = lang === 'ko' ? window.__koTitle : t(window.__koTitle);
+    }
+  } finally { selfChanging = false; }
+}
+
+// 새로 그려지는 DOM(모달·퀴즈·토스트·동적 HUD) 자동 번역
+let pending = new Set(); let scheduled = false;
+function flush() {
+  scheduled = false;
+  if (lang === 'ko') { pending.clear(); return; }
+  const list = Array.from(pending); pending.clear();
+  selfChanging = true;
+  try { list.forEach((el) => { if (el && el.isConnected) applyI18n(el); }); } finally { selfChanging = false; }
+}
+let observer = null;
+export function installI18nObserver() {
+  if (observer) return;
+  observer = new MutationObserver((muts) => {
+    if (selfChanging || lang === 'ko') return;
+    for (const m of muts) {
+      if (m.type === 'childList') {
+        m.addedNodes.forEach((n) => {
+          if (n.nodeType === 1) pending.add(n);
+          else if (n.nodeType === 3 && n.parentElement) pending.add(n.parentElement);
+        });
+      } else if (m.type === 'characterData' && m.target.parentElement) pending.add(m.target.parentElement);
+      else if (m.type === 'attributes' && m.target && m.target.nodeType === 1) pending.add(m.target);
+    }
+    if (pending.size && !scheduled) { scheduled = true; setTimeout(flush, 0); }
+  });
+  ['app', 'modal-root'].forEach((id) => { const r = document.getElementById(id); if (r) observer.observe(r, { childList: true, subtree: true, characterData: true }); });
+  if (lang !== 'ko') retranslateAll();
+}
+
+// ---------------- 언어 전환 버튼 ----------------
+export function langSwitchHtml() {
+  return `<div class="lang-switch" role="group" aria-label="Language" data-i18n-skip="1">${LANGS.map((l) => `<button type="button" class="ls-btn${l.code === lang ? ' on' : ''}" data-lang="${l.code}" title="${l.name}">${l.label}</button>`).join('')}</div>`;
+}
+export function renderSwitches() {
+  document.querySelectorAll('.lang-switch .ls-btn').forEach((b) => b.classList.toggle('on', b.dataset.lang === lang));
+}
+export function bindLangSwitch(root = document) {
+  root.querySelectorAll('.lang-switch .ls-btn').forEach((b) => {
+    if (b.dataset.bound) return; b.dataset.bound = '1';
+    b.addEventListener('click', () => setLang(b.dataset.lang));
+  });
+}
+export function mountLangSwitch(root) {
+  // 화면 헤더의 [data-lang-slot] 자리에 언어 버튼을 넣습니다. (없으면 우상단 고정)
+  const slots = root.querySelectorAll('[data-lang-slot]');
+  if (slots.length) slots.forEach((s) => { s.innerHTML = langSwitchHtml(); });
+  else {
+    const old = document.getElementById('global-lang-switch');
+    if (old) old.remove();
+    const box = document.createElement('div');
+    box.id = 'global-lang-switch'; box.className = 'lang-switch global-lang-switch'; box.setAttribute('data-i18n-skip', '1');
+    box.innerHTML = LANGS.map((l) => `<button type="button" class="ls-btn${l.code === lang ? ' on' : ''}" data-lang="${l.code}" title="${l.name}">${l.label}</button>`).join('');
+    document.body.appendChild(box);
+  }
+  bindLangSwitch(root); bindLangSwitch(document);
+}
+
+export function initI18n() {
+  document.documentElement.lang = langInfo().htmlLang;
+  installI18nObserver();
+  if (lang !== 'ko') retranslateAll();
+}
+
+// ---------------- QA용: 화면에 보이는 '번역이 필요한 한국어 블록' 수집 ----------------
+export function collectI18nKeys(root = document.body) {
+  const keys = new Set();
+  function walk(el) {
+    if (!el || el.nodeType !== 1) return;
+    const tag = el.tagName;
+    if (SKIP.has(tag) || el.getAttribute('data-i18n-skip') === '1') return;
+    if (el.closest && el.closest('svg') && tag !== 'svg') return;
+    for (const a of ATTRS) {
+      if (el.hasAttribute(a)) { const v = el.getAttribute(a); const src = (recAttr.get(el) && recAttr.get(el)[a] && recAttr.get(el)[a].out === v) ? recAttr.get(el)[a].src : v; if (src && /[가-힣]/.test(src)) keys.add('@' + norm(src)); }
+    }
+    if (!isLeafBlock(el)) { Array.from(el.children).forEach(walk); return; }
+    const rec = recEl.get(el);
+    const hasKids = el.children.length > 0;
+    const cur = hasKids ? el.innerHTML : el.textContent;
+    const recSrc = rec ? rec.src : null;
+    const isOurs = rec && ((hasKids && rec.out === cur) || (!hasKids && rec.out === cur));
+    const srcText = isOurs ? norm(unwrapHtml(recSrc)) : norm(el.textContent);
+    if (srcText && /[가-힣]/.test(srcText) && !DICT[srcText] && lookupExact(srcText) == null) keys.add(srcText);
+  }
+  if (root.nodeType === 1) walk(root);
+  return [...keys];
+}

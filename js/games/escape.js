@@ -1,5 +1,8 @@
 // GAME 05. 방탈출 — 방 안의 빛나는 열쇠 3개를 찾아 문제를 맞히고, 마지막 문을 열어 탈출!
 import { THREE, toon, basicMat, canvasTex, makeAvatar, makeConfetti, makeLabelSprite } from './common.js';
+import { makeSky } from '../three/engine.js';
+import { enhanceEscapeTheme } from '../three/landmarks.js';
+import { t as tr, tf } from '../core/i18n.js';
 import { gateHtml, createGate } from './gate.js';
 import { sfx, unlockAudio } from '../core/sfx.js';
 
@@ -8,6 +11,9 @@ export function createEscape(ctx) {
   const theme = ctx.theme || 'palace'; // palace(경복궁 광화문) | gamcheon(감천 골목)
   const group = new THREE.Group();
   scene.add(group);
+  const updaters = [];
+  if (ctx.theme) group.add(makeSky(ctx.theme === 'gamcheon' ? '#8fd3ff' : '#bfe4ff', ctx.theme === 'gamcheon' ? '#fff1f6' : '#fff7e6'));
+  enhanceEscapeTheme(group, updaters, theme);
   const HALF = 7.4;          // 방 벽 위치
   const BOUND = 6.3;         // 플레이어 이동 범위
   const DOOR_Z = HALF - 0.05;
@@ -235,6 +241,7 @@ export function createEscape(ctx) {
     ctx.finish({ success: true, gameScore: Math.max(50, gameScore), rank: 1, timeMs: timeSec * 1000, detail: { escapeTime: timeSec, keyQuizN, wrongCount }, quiz });
   }
 
+    updaters.forEach((fn) => { try { fn(dt, t); } catch (_) {} });
   function update(dt, t, paused) {
     if (disposed) return;
     if (gate) gate.tick(dt);
@@ -313,9 +320,9 @@ export function createEscape(ctx) {
 
     const el = (id) => document.getElementById(id);
     if (el('g-timer')) {
-      el('g-timer').textContent = `${elapsed.toFixed(1)}초`;
+      el('g-timer').textContent = tr(`${elapsed.toFixed(1)}초`);
       el('g-keys').textContent = `${keysGot} / 3`;
-      el('g-door').textContent = phase === 'explore' ? `잠김 (열쇠 ${keysGot}/3)` : (phase === 'escaping' ? '열림!' : '탈출!');
+      el('g-door').textContent = phase === 'explore' ? tr(`잠김 (열쇠 ${keysGot}/3)`) : tr(phase === 'escaping' ? '열림!' : '탈출!');
     }
   }
 

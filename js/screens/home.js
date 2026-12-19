@@ -19,6 +19,8 @@ export function mountHome(root, app) {
         <a class="nav-link" href="#/rentals">대여 공간</a>
         <a class="nav-link" href="#/admin">관리자</a>
       </nav>
+      <span class="install-slot" data-install-slot></span>
+      <span class="lang-slot" data-lang-slot></span>
       <a class="nav-cta" href="#/create">＋ 무료 방 만들기</a>
     </header>
 
@@ -30,11 +32,12 @@ export function mountHome(root, app) {
         <div class="hero-cta">
           <a class="btn btn-hero" href="#/create" id="hero-create">3D 방 만들기 (1분) <span>→</span></a>
           <a class="btn btn-hero-ghost" href="#/room/DOKDO" id="hero-dokdo">🇰🇷 독도 행사 맵 바로 체험</a>
+          <button type="button" class="btn btn-hero-ghost pwa-hero-btn" data-pwa-install id="hero-install">📲 <span class="pwa-label">앱 설치</span></button>
         </div>
         <ul class="hero-points">
           <li>✅ 초등 1학년부터 어르신까지 1분이면 OK</li>
           <li>✅ 공간·게임 여러 개 골라도 자동으로 연결</li>
-          <li>✅ 문제만 올리면 5개 게임에서 자동 퀴즈</li>
+          <li>✅ 문제만 올리면 ${GAMES.length}개 게임에서 자동 퀴즈</li>
         </ul>
       </div>
       <div class="hero-visual">
@@ -106,8 +109,8 @@ export function mountHome(root, app) {
     <section class="section" id="games">
       <div class="section-head">
         <div>
-          <h2>자동 연결 미니게임 5종</h2>
-          <p>게임을 고르면 고른 공간에 <b>트랙·부스·비밀의 문</b>이 자동으로 생겨요. 게임을 성공하면 같은 문제가 나와요!</p>
+          <h2>자동 연결 미니게임 ${GAMES.length}종</h2>
+          <p>게임을 고르면 고른 공간에 <b>트랙·부스·비밀의 문</b>이 자동으로 생겨요. 요리·편의점 계산·농구·축구·수영·볼링까지 <b>${GAMES.length}종</b>, 게임을 성공하면 같은 문제가 나와요!</p>
         </div>
         <span class="soft-badge">🧠 공통 퀴즈 엔진 · 문제는 한 번만 올리면 끝</span>
       </div>
@@ -131,7 +134,7 @@ export function mountHome(root, app) {
       <div class="steps-row">
         <div class="step-card"><span class="step-no">1</span><div class="step-emoji">🏫</div><h3>공간 고르기</h3><p>학교 · 놀이공원 · 바닷가 · 부엌 · 회사에서 골라요. 여러 개도 OK!</p></div>
         <div class="step-arrow">→</div>
-        <div class="step-card"><span class="step-no">2</span><div class="step-emoji">🏃</div><h3>게임 고르기</h3><p>달리기 · 계주 · 장애물 · 박 터뜨리기 · 방탈출 중 골라요.</p></div>
+        <div class="step-card"><span class="step-no">2</span><div class="step-emoji">🏃</div><h3>게임 고르기</h3><p>달리기 · 방탈출에 요리 · 농구 · 축구 · 수영 · 볼링까지 ${GAMES.length}종 중 골라요.</p></div>
         <div class="step-arrow">→</div>
         <div class="step-card"><span class="step-no">3</span><div class="step-emoji">🔗</div><h3>문제 올리고 링크·QR 공유</h3><p>기본 문제를 쓰거나 내 문제를 올리고, 링크·QR로 친구를 초대해요.</p></div>
       </div>

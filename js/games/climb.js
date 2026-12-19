@@ -1,10 +1,12 @@
 // GAME 06. 계단·산 오르기 — 남산 계단 빨리 올라가기 / 성산일출봉 오르기
 // 진짜 계단(20단)을 연타(+점프)로 올라가 정상(남산 N서울타워 / 성산일출봉 분화구)에 도착 → 한국 상식 3문제 → 결과
 import { THREE, toon, basicMat, canvasTex, makeAvatar, makeConfetti, makeLabelSprite } from './common.js';
+import { t as tr, tf } from '../core/i18n.js';
 import { makeSky, makeCloud } from '../three/engine.js';
 import { gateHtml, createGate } from './gate.js';
 import { sfx, unlockAudio } from '../core/sfx.js';
 import { drawTaegeukgi } from '../core/flags.js';
+import { buildNamsanTower, enhanceNamsan, enhanceSeongsan } from '../three/landmarks.js';
 
 const THEMES = {
   namsan: {
@@ -32,6 +34,7 @@ export function createClimb(ctx) {
 
   const group = new THREE.Group();
   scene.add(group);
+  const updaters = [];
 
   // 하늘 · 구름
   const sky = makeSky(TH.sky[0], TH.sky[1]);
@@ -45,15 +48,10 @@ export function createClimb(ctx) {
 
   // 바닥 (남산: 공원 잔디 / 성산: 바다 + 섬 잔디)
   if (themeKey === 'seongsan') {
-    const seaTex = canvasTex(512, 512, (c, w, h) => {
-      c.fillStyle = '#2aa4e6'; c.fillRect(0, 0, w, h);
-      for (let i = 0; i < 50; i++) { c.strokeStyle = 'rgba(255,255,255,0.4)'; c.lineWidth = 3 + Math.random() * 3; const y = Math.random() * h, x = Math.random() * w; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 22, y - 8, x + 44, y); c.stroke(); }
-    }, { repeat: [8, 8] });
-    const sea = new THREE.Mesh(new THREE.PlaneGeometry(220, 220), new THREE.MeshToonMaterial({ map: seaTex, gradientMap: toon('#fff').gradientMap }));
-    sea.rotation.x = -Math.PI / 2; sea.position.set(0, -0.35, -30); group.add(sea);
-    const island = new THREE.Mesh(new THREE.CircleGeometry(15, 36), toon(TH.ground));
+    // 제주 바다(실시간 파도 셰이더) + 성산일출봉 절벽·돌하르방·유채꽃·풍력발전기는 enhanceSeongsan 이 만듭니다.
+    const island = new THREE.Mesh(new THREE.CircleGeometry(15, 36), new THREE.MeshStandardMaterial({ color: '#7fd77a', roughness: 0.95 }));
     island.rotation.x = -Math.PI / 2; island.position.set(0, -0.02, -10); island.receiveShadow = true; group.add(island);
-    // 해 뜨는 태양
+    // 해 뜨는 태양 (제주 일출)
     const sun = new THREE.Mesh(new THREE.SphereGeometry(3.4, 18, 12), basicMat('#fff2a8'));
     sun.position.set(-16, 22, -48); group.add(sun);
   } else {
@@ -116,32 +114,23 @@ export function createClimb(ctx) {
   flag.position.set(-1.95, TOP_Y + 2.6, TOP_Z - 3.4); group.add(flag);
 
   if (themeKey === 'namsan') {
-    // N서울타워
-    const tower = new THREE.Group();
-    tower.add(new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.7, 1.2, 16), toon('#e8eef7')).translateY(0.6));
-    tower.add(new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.78, 3.4, 14), toon('#f4f7fc')).translateY(2.9));
-    const deck = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 0.62, 20), toon('#4f7cff')); deck.position.y = 4.95; tower.add(deck);
-    tower.add(new THREE.Mesh(new THREE.CylinderGeometry(1.46, 1.46, 0.14, 20), toon('#ffffff')).translateY(5.3));
-    tower.add(new THREE.Mesh(new THREE.CylinderGeometry(1.46, 1.46, 0.14, 20), toon('#ffffff')).translateY(4.6));
-    tower.add(new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.46, 1.2, 12), toon('#f4f7fc')).translateY(5.75));
-    const ant1 = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 1.4, 8), toon('#e8483c')); ant1.position.y = 6.95; tower.add(ant1);
-    const ant2 = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 1.2, 8), toon('#ffffff')); ant2.position.y = 7.95; tower.add(ant2);
-    const tip = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 6), basicMat('#ff5b4b')); tip.position.y = 8.6; tower.add(tip);
-    tower.position.set(1.3, TOP_Y, TOP_Z - 2.6); tower.traverse((m) => { if (m.isMesh) m.castShadow = true; });
-    group.add(tower);
+    // 실제 비율의 N서울타워 (야간 전망대 불빛 · 안테나 · 신호등)
+    const tw = buildNamsanTower(0.66);
+    tw.group.position.set(1.3, TOP_Y, TOP_Z - 2.6);
+    group.add(tw.group);
+    updaters.push((dt, t) => {
+      const on = Math.sin(t * 2.6) > 0.2;
+      tw.tip.material.color.set(on ? '#ff4a3d' : '#7a1a14');
+      tw.ringMat.opacity = 0.55 + Math.sin(t * 2.2) * 0.3;
+    });
+    // 벚꽃나무 길 · 떨어지는 꽃잎 · 붉은 케이블카 · 서울 스카이라인
+    enhanceNamsan(group, updaters, { TOP_Y, TOP_Z, STEPS, STEP_D, WIDTH });
   } else {
-    // 성산일출봉 분화구
-    const peak = new THREE.Group();
-    peak.add(new THREE.Mesh(new THREE.CylinderGeometry(2.5, 4.0, 2.2, 18), toon('#5fbf5a')).translateY(1.1));
-    const rim = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.45, 8, 22), toon('#6fd06a')); rim.rotation.x = Math.PI / 2; rim.position.y = 2.25; peak.add(rim);
-    const crater = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.1, 0.24, 20), toon('#3f8f4a')); crater.position.y = 2.16; peak.add(crater);
-    const lake = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.3, 0.1, 18), basicMat('#8fd3ff')); lake.position.y = 2.33; peak.add(lake);
-    peak.position.set(1.3, TOP_Y, TOP_Z - 2.9);
-    peak.traverse((m) => { if (m.isMesh) m.castShadow = true; });
-    group.add(peak);
+    // 성산일출봉: 실제 분화구 느낌 바위 절벽 + 돌하르방 + 유채꽃밭 + 풍력발전기 + 제주 바다
+    enhanceSeongsan(group, updaters, { TOP_Y, TOP_Z });
   }
-  const topSign = makeLabelSprite(`${TH.emoji === '🌅' ? '🌅' : '🗼'} ${TH.topName}`, { bg: '#ffffff', color: '#22315a', border: TH.accent, fontSize: 56, scale: 1.05, cap: { maxH: 0.14, maxW: 0.5 } });
-  topSign.position.set(0, TOP_Y + 4.4, TOP_Z - 0.5); group.add(topSign);
+  const topSign = makeLabelSprite(`${TH.emoji === '🌅' ? '🌅' : '🗼'} ${TH.topName}`, { bg: '#ffffff', color: '#22315a', border: TH.accent, fontSize: 56, scale: 0.92, cap: { maxH: 0.085, maxW: 0.34 } });
+  topSign.position.set(-3.2, TOP_Y + 1.35, TOP_Z - 3.9); group.add(topSign);
 
   // ---- 플레이어 아바타 ----
   const player = makeAvatar(ctx.avatarConfig || { color: '#ff8a5b', hair: 'short', outfit: 'tee', skin: '#ffd9b3' }, ctx.avatarName || '나');
@@ -273,8 +262,9 @@ export function createClimb(ctx) {
     const moving = phase === 'climbing' && speed > 0.2;
     player.update(dt, { speed: moving ? speed * 1.1 : 0, grounded: hopT <= 0, t });
 
-    // 구름 천천히 이동
+    // 구름 천천히 이동 + 랜드마크 애니메이션(꽃잎·케이블카·풍력발전기·파도 · 등대)
     clouds.forEach((c, i) => { c.position.x += dt * (0.35 + i * 0.05); if (c.position.x > 40) c.position.x = -40; });
+    updaters.forEach((fn) => { try { fn(dt, t); } catch (_) {} });
 
     // 카메라: 아바타 뒤쪽 비스듬히 위에서 계단을 올려다본다
     const camX = 3.3, camY = ay + 3.4, camZ = az + 8.8;
@@ -285,11 +275,11 @@ export function createClimb(ctx) {
 
     const el = (id) => document.getElementById(id);
     if (el('g-timer')) {
-      el('g-timer').textContent = `${elapsed.toFixed(1)}초`;
+      el('g-timer').textContent = tr(`${elapsed.toFixed(1)}초`);
       const stepsN = Math.min(STEPS, Math.floor(p + 0.001));
-      el('g-steps').textContent = `${stepsN} / ${STEPS} 계단`;
+      el('g-steps').textContent = tr(`${stepsN} / ${STEPS} 계단`);
       el('g-height').textContent = (p * STEP_H).toFixed(1);
-      el('g-dist').textContent = `${stepsN} / ${STEPS} 계단 · ${(p * STEP_H).toFixed(1)}m`;
+      el('g-dist').textContent = tr(`${stepsN} / ${STEPS} 계단 · ${(p * STEP_H).toFixed(1)}m`);
       el('g-progress-fill').style.width = `${Math.min(100, (p / STEPS) * 100)}%`;
     }
   }

@@ -9,6 +9,8 @@ import {
   recordVisit, recordGame, recordSession, getRecords, getRentalBySlug,
 } from '../core/store.js';
 import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js';
+import { BUILTIN_QUESTIONS } from '../data/questions.js';
+import { t } from '../core/i18n.js';
 import { soundBtnHtml, bindSoundBtn, unlockAudio } from '../core/sfx.js';
 import { buildRankings, rankingTableHtml } from '../core/ranking.js';
 import { toast, esc, openModal, closeModal, isModalOpen, fmtTime, copyText } from '../core/ui.js';
@@ -19,8 +21,14 @@ import { createHurdle } from '../games/hurdle.js';
 import { createRelay } from '../games/relay.js';
 import { createGourd } from '../games/gourd.js';
 import { createEscape } from '../games/escape.js';
+import { createCooking } from '../games/cooking.js';
+import { createConvenience } from '../games/convenience.js';
+import { createBasketball } from '../games/basketball.js';
+import { createSoccer } from '../games/soccer.js';
+import { createSwimming } from '../games/swimming.js';
+import { createBowling } from '../games/bowling.js';
 
-const GAME_FACTORY = { run100: createRun100, hurdle: createHurdle, relay: createRelay, gourd: createGourd, escape: createEscape };
+const GAME_FACTORY = { run100: createRun100, hurdle: createHurdle, relay: createRelay, gourd: createGourd, escape: createEscape, cooking: createCooking, convenience: createConvenience, basketball: createBasketball, soccer: createSoccer, swimming: createSwimming, bowling: createBowling };
 
 export function mountWorld(root, app, params = {}) {
   let code = String(params.code || '').toUpperCase();
@@ -55,8 +63,11 @@ export function mountWorld(root, app, params = {}) {
       </div>
       <div class="world-top-center" id="w-space-tabs"></div>
       <div class="world-top-right">
+        <span class="install-slot" data-install-slot></span>
+        <span class="lang-slot" data-lang-slot></span>
         <span class="w-chip w-points" id="w-points">⭐ 0</span>
         <button type="button" class="w-chip" id="w-avatar-btn">🧑 <span class="hide-sm">아바타</span></button>
+        <button type="button" class="w-chip w-mode-chip" id="w-mode-chip">${room.mode === 'event' ? '🎉 ' + t('이벤트·행사') : '🏫 ' + t('학교·학원')}</button>
         <button type="button" class="w-chip" id="w-rank-btn">🏆 <span class="hide-sm">랭킹</span></button>
         <button type="button" class="w-chip" id="w-invite-btn">🔗 <span class="hide-sm">초대</span></button>
         <a class="w-chip" href="#/admin" id="w-admin-link">📊 <span class="hide-sm">관리자</span></a>
@@ -264,7 +275,8 @@ export function mountWorld(root, app, params = {}) {
       askQuiz: async (count, intro) => {
         const res = await openQuiz({
           count, gameId, roomCode: room.code, playerName: getProfile().name, pid: getProfile().pid,
-          title: `${g.name} 문제`, intro: intro || '',
+          title: `${t(g.name)} ${t('문제')}`, intro: intro || '',
+          bank: room.mode === 'event' ? BUILTIN_QUESTIONS : null,
         });
         if (res) {
           quizAgg.asked += res.asked; quizAgg.correct += res.correct; quizAgg.durationMs += Math.round(res.durationMs || 0);
@@ -405,6 +417,27 @@ export function mountWorld(root, app, params = {}) {
 
   $('#w-avatar-btn').addEventListener('click', openAvatarModal);
   $('#w-rank-btn').addEventListener('click', openRankingModal);
+  // 🏫 학교·학원 모드 / 🎉 이벤트·행사 모드 선택 (게임 시작 전에 언제든 바꿔요)
+  function openModeModal() {
+    const card = (id, emoji, title, desc) => `<button type="button" class="mode-card ${room.mode === id ? 'on' : ''}" data-set-mode="${id}"><span class="mode-emoji">${emoji}</span><span class="mode-body"><b>${title}</b><small>${desc}</small></span><span class="mode-check">✓</span></button>`;
+    openModal(`<div class="mode-modal notranslate" translate="no">
+      <h3>🎯 게임 모드 선택</h3>
+      <p class="mode-modal-sub">${t('미니게임을 성공하면 이 모드의 문제가 자동으로 나와요.')}</p>
+      ${card('school', '🏫', t('학교 · 학원 모드'), t('업로드한 수업 문제 · 교과 퀴즈로 풀어요'))}
+      ${card('event', '🎉', t('이벤트 · 행사 모드'), t('기본 한국 상식 문제로 축제처럼 즐겨요'))}
+      <button type="button" class="btn btn-white" id="mode-close">${t('닫기')}</button>
+    </div>`, { cls: 'modal-mode' });
+    document.querySelectorAll('[data-set-mode]').forEach((b) => b.addEventListener('click', () => {
+      room.mode = b.dataset.setMode === 'event' ? 'event' : 'school';
+      try { saveRoom(room); } catch (_) {}
+      const chip = document.querySelector('#w-mode-chip');
+      if (chip) chip.textContent = room.mode === 'event' ? `🎉 ${t('이벤트·행사')}` : `🏫 ${t('학교·학원')}`;
+      toast(room.mode === 'event' ? '🎉 이벤트 · 행사 모드로 바꿨어요' : '🏫 학교 · 학원 모드로 바꿨어요', 'ok');
+      closeModal();
+    }));
+    document.querySelector('#mode-close')?.addEventListener('click', closeModal);
+  }
+  $('#w-mode-chip').addEventListener('click', openModeModal);
   $('#w-invite-btn').addEventListener('click', openInviteModal);
 
   function openInviteModal() {

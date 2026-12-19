@@ -1,6 +1,7 @@
 // PLAY ON 3D — 모든 미니게임 공통 시작 게이트 + 카운트다운 (3 → 2 → 1 → 출발!)
 // [게임 시작] 클릭(또는 스페이스/엔터) → 카운트다운 → 오버레이 완전 제거(display:none) → 즉시 플레이 시작
 import { sfx, unlockAudio } from '../core/sfx.js';
+import { t as tr, tf } from '../core/i18n.js';
 
 export function gateHtml({ emoji = '🎮', title = '', hint = '', button = '▶ 게임 시작', accent = '' } = {}) {
   return `<div class="game-gate notranslate" translate="no"${accent ? ` style="--gg-accent:${accent}"` : ''}>
@@ -75,7 +76,7 @@ export function createGate(root, { countFrom = 3, onStart, onCount } = {}) {
         if (countEl) countEl.textContent = String(countFrom - step);
         anim(); try { sfx.count(); } catch (_) {}
       } else {
-        if (countEl) { countEl.textContent = '출발!'; countEl.dataset.step = 'go'; }
+        if (countEl) { countEl.textContent = tr('출발!'); countEl.dataset.step = 'go'; }
         anim(); try { sfx.go(); } catch (_) {}
         if (onCount) { try { onCount(0); } catch (_) {} }
       }

@@ -4,6 +4,7 @@ import { THREE, toon, basicMat, canvasTex, makeLabelSprite, makeSky, makeCloud, 
 import { drawTaegeukgi } from '../core/flags.js';
 import { GAME_MAP } from '../data/games.js';
 import { BOOTH_SLOTS } from '../data/spaces.js';
+import { enhanceDokdoSea, enhanceDokdoVenue, makeDokdoIslets, makeWavingFlag, makeGullFlock } from './landmarks.js';
 
 export const WORLD_BOUNDS = { minX: -12.3, maxX: 12.3, minZ: -11.2, maxZ: 11.2 };
 
@@ -568,19 +569,8 @@ function buildOffice(group, updaters) {
 // 공간 6. 독도 행사 맵 (대표 추천 샘플)
 // =====================================================================
 function buildDokdo(group, updaters) {
-  // 동해 바다 (발밑 전체) + 파도 애니메이션
-  const seaTex = canvasTex(512, 512, (ctx, w, h) => {
-    ctx.fillStyle = '#2aa4e6'; ctx.fillRect(0, 0, w, h);
-    for (let i = 0; i < 60; i++) {
-      ctx.strokeStyle = ['rgba(255,255,255,0.35)', 'rgba(160,230,255,0.5)', 'rgba(0,90,160,0.2)'][i % 3];
-      ctx.lineWidth = 3 + Math.random() * 4;
-      const x = Math.random() * w, y = Math.random() * h;
-      ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + 22, y - 8, x + 44, y); ctx.quadraticCurveTo(x + 66, y + 8, x + 88, y); ctx.stroke();
-    }
-  }, { repeat: [6, 6] });
-  const sea = new THREE.Mesh(new THREE.PlaneGeometry(150, 150), new THREE.MeshToonMaterial({ map: seaTex, gradientMap: toon('#fff').gradientMap }));
-  sea.rotation.x = -Math.PI / 2; sea.position.y = 0.02; sea.receiveShadow = true; group.add(sea);
-  updaters.push((dt) => { seaTex.offset.x += dt * 0.04; seaTex.offset.y += dt * 0.03; });
+  // 동해 바다 (발밑 전체) — 실시간 파도·반짝임·거품 셰이더
+  enhanceDokdoSea(group, updaters);
 
   // 행사장 섬 (플레이어가 걷는 곳): 모래 가장자리 + 잔디
   group.add(cyl(15.2, 16.4, 0.5, 36, '#ffe3a3', 0, -0.22, 0, { recv: true }));
@@ -593,35 +583,14 @@ function buildDokdo(group, updaters) {
   const grass = new THREE.Mesh(new THREE.CircleGeometry(14.2, 40), new THREE.MeshToonMaterial({ map: grassTex, gradientMap: toon('#fff').gradientMap }));
   grass.rotation.x = -Math.PI / 2; grass.position.y = 0.09; grass.receiveShadow = true; group.add(grass);
 
-  // 독도 두 섬 (동도·서도) — 키 큰 바위산
-  function islet(x, z, scale, withLighthouse) {
-    const g = new THREE.Group();
-    const rock = ['#8f9bb3', '#7c89a3', '#a3aec4'];
-    g.add(cyl(2.6, 4.4, 3.4, 7, rock[0], 0, 1.7, 0));
-    g.add(cyl(1.7, 2.9, 3.2, 7, rock[1], -0.2, 4.8, 0.1));
-    g.add(cyl(0.9, 1.9, 2.4, 7, rock[2], 0.2, 7.4, 0));
-    // 잔디 봉우리
-    g.add(sph(1.05, '#62c95a', 0.2, 8.2, 0, null, 9, 7));
-    g.add(sph(0.7, '#54be4e', -0.9, 6.4, 0.2, null, 8, 6));
-    if (withLighthouse) {
-      const lh = new THREE.Group();
-      lh.add(cyl(0.42, 0.62, 2.6, 12, '#ffffff', 0, 1.3, 0));
-      lh.add(cyl(0.46, 0.46, 0.4, 12, '#e8483c', 0, 1.9, 0));
-      lh.add(cyl(0.46, 0.46, 0.4, 12, '#e8483c', 0, 0.9, 0));
-      lh.add(cyl(0.56, 0.56, 0.42, 12, '#ffe066', 0, 2.75, 0));
-      lh.add(cone(0.66, 0.6, 12, '#e8483c', 0, 3.25, 0));
-      lh.position.set(0, 8.6, 0); g.add(lh);
-      updaters.push((dt, t) => { lh.position.y = 8.6 + Math.sin(t * 0.8) * 0.06; });
-    }
-    // 태극기
-    const fp = flagPole(-1.4, 1.6, '#e8483c', 3.2); fp.position.set(0, 5.2, 0); g.add(fp);
-    g.position.set(x, 0, z); g.scale.setScalar(scale);
-    return g;
-  }
-  group.add(islet(-6.5, -18.5, 1.15, false));
-  group.add(islet(4.5, -17.5, 1.35, true));
-  // 작은 암초들
-  [[-12, -14, 0.7], [11, -15, 0.8], [0, -12.6, 0.45], [-2.2, -21, 0.6], [9.5, -21.5, 0.55]].forEach(([x, z, s]) => { const r = new THREE.Group(); r.add(sph(0.9, '#8f9bb3', 0, 0.5, 0, null, 7, 5)); r.add(sph(0.6, '#7c89a3', 0.7, 0.35, 0.2, null, 7, 5)); r.position.set(x, 0, z); r.scale.setScalar(s * 1.6); group.add(r); });
+  // 독도 두 섬 (동도·서도) — 바위 질감 쌍둥이 섬 · 등대 불빛 회전 · 바람에 펄럭이는 태극기
+  group.add(makeDokdoIslets(updaters));
+  // 행사장 쪽 큰 태극기 (바람에 펄럭임)
+  const bigFlag = new THREE.Group();
+  bigFlag.add(new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 4.6, 8), new THREE.MeshStandardMaterial({ color: '#dfe6f2' })).translateY(2.3));
+  const wf = makeWavingFlag(1.9, 1.27); wf.mesh.position.set(1.0, 3.55, 0); bigFlag.add(wf.mesh);
+  bigFlag.position.set(-10.4, 0, 6.6); group.add(bigFlag);
+  updaters.push((dt, t) => wf.update(t));
 
   // 독도 배너 스테이지 (뒤쪽) — 간판을 높이고, 말풍선에 가리지 않게 크기 제한(cap) 적용
   const stage = new THREE.Group();
@@ -745,6 +714,41 @@ export function buildBooth(gameId, slot, index = 0) {
     group.add(sph(0.11, '#ffd23c', 0.48, 1.45, -0.2, null, 8, 6));
     group.add(cyl(0.14, 0.14, 0.06, 10, '#ffd23c', 0.5, 1.1, -0.19));
     group.add(box(0.5, 0.62, 0.08, '#ffe066', -0.95, 1.7, -0.15));
+  } else if (gameId === 'cooking') {
+    // 냄비 + 도마 + 재료
+    group.add(cyl(0.85, 0.7, 0.7, 16, '#3a4457', 0, 0.62, 0));
+    group.add(cyl(0.8, 0.8, 0.1, 16, '#e8483c', 0, 0.98, 0));
+    group.add(new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.1, 0.5, 6), toon('#ffd23c')).translateX(-0.9).translateY(0.5));
+    group.add(sph(0.2, '#f6e3c0', -0.9, 1.1, 0, null, 8, 6));
+    group.add(box(1.4, 0.12, 0.9, '#f7f1e4', 0.9, 0.42, 0.3));
+    group.add(sph(0.16, '#61c75a', 0.9, 0.56, 0.3, null, 8, 6));
+  } else if (gameId === 'convenience') {
+    // 계산대 + POS + 바구니
+    group.add(box(1.9, 0.9, 0.9, '#f0d7b4', 0, 0.45, 0));
+    group.add(box(0.9, 0.62, 0.1, '#8fe0ff', 0, 1.1, -0.3));
+    group.add(box(0.9, 0.62, 0.06, '#33405c', 0, 1.1, -0.37));
+    group.add(box(1.0, 0.36, 0.6, '#ff9f43', 0.9, 0.8, 0.35));
+    group.add(sph(0.16, '#fff2c9', 0.9, 1.02, 0.35, null, 8, 6));
+  } else if (gameId === 'basketball') {
+    // 골대 + 농구공
+    group.add(box(1.7, 1.1, 0.12, '#ffffff', 0, 2.3, -0.35));
+    const rimB = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.05, 6, 20), basicMat('#ff7a1a')); rimB.rotation.x = Math.PI / 2; rimB.position.set(0, 1.95, 0); group.add(rimB);
+    group.add(cyl(0.07, 0.08, 2.0, 8, '#8a94a8', 0, 1.0, -0.6));
+    group.add(sph(0.26, '#f08a2b', 0.6, 0.5, 0.6, null, 12, 9));
+  } else if (gameId === 'soccer') {
+    // 골대 + 공
+    [-0.8, 0.8].forEach((x) => group.add(cyl(0.08, 0.08, 1.6, 8, '#ffffff', x, 0.9, -0.3)));
+    const barS = box(1.75, 0.12, 0.12, '#ffffff', 0, 1.68, -0.3); group.add(barS);
+    group.add(sph(0.24, '#ffffff', 0, 0.5, 0.6, null, 12, 9));
+  } else if (gameId === 'swimming') {
+    // 물결 + 출발대
+    const poolB = box(2.2, 0.12, 1.6, '#2fb6e8', 0, 0.24, 0); group.add(poolB);
+    group.add(box(0.8, 0.3, 0.7, '#ffffff', 0, 0.5, -0.4));
+    group.add(sph(0.2, '#ff8a5b', 0.2, 0.55, 0.5, null, 8, 6));
+  } else if (gameId === 'bowling') {
+    // 핀 3개 + 공
+    [[-0.35, -0.4], [0.35, -0.4], [0, -0.9]].forEach(([x, z]) => { group.add(cyl(0.1, 0.15, 0.5, 8, '#ffffff', x, 0.45, z)); group.add(sph(0.11, '#ffffff', x, 0.74, z, null, 8, 6)); group.add(cyl(0.11, 0.11, 0.08, 8, '#e8483c', x, 0.36, z)); });
+    group.add(sph(0.24, '#4f5bd5', 0.2, 0.5, 0.7, null, 12, 9));
   } else {
     group.add(sph(0.5, color, 0, 1.1, 0, null, 12, 9));
   }
@@ -827,6 +831,8 @@ function buildDokdoVenue(group, updaters, opts = {}) {
   const sea = new THREE.Mesh(new THREE.PlaneGeometry(170, 170), new THREE.MeshToonMaterial({ map: seaTex, gradientMap: toon('#fff').gradientMap }));
   sea.rotation.x = -Math.PI / 2; sea.position.y = 0.02; sea.receiveShadow = true; group.add(sea);
   updaters.push((dt) => { seaTex.offset.x += dt * 0.04; seaTex.offset.y += dt * 0.03; });
+  // 실시간 파도 셰이더 바다 (기존 바다 위를 덮어 반짝이는 물결)
+  const shaderSea = enhanceDokdoSea(group, updaters);
 
   // 행사장 섬 바닥 (모래 가장자리 + 광장 타일)
   group.add(cyl(15.0, 16.2, 0.5, 40, '#ffe3a3', 0, -0.22, 0, { recv: true }));
@@ -846,6 +852,8 @@ function buildDokdoVenue(group, updaters, opts = {}) {
   });
   const plaza = new THREE.Mesh(new THREE.CircleGeometry(13.6, 48), new THREE.MeshBasicMaterial({ map: plazaTex }));
   plaza.rotation.x = -Math.PI / 2; plaza.position.y = 0.09; plaza.receiveShadow = true; group.add(plaza);
+  // 독도 쌍둥이 섬(바위 질감) · 등대 회전 불빛 · 펄럭이는 태극기 · 선착장 · 갈매기 · 거품 (로고 자리 슬롯은 그대로 유지)
+  enhanceDokdoVenue(group, updaters);
 
   // ---- 메인 무대 + LED 스크린 ----
   const stage = new THREE.Group();

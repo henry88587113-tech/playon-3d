@@ -21,9 +21,17 @@ import { createHurdle } from '../games/hurdle.js';
 import { createRelay } from '../games/relay.js';
 import { createGourd } from '../games/gourd.js';
 import { createEscape } from '../games/escape.js';
+import { createCooking } from '../games/cooking.js';
+import { createConvenience } from '../games/convenience.js';
+import { createBasketball } from '../games/basketball.js';
+import { createSoccer } from '../games/soccer.js';
+import { createSwimming } from '../games/swimming.js';
+import { createBowling } from '../games/bowling.js';
 import { createClimb } from '../games/climb.js';
+import { buildTravelScene } from '../three/landmarks.js';
+import { t, tf } from '../core/i18n.js';
 
-const GAME_FACTORY = { run100: createRun100, hurdle: createHurdle, relay: createRelay, gourd: createGourd, escape: createEscape, climb: createClimb };
+const GAME_FACTORY = { run100: createRun100, hurdle: createHurdle, relay: createRelay, gourd: createGourd, escape: createEscape, climb: createClimb, cooking: createCooking, convenience: createConvenience, basketball: createBasketball, soccer: createSoccer, swimming: createSwimming, bowling: createBowling };
 const countryOf = (code) => COUNTRIES.find((c) => c.code === code) || COUNTRIES[0];
 
 // 관광지별 한국 상식 문제 은행 (해당 지역 문제 우선 + 내가 올린 문제)
@@ -73,7 +81,7 @@ export function mountDokdoGlobal(root, app) {
   let currentCourse = null;
   let currentMission = null;
   let game = null; let quizAgg = { asked: 0, correct: 0 }; let gameFinished = false; let gameStartedAt = 0;
-  let stage = null; let venueWorld = null; let venueAvatar = null;
+  let stage = null; let venueWorld = null; let venueAvatar = null; let travelWorld = null; let travelActive = false;
   const venuePos = { x: 0, z: 9.6, y: 0, vy: 0, facing: Math.PI, speed: 0 };
   let venueNear = null;
   let venueReturn = 'select';
@@ -100,6 +108,8 @@ export function mountDokdoGlobal(root, app) {
           <a class="nav-link" href="#/rentals">🏢 대여 공간</a>
           <a class="nav-link" href="#/admin?tab=dokdo">📊 관리자</a>
           <a class="nav-cta nav-cta-ghost" href="#/">홈으로</a>
+          <span class="install-slot" data-install-slot></span>
+          <span class="lang-slot" data-lang-slot></span>
         </div>
       </header>
 
@@ -150,6 +160,7 @@ export function mountDokdoGlobal(root, app) {
       <div class="game-header">
         <div class="game-title" id="dg-game-title"></div>
         <div class="game-header-btns">
+          <button type="button" class="game-quit dg-photo-credit" id="dg-photo-credit" title="Photo credits">ⓘ 사진 출처</button>
           ${soundBtnHtml('dg-sound-btn', 'game-sound')}
           <button type="button" class="game-quit" id="dg-game-quit">✕ 미션 나가기</button>
         </div>
@@ -315,6 +326,15 @@ export function mountDokdoGlobal(root, app) {
     if (!c) return;
     if (fresh) startDokdoCourse(profile0.pid, { name, country, course: c.id });
     currentCourse = c;
+    if (fresh) {
+      // 출발지 3D 장면 (인천공항 · 제주 · 부산) → 코스 지도
+      window.scrollTo(0, 0);
+      showTravelScene(DEPART_KEY[c.id] || 'airport', {
+        transport: t(`${c.emoji} ${c.name}`), place: t('출발!'), ms: 2400,
+        onDone: () => { if (disposed) return; renderCourse(); setMode('course'); window.scrollTo(0, 0); },
+      });
+      return;
+    }
     renderCourse();
     setMode('course');
     window.scrollTo(0, 0);
@@ -421,6 +441,11 @@ export function mountDokdoGlobal(root, app) {
           try { game.update(dt, t, isQuizOpen()); } catch (e) { console.error(e); }
           updateJourneyFill();
         } else if (mode === 'venue' && venueWorld) venueUpdate(dt, t);
+        else if (mode === 'travel' && travelWorld) {
+          travelWorld.update(dt, t);
+          const cam = stage.camera; const a = Math.sin(t * 0.16) * 0.45;
+          cam.position.set(Math.sin(a) * 24, 9.5 + Math.sin(t * 0.4) * 0.5, Math.cos(a) * 24 + 2); cam.lookAt(0, 3.2, -8);
+        }
       });
     }
     return stage;
@@ -482,7 +507,7 @@ export function mountDokdoGlobal(root, app) {
     if (!currentCourse || !currentMission) return;
     const c = currentCourse; const m = currentMission;
     const idx = c.missions.findIndex((x) => x.id === m.id);
-    $('#dg-journey-step').textContent = `${c.emoji} ${c.name} · ${idx + 1} / ${c.missions.length} 구간`;
+    $('#dg-journey-step').textContent = t(`${c.emoji} ${c.name} · ${idx + 1} / ${c.missions.length} 구간`);
     $('#dg-journey-route').innerHTML = `<b>${m.transport}</b> <i>→</i> <b>${m.emoji} ${esc(m.place)}</b>`;
     $('#dg-journey').style.setProperty('--jc', m.accent || c.color);
   }
@@ -607,22 +632,57 @@ export function mountDokdoGlobal(root, app) {
     startMission(missionId);
   }
 
-  // [나가기 · 다음 관광지로] → 이동 전환 오버레이 → 다음 관광지 미션 바로 시작
-  function goNextSight(nextM) {
-    cleanupGame();
-    try { cancelQuiz(); } catch (_) {}
-    try { stage.stop(); } catch (_) {}
-    canvas.style.display = 'none';
-    keys.clear();
-    $('#dg-travel-transport').textContent = nextM.transport;
-    $('#dg-travel-place').textContent = `${nextM.emoji} ${nextM.place}`;
-    setMode('travel');
-    try { sfx.click(); } catch (_) {}
+  // 관광지별 이동 3D 장면 키 (공항철도·서울역·제주·올레·해운대·감천·울릉도 항구)
+  const TRAVEL_KEY = { A1: 'airport', A2: 'seoulstation', A3: 'ulleung', B1: 'jeju', B2: 'olle', B3: 'ulleung', C1: 'haeundae', C2: 'gamcheon', C3: 'ulleung' };
+  const DEPART_KEY = { A: 'airport', B: 'jeju', C: 'busan' };
+
+  function clearTravelWorld() {
+    if (!travelWorld) return;
+    try { stage.scene.remove(travelWorld.group); if (travelWorld.sky) stage.scene.remove(travelWorld.sky); travelWorld.dispose(); } catch (_) {}
+    travelWorld = null;
+  }
+  // 이동 전환: 3D 관광지 장면(인천공항·서울역·제주·부산·울릉도)을 배경으로 띄우고 카드로 이동 안내
+  function showTravelScene(key, { transport = '', place = '', ms = 2000, onDone = null } = {}) {
+    if (!stage) ensureStage();
+    clearTravelWorld();
+    travelActive = true;
+    try {
+      travelWorld = buildTravelScene(key);
+      stage.scene.add(travelWorld.group);
+      if (travelWorld.sky) stage.scene.add(travelWorld.sky);
+      stage.scene.fog = new THREE.Fog('#d6f1ff', 42, 130);
+      canvas.style.display = 'block';
+      $('#dg-travel-transport').textContent = transport;
+      $('#dg-travel-place').textContent = place;
+      const tr = $('#dg-travel'); tr.hidden = false; tr.classList.add('has-scene');
+      setMode('travel');
+      $('#dg-travel').hidden = false;
+      try { stage.resize(); } catch (_) {}
+      stage.start();
+    } catch (e) { console.warn('[travel scene]', e && e.message); }
     clearTimeout(travelTimer);
     travelTimer = setTimeout(() => {
       if (disposed) return;
-      startMission(nextM.id);
-    }, 1100);
+      travelActive = false;
+      try { stage.stop(); } catch (_) {}
+      clearTravelWorld();
+      const tr = $('#dg-travel'); tr.hidden = true; tr.classList.remove('has-scene');
+      canvas.style.display = 'none';
+      if (onDone) onDone();
+    }, ms);
+  }
+
+  // [나가기 · 다음 관광지로] → 3D 이동 장면 + 오버레이 → 다음 관광지 미션 바로 시작
+  function goNextSight(nextM) {
+    cleanupGame();
+    try { cancelQuiz(); } catch (_) {}
+    keys.clear();
+    clearTimeout(travelTimer);
+    showTravelScene(TRAVEL_KEY[nextM.id] || 'ulleung', {
+      transport: t(nextM.transport), place: t(`${nextM.emoji} ${nextM.place}`), ms: 2000,
+      onDone: () => { if (disposed) return; startMission(nextM.id); },
+    });
+    try { sfx.click(); } catch (_) {}
   }
 
   function leavePlay(render = true) {
@@ -660,7 +720,7 @@ export function mountDokdoGlobal(root, app) {
     venueAvatar.group.position.set(venuePos.x, 0, venuePos.z); venueAvatar.group.rotation.y = venuePos.facing;
     stage.camera.position.set(venuePos.x * 0.55, 6.0, venuePos.z + 9.2); stage.camera.lookAt(venuePos.x * 0.6, 1.8, venuePos.z - 2);
     canvas.style.display = 'block';
-    $('#dg-venue-player').textContent = `🧑 ${name} · ${countryOf(country).flag} ${countryOf(country).name}`;
+    $('#dg-venue-player').textContent = `🧑 ${name} · ${countryOf(country).flag} ${t(countryOf(country).name)}`;
     venueNear = null; $('#dg-prompt').hidden = true;
     setMode('venue');
     try { stage.resize(); } catch (_) {}
@@ -937,6 +997,7 @@ export function mountDokdoGlobal(root, app) {
   }
 
   // ---------------- 이벤트 연결 ----------------
+  $('#dg-photo-credit').addEventListener('click', openLicenseModal);
   $('#dg-license-btn').addEventListener('click', openLicenseModal);
   $('#dg-license-btn2').addEventListener('click', openLicenseModal);
   $('#dg-join-btn').addEventListener('click', openDepart);
@@ -965,6 +1026,7 @@ export function mountDokdoGlobal(root, app) {
       startMission: (id) => startMission(id),
       nextSight: () => { const c = currentCourse; if (!c) return; const idx = c.missions.findIndex((x) => x.id === (currentMission && currentMission.id)); const nx = c.missions[idx + 1]; if (nx) goNextSight(nx); },
       enterVenue: (from) => enterVenue(from || 'course'),
+      travelScene: (key, ms) => showTravelScene(key || 'airport', { transport: '', place: '', ms: ms || 60000 }),
       leaveVenue,
       venueInteract,
       teleportVenue: (x, z) => { venuePos.x = x; venuePos.z = z; },
@@ -982,6 +1044,7 @@ export function mountDokdoGlobal(root, app) {
     try { $('#dg-game-hud')._cleanup?.(); } catch (_) {}
     try { game?.dispose(); } catch (_) {}
     try { venueWorld?.dispose(); } catch (_) {}
+    clearTravelWorld();
     try { stage?.dispose(); } catch (_) {}
   };
 }

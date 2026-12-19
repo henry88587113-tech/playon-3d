@@ -1088,3 +1088,106 @@ button.w-chip{cursor:pointer}
   .dgc-seg{min-width:126px}
   .res-grid{grid-template-columns:1fr 1fr;gap:8px}
 }
+
+/* ================= 다국어 언어 전환 (KO | EN | JA | ZH | VI | ID | ES) ================= */
+.lang-slot { display: inline-flex; align-items: center; }
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255,255,255,0.92); border: 1.5px solid #d5def2; box-shadow: 0 2px 8px rgba(35,60,120,0.10); white-space: nowrap; }
+.lang-switch .ls-btn { appearance: none; border: 0; background: transparent; color: #56658a; font-weight: 800; font-size: 11.5px; line-height: 1; padding: 6px 7px; border-radius: 999px; cursor: pointer; letter-spacing: .2px; transition: background .15s, color .15s, transform .1s; }
+.lang-switch .ls-btn:hover { background: #eef3ff; color: #2d55c8; }
+.lang-switch .ls-btn.on { background: linear-gradient(135deg, #4f7cff, #2f5be0); color: #fff; box-shadow: 0 2px 6px rgba(47,91,224,0.35); }
+.lang-switch .ls-btn:active { transform: scale(0.95); }
+.global-lang-switch { position: fixed; right: 12px; bottom: 12px; z-index: 9000; }
+.dg-venue-right .lang-switch .ls-btn, .world-top-right .lang-switch .ls-btn { padding: 5px 6px; font-size: 11px; }
+@media (max-width: 720px) {
+  .lang-switch { padding: 2px; }
+  .lang-switch .ls-btn { font-size: 10.5px; padding: 5px 5.5px; }
+  .nav { flex-wrap: wrap; row-gap: 6px; }
+  .nav .lang-slot { order: 5; }
+  .wiz-nav .lang-slot, .admin-nav .lang-slot { margin-left: auto; }
+}
+
+/* ================= 이동 3D 장면 (인천공항 · 서울역 · 제주 · 부산 · 울릉도) ================= */
+.dg[data-mode="travel"] #dg-canvas { display: block; }
+.dg-travel.has-scene { background: transparent; align-items: end; justify-items: center; padding-bottom: 26px; pointer-events: none; }
+.dg-travel.has-scene .dgt-card { background: rgba(11, 42, 107, 0.82); border: 2px solid rgba(255, 255, 255, 0.35); border-radius: 22px; padding: 14px 30px; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28); backdrop-filter: blur(6px); }
+.dg-travel.has-scene .dgt-place { font-size: 26px; }
+.dg-photo-credit { font-size: 12px; padding: 6px 10px; }
+@media (max-width: 720px) {
+  .dg-travel.has-scene .dgt-card { padding: 10px 16px; margin: 0 10px 8px; }
+  .dg-travel.has-scene .dgt-place { font-size: 20px; }
+  .dg-photo-credit { display: none; }
+}
+
+/* ================= PWA 📲 앱 설치 버튼 · 안내 모달 ================= */
+.install-slot { display: inline-flex; align-items: center; }
+.pwa-install-btn { appearance: none; border: 1.5px solid #b9ccff; background: linear-gradient(135deg, #eef4ff, #ffffff); color: #2d55c8; font-weight: 800; font-size: 12.5px; line-height: 1; padding: 8px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap; box-shadow: 0 2px 8px rgba(47,91,224,0.12); transition: transform .1s, box-shadow .15s, background .15s; }
+.pwa-install-btn:hover { background: #e4edff; box-shadow: 0 4px 12px rgba(47,91,224,0.2); }
+.pwa-install-btn:active { transform: scale(0.96); }
+.pwa-install-btn.pwa-installed { background: #e8fff3; border-color: #8fe0bd; color: #148a5a; }
+.pwa-hero-btn { border: 2px solid #b9ccff; background: #ffffff; color: #2d55c8; }
+.pwa-modal { max-width: 520px; text-align: left; }
+.pwa-modal-head { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+.pwa-modal-head h3 { margin: 0 0 4px; font-size: 20px; }
+.pwa-sub { margin: 0; color: #56658a; font-size: 13.5px; line-height: 1.45; }
+.pwa-inapp { background: #fff7d6; border: 1.5px solid #ffd23c; border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 10px; color: #6b4a00; }
+.pwa-steps { display: grid; gap: 8px; margin: 12px 0 14px; }
+.pwa-step { display: flex; gap: 12px; align-items: center; background: #f5f8ff; border: 1.5px solid #dbe5ff; border-radius: 14px; padding: 10px 12px; }
+.pwa-step-icon { flex: 0 0 auto; display: flex; }
+.pwa-step b { display: block; font-size: 14.5px; color: #1f2f5c; }
+.pwa-step p { margin: 2px 0 0; font-size: 13px; color: #4a5878; line-height: 1.45; }
+.pwa-modal .btn { width: 100%; margin-top: 8px; }
+.pwa-note { margin-top: 10px; text-align: center; font-size: 12px; color: #7a88a8; }
+@media (max-width: 720px) {
+  .pwa-install-btn { font-size: 11.5px; padding: 7px 9px; }
+  .nav .install-slot { order: 4; }
+  .pwa-install-btn .pwa-label { max-width: 52px; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* ================= 신규 3D 미니게임 6종 UI (요리·편의점·농구·축구·수영·볼링) ================= */
+.mg-recipe { position: relative; margin: 8px auto 0; width: fit-content; max-width: calc(100vw - 24px); z-index: 6; display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.94); box-shadow: 0 6px 18px rgba(35,60,120,0.16); font-size: 13px; color: #22315a; max-width: calc(100vw - 24px); overflow: hidden; }
+.mg-recipe b { color: #c8322a; font-size: 12px; }
+.mg-recipe-step { padding: 4px 9px; border-radius: 999px; background: #fff4e2; border: 1.5px solid #ffd6a8; font-weight: 800; white-space: nowrap; }
+.mg-recipe-step.cur { background: #fff0a8; border-color: #ffb400; }
+.mg-recipe-step.done { background: #e4f8ee; border-color: #8fe0bd; color: #148a5a; text-decoration: line-through; }
+.mg-recipe-arrow { color: #b9c3d6; font-style: normal; }
+.mg-meter { position: relative; margin: 10px auto 0; z-index: 6; width: min(420px, 74vw); height: 26px; border-radius: 999px; background: rgba(255,255,255,0.92); border: 2px solid #d5def2; box-shadow: 0 6px 18px rgba(35,60,120,0.14); overflow: hidden; }
+.mg-meter-zone { position: absolute; left: 33%; width: 34%; top: 0; bottom: 0; background: linear-gradient(180deg, #b6f2cf, #66d99b); }
+.mg-meter-mark { position: absolute; top: -4px; bottom: -4px; width: 6px; margin-left: -3px; border-radius: 4px; background: #e8483c; box-shadow: 0 0 10px rgba(232,72,60,0.6); }
+.mg-aim { position: relative; margin: 10px auto 0; z-index: 6; display: flex; gap: 10px; justify-content: center; width: fit-content; }
+.mg-aim-btn { width: 66px; height: 58px; border-radius: 16px; border: 2px solid #cfdaf0; background: rgba(255,255,255,0.95); font-size: 26px; color: #2d55c8; cursor: pointer; box-shadow: 0 6px 14px rgba(35,60,120,0.14); }
+.mg-aim-btn.on { background: linear-gradient(135deg, #4f7cff, #2f5be0); color: #fff; border-color: #2f5be0; }
+.mg-question { width: 100%; text-align: center; font-weight: 800; color: #22315a; background: rgba(255,255,255,0.95); border-radius: 16px; padding: 10px 14px; box-shadow: 0 6px 16px rgba(35,60,120,0.14); font-size: 15px; line-height: 1.5; }
+.mg-answers { display: flex; gap: 10px; justify-content: center; width: 100%; }
+.mg-answer-btn { flex: 1; max-width: 160px; padding: 16px 8px; border-radius: 16px; border: 2px solid #cfdaf0; background: #fff; font-weight: 900; font-size: 17px; color: #22315a; cursor: pointer; box-shadow: 0 6px 14px rgba(35,60,120,0.14); }
+.mg-answer-btn.correct { background: #e6fff2; border-color: #1fb573; color: #148a5a; }
+.mg-answer-btn.wrong { background: #ffeceb; border-color: #e8483c; color: #b52a22; animation: mgShake .3s; }
+@keyframes mgShake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+#mg-scan-row { flex-direction: row; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 10px; }
+#mg-scan-row .game-big-btn { min-width: 132px; padding: 10px 12px; }
+#mg-scan-row .gbb-emoji { font-size: 22px; }
+#mg-change-row { flex-direction: column; align-items: center; gap: 8px; }
+
+/* 모드 선택 (🏫 학교·학원 / 🎉 이벤트·행사) */
+.mode-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 18px; }
+.mode-card { position: relative; display: flex; align-items: center; gap: 12px; text-align: left; padding: 14px 16px; border-radius: 18px; border: 2.5px solid #dbe4f5; background: #fff; cursor: pointer; box-shadow: 0 6px 16px rgba(35,60,120,0.08); transition: border-color .15s, transform .1s, box-shadow .15s; }
+.mode-card:hover { border-color: #a9c0f5; box-shadow: 0 10px 22px rgba(47,91,224,0.16); }
+.mode-card.on { border-color: #4f7cff; background: linear-gradient(135deg, #f2f7ff, #ffffff); box-shadow: 0 10px 24px rgba(47,91,224,0.2); }
+.mode-card .mode-emoji { font-size: 30px; }
+.mode-card .mode-body { display: flex; flex-direction: column; gap: 3px; }
+.mode-card .mode-body b { font-size: 16px; color: #1f2f5c; }
+.mode-card .mode-body small { font-size: 12.5px; color: #5c6b8c; line-height: 1.35; }
+.mode-card .mode-check { position: absolute; right: 12px; top: 12px; width: 22px; height: 22px; border-radius: 50%; background: #4f7cff; color: #fff; font-size: 13px; font-weight: 900; display: none; align-items: center; justify-content: center; }
+.mode-card.on .mode-check { display: flex; }
+.modal-mode { max-width: 460px; }
+.modal-mode h3 { margin: 0 0 4px; }
+.mode-modal-sub { margin: 0 0 14px; color: #5c6b8c; font-size: 13.5px; }
+.modal-mode .mode-card { width: 100%; margin-bottom: 10px; }
+.modal-mode .btn { width: 100%; }
+.w-mode-chip { background: #eef4ff; border-color: #b9ccff; color: #2d55c8; font-weight: 800; }
+@media (max-width: 640px) {
+  .mode-pick { grid-template-columns: 1fr; }
+  .mg-recipe { font-size: 11.5px; padding: 6px 10px; }
+  .mg-recipe-step { padding: 3px 7px; }
+  .mg-aim-btn { width: 58px; height: 52px; font-size: 22px; }
+  .mg-answer-btn { font-size: 15px; padding: 13px 6px; }
+}

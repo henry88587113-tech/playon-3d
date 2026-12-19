@@ -1,5 +1,8 @@
 // GAME 01. 100m 달리기 — 4명 경쟁, 버튼 연타/꾹누르기/스페이스/↑/→ 로 전력 질주 → 골인 후 공통 퀴즈
 import { THREE, makeAvatar, randomAvatarConfig, buildTrack, easeOutBack, makeConfetti } from './common.js';
+import { makeSky } from '../three/engine.js';
+import { enhanceHaeundae } from '../three/landmarks.js';
+import { t as tr, tf } from '../core/i18n.js';
 import { gateHtml, createGate } from './gate.js';
 import { sfx, unlockAudio } from '../core/sfx.js';
 
@@ -13,6 +16,9 @@ export function createRun100(ctx) {
   const track = buildTrack({ length: LENGTH, width: 13, startZ: 0 });
   group.add(track.group);
   scene.add(group);
+  const updaters = [];
+  if (ctx.theme) group.add(makeSky('#4fb8ff', '#e3f6ff'));
+  if (ctx.theme === 'haeundae') enhanceHaeundae(group, updaters, { length: LENGTH });
 
   const rivalNames = ['민준', '서연', '지우'];
   let rn = 0;
@@ -132,6 +138,7 @@ export function createRun100(ctx) {
     ctx.finish({ success: true, gameScore, rank: finalRank, timeMs: timeSec * 1000, detail: { timeSec, rank: finalRank, base, timeBonus }, quiz });
   }
 
+    updaters.forEach((fn) => { try { fn(dt, t); } catch (_) {} });
   function update(dt, t, paused) {
     if (disposed) return;
     if (gate) gate.tick(dt);
@@ -186,13 +193,13 @@ export function createRun100(ctx) {
     // HUD
     const el = (id) => document.getElementById(id);
     if (el('g-timer')) {
-      el('g-timer').textContent = `${(phase === 'running' ? elapsed : player.finishTime).toFixed(1)}초`;
+      el('g-timer').textContent = tr(`${(phase === 'running' ? elapsed : player.finishTime).toFixed(1)}초`);
       const dist = Math.min(LENGTH, Math.round(-player.z));
       el('g-dist').textContent = `${dist}m / 100m`;
       el('g-progress-fill').style.width = `${Math.min(100, (dist / LENGTH) * 100)}%`;
       el('g-speed').textContent = Math.round(player.speed * 3.6);
       const rank = phase === 'running' ? computeRank() : finalRank || computeRank();
-      el('g-rank').textContent = `${rank}위 / 4명`;
+      el('g-rank').textContent = tr(`${rank}위 / 4명`);
     }
   }
 

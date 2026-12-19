@@ -1,0 +1,6308 @@
+// PLAY ON 3D — 7개국어 자체 사전 (0원 · 외부 번역 API 없음 · 자동 생성 파일)
+// 키: 화면의 한국어 원문 그대로 / 값: [EN, JA, ZH, VI, ID, ES]
+export const DICT = {
+"공간 템플릿": [
+"Space Templates",
+"空間テンプレート",
+"空间模板",
+"Mẫu không gian",
+"Templat Ruang",
+"Plantillas de espacio"
+],
+"미니게임": [
+"Mini Games",
+"ミニゲーム",
+"迷你游戏",
+"Trò chơi nhỏ",
+"Mini Game",
+"Minijuegos"
+],
+"방 만들기": [
+"Create Room",
+"部屋を作る",
+"创建房间",
+"Tạo phòng",
+"Buat Ruangan",
+"Crear sala"
+],
+"대여 공간": [
+"Rental Spaces",
+"レンタルスペース",
+"租赁空间",
+"Không gian cho thuê",
+"Ruang Sewa",
+"Espacios en alquiler"
+],
+"관리자": [
+"Admin",
+"管理者",
+"管理员",
+"Quản trị",
+"Admin",
+"Administrador"
+],
+"＋ 무료 방 만들기": [
+"＋ Create a Free Room",
+"＋ 無料で部屋を作る",
+"＋ 免费创建房间",
+"＋ Tạo phòng miễn phí",
+"＋ Buat Ruangan Gratis",
+"＋ Crear sala gratis"
+],
+"🏢 대여 공간": [
+"🏢 Rental Spaces",
+"🏢 レンタルスペース",
+"🏢 租赁空间",
+"🏢 Không gian cho thuê",
+"🏢 Ruang Sewa",
+"🏢 Espacios en alquiler"
+],
+"📊 관리자": [
+"📊 Admin",
+"📊 管理者",
+"📊 管理员",
+"📊 Quản trị",
+"📊 Admin",
+"📊 Administrador"
+],
+"📜 라이선스 · 출처": [
+"📜 License & Credits",
+"📜 ライセンス・出典",
+"📜 许可证与出处",
+"📜 Giấy phép & nguồn",
+"📜 Lisensi & Sumber",
+"📜 Licencia y fuentes"
+],
+"📜 라이선스 · 출처 안내": [
+"📜 License & Credits",
+"📜 ライセンス・出典案内",
+"📜 许可证与出处说明",
+"📜 Thông tin giấy phép & nguồn",
+"📜 Info Lisensi & Sumber",
+"📜 Información de licencias y fuentes"
+],
+"📜 라이선스": [
+"📜 License",
+"📜 ライセンス",
+"📜 许可证",
+"📜 Giấy phép",
+"📜 Lisensi",
+"📜 Licencia"
+],
+"홈으로": [
+"Home",
+"ホームへ",
+"返回首页",
+"Về trang chủ",
+"Ke Beranda",
+"Inicio"
+],
+"메인으로": [
+"Home",
+"ホームへ",
+"返回首页",
+"Về trang chủ",
+"Ke Beranda",
+"Inicio"
+],
+"@메인으로": [
+"Home",
+"ホームへ",
+"返回首页",
+"Về trang chủ",
+"Ke Beranda",
+"Inicio"
+],
+"＋ 방 만들기": [
+"＋ Create Room",
+"＋ 部屋を作る",
+"＋ 创建房间",
+"＋ Tạo phòng",
+"＋ Buat Ruangan",
+"＋ Crear sala"
+],
+"✕ 나가기": [
+"✕ Exit",
+"✕ 出る",
+"✕ 退出",
+"✕ Thoát",
+"✕ Keluar",
+"✕ Salir"
+],
+"✕ 미션 나가기": [
+"✕ Leave Mission",
+"✕ ミッションを出る",
+"✕ 退出任务",
+"✕ Rời nhiệm vụ",
+"✕ Keluar Misi",
+"✕ Salir de la misión"
+],
+"관리자 페이지": [
+"Admin Page",
+"管理者ページ",
+"管理页面",
+"Trang quản trị",
+"Halaman Admin",
+"Página de administrador"
+],
+"관리자 페이지 보기": [
+"View Admin Page",
+"管理者ページを見る",
+"查看管理页面",
+"Xem trang quản trị",
+"Lihat Halaman Admin",
+"Ver página de administrador"
+],
+"바로 체험": [
+"Try Now",
+"今すぐ体験",
+"立即体验",
+"Trải nghiệm ngay",
+"Coba Sekarang",
+"Probar ahora"
+],
+"추천 샘플": [
+"Featured Sample",
+"おすすめサンプル",
+"推荐示例",
+"Mẫu đề xuất",
+"Contoh Unggulan",
+"Ejemplo destacado"
+],
+"클릭 한 번으로 바로 체험": [
+"One click to try right away",
+"ワンクリックで今すぐ体験",
+"一键立即体验",
+"Nhấp một lần để trải nghiệm",
+"Sekali klik langsung coba",
+"Un clic para probar ya"
+],
+"대표 특별 공간": [
+"Special Feature Space",
+"代表特別スペース",
+"代表性特别空间",
+"Không gian đặc biệt",
+"Ruang Spesial Utama",
+"Espacio especial destacado"
+],
+"의왕시 × 의왕시 독도사랑회": [
+"Uiwang City × Uiwang Dokdo Love Association",
+"義王市 × 義王市独島愛会",
+"议旺市 × 议旺市独岛之爱会",
+"TP Uiwang × Hội Yêu Dokdo Uiwang",
+"Kota Uiwang × Asosiasi Cinta Dokdo Uiwang",
+"Ciudad de Uiwang × Asociación Amor a Dokdo de Uiwang"
+],
+"의왕시 독도사랑회": [
+"Uiwang Dokdo Love Association",
+"義王市独島愛会",
+"议旺市独岛之爱会",
+"Hội Yêu Dokdo Uiwang",
+"Asosiasi Cinta Dokdo Uiwang",
+"Asociación Amor a Dokdo de Uiwang"
+],
+"의왕시 · 독도사랑회": [
+"Uiwang City · Dokdo Love Association",
+"義王市・独島愛会",
+"议旺市 · 独岛之爱会",
+"TP Uiwang · Hội Yêu Dokdo",
+"Kota Uiwang · Asosiasi Cinta Dokdo",
+"Ciudad de Uiwang · Asociación Amor a Dokdo"
+],
+"의왕시 로고 자리": [
+"Uiwang City logo slot",
+"義王市ロゴ枠",
+"议旺市标志位",
+"Ô logo TP Uiwang",
+"Slot logo Kota Uiwang",
+"Espacio para logo de Uiwang"
+],
+"독도사랑회 로고 자리": [
+"Dokdo Love Association logo slot",
+"独島愛会ロゴ枠",
+"独岛之爱会标志位",
+"Ô logo Hội Yêu Dokdo",
+"Slot logo Asosiasi Cinta Dokdo",
+"Espacio para logo Asoc. Amor a Dokdo"
+],
+"[승인본 교체]": [
+"[Replace with approved logo]",
+"[承認版に差し替え]",
+"[替换为批准版]",
+"[Thay bằng bản được duyệt]",
+"[Ganti dengan versi resmi]",
+"[Sustituir por versión aprobada]"
+],
+"📤 승인본 업로드": [
+"📤 Upload approved logo",
+"📤 承認版をアップロード",
+"📤 上传批准版",
+"📤 Tải lên bản được duyệt",
+"📤 Unggah logo resmi",
+"📤 Subir logo aprobado"
+],
+"📤 교체": [
+"📤 Replace",
+"📤 差し替え",
+"📤 替换",
+"📤 Thay",
+"📤 Ganti",
+"📤 Cambiar"
+],
+"🎮 설치 없이 웹에서 바로 · 무료로 시작": [
+"🎮 Right in your browser · Start free",
+"🎮 インストール不要・ブラウザですぐ・無料開始",
+"🎮 无需安装，网页即玩 · 免费开始",
+"🎮 Chạy ngay trên web · Miễn phí",
+"🎮 Langsung di browser · Mulai gratis",
+"🎮 Directo en el navegador · Empieza gratis"
+],
+"1분 만에 만드는우리 반 3D 게임 월드": [
+"Build your class's <em>3D Game World</em><br>in 1 minute",
+"1分で作る<br>私たちのクラス<em>3Dゲームワールド</em>",
+"1分钟打造<br>我们班的<em>3D游戏世界</em>",
+"Tạo <em>thế giới trò chơi 3D</em> của lớp bạn<br>chỉ trong 1 phút",
+"Buat <em>Dunia Game 3D</em> kelas Anda<br>dalam 1 menit",
+"Crea el <em>Mundo de Juego 3D</em> de tu clase<br>en 1 minuto"
+],
+"설치 없이 웹에서 바로! 공간과 게임을 고르고 문제만 올리면 수업·행사가 3D 게임으로 변해요.": [
+"Right in your browser, no install! Pick a space and games, upload your questions, and your class or event becomes a 3D game.",
+"インストール不要でブラウザからすぐ！空間とゲームを選び、問題をアップするだけで授業・イベントが3Dゲームに変わります。",
+"无需安装，打开网页就能玩！选择空间和游戏，只需上传题目，课堂和活动就变成3D游戏。",
+"Ngay trên web, không cần cài đặt! Chọn không gian và trò chơi, tải câu hỏi lên là lớp học, sự kiện của bạn thành game 3D.",
+"Langsung di browser tanpa instal! Pilih ruang dan game, unggah soal, maka kelas atau acara Anda menjadi game 3D.",
+"¡Directo en el navegador, sin instalar! Elige un espacio y juegos, sube tus preguntas y tu clase o evento se convierte en un juego 3D."
+],
+"3D 방 만들기 (1분) →": [
+"Create a 3D room (1 min) →",
+"3Dルームを作る（1分）→",
+"创建3D房间（1分钟）→",
+"Tạo phòng 3D (1 phút) →",
+"Buat ruang 3D (1 menit) →",
+"Crear sala 3D (1 min) →"
+],
+"✅ 초등 1학년부터 어르신까지 1분이면 OK": [
+"✅ From 1st graders to seniors — 1 minute is all it takes",
+"✅ 小学1年生からお年寄りまで1分でOK",
+"✅ 从小学一年级到长辈，1分钟就够",
+"✅ Từ học sinh lớp 1 đến người lớn tuổi — 1 phút là xong",
+"✅ Dari siswa kelas 1 hingga lansia — cukup 1 menit",
+"✅ De 1.º de primaria a mayores: listo en 1 minuto"
+],
+"✅ 공간·게임 여러 개 골라도 자동으로 연결": [
+"✅ Pick several spaces and games — they connect automatically",
+"✅ 空間・ゲームをいくつ選んでも自動でつながる",
+"✅ 选择多个空间和游戏也会自动连接",
+"✅ Chọn nhiều không gian và trò chơi vẫn tự động kết nối",
+"✅ Pilih banyak ruang dan game — tersambung otomatis",
+"✅ Elige varios espacios y juegos: se conectan solos"
+],
+"✅ 문제만 올리면 5개 게임에서 자동 퀴즈": [
+"✅ Upload questions once — automatic quizzes in all games",
+"✅ 問題をアップするだけで全ゲームで自動クイズ",
+"✅ 只需上传题目，所有游戏自动出题",
+"✅ Chỉ cần tải câu hỏi lên — mọi game tự động ra đề",
+"✅ Unggah soal sekali — kuis otomatis di semua game",
+"✅ Sube las preguntas y todos los juegos tendrán quiz"
+],
+"🟢 LIVE 3D 미리보기": [
+"🟢 LIVE 3D preview",
+"🟢 LIVE 3Dプレビュー",
+"🟢 LIVE 3D 预览",
+"🟢 Xem trước 3D trực tiếp",
+"🟢 Pratinjau 3D LIVE",
+"🟢 Vista previa 3D en vivo"
+],
+"🏫 학교 · 🎡 놀이공원": [
+"🏫 School · 🎡 Amusement Park",
+"🏫 学校・🎡 遊園地",
+"🏫 学校 · 🎡 游乐园",
+"🏫 Trường học · 🎡 Công viên",
+"🏫 Sekolah · 🎡 Taman Hiburan",
+"🏫 Escuela · 🎡 Parque de atracciones"
+],
+"🧠 게임 속 자동 문제 풀이": [
+"🧠 Automatic quizzes inside the game",
+"🧠 ゲーム内で自動問題出題",
+"🧠 游戏中自动答题",
+"🧠 Tự động hỏi đáp trong game",
+"🧠 Kuis otomatis di dalam game",
+"🧠 Preguntas automáticas dentro del juego"
+],
+"인천공항 ✈️ · 제주 🏝️ · 부산 🌊 3개 출발 코스에서 미니게임 미션을 깨고, 울릉도를 거쳐 독도 최종 행사장에서 명예 방문 인증서를 받아요!": [
+"Clear mini-game missions on <b>3 departure routes</b> — Incheon Airport ✈️, Jeju 🏝️, Busan 🌊 — pass Ulleungdo and receive an honorary visit certificate at the Dokdo final venue!",
+"仁川空港 ✈️・済州 🏝️・釜山 🌊 の<b>3つの出発コース</b>でミニゲームミッションをクリアし、鬱陵島を経て独島最終会場で名誉訪問証書をもらいましょう！",
+"从仁川机场 ✈️ · 济州 🏝️ · 釜山 🌊 <b>3条出发路线</b>完成小游戏任务，经郁陵岛到独岛最终会场领取名誉访问证书！",
+"Vượt thử thách mini game trên <b>3 tuyến xuất phát</b> — Sân bay Incheon ✈️, Jeju 🏝️, Busan 🌊 — qua Ulleungdo và nhận chứng nhận khách danh dự tại hội trường cuối ở Dokdo!",
+"Selesaikan misi mini game di <b>3 rute keberangkatan</b> — Bandara Incheon ✈️, Jeju 🏝️, Busan 🌊 — lewati Ulleungdo lalu terima sertifikat kunjungan kehormatan di lokasi akhir Dokdo!",
+"¡Supera las misiones en <b>3 rutas de salida</b> — Aeropuerto de Incheon ✈️, Jeju 🏝️, Busan 🌊 —, pasa por Ulleungdo y recibe tu certificado de visita honorífica en la sede final de Dokdo!"
+],
+"🌏 독도 글로벌 체험관 입장 →": [
+"🌏 Enter Dokdo Global Pavilion →",
+"🌏 独島グローバル体験館へ →",
+"🌏 进入独岛全球体验馆 →",
+"🌏 Vào Nhà trải nghiệm Dokdo toàn cầu →",
+"🌏 Masuk Paviliun Global Dokdo →",
+"🌏 Entrar al Pabellón Global de Dokdo →"
+],
+"🏢 대여 공간 전체 보기": [
+"🏢 View all rental spaces",
+"🏢 レンタルスペースをすべて見る",
+"🏢 查看全部租赁空间",
+"🏢 Xem tất cả không gian cho thuê",
+"🏢 Lihat semua ruang sewa",
+"🏢 Ver todos los espacios en alquiler"
+],
+"✈️ A 인천공항": [
+"✈️ A Incheon Airport",
+"✈️ A 仁川空港",
+"✈️ A 仁川机场",
+"✈️ A Sân bay Incheon",
+"✈️ A Bandara Incheon",
+"✈️ A Aeropuerto de Incheon"
+],
+"🏝️ B 제주": [
+"🏝️ B Jeju",
+"🏝️ B 済州",
+"🏝️ B 济州",
+"🏝️ B Jeju",
+"🏝️ B Jeju",
+"🏝️ B Jeju"
+],
+"🌊 C 부산": [
+"🌊 C Busan",
+"🌊 C 釜山",
+"🌊 C 釜山",
+"🌊 C Busan",
+"🌊 C Busan",
+"🌊 C Busan"
+],
+"🛫 출발": [
+"🛫 Start",
+"🛫 出発",
+"🛫 出发",
+"🛫 Xuất phát",
+"🛫 Berangkat",
+"🛫 Salida"
+],
+"🏯 관광지": [
+"🏯 Attractions",
+"🏯 観光地",
+"🏯 景点",
+"🏯 Điểm tham quan",
+"🏯 Destinasi",
+"🏯 Atracciones"
+],
+"🏝️ 울릉도": [
+"🏝️ Ulleungdo",
+"🏝️ 鬱陵島",
+"🏝️ 郁陵岛",
+"🏝️ Đảo Ulleung",
+"🏝️ Pulau Ulleung",
+"🏝️ Isla Ulleungdo"
+],
+"🎤 메인 무대 + LED": [
+"🎤 Main Stage + LED",
+"🎤 メインステージ + LED",
+"🎤 主舞台 + LED",
+"🎤 Sân khấu chính + LED",
+"🎤 Panggung Utama + LED",
+"🎤 Escenario principal + LED"
+],
+"🏛️ 홍보관": [
+"🏛️ Pavilion",
+"🏛️ 広報館",
+"🏛️ 宣传馆",
+"🏛️ Nhà trưng bày",
+"🏛️ Paviliun",
+"🏛️ Pabellón"
+],
+"📸 포토존": [
+"📸 Photo Zone",
+"📸 フォトゾーン",
+"📸 拍照区",
+"📸 Khu chụp ảnh",
+"📸 Zona Foto",
+"📸 Zona de fotos"
+],
+"🎓 인증서 발급": [
+"🎓 Get Certificate",
+"🎓 証明書発行",
+"🎓 领取证书",
+"🎓 Nhận chứng nhận",
+"🎓 Ambil Sertifikat",
+"🎓 Obtener certificado"
+],
+"동해 바다 위 독도에서 펼쳐지는 행사! 독도 골든벨 문제를 풀고, 달리기·박 터뜨리기 게임까지 한 번에 즐겨요.": [
+"An event on Dokdo in the East Sea! Solve Dokdo Golden Bell quizzes and enjoy running and gourd-popping games all at once.",
+"東海の独島で開かれるイベント！独島ゴールデンベル問題を解き、かけっこ・風船割りゲームまで一気に楽しめます。",
+"在东海独岛举行的活动！解开独岛黄金钟题目，还能一次玩到跑步、打葫芦游戏。",
+"Sự kiện trên đảo Dokdo giữa Biển Đông! Giải câu đố Chuông Vàng Dokdo và chơi cả trò chạy, đập bầu!",
+"Acara di Pulau Dokdo di Laut Timur! Jawab kuis Lonceng Emas Dokdo dan mainkan game lari serta pecahkan labu sekaligus.",
+"¡Un evento en Dokdo, en el mar del Este! Resuelve las preguntas de la Campana de Oro de Dokdo y juega carreras y globos al mismo tiempo."
+],
+"🚀 지금 바로 입장 →": [
+"🚀 Enter Now →",
+"🚀 今すぐ入場 →",
+"🚀 立即进入 →",
+"🚀 Vào ngay →",
+"🚀 Masuk Sekarang →",
+"🚀 Entrar ahora →"
+],
+"이 공간으로 방 만들기": [
+"Create a room with this space",
+"この空間で部屋を作る",
+"用这个空间创建房间",
+"Tạo phòng với không gian này",
+"Buat ruangan dengan ruang ini",
+"Crear una sala con este espacio"
+],
+"🟢 지금 입장 가능": [
+"🟢 Open now",
+"🟢 今入場可能",
+"🟢 现在可进入",
+"🟢 Có thể vào ngay",
+"🟢 Bisa masuk sekarang",
+"🟢 Abierto ahora"
+],
+"인기 3D 공간 템플릿": [
+"Popular 3D Space Templates",
+"人気の3D空間テンプレート",
+"热门3D空间模板",
+"Mẫu không gian 3D phổ biến",
+"Templat Ruang 3D Populer",
+"Plantillas de espacio 3D populares"
+],
+"마음에 드는 공간을 고르면 게임 부스가 자동으로 설치돼요. 여러 공간을 골라도 돼요!": [
+"Pick the space you like and game booths appear automatically. You can choose several spaces!",
+"好きな空間を選ぶとゲームブースが自動で設置されます。複数の空間を選んでもOK！",
+"选择喜欢的空间，游戏摊位会自动安装。也可以选多个空间！",
+"Chọn không gian bạn thích, các quầy trò chơi sẽ tự động xuất hiện. Có thể chọn nhiều không gian!",
+"Pilih ruang favorit, stan game terpasang otomatis. Anda boleh memilih beberapa ruang!",
+"Elige el espacio que te guste y los puestos de juego aparecen solos. ¡Puedes elegir varios!"
+],
+"전체 공간으로 방 만들기 →": [
+"Create a room with all spaces →",
+"すべての空間で部屋を作る →",
+"用全部空间创建房间 →",
+"Tạo phòng với tất cả không gian →",
+"Buat ruangan dengan semua ruang →",
+"Crear sala con todos los espacios →"
+],
+"자동 연결 미니게임 5종": [
+"Auto-connected mini games",
+"自動連携ミニゲーム",
+"自动连接小游戏",
+"Trò chơi nhỏ tự kết nối",
+"Mini game terhubung otomatis",
+"Minijuegos conectados"
+],
+"게임을 고르면 고른 공간에 트랙·부스·비밀의 문이 자동으로 생겨요. 게임을 성공하면 같은 문제가 나와요!": [
+"Pick a game and a track, booth, or secret door appears in your space automatically. Win the game and the same questions come up!",
+"ゲームを選ぶと、選んだ空間にトラック・ブース・秘密の扉が自動で現れます。ゲームをクリアすると同じ問題が出ます！",
+"选择游戏后，所选空间里会自动出现跑道、摊位或密室之门。游戏成功后会出同样的题目！",
+"Chọn trò chơi là đường đua, quầy hoặc cửa bí mật tự xuất hiện trong không gian. Thắng game sẽ ra đúng câu hỏi đó!",
+"Pilih game, trek, stan, atau pintu rahasia muncul otomatis di ruang pilihan. Menang game, soal yang sama akan muncul!",
+"Elige un juego y en tu espacio aparecen pista, puesto o puerta secreta. ¡Si ganas, salen las mismas preguntas!"
+],
+"🧠 공통 퀴즈 엔진 · 문제는 한 번만 올리면 끝": [
+"🧠 Shared quiz engine · upload questions just once",
+"🧠 共通クイズエンジン・問題は一度アップするだけ",
+"🧠 共用答题引擎 · 题目只需上传一次",
+"🧠 Bộ hỏi đáp chung · tải câu hỏi một lần là xong",
+"🧠 Mesin kuis bersama · unggah soal cukup sekali",
+"🧠 Motor de quiz común · sube las preguntas una sola vez"
+],
+"⚡ 선택 즉시 자동 설치": [
+"⚡ Installed automatically on selection",
+"⚡ 選んだ瞬間に自動設置",
+"⚡ 选中即自动安装",
+"⚡ Chọn là tự động lắp đặt",
+"⚡ Langsung terpasang saat dipilih",
+"⚡ Se instala al seleccionarlo"
+],
+"3단계로 끝나요": [
+"Done in 3 steps",
+"3ステップで完了",
+"3步就完成",
+"Xong trong 3 bước",
+"Selesai dalam 3 langkah",
+"Listo en 3 pasos"
+],
+"선생님도, 학생도, 행사 진행자도 누구나 뚝딱 만들 수 있어요.": [
+"Teachers, students, event hosts — anyone can build one in no time.",
+"先生も生徒もイベント進行者も、誰でもサッと作れます。",
+"老师、学生、活动主持人都能轻松制作。",
+"Giáo viên, học sinh, người tổ chức sự kiện — ai cũng tạo được trong nháy mắt.",
+"Guru, siswa, panitia acara — siapa pun bisa membuatnya dengan cepat.",
+"Profesores, estudiantes, organizadores: cualquiera puede crearlo en un momento."
+],
+"공간 고르기": [
+"Pick a space",
+"空間を選ぶ",
+"选择空间",
+"Chọn không gian",
+"Pilih ruang",
+"Elige el espacio"
+],
+"학교 · 놀이공원 · 바닷가 · 부엌 · 회사에서 골라요. 여러 개도 OK!": [
+"Choose from school, amusement park, beach, kitchen, or office. Several is OK!",
+"学校・遊園地・海辺・キッチン・会社から選びます。複数もOK！",
+"从学校、游乐园、海边、厨房、公司中挑选。多个也可以！",
+"Chọn trường học, công viên, bãi biển, nhà bếp hoặc văn phòng. Nhiều nơi cũng được!",
+"Pilih sekolah, taman hiburan, pantai, dapur, atau kantor. Boleh lebih dari satu!",
+"Elige entre escuela, parque, playa, cocina u oficina. ¡Puedes elegir varios!"
+],
+"게임 고르기": [
+"Pick a game",
+"ゲームを選ぶ",
+"选择游戏",
+"Chọn trò chơi",
+"Pilih game",
+"Elige el juego"
+],
+"달리기 · 계주 · 장애물 · 박 터뜨리기 · 방탈출 중 골라요.": [
+"Choose running, relay, hurdles, gourd popping, or escape room.",
+"かけっこ・リレー・障害物・風船割り・脱出ゲームから選びます。",
+"从跑步、接力、障碍赛、打葫芦、密室逃脱中挑选。",
+"Chọn chạy, tiếp sức, vượt chướng ngại, đập bầu hoặc giải cứu phòng.",
+"Pilih lari, estafet, rintangan, pecahkan labu, atau ruang pelarian.",
+"Elige carrera, relevos, vallas, globos o escape room."
+],
+"문제 올리고 링크·QR 공유": [
+"Upload questions & share link/QR",
+"問題をアップしてリンク・QR共有",
+"上传题目并分享链接/QR",
+"Tải câu hỏi & chia sẻ link/QR",
+"Unggah soal & bagikan tautan/QR",
+"Sube preguntas y comparte enlace/QR"
+],
+"기본 문제를 쓰거나 내 문제를 올리고, 링크·QR로 친구를 초대해요.": [
+"Use the built-in questions or upload your own, then invite friends with a link or QR code.",
+"基本問題を使うか自分の問題をアップし、リンク・QRで友だちを招待します。",
+"用内置题目或上传自己的题目，再通过链接或二维码邀请朋友。",
+"Dùng câu hỏi có sẵn hoặc tải câu của bạn lên, rồi mời bạn bè bằng link hoặc mã QR.",
+"Pakai soal bawaan atau unggah soal sendiri, lalu undang teman lewat tautan atau kode QR.",
+"Usa las preguntas incluidas o sube las tuyas y invita a tus amigos con un enlace o código QR."
+],
+"지금 1분 만에 방 만들기 →": [
+"Create a room in 1 minute →",
+"今すぐ1分で部屋を作る →",
+"现在1分钟创建房间 →",
+"Tạo phòng trong 1 phút →",
+"Buat ruangan dalam 1 menit →",
+"Crear una sala en 1 minuto →"
+],
+"PLAY ON 3D · 놀면서 배우는 3D 교육 게임 월드": [
+"PLAY ON 3D · Learn while you play in a 3D educational game world",
+"PLAY ON 3D・遊びながら学ぶ3D教育ゲームワールド",
+"PLAY ON 3D · 边玩边学的3D教育游戏世界",
+"PLAY ON 3D · Thế giới game giáo dục 3D học mà chơi",
+"PLAY ON 3D · Dunia game edukasi 3D, belajar sambil bermain",
+"PLAY ON 3D · Mundo de juegos educativos 3D: aprende jugando"
+],
+"학교": [
+"School",
+"学校",
+"学校",
+"Trường học",
+"Sekolah",
+"Escuela"
+],
+"놀이공원": [
+"Amusement Park",
+"遊園地",
+"游乐园",
+"Công viên giải trí",
+"Taman Hiburan",
+"Parque de atracciones"
+],
+"바닷가": [
+"Beach",
+"海辺",
+"海边",
+"Bãi biển",
+"Pantai",
+"Playa"
+],
+"부엌": [
+"Kitchen",
+"キッチン",
+"厨房",
+"Nhà bếp",
+"Dapur",
+"Cocina"
+],
+"회사": [
+"Office",
+"会社",
+"公司",
+"Văn phòng",
+"Kantor",
+"Oficina"
+],
+"독도 행사 맵": [
+"Dokdo Event Map",
+"独島イベントマップ",
+"独岛活动地图",
+"Bản đồ sự kiện Dokdo",
+"Peta Acara Dokdo",
+"Mapa del evento Dokdo"
+],
+"🏫 학교": [
+"🏫 School",
+"🏫 学校",
+"🏫 学校",
+"🏫 Trường học",
+"🏫 Sekolah",
+"🏫 Escuela"
+],
+"🎡 놀이공원": [
+"🎡 Amusement Park",
+"🎡 遊園地",
+"🎡 游乐园",
+"🎡 Công viên giải trí",
+"🎡 Taman Hiburan",
+"🎡 Parque de atracciones"
+],
+"운동장에서 달리고 교실에서 탈출!": [
+"Run on the field, escape from the classroom!",
+"校庭で走って教室から脱出！",
+"在操场上奔跑，从教室逃出！",
+"Chạy trên sân, thoát khỏi lớp học!",
+"Berlari di lapangan, kabur dari kelas!",
+"¡Corre en la pista y escapa del aula!"
+],
+"회전목마와 관람차가 반겨요": [
+"A carousel and Ferris wheel welcome you",
+"メリーゴーランドと観覧車が出迎えます",
+"旋转木马和摩天轮欢迎你",
+"Vòng quay ngựa gỗ và đu quay chào đón bạn",
+"Komedi putar dan bianglala menyambutmu",
+"Un carrusel y una noria te dan la bienvenida"
+],
+"출렁이는 동해 바다와 모래사장": [
+"Rolling East Sea waves and a sandy beach",
+"揺れる東海の波と砂浜",
+"荡漾的东海与沙滩",
+"Sóng Biển Đông dập dềnh và bãi cát",
+"Ombak Laut Timur dan pantai berpasir",
+"Olas del mar del Este y una playa de arena"
+],
+"냄비가 보글보글 신나는 주방": [
+"A bubbling, fun kitchen",
+"ぐつぐつ煮える楽しいキッチン",
+"热气腾腾的欢乐厨房",
+"Nhà bếp sôi sùng sục đầy niềm vui",
+"Dapur seru dengan panci mendidih",
+"Una cocina divertida con ollas burbujeantes"
+],
+"책상과 모니터가 가지런한 사무실": [
+"A tidy office with desks and monitors",
+"机とモニターが整ったオフィス",
+"桌椅显示器整齐的办公室",
+"Văn phòng gọn gàng với bàn làm việc và màn hình",
+"Kantor rapi dengan meja dan monitor",
+"Una oficina ordenada con escritorios y monitores"
+],
+"동해 바다 위 독도에서 여는 특별한 행사": [
+"A special event on Dokdo in the East Sea",
+"東海の独島で開く特別なイベント",
+"在东海独岛举行的特别活动",
+"Sự kiện đặc biệt trên đảo Dokdo giữa Biển Đông",
+"Acara spesial di Pulau Dokdo di Laut Timur",
+"Un evento especial en Dokdo, en el mar del Este"
+],
+"100m 달리기": [
+"100m Sprint",
+"100m走",
+"100米赛跑",
+"Chạy 100m",
+"Lari 100m",
+"Carrera de 100 m"
+],
+"🏃 100m 달리기": [
+"🏃 100m Sprint",
+"🏃 100m走",
+"🏃 100米赛跑",
+"🏃 Chạy 100m",
+"🏃 Lari 100m",
+"🏃 Carrera de 100 m"
+],
+"장애물 달리기": [
+"Hurdle Run",
+"障害物走",
+"障碍赛跑",
+"Chạy vượt chướng ngại",
+"Lari Rintangan",
+"Carrera de vallas"
+],
+"🚧 장애물 달리기": [
+"🚧 Hurdle Run",
+"🚧 障害物走",
+"🚧 障碍赛跑",
+"🚧 Chạy vượt chướng ngại",
+"🚧 Lari Rintangan",
+"🚧 Carrera de vallas"
+],
+"계주 달리기": [
+"Relay Race",
+"リレー走",
+"接力赛跑",
+"Chạy tiếp sức",
+"Lari Estafet",
+"Carrera de relevos"
+],
+"🏅 계주 달리기": [
+"🏅 Relay Race",
+"🏅 リレー走",
+"🏅 接力赛跑",
+"🏅 Chạy tiếp sức",
+"🏅 Lari Estafet",
+"🏅 Carrera de relevos"
+],
+"박 터뜨리기": [
+"Gourd Popping",
+"風船割り",
+"打葫芦",
+"Đập bầu",
+"Pecahkan Labu",
+"Romper globos"
+],
+"🎈 박 터뜨리기": [
+"🎈 Gourd Popping",
+"🎈 風船割り",
+"🎈 打葫芦",
+"🎈 Đập bầu",
+"🎈 Pecahkan Labu",
+"🎈 Romper globos"
+],
+"방탈출": [
+"Escape Room",
+"脱出ゲーム",
+"密室逃脱",
+"Giải cứu phòng",
+"Ruang Pelarian",
+"Escape room"
+],
+"🗝️ 방탈출": [
+"🗝️ Escape Room",
+"🗝️ 脱出ゲーム",
+"🗝️ 密室逃脱",
+"🗝️ Giải cứu phòng",
+"🗝️ Ruang Pelarian",
+"🗝️ Escape room"
+],
+"결승선까지 전력 질주!": [
+"Sprint to the finish line!",
+"ゴールまで全力疾走！",
+"全力冲刺到终点线！",
+"Nước rút về đích!",
+"Sprint ke garis finis!",
+"¡Esprinta hasta la meta!"
+],
+"버튼을 빠르게 눌러 3명의 라이벌을 이기고 1등으로 골인!": [
+"Tap fast to beat 3 rivals and finish 1st!",
+"ボタンを素早く押して3人のライバルに勝ち1位でゴール！",
+"快速按键，战胜3名对手，拿下第一！",
+"Bấm nhanh để thắng 3 đối thủ và về nhất!",
+"Tekan cepat untuk mengalahkan 3 rival dan finis pertama!",
+"¡Pulsa rápido para vencer a 3 rivales y llegar primero!"
+],
+"허들을 점프로 넘고 문제를 통과!": [
+"Jump over hurdles and pass the quiz!",
+"ハードルをジャンプで越えて問題を突破！",
+"跳过跨栏，答对题目过关！",
+"Nhảy qua rào và vượt câu hỏi!",
+"Lompati rintangan dan lewati soal!",
+"¡Salta las vallas y supera las preguntas!"
+],
+"다가오는 허들을 점프로 넘고, 허들마다 나오는 문제를 맞혀 통과해요.": [
+"Jump over approaching hurdles and answer the question at each hurdle to pass.",
+"迫ってくるハードルをジャンプで越え、ハードルごとの問題に正解して進みます。",
+"跳过迎面而来的跨栏，答对每个跨栏处的题目才能通过。",
+"Nhảy qua rào đang tới và trả lời đúng câu hỏi ở mỗi rào để vượt qua.",
+"Lompati rintangan yang mendekat dan jawab soal di tiap rintangan untuk lolos.",
+"Salta las vallas que se acercan y acierta la pregunta de cada valla para pasar."
+],
+"바통을 이어 팀의 승리를!": [
+"Pass the baton for your team's victory!",
+"バトンをつないでチームの勝利を！",
+"传递接力棒，赢取团队胜利！",
+"Trao gậy tiếp sức cho chiến thắng của đội!",
+"Sambungkan tongkat untuk kemenangan tim!",
+"¡Pasa el testigo y gana con tu equipo!"
+],
+"1번 주자로 달려 팀원에게 바통을 넘기고 문제를 맞혀 우리 팀을 앞서게 해요.": [
+"Run as runner 1, pass the baton to your teammate, and answer questions to push your team ahead.",
+"1走者として走り、チームメイトにバトンを渡し、問題に正解してチームをリードさせます。",
+"作为第一棒奔跑，把接力棒交给队友，答对题目让本队领先。",
+"Chạy vị trí 1, trao gậy cho đồng đội và trả lời đúng để đưa đội mình dẫn trước.",
+"Berlari sebagai pelari 1, serahkan tongkat ke rekan tim, dan jawab soal agar tim Anda unggul.",
+"Corre como relevista 1, pasa el testigo a tu compañero y acierta las preguntas para poner a tu equipo por delante."
+],
+"공을 던져 박을 터뜨려요!": [
+"Throw the ball to pop the gourds!",
+"ボールを投げて風船を割ろう！",
+"投球打爆葫芦！",
+"Ném bóng đập vỡ bầu!",
+"Lempar bola dan pecahkan labu!",
+"¡Lanza la pelota y rompe los globos!"
+],
+"공을 던져 박을 맞히고, 박이 터지면 문제가 나와요. 2개를 터뜨리면 성공!": [
+"Throw the ball to hit a gourd; when it pops, a question appears. Pop 2 to succeed!",
+"ボールを投げて風船に当て、割れると問題が出ます。2個割れば成功！",
+"投球打中葫芦，打爆后就会出现题目。打爆2个就成功！",
+"Ném bóng trúng bầu; bầu vỡ sẽ ra câu hỏi. Đập vỡ 2 quả là thắng!",
+"Lempar bola ke labu; saat pecah muncul soal. Pecahkan 2 untuk berhasil!",
+"Lanza la pelota a un globo; al romperse sale una pregunta. ¡Rompe 2 para lograrlo!"
+],
+"열쇠를 찾아 문제를 풀고 탈출!": [
+"Find the keys, solve the questions, and escape!",
+"鍵を見つけて問題を解き、脱出！",
+"找到钥匙，答对题目，逃出去！",
+"Tìm chìa khóa, giải câu hỏi và thoát ra!",
+"Temukan kunci, jawab soal, dan kabur!",
+"¡Encuentra las llaves, resuelve las preguntas y escapa!"
+],
+"방 안의 반짝이는 열쇠 3개를 찾아 문제를 맞히면 문이 열려요.": [
+"Find the 3 sparkling keys in the room; answer a question for each to open the door.",
+"部屋の中で光る鍵3つを見つけ、問題に正解するとドアが開きます。",
+"找到房间里3把闪光的钥匙，答对题目就能开门。",
+"Tìm 3 chìa khóa lấp lánh trong phòng; trả lời đúng để mở cửa.",
+"Temukan 3 kunci berkilau di ruangan; jawab soal untuk membuka pintu.",
+"Encuentra las 3 llaves brillantes de la sala; acierta una pregunta por cada una para abrir la puerta."
+],
+"추천 게임: ": [
+"Recommended games: ",
+"おすすめゲーム：",
+"推荐游戏：",
+"Trò chơi gợi ý: ",
+"Game rekomendasi: ",
+"Juegos recomendados: "
+],
+"🇰🇷 독도 글로벌 체험관": [
+"🇰🇷 Dokdo Global Pavilion",
+"🇰🇷 独島グローバル体験館",
+"🇰🇷 独岛全球体验馆",
+"🇰🇷 Nhà trải nghiệm Dokdo toàn cầu",
+"🇰🇷 Paviliun Global Dokdo",
+"🇰🇷 Pabellón Global de Dokdo"
+],
+"인천공항 · 제주도 · 부산, 당신이 출발하는 곳에서 여행이 시작돼요. 전철을 타고 남산타워에 오르고, 경복궁·성산일출봉·해운대를 거쳐 울릉도, 그리고 독도 최종 행사장에서 명예 방문 인증서를 받아요!": [
+"The journey begins where you depart: Incheon Airport, Jeju, or Busan. Ride the train up Namsan Tower, pass Gyeongbokgung · Seongsan Ilchulbong · Haeundae, reach Ulleungdo, and receive your honorary visit certificate at the Dokdo final venue!",
+"仁川空港・済州道・釜山、あなたの出発地から旅が始まります。電車で南山タワーに上り、景福宮・城山日出峰・海雲台を経て鬱陵島、そして独島最終会場で名誉訪問証書をもらいましょう！",
+"仁川机场 · 济州岛 · 釜山，旅程从你的出发地开始。乘地铁登上南山塔，经过景福宫 · 城山日出峰 · 海云台，抵达郁陵岛，并在独岛最终会场领取名誉访问证书！",
+"Hành trình bắt đầu từ nơi bạn khởi hành: Sân bay Incheon, Jeju hoặc Busan. Đi tàu lên Tháp Namsan, qua Gyeongbokgung · Seongsan Ilchulbong · Haeundae, tới Ulleungdo và nhận chứng nhận khách danh dự tại hội trường cuối ở Dokdo!",
+"Perjalanan dimulai dari tempat keberangkatan Anda: Bandara Incheon, Jeju, atau Busan. Naik kereta ke Menara Namsan, lewati Gyeongbokgung · Seongsan Ilchulbong · Haeundae, hingga Ulleungdo, lalu terima sertifikat kunjungan kehormatan di lokasi akhir Dokdo!",
+"El viaje empieza donde tú sales: Aeropuerto de Incheon, Jeju o Busan. Sube en tren a la Torre Namsan, pasa por Gyeongbokgung · Seongsan Ilchulbong · Haeundae, llega a Ulleungdo y recibe tu certificado de visita honorífica en la sede final de Dokdo."
+],
+"출발지 선택": [
+"Choose departure",
+"出発地を選ぶ",
+"选择出发地",
+"Chọn điểm xuất phát",
+"Pilih keberangkatan",
+"Elige tu salida"
+],
+"관광지 3곳": [
+"3 attractions",
+"観光地3か所",
+"3个景点",
+"3 điểm tham quan",
+"3 destinasi",
+"3 atracciones"
+],
+"울릉도": [
+"Ulleungdo",
+"鬱陵島",
+"郁陵岛",
+"Đảo Ulleung",
+"Pulau Ulleung",
+"Isla Ulleungdo"
+],
+"독도 행사장": [
+"Dokdo Venue",
+"独島会場",
+"独岛会场",
+"Hội trường Dokdo",
+"Lokasi Acara Dokdo",
+"Sede de Dokdo"
+],
+"구간마다 미니게임 + 한국 상식 3문제 · 총 3구간": [
+"Each leg: mini game + 3 Korea quiz questions · 3 legs total",
+"各区間：ミニゲーム＋韓国常識3問・全3区間",
+"每段：小游戏 + 3道韩国常识题 · 共3段",
+"Mỗi chặng: mini game + 3 câu kiến thức Hàn Quốc · Tổng 3 chặng",
+"Tiap tahap: mini game + 3 soal pengetahuan Korea · Total 3 tahap",
+"Cada tramo: minijuego + 3 preguntas de cultura coreana · 3 tramos en total"
+],
+"🙋 참가자 이름": [
+"🙋 Participant name",
+"🙋 参加者名",
+"🙋 参与者姓名",
+"🙋 Tên người tham gia",
+"🙋 Nama peserta",
+"🙋 Nombre del participante"
+],
+"🌍 나라 선택": [
+"🌍 Choose country",
+"🌍 国を選ぶ",
+"🌍 选择国家",
+"🌍 Chọn quốc gia",
+"🌍 Pilih negara",
+"🌍 Elige país"
+],
+"@이름을 적어 주세요": [
+"Enter your name",
+"名前を入力してください",
+"请输入姓名",
+"Nhập tên của bạn",
+"Tulis nama Anda",
+"Escribe tu nombre"
+],
+"🎉 참여하기": [
+"🎉 Join",
+"🎉 参加する",
+"🎉 参与",
+"🎉 Tham gia",
+"🎉 Ikut",
+"🎉 Participar"
+],
+"당신은 어디서 출발하시겠습니까?": [
+"Where will you depart from?",
+"あなたはどこから出発しますか？",
+"您从哪里出发？",
+"Bạn xuất phát từ đâu?",
+"Dari mana Anda berangkat?",
+"¿Desde dónde sales?"
+],
+"출발지를 고르면 관광지 3곳을 거쳐 울릉도, 독도 최종 행사장까지 여행이 이어져요!": [
+"Pick a departure point and the trip continues through 3 attractions, Ulleungdo, and the Dokdo final venue!",
+"出発地を選ぶと、観光地3か所を経て鬱陵島、独島最終会場まで旅が続きます！",
+"选择出发地后，旅程将经过3个景点、郁陵岛，直到独岛最终会场！",
+"Chọn điểm xuất phát, hành trình sẽ qua 3 điểm tham quan, Ulleungdo và đến hội trường cuối ở Dokdo!",
+"Pilih titik keberangkatan, perjalanan berlanjut melewati 3 destinasi, Ulleungdo, hingga lokasi akhir Dokdo!",
+"Elige el punto de salida y el viaje sigue por 3 atracciones, Ulleungdo y la sede final de Dokdo."
+],
+"🇰🇷 독도 행사장 먼저 둘러보기": [
+"🇰🇷 Preview the Dokdo venue first",
+"🇰🇷 独島会場を先に見てみる",
+"🇰🇷 先逛逛独岛会场",
+"🇰🇷 Xem trước hội trường Dokdo",
+"🇰🇷 Intip lokasi Dokdo dulu",
+"🇰🇷 Visitar primero la sede de Dokdo"
+],
+"🏅 내 인증서 보기": [
+"🏅 My certificate",
+"🏅 私の証明書を見る",
+"🏅 查看我的证书",
+"🏅 Xem chứng nhận của tôi",
+"🏅 Lihat sertifikat saya",
+"🏅 Ver mi certificado"
+],
+"🎫 모든 구간은 PLAY ON 3D의 공통 미니게임 엔진 + 공통 퀴즈 엔진(한국 상식·문화 문제)을 사용해요. 체험 기록은 #/admin → 독도 체험관 탭에서 실시간으로 확인되고 엑셀로도 받을 수 있어요.": [
+"🎫 Every leg uses PLAY ON 3D's shared mini-game engine and quiz engine (Korean culture & trivia questions). Your progress can be seen live in #/admin → Dokdo tab and exported to Excel.",
+"🎫 すべての区間はPLAY ON 3Dの共通ミニゲームエンジン＋共通クイズエンジン（韓国常識・文化問題）を使います。体験記録は #/admin → 独島体験館タブでリアルタイムに確認でき、Excelでも受け取れます。",
+"🎫 每一段都使用 PLAY ON 3D 的共用小游戏引擎和共用答题引擎（韩国常识·文化题）。体验记录可在 #/admin → 独岛体验馆标签实时查看，也可导出为 Excel。",
+"🎫 Mọi chặng đều dùng chung bộ máy mini game và bộ hỏi đáp của PLAY ON 3D (câu hỏi văn hóa · kiến thức Hàn Quốc). Tiến trình xem trực tiếp ở #/admin → thẻ Dokdo và xuất được ra Excel.",
+"🎫 Setiap tahap memakai mesin mini game dan mesin kuis bersama PLAY ON 3D (soal budaya & pengetahuan Korea). Catatan dapat dilihat langsung di #/admin → tab Dokdo dan diunduh ke Excel.",
+"🎫 Cada tramo usa el motor común de minijuegos y el motor de quiz de PLAY ON 3D (preguntas de cultura y conocimientos de Corea). El progreso se ve en vivo en #/admin → pestaña Dokdo y se puede exportar a Excel."
+],
+"A코스": [
+"Course A",
+"Aコース",
+"A路线",
+"Tuyến A",
+"Rute A",
+"Ruta A"
+],
+"B코스": [
+"Course B",
+"Bコース",
+"B路线",
+"Tuyến B",
+"Rute B",
+"Ruta B"
+],
+"C코스": [
+"Course C",
+"Cコース",
+"C路线",
+"C tuyến",
+"Tuyến C",
+"Ruta C"
+],
+"✈️ A코스": [
+"✈️ Course A",
+"✈️ Aコース",
+"✈️ A路线",
+"✈️ Tuyến A",
+"✈️ Rute A",
+"✈️ Ruta A"
+],
+"🍊 B코스": [
+"🍊 Course B",
+"🍊 Bコース",
+"🍊 B路线",
+"🍊 Tuyến B",
+"🍊 Rute B",
+"🍊 Ruta B"
+],
+"🌊 C코스": [
+"🌊 Course C",
+"🌊 Cコース",
+"🌊 C路线",
+"🌊 Tuyến C",
+"🌊 Rute C",
+"🌊 Ruta C"
+],
+"인천공항 출발": [
+"Depart Incheon Airport",
+"仁川空港出発",
+"仁川机场出发",
+"Xuất phát Sân bay Incheon",
+"Berangkat dari Bandara Incheon",
+"Salida Aeropuerto de Incheon"
+],
+"제주도 출발": [
+"Depart Jeju",
+"済州島出発",
+"济州岛出发",
+"Xuất phát Jeju",
+"Berangkat dari Jeju",
+"Salida Jeju"
+],
+"부산 출발": [
+"Depart Busan",
+"釜山出発",
+"釜山出发",
+"Xuất phát Busan",
+"Berangkat dari Busan",
+"Salida Busan"
+],
+"전철 타고 남산타워 → 서울역·경복궁 광화문 → 울릉도 항구 → 독도 행사장!": [
+"By train to Namsan Tower → Seoul Station · Gwanghwamun → Ulleungdo Port → Dokdo Venue!",
+"電車で南山タワー → ソウル駅・景福宮光化門 → 鬱陵島港 → 独島会場！",
+"乘地铁到南山塔 → 首尔站·景福宫光化门 → 郁陵岛港口 → 独岛会场！",
+"Đi tàu đến Tháp Namsan → Ga Seoul · Gwanghwamun → Cảng Ulleungdo → Hội trường Dokdo!",
+"Naik kereta ke Menara Namsan → Stasiun Seoul · Gwanghwamun → Pelabuhan Ulleungdo → Lokasi Dokdo!",
+"En tren a la Torre Namsan → Estación de Seúl · Gwanghwamun → Puerto de Ulleungdo → Sede de Dokdo!"
+],
+"제주 성산일출봉 → 제주 올레길·해변 → 울릉도 항구 → 독도 행사장!": [
+"Jeju Seongsan Ilchulbong → Jeju Olle Trail · Beach → Ulleungdo Port → Dokdo Venue!",
+"済州城山日出峰 → 済州オルレ道・海辺 → 鬱陵島港 → 独島会場！",
+"济州城山日出峰 → 济州偶来路·海边 → 郁陵岛港口 → 独岛会场！",
+"Seongsan Ilchulbong Jeju → Đường Olle · Bãi biển Jeju → Cảng Ulleungdo → Hội trường Dokdo!",
+"Seongsan Ilchulbong Jeju → Jalur Olle · Pantai Jeju → Pelabuhan Ulleungdo → Lokasi Dokdo!",
+"Seongsan Ilchulbong (Jeju) → Senda Olle · Playa de Jeju → Puerto de Ulleungdo → Sede de Dokdo!"
+],
+"부산 해운대 해수욕장 → 감천문화마을 → 울릉도 항구 → 독도 행사장!": [
+"Busan Haeundae Beach → Gamcheon Culture Village → Ulleungdo Port → Dokdo Venue!",
+"釜山海雲台海水浴場 → 甘川文化村 → 鬱陵島港 → 独島会場！",
+"釜山海云台海水浴场 → 甘川文化村 → 郁陵岛港口 → 独岛会场！",
+"Bãi biển Haeundae Busan → Làng Văn hóa Gamcheon → Cảng Ulleungdo → Hội trường Dokdo!",
+"Pantai Haeundae Busan → Desa Budaya Gamcheon → Pelabuhan Ulleungdo → Lokasi Dokdo!",
+"Playa de Haeundae (Busan) → Pueblo Cultural Gamcheon → Puerto de Ulleungdo → Sede de Dokdo!"
+],
+"🚇 전철 타고": [
+"🚇 By train",
+"🚇 電車に乗って",
+"🚇 乘地铁",
+"🚇 Đi tàu điện",
+"🚇 Naik kereta",
+"🚇 En tren"
+],
+"🚄 서울역 → 경복궁 광화문": [
+"🚄 Seoul Station → Gyeongbokgung Gwanghwamun",
+"🚄 ソウル駅 → 景福宮光化門",
+"🚄 首尔站 → 景福宫光化门",
+"🚄 Ga Seoul → Gyeongbokgung Gwanghwamun",
+"🚄 Stasiun Seoul → Gyeongbokgung Gwanghwamun",
+"🚄 Estación de Seúl → Gyeongbokgung Gwanghwamun"
+],
+"🚢 울릉도 항구": [
+"🚢 Ulleungdo Port",
+"🚢 鬱陵島港",
+"🚢 郁陵岛港口",
+"🚢 Cảng Ulleungdo",
+"🚢 Pelabuhan Ulleungdo",
+"🚢 Puerto de Ulleungdo"
+],
+"🚌 올레길 버스 타고": [
+"🚌 By Olle Trail bus",
+"🚌 オルレ道バスに乗って",
+"🚌 乘偶来路公交",
+"🚌 Đi xe buýt đường Olle",
+"🚌 Naik bus Jalur Olle",
+"🚌 En autobús de la senda Olle"
+],
+"👟 올레길 따라": [
+"👟 Along the Olle Trail",
+"👟 オルレ道に沿って",
+"👟 沿着偶来路",
+"👟 Dọc đường Olle",
+"👟 Menyusuri Jalur Olle",
+"👟 Por la senda Olle"
+],
+"🚇 해운대행 전철 타고": [
+"🚇 By train to Haeundae",
+"🚇 海雲台行き電車に乗って",
+"🚇 乘开往海云台的地铁",
+"🚇 Đi tàu đến Haeundae",
+"🚇 Naik kereta ke Haeundae",
+"🚇 En tren a Haeundae"
+],
+"🚌 마을버스 타고": [
+"🚌 By village bus",
+"🚌 マウルバスに乗って",
+"🚌 乘社区巴士",
+"🚌 Đi xe buýt làng",
+"🚌 Naik bus desa",
+"🚌 En autobús urbano"
+],
+"🗼 서울 남산타워": [
+"🗼 Namsan Seoul Tower",
+"🗼 ソウル南山タワー",
+"🗼 首尔南山塔",
+"🗼 Tháp Namsan Seoul",
+"🗼 Menara Namsan Seoul",
+"🗼 Torre Namsan de Seúl"
+],
+"서울 남산타워": [
+"Namsan Seoul Tower",
+"ソウル南山タワー",
+"首尔南山塔",
+"Tháp Namsan Seoul",
+"Menara Namsan Seoul",
+"Torre Namsan de Seúl"
+],
+"🏯 경복궁 광화문": [
+"🏯 Gyeongbokgung Gwanghwamun",
+"🏯 景福宮光化門",
+"🏯 景福宫光化门",
+"🏯 Gyeongbokgung Gwanghwamun",
+"🏯 Gyeongbokgung Gwanghwamun",
+"🏯 Gyeongbokgung Gwanghwamun"
+],
+"경복궁 광화문": [
+"Gyeongbokgung Gwanghwamun",
+"景福宮光化門",
+"景福宫光化门",
+"Gyeongbokgung Gwanghwamun",
+"Gyeongbokgung Gwanghwamun",
+"Gyeongbokgung Gwanghwamun"
+],
+"🌅 제주 성산일출봉": [
+"🌅 Seongsan Ilchulbong, Jeju",
+"🌅 済州 城山日出峰",
+"🌅 济州 城山日出峰",
+"🌅 Seongsan Ilchulbong, Jeju",
+"🌅 Seongsan Ilchulbong, Jeju",
+"🌅 Seongsan Ilchulbong, Jeju"
+],
+"제주 성산일출봉": [
+"Seongsan Ilchulbong, Jeju",
+"済州 城山日出峰",
+"济州 城山日出峰",
+"Seongsan Ilchulbong, Jeju",
+"Seongsan Ilchulbong, Jeju",
+"Seongsan Ilchulbong, Jeju"
+],
+"🌊 제주 올레길·해변": [
+"🌊 Jeju Olle Trail · Beach",
+"🌊 済州オルレ道・海辺",
+"🌊 济州偶来路·海边",
+"🌊 Đường Olle · Bãi biển Jeju",
+"🌊 Jalur Olle · Pantai Jeju",
+"🌊 Senda Olle · Playa de Jeju"
+],
+"제주 올레길·해변": [
+"Jeju Olle Trail · Beach",
+"済州オルレ道・海辺",
+"济州偶来路·海边",
+"Đường Olle · Bãi biển Jeju",
+"Jalur Olle · Pantai Jeju",
+"Senda Olle · Playa de Jeju"
+],
+"🏖️ 부산 해운대 해수욕장": [
+"🏖️ Haeundae Beach, Busan",
+"🏖️ 釜山海雲台海水浴場",
+"🏖️ 釜山海云台海水浴场",
+"🏖️ Bãi biển Haeundae, Busan",
+"🏖️ Pantai Haeundae, Busan",
+"🏖️ Playa de Haeundae, Busan"
+],
+"부산 해운대 해수욕장": [
+"Haeundae Beach, Busan",
+"釜山海雲台海水浴場",
+"釜山海云台海水浴场",
+"Bãi biển Haeundae, Busan",
+"Pantai Haeundae, Busan",
+"Playa de Haeundae, Busan"
+],
+"🏘️ 부산 감천문화마을": [
+"🏘️ Gamcheon Culture Village, Busan",
+"🏘️ 釜山甘川文化村",
+"🏘️ 釜山甘川文化村",
+"🏘️ Làng Văn hóa Gamcheon, Busan",
+"🏘️ Desa Budaya Gamcheon, Busan",
+"🏘️ Pueblo Cultural Gamcheon, Busan"
+],
+"부산 감천문화마을": [
+"Gamcheon Culture Village",
+"釜山甘川文化村",
+"釜山甘川文化村",
+"Làng Văn hóa Gamcheon",
+"Desa Budaya Gamcheon",
+"Pueblo Cultural Gamcheon"
+],
+"남산 계단 빨리 올라가기": [
+"Namsan Stairs Speed Climb",
+"南山階段かけあがり",
+"南山台阶快速攀登",
+"Leo cầu thang Namsan thật nhanh",
+"Naik Tangga Namsan Cepat",
+"Subida rápida por las escaleras de Namsan"
+],
+"🎮 남산 계단 빨리 올라가기": [
+"🎮 Namsan Stairs Speed Climb",
+"🎮 南山階段かけあがり",
+"🎮 南山台阶快速攀登",
+"🎮 Leo cầu thang Namsan thật nhanh",
+"🎮 Naik Tangga Namsan Cepat",
+"🎮 Subida rápida por las escaleras de Namsan"
+],
+"광화문 문화 탐험": [
+"Gwanghwamun Culture Quest",
+"光化門文化探検",
+"光化门文化探险",
+"Khám phá văn hóa Gwanghwamun",
+"Penjelajahan Budaya Gwanghwamun",
+"Aventura cultural de Gwanghwamun"
+],
+"🎮 광화문 문화 탐험": [
+"🎮 Gwanghwamun Culture Quest",
+"🎮 光化門文化探検",
+"🎮 光化门文化探险",
+"🎮 Khám phá văn hóa Gwanghwamun",
+"🎮 Penjelajahan Budaya Gwanghwamun",
+"🎮 Aventura cultural de Gwanghwamun"
+],
+"울릉도 보물 박 터뜨리기": [
+"Ulleungdo Treasure Gourd Popping",
+"鬱陵島の宝物風船割り",
+"郁陵岛宝物打葫芦",
+"Đập bầu kho báu Ulleungdo",
+"Pecahkan Labu Harta Ulleungdo",
+"Rompe globos del tesoro de Ulleungdo"
+],
+"🎮 울릉도 보물 박 터뜨리기": [
+"🎮 Ulleungdo Treasure Gourd Popping",
+"🎮 鬱陵島の宝物風船割り",
+"🎮 郁陵岛宝物打葫芦",
+"🎮 Đập bầu kho báu Ulleungdo",
+"🎮 Pecahkan Labu Harta Ulleungdo",
+"🎮 Rompe globos del tesoro de Ulleungdo"
+],
+"성산일출봉 오르기": [
+"Seongsan Ilchulbong Climb",
+"城山日出峰のぼり",
+"城山日出峰攀登",
+"Leo núi Seongsan Ilchulbong",
+"Mendaki Seongsan Ilchulbong",
+"Ascenso a Seongsan Ilchulbong"
+],
+"🎮 성산일출봉 오르기": [
+"🎮 Seongsan Ilchulbong Climb",
+"🎮 城山日出峰のぼり",
+"🎮 城山日出峰攀登",
+"🎮 Leo núi Seongsan Ilchulbong",
+"🎮 Mendaki Seongsan Ilchulbong",
+"🎮 Ascenso a Seongsan Ilchulbong"
+],
+"올레길 장애물 달리기": [
+"Olle Trail Hurdle Run",
+"オルレ道障害物走",
+"偶来路障碍赛跑",
+"Chạy vượt rào đường Olle",
+"Lari Rintangan Jalur Olle",
+"Carrera de vallas de la senda Olle"
+],
+"🎮 올레길 장애물 달리기": [
+"🎮 Olle Trail Hurdle Run",
+"🎮 オルレ道障害物走",
+"🎮 偶来路障碍赛跑",
+"🎮 Chạy vượt rào đường Olle",
+"🎮 Lari Rintangan Jalur Olle",
+"🎮 Carrera de vallas de la senda Olle"
+],
+"울릉도 박 터뜨리기": [
+"Ulleungdo Gourd Popping",
+"鬱陵島風船割り",
+"郁陵岛打葫芦",
+"Đập bầu Ulleungdo",
+"Pecahkan Labu Ulleungdo",
+"Rompe globos de Ulleungdo"
+],
+"🎮 울릉도 박 터뜨리기": [
+"🎮 Ulleungdo Gourd Popping",
+"🎮 鬱陵島風船割り",
+"🎮 郁陵岛打葫芦",
+"🎮 Đập bầu Ulleungdo",
+"🎮 Pecahkan Labu Ulleungdo",
+"🎮 Rompe globos de Ulleungdo"
+],
+"해운대 모래사장 달리기": [
+"Haeundae Beach Sprint",
+"海雲台砂浜かけっこ",
+"海云台沙滩赛跑",
+"Chạy trên bãi cát Haeundae",
+"Lari Pantai Haeundae",
+"Carrera en la playa de Haeundae"
+],
+"🎮 해운대 모래사장 달리기": [
+"🎮 Haeundae Beach Sprint",
+"🎮 海雲台砂浜かけっこ",
+"🎮 海云台沙滩赛跑",
+"🎮 Chạy trên bãi cát Haeundae",
+"🎮 Lari Pantai Haeundae",
+"🎮 Carrera en la playa de Haeundae"
+],
+"감천 골목 방탈출": [
+"Gamcheon Alley Escape",
+"甘川路地脱出ゲーム",
+"甘川小巷密室逃脱",
+"Giải cứu ngõ Gamcheon",
+"Ruang Pelarian Lorong Gamcheon",
+"Escape room del callejón de Gamcheon"
+],
+"🎮 감천 골목 방탈출": [
+"🎮 Gamcheon Alley Escape",
+"🎮 甘川路地脱出ゲーム",
+"🎮 甘川小巷密室逃脱",
+"🎮 Giải cứu ngõ Gamcheon",
+"🎮 Ruang Pelarian Lorong Gamcheon",
+"🎮 Escape room del callejón de Gamcheon"
+],
+"울릉도 계주 달리기": [
+"Ulleungdo Relay Race",
+"鬱陵島リレー走",
+"郁陵岛接力赛跑",
+"Chạy tiếp sức Ulleungdo",
+"Lari Estafet Ulleungdo",
+"Carrera de relevos de Ulleungdo"
+],
+"🎮 울릉도 계주 달리기": [
+"🎮 Ulleungdo Relay Race",
+"🎮 鬱陵島リレー走",
+"🎮 郁陵岛接力赛跑",
+"🎮 Chạy tiếp sức Ulleungdo",
+"🎮 Lari Estafet Ulleungdo",
+"🎮 Carrera de relevos de Ulleungdo"
+],
+"🚀 인천공항 출발으로 출발! 3구간 · 구간마다 문제 3개": [
+"🚀 Depart from Incheon Airport! 3 legs · 3 questions per leg",
+"🚀 仁川空港出発でスタート！3区間・各区間問題3問",
+"🚀 从仁川机场出发！3段 · 每段3题",
+"🚀 Xuất phát từ Sân bay Incheon! 3 chặng · 3 câu hỏi mỗi chặng",
+"🚀 Berangkat dari Bandara Incheon! 3 tahap · 3 soal per tahap",
+"🚀 ¡Salida desde el Aeropuerto de Incheon! 3 tramos · 3 preguntas por tramo"
+],
+"🚀 제주도 출발으로 출발! 3구간 · 구간마다 문제 3개": [
+"🚀 Depart from Jeju! 3 legs · 3 questions per leg",
+"🚀 済州島出発でスタート！3区間・各区間問題3問",
+"🚀 从济州岛出发！3段 · 每段3题",
+"🚀 Xuất phát từ Jeju! 3 chặng · 3 câu hỏi mỗi chặng",
+"🚀 Berangkat dari Jeju! 3 tahap · 3 soal per tahap",
+"🚀 ¡Salida desde Jeju! 3 tramos · 3 preguntas por tramo"
+],
+"🚀 부산 출발으로 출발! 3구간 · 구간마다 문제 3개": [
+"🚀 Depart from Busan! 3 legs · 3 questions per leg",
+"🚀 釜山出発でスタート！3区間・各区間問題3問",
+"🚀 从釜山出发！3段 · 每段3题",
+"🚀 Xuất phát từ Busan! 3 chặng · 3 câu hỏi mỗi chặng",
+"🚀 Berangkat dari Busan! 3 tahap · 3 soal per tahap",
+"🚀 ¡Salida desde Busan! 3 tramos · 3 preguntas por tramo"
+],
+"전철을 타고 서울 남산타워에 도착! N서울타워까지 계단을 빠르게 올라가 정상에 도착하면 한국 상식 3문제가 나와요.": [
+"Arrive at Namsan Seoul Tower by train! Climb the stairs quickly to the top of N Seoul Tower, then answer 3 Korea quiz questions.",
+"電車でソウル南山タワーに到着！Nソウルタワーまで階段を素早く上り、頂上に着くと韓国常識3問が出ます。",
+"乘地铁到达首尔南山塔！快速登上通往N首尔塔的台阶，到达山顶后做3道韩国常识题。",
+"Đến Tháp Namsan Seoul bằng tàu! Leo cầu thang thật nhanh lên đỉnh Tháp N Seoul, rồi trả lời 3 câu kiến thức Hàn Quốc.",
+"Tiba di Menara Namsan Seoul dengan kereta! Naiki tangga cepat-cepat ke puncak Menara N Seoul, lalu jawab 3 soal pengetahuan Korea.",
+"¡Llegas a la Torre Namsan de Seúl en tren! Sube rápido las escaleras hasta la cima de la N Seoul Tower y responde 3 preguntas sobre Corea."
+],
+"광화문과 경복궁 곳곳에 숨은 문화유산 열쇠 3개를 찾아 미션을 풀어요. 완료하면 한국 문화·상식 3문제!": [
+"Find 3 hidden cultural-heritage keys around Gwanghwamun and Gyeongbokgung to solve the mission. Finish for 3 Korean culture & trivia questions!",
+"光化門と景福宮のあちこちに隠れた文化遺産の鍵3つを見つけてミッションをクリア。完了すると韓国文化・常識3問！",
+"找到光化门和景福宫各处隐藏的3把文化遗产钥匙来完成任务。完成后做3道韩国文化·常识题！",
+"Tìm 3 chìa khóa di sản văn hóa ẩn quanh Gwanghwamun và Gyeongbokgung để hoàn thành nhiệm vụ. Xong sẽ có 3 câu văn hóa · kiến thức Hàn Quốc!",
+"Temukan 3 kunci warisan budaya tersembunyi di Gwanghwamun dan Gyeongbokgung untuk menyelesaikan misi. Selesai, dapat 3 soal budaya & pengetahuan Korea!",
+"Encuentra las 3 llaves de patrimonio cultural escondidas por Gwanghwamun y Gyeongbokgung. ¡Al terminar, 3 preguntas de cultura y conocimientos de Corea!"
+],
+"울릉도 항구 축제! 보물 박을 터뜨리면 독도로 가는 배가 출발해요. 완료하면 한국 상식 3문제가 나와요.": [
+"Ulleungdo Port Festival! Pop the treasure gourds and the boat to Dokdo departs. Finish for 3 Korea quiz questions.",
+"鬱陵島港のお祭り！宝物の風船を割ると独島行きの船が出発します。完了すると韓国常識3問が出ます。",
+"郁陵岛港口庆典！打爆宝物葫芦，开往独岛的船就出发。完成后做3道韩国常识题。",
+"Lễ hội cảng Ulleungdo! Đập vỡ bầu kho báu là tàu đi Dokdo xuất phát. Hoàn thành sẽ có 3 câu kiến thức Hàn Quốc.",
+"Festival Pelabuhan Ulleungdo! Pecahkan labu harta dan kapal ke Dokdo berangkat. Selesai, muncul 3 soal pengetahuan Korea.",
+"¡Festival del puerto de Ulleungdo! Rompe los globos del tesoro y sale el barco hacia Dokdo. Al terminar, 3 preguntas sobre Corea."
+],
+"바다 위로 솟은 성산일출봉! 계단을 빠르게 올라 분화구 정상에 도착하면 한국 상식 3문제가 나와요.": [
+"Seongsan Ilchulbong rising from the sea! Climb the stairs quickly to the crater top for 3 Korea quiz questions.",
+"海からそびえる城山日出峰！階段を素早く上り火口の頂上に着くと韓国常識3問が出ます。",
+"从海面升起的城山日出峰！快速登上台阶到达火山口山顶，做3道韩国常识题。",
+"Seongsan Ilchulbong nhô lên giữa biển! Leo cầu thang thật nhanh lên miệng núi lửa để nhận 3 câu kiến thức Hàn Quốc.",
+"Seongsan Ilchulbong menjulang dari laut! Naiki tangga cepat-cepat ke puncak kawah untuk 3 soal pengetahuan Korea.",
+"¡Seongsan Ilchulbong emergiendo del mar! Sube rápido las escaleras hasta el cráter y responde 3 preguntas sobre Corea."
+],
+"제주 바다를 따라 이어진 올레길! 장애물을 점프로 넘고 문제를 맞혀 통과해요.": [
+"The Olle Trail along the Jeju sea! Jump over obstacles and answer questions to pass.",
+"済州の海沿いに続くオルレ道！障害物をジャンプで越え、問題に正解して進みます。",
+"沿着济州海边延伸的偶来路！跳过障碍，答对题目才能通过。",
+"Đường Olle dọc biển Jeju! Nhảy qua chướng ngại và trả lời đúng để vượt qua.",
+"Jalur Olle di sepanjang laut Jeju! Lompati rintangan dan jawab soal untuk lolos.",
+"¡La senda Olle junto al mar de Jeju! Salta los obstáculos y acierta las preguntas para pasar."
+],
+"울릉도 항구 축제에서 박을 터뜨리고 독도로 출발! 완료하면 한국 상식 3문제가 나와요.": [
+"Pop gourds at the Ulleungdo Port Festival and set off for Dokdo! Finish for 3 Korea quiz questions.",
+"鬱陵島港のお祭りで風船を割って独島へ出発！完了すると韓国常識3問が出ます。",
+"在郁陵岛港口庆典打爆葫芦，向独岛出发！完成后做3道韩国常识题。",
+"Đập bầu tại lễ hội cảng Ulleungdo và lên đường đến Dokdo! Hoàn thành sẽ có 3 câu kiến thức Hàn Quốc.",
+"Pecahkan labu di Festival Pelabuhan Ulleungdo dan berangkat ke Dokdo! Selesai, muncul 3 soal pengetahuan Korea.",
+"¡Rompe globos en el festival del puerto de Ulleungdo y zarpa hacia Dokdo! Al terminar, 3 preguntas sobre Corea."
+],
+"해운대 모래사장을 가로질러 전력 질주! 결승선을 통과하면 한국 상식 3문제가 나와요.": [
+"Sprint across Haeundae Beach! Cross the finish line for 3 Korea quiz questions.",
+"海雲台の砂浜を全力疾走！ゴールすると韓国常識3問が出ます。",
+"横穿海云台沙滩全力冲刺！冲过终点线后做3道韩国常识题。",
+"Nước rút băng qua bãi biển Haeundae! Về đích sẽ có 3 câu kiến thức Hàn Quốc.",
+"Sprint melintasi Pantai Haeundae! Lewati garis finis untuk 3 soal pengetahuan Korea.",
+"¡Esprinta por la playa de Haeundae! Al cruzar la meta, 3 preguntas sobre Corea."
+],
+"알록달록한 감천문화마을 골목에 숨은 열쇠 3개를 찾아 탈출! 완료하면 한국 문화·상식 3문제!": [
+"Find 3 keys hidden in the colorful alleys of Gamcheon Culture Village and escape! Finish for 3 Korean culture & trivia questions!",
+"色とりどりの甘川文化村の路地に隠れた鍵3つを見つけて脱出！完了すると韓国文化・常識3問！",
+"找到藏在五颜六色的甘川文化村小巷里的3把钥匙并逃出！完成后做3道韩国文化·常识题！",
+"Tìm 3 chìa khóa ẩn trong những con hẻm rực rỡ của Làng Gamcheon và thoát ra! Xong có 3 câu văn hóa · kiến thức Hàn Quốc!",
+"Temukan 3 kunci tersembunyi di gang berwarna-warni Desa Gamcheon dan kabur! Selesai, dapat 3 soal budaya & pengetahuan Korea!",
+"¡Encuentra las 3 llaves escondidas en los coloridos callejones de Gamcheon y escapa! ¡Al terminar, 3 preguntas de cultura y conocimientos de Corea!"
+],
+"울릉도 항구에서 바통을 이어 달려요! 완료하면 한국 상식 3문제가 나오고, 이제 독도 행사장으로!": [
+"Run the baton relay at Ulleungdo Port! Finish for 3 Korea quiz questions, then head to the Dokdo venue!",
+"鬱陵島港でバトンをつないで走ろう！完了すると韓国常識3問が出て、いよいよ独島会場へ！",
+"在郁陵岛港口接力奔跑！完成后做3道韩国常识题，然后前往独岛会场！",
+"Chạy tiếp sức tại cảng Ulleungdo! Xong sẽ có 3 câu kiến thức Hàn Quốc, rồi đến hội trường Dokdo!",
+"Lari estafet di Pelabuhan Ulleungdo! Selesai, muncul 3 soal pengetahuan Korea, lalu menuju lokasi Dokdo!",
+"¡Corre el relevo en el puerto de Ulleungdo! Al terminar, 3 preguntas sobre Corea y ¡rumbo a la sede de Dokdo!"
+],
+"← 다른 출발지 고르기": [
+"← Choose another departure",
+"← 別の出発地を選ぶ",
+"← 选择其他出发地",
+"← Chọn điểm xuất phát khác",
+"← Pilih keberangkatan lain",
+"← Elegir otra salida"
+],
+"지금 여기": [
+"You are here",
+"現在ここ",
+"当前位置",
+"Bạn đang ở đây",
+"Anda di sini",
+"Estás aquí"
+],
+"다음": [
+"Next",
+"次",
+"下一站",
+"Tiếp theo",
+"Berikutnya",
+"Siguiente"
+],
+"최종": [
+"Final",
+"最終",
+"最终",
+"Cuối cùng",
+"Akhir",
+"Final"
+],
+"완료": [
+"Done",
+"完了",
+"完成",
+"Xong",
+"Selesai",
+"Hecho"
+],
+"도착!": [
+"Arrived!",
+"到着！",
+"到达！",
+"Đã đến!",
+"Tiba!",
+"¡Llegada!"
+],
+"🚢 울릉도 항구에서 배를 타고": [
+"🚢 Take the ferry from Ulleungdo Port",
+"🚢 鬱陵島港から船に乗って",
+"🚢 从郁陵岛港口乘船",
+"🚢 Đi phà từ cảng Ulleungdo",
+"🚢 Naik kapal dari Pelabuhan Ulleungdo",
+"🚢 En barco desde el puerto de Ulleungdo"
+],
+"🎓 명예 방문 인증서": [
+"🎓 Honorary Visit Certificate",
+"🎓 名誉訪問証明書",
+"🎓 名誉访问证书",
+"🎓 Chứng nhận khách danh dự",
+"🎓 Sertifikat Kunjungan Kehormatan",
+"🎓 Certificado de visita honorífica"
+],
+"🎮 미션 시작 →": [
+"🎮 Start Mission →",
+"🎮 ミッション開始 →",
+"🎮 开始任务 →",
+"🎮 Bắt đầu nhiệm vụ →",
+"🎮 Mulai Misi →",
+"🎮 Iniciar misión →"
+],
+"🎮 미션 시작": [
+"🎮 Start Mission",
+"🎮 ミッション開始",
+"🎮 开始任务",
+"🎮 Bắt đầu nhiệm vụ",
+"🎮 Mulai Misi",
+"🎮 Iniciar misión"
+],
+"🔄 다시 하기": [
+"🔄 Try Again",
+"🔄 もう一度",
+"🔄 再试一次",
+"🔄 Làm lại",
+"🔄 Coba Lagi",
+"🔄 Intentar de nuevo"
+],
+"▶ 미리 하기": [
+"▶ Play Ahead",
+"▶ 先にプレイ",
+"▶ 提前玩",
+"▶ Chơi trước",
+"▶ Main lebih dulu",
+"▶ Jugar por adelantado"
+],
+"게임 완료 → 한국 상식 3문제 → [나가기 · 다음 관광지로] 버튼으로 다음 관광지에 도착!": [
+"Finish the game → 3 Korea quiz questions → press [Leave · Next attraction] to arrive at the next stop!",
+"ゲーム完了 → 韓国常識3問 → [出る・次の観光地へ] ボタンで次の観光地に到着！",
+"完成游戏 → 3道韩国常识题 → 按[离开 · 前往下一景点]按钮到达下一个景点！",
+"Hoàn thành game → 3 câu kiến thức Hàn Quốc → nhấn [Rời · Điểm tiếp theo] để đến điểm tham quan kế tiếp!",
+"Selesaikan game → 3 soal pengetahuan Korea → tekan [Keluar · Destinasi berikutnya] untuk tiba di destinasi selanjutnya!",
+"Termina el juego → 3 preguntas sobre Corea → pulsa [Salir · Siguiente atracción] para llegar a la siguiente parada."
+],
+"💡 구간을 완료하면 한국 상식 3문제가 나와요. 세 구간을 모두 마치면 독도 행사장으로 출발!": [
+"💡 Finish a leg to get 3 Korea quiz questions. Complete all 3 legs to depart for the Dokdo venue!",
+"💡 区間を完了すると韓国常識3問が出ます。3区間すべて終えると独島会場へ出発！",
+"💡 完成一段会出现3道韩国常识题。三段全部完成后向独岛会场出发！",
+"💡 Hoàn thành một chặng sẽ có 3 câu kiến thức Hàn Quốc. Xong cả 3 chặng là lên đường đến hội trường Dokdo!",
+"💡 Selesaikan satu tahap untuk 3 soal pengetahuan Korea. Selesaikan ketiga tahap untuk berangkat ke lokasi Dokdo!",
+"💡 Al completar un tramo salen 3 preguntas sobre Corea. ¡Completa los 3 tramos y zarpa hacia la sede de Dokdo!"
+],
+"모든 구간 완료! 울릉도에 도착했어요!": [
+"All legs complete! You've arrived at Ulleungdo!",
+"全区間完了！鬱陵島に到着しました！",
+"全部路段完成！已到达郁陵岛！",
+"Hoàn thành tất cả! Bạn đã đến Ulleungdo!",
+"Semua tahap selesai! Anda tiba di Ulleungdo!",
+"¡Todos los tramos completos! ¡Has llegado a Ulleungdo!"
+],
+"이제 배를 타고 독도 최종 행사장으로 출발해요.": [
+"Now board the ferry to the Dokdo final venue.",
+"いよいよ船に乗って独島最終会場へ出発します。",
+"现在乘船前往独岛最终会场。",
+"Giờ lên phà đến hội trường cuối ở Dokdo.",
+"Sekarang naik kapal menuju lokasi akhir Dokdo.",
+"Ahora toma el barco hacia la sede final de Dokdo."
+],
+"⛴️ 독도 행사장 입장! →": [
+"⛴️ Enter the Dokdo Venue! →",
+"⛴️ 独島会場へ入場！ →",
+"⛴️ 进入独岛会场！ →",
+"⛴️ Vào hội trường Dokdo! →",
+"⛴️ Masuk Lokasi Dokdo! →",
+"⛴️ ¡Entrar a la sede de Dokdo! →"
+],
+"구간 ": [
+"Leg ",
+"区間 ",
+"路段 ",
+"Chặng ",
+"Tahap ",
+"Tramo "
+],
+" 완료": [
+" done",
+" 完了",
+" 完成",
+" hoàn thành",
+" selesai",
+" completado"
+],
+" / ": [
+" / ",
+" / ",
+" / ",
+" / ",
+" / ",
+" / "
+],
+"지금 여행 중 · ": [
+"Traveling now · ",
+"現在旅行中・",
+"正在旅行 · ",
+"Đang du lịch · ",
+"Sedang bepergian · ",
+"De viaje · "
+],
+" 구간": [
+" leg",
+" 区間",
+" 段",
+" chặng",
+" tahap",
+" tramo"
+],
+"게임 점수": [
+"Game score",
+"ゲームスコア",
+"游戏得分",
+"Điểm game",
+"Skor game",
+"Puntuación del juego"
+],
+"한국 상식": [
+"Korea Trivia",
+"韓国常識",
+"韩国常识",
+"Kiến thức Hàn Quốc",
+"Pengetahuan Korea",
+"Cultura general de Corea"
+],
+"정답률": [
+"Accuracy",
+"正答率",
+"正确率",
+"Độ chính xác",
+"Akurasi",
+"Precisión"
+],
+"▶ 게임 시작": [
+"▶ Start Game",
+"▶ ゲーム開始",
+"▶ 开始游戏",
+"▶ Bắt đầu game",
+"▶ Mulai Game",
+"▶ Empezar juego"
+],
+"출발!": [
+"GO!",
+"スタート！",
+"出发！",
+"Xuất phát!",
+"Mulai!",
+"¡Salida!"
+],
+"게임 시작을 누르고 달려요! 버튼을 빠르게 연타해요!": [
+"Press Start Game, then tap the RUN button fast!",
+"ゲーム開始を押して「走れ！」ボタンを素早く連打しよう！",
+"按开始游戏，然后快速连点“跑！”按钮！",
+"Nhấn Bắt đầu game rồi bấm nhanh nút CHẠY!",
+"Tekan Mulai Game, lalu ketuk tombol LARI cepat-cepat!",
+"Pulsa Empezar juego y toca rápido el botón ¡CORRE!"
+],
+"게임 시작을 누르고 달려요! 버튼을 연타해요!": [
+"Press Start Game and tap the RUN button!",
+"ゲーム開始を押して「走れ！」ボタンを連打しよう！",
+"按开始游戏，连点“跑！”按钮！",
+"Nhấn Bắt đầu game và bấm liên tục nút CHẠY!",
+"Tekan Mulai Game dan ketuk tombol LARI berulang!",
+"Pulsa Empezar juego y toca repetidamente el botón ¡CORRE!"
+],
+"게임 시작을 누르고 올라가기!를 연타해요! 점프!를 누르면 한 번에 두 칸씩!": [
+"Press Start Game and tap CLIMB! Press JUMP! to leap two steps at once!",
+"ゲーム開始を押して「上れ！」を連打！「ジャンプ！」で一度に2段！",
+"按开始游戏连点“向上爬！”，按“跳跃！”一次跳两格！",
+"Nhấn Bắt đầu game và bấm liên tục LEO! Nhấn NHẢY! để nhảy hai bậc một lần!",
+"Tekan Mulai Game dan ketuk NAIK! berulang! Tekan LOMPAT! untuk melompat dua anak tangga!",
+"Pulsa Empezar juego y toca ¡SUBIR! Pulsa ¡SALTAR! para subir dos escalones a la vez."
+],
+"게임 시작을 누르면 박이 반짝반짝! 박을 누르거나 공 던지기를 누르세요!": [
+"Press Start Game and the gourds sparkle! Tap a gourd or press THROW!",
+"ゲーム開始を押すと風船がキラキラ！風船をタップするか「ボールを投げる」を押そう！",
+"按开始游戏后葫芦会闪闪发光！点葫芦或按“投球”吧！",
+"Nhấn Bắt đầu game, bầu sẽ lấp lánh! Chạm vào bầu hoặc nhấn NÉM BÓNG!",
+"Tekan Mulai Game, labu akan berkilau! Ketuk labu atau tekan LEMPAR!",
+"¡Pulsa Empezar juego y los globos brillan! Toca un globo o pulsa ¡LANZAR!"
+],
+"게임 시작을 누르고 빛나는 열쇠에 다가가면 문제가 나와요! 이동: WASD / 방향키 / 조이스틱": [
+"Press Start Game and approach a glowing key to get a question! Move: WASD / arrows / joystick",
+"ゲーム開始を押し、光る鍵に近づくと問題が出ます！移動：WASD／矢印キー／ジョイスティック",
+"按开始游戏，走近闪光的钥匙就会出现题目！移动：WASD / 方向键 / 摇杆",
+"Nhấn Bắt đầu game và đến gần chìa khóa lấp lánh để có câu hỏi! Di chuyển: WASD / phím mũi tên / cần điều khiển",
+"Tekan Mulai Game dan dekati kunci berkilau untuk mendapat soal! Gerak: WASD / panah / joystick",
+"Pulsa Empezar juego y acércate a una llave brillante para recibir una pregunta. Mover: WASD / flechas / joystick"
+],
+"게임 시작을 누르고 빛나는 열쇠에 다가가면 문제가 나와요! 이동: WASD / 방향키 / 조이스틱 ": [
+"Press Start Game and approach a glowing key to get a question! Move: WASD / arrows / joystick",
+"ゲーム開始を押し、光る鍵に近づくと問題が出ます！移動：WASD／矢印／ジョイスティック",
+"按开始游戏，走近闪光的钥匙就会出现题目！移动：WASD / 方向键 / 摇杆",
+"Nhấn Bắt đầu game và đến gần chìa khóa lấp lánh để có câu hỏi! Di chuyển: WASD / mũi tên / cần điều khiển",
+"Tekan Mulai Game dan dekati kunci berkilau untuk mendapat soal! Gerak: WASD / panah / joystick",
+"Pulsa Empezar juego y acércate a una llave brillante para recibir una pregunta. Mover: WASD / flechas / joystick"
+],
+"올라가기!": [
+"CLIMB!",
+"上れ！",
+"向上爬！",
+"LEO!",
+"NAIK!",
+"¡SUBIR!"
+],
+"점프!": [
+"JUMP!",
+"ジャンプ！",
+"跳跃！",
+"NHẢY!",
+"LOMPAT!",
+"¡SALTAR!"
+],
+"달려요!": [
+"RUN!",
+"走れ！",
+"跑！",
+"CHẠY!",
+"LARI!",
+"¡CORRE!"
+],
+"공 던지기!": [
+"THROW!",
+"投げる！",
+"投球！",
+"NÉM BÓNG!",
+"LEMpar!",
+"¡LANZAR!"
+],
+"공 던지기!박 클릭 · 스페이스 / ↑": [
+"THROW!<small>Tap gourd · Space / ↑</small>",
+"投げる！<small>風船タップ・スペース／↑</small>",
+"投球！<small>点葫芦 · 空格 / ↑</small>",
+"NÉM BÓNG!<small>Chạm bầu · Space / ↑</small>",
+"LEMPAR!<small>Ketuk labu · Space / ↑</small>",
+"¡LANZAR!<small>Toca globo · Espacio / ↑</small>"
+],
+"올라가기!연타 · ↑ / → 키": [
+"CLIMB!<small>Tap · ↑ / → keys</small>",
+"上れ！<small>連打・↑／→キー</small>",
+"向上爬！<small>连点 · ↑ / → 键</small>",
+"LEO!<small>Bấm liên tục · phím ↑ / →</small>",
+"NAIK!<small>Ketuk · tombol ↑ / →</small>",
+"¡SUBIR!<small>Pulsa · teclas ↑ / →</small>"
+],
+"점프!스페이스 / 버튼": [
+"JUMP!<small>Space / button</small>",
+"ジャンプ！<small>スペース／ボタン</small>",
+"跳跃！<small>空格 / 按钮</small>",
+"NHẢY!<small>Space / nút</small>",
+"LOMPAT!<small>Spasi / tombol</small>",
+"¡SALTAR!<small>Espacio / botón</small>"
+],
+"점프!스페이스 / ↑ / 버튼": [
+"JUMP!<small>Space / ↑ / button</small>",
+"ジャンプ！<small>スペース／↑／ボタン</small>",
+"跳跃！<small>空格 / ↑ / 按钮</small>",
+"NHẢY!<small>Space / ↑ / nút</small>",
+"LOMPAT!<small>Spasi / ↑ / tombol</small>",
+"¡SALTAR!<small>Espacio / ↑ / botón</small>"
+],
+"달려요!누르거나 빠르게 연타 · 스페이스 / ↑ / →": [
+"RUN!<small>Hold or tap fast · Space / ↑ / →</small>",
+"走れ！<small>押す・素早く連打・スペース／↑／→</small>",
+"跑！<small>按住或快速连点 · 空格 / ↑ / →</small>",
+"CHẠY!<small>Giữ hoặc bấm nhanh · Space / ↑ / →</small>",
+"LARI!<small>Tahan atau ketuk cepat · Space / ↑ / →</small>",
+"¡CORRE!<small>Mantén o pulsa rápido · Espacio / ↑ / →</small>"
+],
+"PC: 스페이스 · ↑ · → / 모바일: 버튼 연타": [
+"PC: Space · ↑ · → / Mobile: tap the button",
+"PC：スペース・↑・→／モバイル：ボタン連打",
+"PC：空格 · ↑ · → / 手机：连点按钮",
+"PC: Space · ↑ · → / Điện thoại: bấm nút liên tục",
+"PC: Spasi · ↑ · → / Ponsel: ketuk tombol",
+"PC: Espacio · ↑ · → / Móvil: pulsa el botón"
+],
+"PC: 스페이스 점프 / 모바일: 점프 버튼": [
+"PC: Space to jump / Mobile: JUMP button",
+"PC：スペースでジャンプ／モバイル：ジャンプボタン",
+"PC：空格跳跃 / 手机：跳跃按钮",
+"PC: Space để nhảy / Điện thoại: nút NHẢY",
+"PC: Spasi untuk lompat / Ponsel: tombol LOMPAT",
+"PC: Espacio para saltar / Móvil: botón SALTAR"
+],
+"PC: 스페이스 연타 / 모바일: 달리기 버튼 연타": [
+"PC: tap Space / Mobile: tap the run button",
+"PC：スペース連打／モバイル：走るボタン連打",
+"PC：连点空格 / 手机：连点跑步按钮",
+"PC: bấm Space liên tục / Điện thoại: bấm nút chạy",
+"PC: ketuk Spasi / Ponsel: ketuk tombol lari",
+"PC: pulsa Espacio / Móvil: pulsa el botón correr"
+],
+"PC: 박 클릭 또는 공 버튼 / 모바일: 탭 또는 공 버튼": [
+"PC: click a gourd or the ball button / Mobile: tap or ball button",
+"PC：風船クリックまたはボールボタン／モバイル：タップまたはボールボタン",
+"PC：点击葫芦或球按钮 / 手机：轻点或球按钮",
+"PC: nhấp bầu hoặc nút bóng / Điện thoại: chạm hoặc nút bóng",
+"PC: klik labu atau tombol bola / Ponsel: ketuk atau tombol bola",
+"PC: clic en globo o botón pelota / Móvil: toca o botón pelota"
+],
+"WASD/방향키 또는 조이스틱 이동, 문 앞에서 탈출": [
+"Move with WASD/arrows or joystick, escape at the door",
+"WASD／矢印キーまたはジョイスティックで移動、ドアの前で脱出",
+"用 WASD/方向键或摇杆移动，在门前逃出",
+"Di chuyển bằng WASD/mũi tên hoặc cần điều khiển, thoát ở cửa",
+"Gerak dengan WASD/panah atau joystick, kabur di pintu",
+"Muévete con WASD/flechas o joystick, escapa en la puerta"
+],
+"결승선까지 전력 질주! 달려요! 버튼을 연타하거나 스페이스·↑·→ 키를 눌러요.": [
+"Sprint to the finish! Tap RUN! or press Space · ↑ · →.",
+"ゴールまで全力疾走！「走れ！」を連打するかスペース・↑・→キーを押します。",
+"全力冲刺到终点！连点“跑！”按钮，或按空格 · ↑ · → 键。",
+"Nước rút về đích! Bấm CHẠY! liên tục hoặc nhấn Space · ↑ · →.",
+"Sprint ke finis! Ketuk LARI! atau tekan Spasi · ↑ · →.",
+"¡Esprinta hasta la meta! Pulsa ¡CORRE! o las teclas Espacio · ↑ · →."
+],
+"다가오는 허들을 점프! 로 넘고, 허들 앞 문제를 맞혀서 허들을 사라지게 해요!": [
+"Jump! over approaching hurdles, and answer the question at each hurdle to make it disappear!",
+"迫ってくるハードルをジャンプ！で越え、ハードル前の問題に正解して消しましょう！",
+"用跳跃！越过迎面而来的跨栏，答对跨栏前的题目让跨栏消失！",
+"Nhảy! qua rào đang tới, trả lời đúng câu hỏi trước rào để rào biến mất!",
+"Lompat! rintangan yang mendekat, dan jawab soal di depannya agar rintangan hilang!",
+"¡Salta! las vallas que se acercan y acierta la pregunta para hacerlas desaparecer."
+],
+"다가오는 허들 앞에서 점프! 문제가 나오면 맞혀서 통과!": [
+"Jump! before an approaching hurdle, then answer correctly to pass!",
+"迫ってくるハードルの前でジャンプ！問題が出たら正解して突破！",
+"在迎面而来的跨栏前跳跃！出现题目就答对通过！",
+"Nhảy! trước rào đang tới, có câu hỏi thì trả lời đúng để qua!",
+"Lompat! di depan rintangan, jawab soal dengan benar untuk lolos!",
+"¡Salta! ante la valla y acierta la pregunta para pasar."
+],
+"1번 주자로 달려 바통 구간에서 문제를 맞히고, 2번 주자에게 바통을 넘겨요!": [
+"Run as runner 1, answer the question at the baton zone, and pass the baton to runner 2!",
+"1走者として走り、バトンゾーンで問題に正解して2走者にバトンを渡します！",
+"作为第一棒奔跑，在接力区答对题目，把接力棒交给第二棒！",
+"Chạy vị trí 1, trả lời đúng ở khu trao gậy và trao gậy cho người chạy số 2!",
+"Berlari sebagai pelari 1, jawab soal di zona tongkat, dan serahkan tongkat ke pelari 2!",
+"Corre como relevista 1, acierta la pregunta en la zona de testigo y pásalo al relevista 2."
+],
+"박을 클릭하거나 공 던지기! 버튼을 눌러 공을 던져요. 박을 2번 맞히면 펑!": [
+"Click a gourd or press THROW! to throw the ball. Hit a gourd twice and POP!",
+"風船をクリックするか「投げる！」ボタンでボールを投げます。風船に2回当てるとパン！",
+"点击葫芦或按“投球！”按钮扔球。打中葫芦两次就砰！",
+"Nhấp vào bầu hoặc nhấn NÉM BÓNG! để ném bóng. Trúng bầu 2 lần là BÙM!",
+"Klik labu atau tekan LEMPAR! untuk melempar bola. Kena labu 2 kali, POP!",
+"Haz clic en un globo o pulsa ¡LANZAR! para lanzar la pelota. ¡Dos impactos y POP!"
+],
+"방 안에 빛나는 열쇠 3개를 찾아 문제를 맞히고, 마지막 문으로 탈출해요! 이동: WASD / 방향키 / 조이스틱": [
+"Find the 3 glowing keys in the room, answer the questions, and escape through the last door! Move: WASD / arrows / joystick",
+"部屋の中で光る鍵3つを見つけて問題に正解し、最後のドアから脱出！移動：WASD／矢印／ジョイスティック",
+"找到房间里3把闪光的钥匙并答对题目，从最后的门逃出！移动：WASD / 方向键 / 摇杆",
+"Tìm 3 chìa khóa phát sáng trong phòng, trả lời đúng và thoát qua cánh cửa cuối! Di chuyển: WASD / mũi tên / cần điều khiển",
+"Temukan 3 kunci bersinar di ruangan, jawab soal, dan kabur lewat pintu terakhir! Gerak: WASD / panah / joystick",
+"Encuentra las 3 llaves brillantes, acierta las preguntas y escapa por la última puerta. Mover: WASD / flechas / joystick"
+],
+"탈출!": [
+"ESCAPED!",
+"脱出！",
+"逃出！",
+"THOÁT!",
+"KABUR!",
+"¡ESCAPE!"
+],
+"열쇠 얻기문제 풀기": [
+"Get key · Solve quiz",
+"鍵を取る・問題を解く",
+"拿钥匙 · 答题",
+"Lấy chìa · Giải câu hỏi",
+"Ambil kunci · Jawab soal",
+"Tomar llave · Resolver quiz"
+],
+"🏆": [
+"🏆",
+"🏆",
+"🏆",
+"🏆",
+"🏆",
+"🏆"
+],
+"완료!": [
+"Complete!",
+"完了！",
+"完成！",
+"Hoàn thành!",
+"Selesai!",
+"¡Completado!"
+],
+"도전 완료!": [
+"Challenge done!",
+"チャレンジ完了！",
+"挑战完成！",
+"Hoàn thành thử thách!",
+"Tantangan selesai!",
+"¡Desafío completado!"
+],
+"정답 ": [
+"Correct ",
+"正解 ",
+"答对 ",
+"Đúng ",
+"Benar ",
+"Correctas: "
+],
+"결과 보기 →": [
+"See Results →",
+"結果を見る →",
+"查看结果 →",
+"Xem kết quả →",
+"Lihat Hasil →",
+"Ver resultados →"
+],
+"다음 문제 →": [
+"Next Question →",
+"次の問題 →",
+"下一题 →",
+"Câu tiếp theo →",
+"Soal Berikutnya →",
+"Siguiente pregunta →"
+],
+"다음 단계 →": [
+"Next Step →",
+"次のステップ →",
+"下一步 →",
+"Bước tiếp theo →",
+"Langkah Berikutnya →",
+"Siguiente paso →"
+],
+"← 이전": [
+"← Back",
+"← 前へ",
+"← 上一步",
+"← Quay lại",
+"← Sebelumnya",
+"← Anterior"
+],
+"다음 →": [
+"Next →",
+"次へ →",
+"下一步 →",
+"Tiếp →",
+"Berikutnya →",
+"Siguiente →"
+],
+"← 코스 지도": [
+"← Course Map",
+"← コースマップ",
+"← 路线地图",
+"← Bản đồ tuyến",
+"← Peta Rute",
+"← Mapa del recorrido"
+],
+"🇰🇷 독도 글로벌 체험관 · 최종 행사장": [
+"🇰🇷 Dokdo Global Pavilion · Final Venue",
+"🇰🇷 独島グローバル体験館・最終会場",
+"🇰🇷 独岛全球体验馆 · 最终会场",
+"🇰🇷 Nhà trải nghiệm Dokdo toàn cầu · Hội trường cuối",
+"🇰🇷 Paviliun Global Dokdo · Lokasi Akhir",
+"🇰🇷 Pabellón Global de Dokdo · Sede final"
+],
+"🧑 ": [
+"🧑 ",
+"🧑 ",
+"🧑 ",
+"🧑 ",
+"🧑 ",
+"🧑 "
+],
+"🎤 메인 무대 · LED 스크린": [
+"🎤 Main Stage · LED Screen",
+"🎤 メインステージ・LEDスクリーン",
+"🎤 主舞台 · LED大屏",
+"🎤 Sân khấu chính · Màn hình LED",
+"🎤 Panggung Utama · Layar LED",
+"🎤 Escenario principal · Pantalla LED"
+],
+"🏛️ 독도 홍보관": [
+"🏛️ Dokdo Pavilion",
+"🏛️ 独島広報館",
+"🏛️ 独岛宣传馆",
+"🏛️ Nhà trưng bày Dokdo",
+"🏛️ Paviliun Dokdo",
+"🏛️ Pabellón de Dokdo"
+],
+"📸 기념사진 포토존": [
+"📸 Commemorative Photo Zone",
+"📸 記念写真フォトゾーン",
+"📸 纪念拍照区",
+"📸 Khu chụp ảnh kỷ niệm",
+"📸 Zona Foto Kenangan",
+"📸 Zona de foto conmemorativa"
+],
+"🎓 명예 방문 인증서 발급소": [
+"🎓 Honorary Visit Certificate Desk",
+"🎓 名誉訪問証明書発行所",
+"🎓 名誉访问证书发放处",
+"🎓 Quầy cấp chứng nhận khách danh dự",
+"🎓 Loket Sertifikat Kunjungan Kehormatan",
+"🎓 Mostrador del Certificado de Visita Honorífica"
+],
+"🎓 인증서 발급소": [
+"🎓 Certificate Desk",
+"🎓 証明書発行所",
+"🎓 证书发放处",
+"🎓 Quầy cấp chứng nhận",
+"🎓 Loket Sertifikat",
+"🎓 Mostrador de certificados"
+],
+"🏢 의왕시 · 독도사랑회 로고 자리": [
+"🏢 Uiwang City · Dokdo Love Assoc. logo slot",
+"🏢 義王市・独島愛会ロゴ枠",
+"🏢 议旺市 · 独岛之爱会标志位",
+"🏢 Ô logo TP Uiwang · Hội Yêu Dokdo",
+"🏢 Slot logo Kota Uiwang · Asosiasi Cinta Dokdo",
+"🏢 Espacio para logo de Uiwang · Asoc. Amor a Dokdo"
+],
+"🏢 의왕시 · 의왕시 독도사랑회 로고 자리": [
+"🏢 Uiwang City · Dokdo Love Assoc. logo slot",
+"🏢 義王市・義王市独島愛会ロゴ枠",
+"🏢 议旺市 · 议旺市独岛之爱会标志位",
+"🏢 Ô logo TP Uiwang · Hội Yêu Dokdo Uiwang",
+"🏢 Slot logo Kota Uiwang · Asosiasi Cinta Dokdo Uiwang",
+"🏢 Espacio para logo de Ciudad de Uiwang · Asoc. Amor a Dokdo"
+],
+"이동": [
+"Move",
+"移動",
+"移动",
+"Di chuyển",
+"Gerak",
+"Mover"
+],
+"점프": [
+"Jump",
+"ジャンプ",
+"跳跃",
+"Nhảy",
+"Lompat",
+"Saltar"
+],
+"입장": [
+"Enter",
+"入場",
+"进入",
+"Vào",
+"Masuk",
+"Entrar"
+],
+"시작": [
+"Start",
+"開始",
+"开始",
+"Bắt đầu",
+"Mulai",
+"Empezar"
+],
+"🕹 WASD/방향키 · 조이스틱 이동 · 빛나는 장소에 다가가 누르면 체험이 열려요!": [
+"🕹 WASD/arrows · joystick to move · approach a glowing spot and press to open it!",
+"🕹 WASD／矢印・ジョイスティックで移動・光る場所に近づいて押すと体験が開きます！",
+"🕹 WASD/方向键 · 摇杆移动 · 走近发光地点并按下即可打开体验！",
+"🕹 WASD/mũi tên · cần điều khiển để di chuyển · đến gần nơi phát sáng và nhấn để mở!",
+"🕹 WASD/panah · joystick untuk bergerak · dekati tempat berkilau dan tekan untuk membuka!",
+"🕹 WASD/flechas · joystick para moverte · acércate a un punto brillante y pulsa para abrir."
+],
+" 🎓 명예 방문 인증서 발급소 열기 다가와서 누르거나 E / 클릭": [
+" · Open Honorary Visit Certificate Desk <small>Approach & press, or E / click</small>",
+"・名誉訪問証明書発行所を開く<small>近づいて押す、または E／クリック</small>",
+"· 打开名誉访问证书发放处<small>走近按下，或 E / 点击</small>",
+"· Mở Quầy cấp chứng nhận khách danh dự<small>Đến gần & nhấn, hoặc E / nhấp</small>",
+"· Buka Loket Sertifikat Kunjungan Kehormatan<small>Dekati & tekan, atau E / klik</small>",
+"· Abrir Mostrador del Certificado de Visita Honorífica<small>Acércate y pulsa, o E / clic</small>"
+],
+" 🎤 메인 무대 · LED 스크린 열기 다가와서 누르거나 E / 클릭": [
+" · Open Main Stage · LED Screen <small>Approach & press, or E / click</small>",
+"・メインステージ・LEDスクリーンを開く<small>近づいて押す、または E／クリック</small>",
+"· 打开主舞台 · LED大屏<small>走近按下，或 E / 点击</small>",
+"· Mở Sân khấu chính · Màn hình LED<small>Đến gần & nhấn, hoặc E / nhấp</small>",
+"· Buka Panggung Utama · Layar LED<small>Dekati & tekan, atau E / klik</small>",
+"· Abrir Escenario principal · Pantalla LED<small>Acércate y pulsa, o E / clic</small>"
+],
+" 🏛️ 독도 홍보관 열기 다가와서 누르거나 E / 클릭": [
+" · Open Dokdo Pavilion <small>Approach & press, or E / click</small>",
+"・独島広報館を開く<small>近づいて押す、または E／クリック</small>",
+"· 打开独岛宣传馆<small>走近按下，或 E / 点击</small>",
+"· Mở Nhà trưng bày Dokdo<small>Đến gần & nhấn, hoặc E / nhấp</small>",
+"· Buka Paviliun Dokdo<small>Dekati & tekan, atau E / klik</small>",
+"· Abrir Pabellón de Dokdo<small>Acércate y pulsa, o E / clic</small>"
+],
+" 📸 기념사진 포토존 열기 다가와서 누르거나 E / 클릭": [
+" · Open Photo Zone <small>Approach & press, or E / click</small>",
+"・記念写真フォトゾーンを開く<small>近づいて押す、または E／クリック</small>",
+"· 打开纪念拍照区<small>走近按下，或 E / 点击</small>",
+"· Mở Khu chụp ảnh kỷ niệm<small>Đến gần & nhấn, hoặc E / nhấp</small>",
+"· Buka Zona Foto Kenangan<small>Dekati & tekan, atau E / klik</small>",
+"· Abrir Zona de fotos conmemorativa<small>Acércate y pulsa, o E / clic</small>"
+],
+" 열기 다가와서 누르거나 E / 클릭": [
+" Open <small>Approach & press, or E / click</small>",
+" を開く<small>近づいて押す、または E／クリック</small>",
+" 打开<small>走近按下，或 E / 点击</small>",
+" Mở<small>Đến gần & nhấn, hoặc E / nhấp</small>",
+" Buka<small>Dekati & tekan, atau E / klik</small>",
+" Abrir<small>Acércate y pulsa, o E / clic</small>"
+],
+"독도 글로벌 체험관 홍보관에 오신 것을 환영합니다! 독도에 대해 알아 두면 좋은 이야기들이에요.": [
+"Welcome to the Dokdo Global Pavilion! Here are some great things to know about Dokdo.",
+"独島グローバル体験館の広報館へようこそ！独島について知っておくと良いお話です。",
+"欢迎来到独岛全球体验馆宣传馆！这里有一些关于独岛的有趣知识。",
+"Chào mừng đến Nhà trưng bày Dokdo toàn cầu! Đây là những điều hay bạn nên biết về Dokdo.",
+"Selamat datang di Paviliun Global Dokdo! Berikut hal-hal menarik yang perlu diketahui tentang Dokdo.",
+"¡Bienvenido al Pabellón Global de Dokdo! Estas son cosas interesantes que conviene saber sobre Dokdo."
+],
+"위치": [
+"Location",
+"位置",
+"位置",
+"Vị trí",
+"Lokasi",
+"Ubicación"
+],
+"동해 한가운데, 울릉도에서 동쪽으로 약 87.4km 떨어진 대한민국 영토입니다.": [
+"In the middle of the East Sea, about 87.4 km east of Ulleungdo, it is territory of the Republic of Korea.",
+"東海の真ん中、鬱陵島から東へ約87.4km離れた大韓民国の領土です。",
+"位于东海中央，距郁陵岛以东约87.4公里，是大韩民国领土。",
+"Giữa Biển Đông, cách Ulleungdo khoảng 87,4 km về phía đông, là lãnh thổ Đại Hàn Dân Quốc.",
+"Di tengah Laut Timur, sekitar 87,4 km timur Ulleungdo, merupakan wilayah Republik Korea.",
+"En el centro del mar del Este, a unos 87,4 km al este de Ulleungdo, es territorio de la República de Corea."
+],
+"섬 구성": [
+"Islands",
+"島の構成",
+"岛屿构成",
+"Cấu tạo đảo",
+"Susunan Pulau",
+"Composición de las islas"
+],
+"동도와 서도, 그리고 주변의 작은 바위섬들(독도)로 이루어져 있습니다.": [
+"It consists of Dongdo (East Islet), Seodo (West Islet), and small rocky islets around them (Dokdo).",
+"東島と西島、そして周囲の小さな岩礁から成っています。",
+"由东岛、西岛以及周围的小岩礁组成。",
+"Gồm Đông Đảo, Tây Đảo và các đảo đá nhỏ xung quanh (Dokdo).",
+"Terdiri dari Dongdo, Seodo, dan pulau batu kecil di sekitarnya (Dokdo).",
+"Está formado por Dongdo (isla Este), Seodo (isla Oeste) y pequeños islotes rocosos alrededor."
+],
+"면적": [
+"Area",
+"面積",
+"面积",
+"Diện tích",
+"Luas",
+"Superficie"
+],
+"총면적 약 0.187km²로 작지만, 영해와 EEZ를 넓혀 주는 소중한 섬입니다.": [
+"Its total area is only about 0.187 km², yet it is a precious island that expands Korea's territorial sea and EEZ.",
+"総面積は約0.187km²と小さいですが、領海とEEZを広げてくれる大切な島です。",
+"总面积约0.187平方公里，虽小却是扩展领海和专属经济区的宝贵岛屿。",
+"Tổng diện tích chỉ khoảng 0,187 km² nhưng là hòn đảo quý giá giúp mở rộng lãnh hải và vùng đặc quyền kinh tế.",
+"Luas totalnya hanya sekitar 0,187 km², tetapi pulau ini berharga karena memperluas laut teritorial dan ZEE Korea.",
+"Su superficie total es de solo unos 0,187 km², pero es una isla valiosa que amplía el mar territorial y la ZEE."
+],
+"자연": [
+"Nature",
+"自然",
+"自然",
+"Thiên nhiên",
+"Alam",
+"Naturaleza"
+],
+"천연기념물 서식지로 괭이갈매기, 독도박달나무 등이 살아가는 생태계의 보고입니다.": [
+"It is a Natural Monument habitat and an ecological treasure where black-tailed gulls and Dokdo birch trees live.",
+"天然記念物の生息地で、ウミネコや独島ハクダンナマなどが暮らす生態系の宝庫です。",
+"是天然纪念物栖息地，黑尾鸥、独岛朴达树等生灵生活的生态宝库。",
+"Là sinh cảnh di tích thiên nhiên và kho báu sinh thái nơi mòng biển đuôi đen, cây bạch dương Dokdo sinh sống.",
+"Merupakan habitat Cagar Alam dan kekayaan ekologi tempat camar ekor-hitam dan pohon birch Dokdo hidup.",
+"Es un hábitat declarado Monumento Natural y un tesoro ecológico donde viven la gaviota de cola negra y el abedul de Dokdo."
+],
+"수호": [
+"Protection",
+"守り",
+"守护",
+"Bảo vệ",
+"Penjagaan",
+"Protección"
+],
+"독도경비대, 등대지기, 어민들이 매일 독도를 지키고 있습니다.": [
+"The Dokdo Guard, lighthouse keepers, and fishermen protect Dokdo every day.",
+"独島警備隊、灯台守、漁民たちが毎日独島を守っています。",
+"独岛警备队、灯塔守护者和渔民每天都在守护独岛。",
+"Lực lượng bảo vệ Dokdo, người giữ hải đăng và ngư dân bảo vệ Dokdo mỗi ngày.",
+"Pasukan Penjaga Dokdo, penjaga mercusuar, dan nelayan menjaga Dokdo setiap hari.",
+"La Guardia de Dokdo, los fareros y los pescadores protegen Dokdo cada día."
+],
+"의왕시와 독도사랑회가 함께 독도의 가치를 알리고 글로벌 체험관을 운영합니다.": [
+"Uiwang City and the Dokdo Love Association spread the value of Dokdo together and run the Global Pavilion.",
+"義王市と独島愛会がともに独島の価値を伝え、グローバル体験館を運営しています。",
+"议旺市与独岛之爱会共同宣传独岛的价值，运营全球体验馆。",
+"TP Uiwang và Hội Yêu Dokdo cùng lan tỏa giá trị Dokdo và vận hành Nhà trải nghiệm toàn cầu.",
+"Kota Uiwang dan Asosiasi Cinta Dokdo bersama menyebarkan nilai Dokdo dan mengelola Paviliun Global.",
+"La ciudad de Uiwang y la Asociación Amor a Dokdo difunden juntos el valor de Dokdo y gestionan el Pabellón Global."
+],
+"닫기": [
+"Close",
+"閉じる",
+"关闭",
+"Đóng",
+"Tutup",
+"Cerrar"
+],
+"인천공항 · 제주도 · 부산 3개 출발지 → 관광지 3곳 → 울릉도 → 독도 행사장": [
+"3 departures: Incheon Airport · Jeju · Busan → 3 attractions → Ulleungdo → Dokdo Venue",
+"仁川空港・済州島・釜山の3出発地 → 観光地3か所 → 鬱陵島 → 独島会場",
+"仁川机场 · 济州岛 · 釜山3个出发地 → 3个景点 → 郁陵岛 → 独岛会场",
+"3 điểm xuất phát: Sân bay Incheon · Jeju · Busan → 3 điểm tham quan → Ulleungdo → Hội trường Dokdo",
+"3 keberangkatan: Bandara Incheon · Jeju · Busan → 3 destinasi → Ulleungdo → Lokasi Dokdo",
+"3 salidas: Aeropuerto de Incheon · Jeju · Busan → 3 atracciones → Ulleungdo → Sede de Dokdo"
+],
+"메인 무대 LED 스크린에는 행사 문구와 홍보 안내가 흐르고, 무대 양옆에는 의왕시와 의왕시 독도사랑회 로고 자리가 마련되어 있어요.": [
+"The main stage LED screen displays event messages and promotions, and both sides of the stage have logo slots for Uiwang City and the Uiwang Dokdo Love Association.",
+"メインステージのLEDスクリーンにはイベントのメッセージや案内が流れ、ステージの両脇には義王市と義王市独島愛会のロゴ枠があります。",
+"主舞台LED大屏滚动播放活动信息和宣传内容，舞台两侧设有议旺市和议旺市独岛之爱会的标志位。",
+"Màn hình LED sân khấu chính chiếu thông điệp và quảng bá sự kiện, hai bên sân khấu có ô logo TP Uiwang và Hội Yêu Dokdo Uiwang.",
+"Layar LED panggung utama menampilkan pesan acara dan promosi, dan di kedua sisi panggung tersedia slot logo Kota Uiwang serta Asosiasi Cinta Dokdo Uiwang.",
+"La pantalla LED del escenario principal muestra mensajes y avisos del evento, y a ambos lados hay espacios para los logos de Ciudad de Uiwang y la Asociación Amor a Dokdo de Uiwang."
+],
+"1부": [
+"Part 1",
+"第1部",
+"第1部分",
+"Phần 1",
+"Bagian 1",
+"Parte 1"
+],
+"2부": [
+"Part 2",
+"第2部",
+"第2部分",
+"Phần 2",
+"Bagian 2",
+"Parte 2"
+],
+"3부": [
+"Part 3",
+"第3部",
+"第3部分",
+"Phần 3",
+"Bagian 3",
+"Parte 3"
+],
+"출발지 선택 · 관광지 미니게임 미션": [
+"Choose departure · attraction mini-game missions",
+"出発地選択・観光地ミニゲームミッション",
+"选择出发地 · 景点小游戏任务",
+"Chọn điểm xuất phát · nhiệm vụ mini game điểm tham quan",
+"Pilih keberangkatan · misi mini game destinasi",
+"Elegir salida · misiones de minijuegos en las atracciones"
+],
+"인천공항 ✈️ · 제주도 🍊 · 부산 🌊": [
+"Incheon Airport ✈️ · Jeju 🍊 · Busan 🌊",
+"仁川空港 ✈️・済州島 🍊・釜山 🌊",
+"仁川机场 ✈️ · 济州岛 🍊 · 釜山 🌊",
+"Sân bay Incheon ✈️ · Jeju 🍊 · Busan 🌊",
+"Bandara Incheon ✈️ · Jeju 🍊 · Busan 🌊",
+"Aeropuerto de Incheon ✈️ · Jeju 🍊 · Busan 🌊"
+],
+"울릉도 도착 · 독도행 배 탑승": [
+"Arrive at Ulleungdo · Board the ferry to Dokdo",
+"鬱陵島到着・独島行きの船に乗船",
+"到达郁陵岛 · 乘开往独岛的船",
+"Đến Ulleungdo · Lên phà đi Dokdo",
+"Tiba di Ulleungdo · Naik kapal ke Dokdo",
+"Llegada a Ulleungdo · Subir al barco hacia Dokdo"
+],
+"구간마다 문제 3문항 통과!": [
+"Pass 3 questions on every leg!",
+"各区間で問題3問を突破！",
+"每段通过3道题！",
+"Vượt 3 câu hỏi mỗi chặng!",
+"Lewati 3 soal di setiap tahap!",
+"¡Supera 3 preguntas en cada tramo!"
+],
+"독도 최종 행사장 집결 · 명예 방문 인증서": [
+"Gather at the Dokdo final venue · Honorary Visit Certificate",
+"独島最終会場に集結・名誉訪問証明書",
+"在独岛最终会场集合 · 名誉访问证书",
+"Tập trung tại hội trường cuối Dokdo · Chứng nhận khách danh dự",
+"Berkumpul di lokasi akhir Dokdo · Sertifikat Kunjungan Kehormatan",
+"Reunión en la sede final de Dokdo · Certificado de visita honorífica"
+],
+"확인했어요": [
+"Got it",
+"確認しました",
+"我知道了",
+"Đã hiểu",
+"Mengerti",
+"Entendido"
+],
+"독도 글로벌 체험관의 3D 지형·건물·캐릭터는 PLAY ON 3D가 직접 제작한 절차적 로우폴리 에셋이며, 외부 유료·무료 모델을 복제하지 않았습니다. 상업적 이용이 가능한 에셋만 사용합니다.": [
+"The 3D terrain, buildings and characters of the Dokdo Global Pavilion are procedural low-poly assets made by PLAY ON 3D itself; no paid or free external models were copied. Only assets cleared for commercial use are used.",
+"独島グローバル体験館の3D地形・建物・キャラクターはPLAY ON 3Dが自作したプロシージャル・ローポリ素材で、外部の有料・無料モデルは複製していません。商用利用可能な素材のみを使っています。",
+"独岛全球体验馆的3D地形、建筑和角色均为 PLAY ON 3D 自行制作的程序化低多边形素材，未复制任何外部付费或免费模型。仅使用可商用的素材。",
+"Địa hình, công trình và nhân vật 3D của Nhà trải nghiệm Dokdo toàn cầu là tài nguyên low-poly thủ tục do PLAY ON 3D tự làm; không sao chép mô hình bên ngoài. Chỉ dùng tài nguyên được phép thương mại.",
+"Medan 3D, bangunan, dan karakter Paviliun Global Dokdo adalah aset low-poly prosedural buatan PLAY ON 3D sendiri; tidak menyalin model eksternal berbayar maupun gratis. Hanya memakai aset yang boleh untuk komersial.",
+"El terreno, los edificios y los personajes 3D del Pabellón Global de Dokdo son recursos low-poly procedurales creados por PLAY ON 3D; no se copió ningún modelo externo. Solo se usan recursos aptos para uso comercial."
+],
+"에셋 / 도구": [
+"Asset / Tool",
+"素材・ツール",
+"素材 / 工具",
+"Tài nguyên / Công cụ",
+"Aset / Alat",
+"Recurso / Herramienta"
+],
+"용도": [
+"Use",
+"用途",
+"用途",
+"Mục đích",
+"Kegunaan",
+"Uso"
+],
+"라이선스 · 출처": [
+"License · Source",
+"ライセンス・出典",
+"许可证 · 出处",
+"Giấy phép · Nguồn",
+"Lisensi · Sumber",
+"Licencia · Fuente"
+],
+"웹 3D 렌더링 엔진": [
+"Web 3D rendering engine",
+"Web 3Dレンダリングエンジン",
+"网页3D渲染引擎",
+"Bộ dựng 3D trên web",
+"Mesin render 3D web",
+"Motor de renderizado 3D web"
+],
+"threejs.org · MIT License (상업적 이용 가능)": [
+"threejs.org · MIT License (commercial use OK)",
+"threejs.org・MITライセンス（商用利用可）",
+"threejs.org · MIT License（可商用）",
+"threejs.org · Giấy phép MIT (được thương mại)",
+"threejs.org · Lisensi MIT (boleh komersial)",
+"threejs.org · Licencia MIT (uso comercial permitido)"
+],
+"PLAY ON 3D 자체 제작 로우폴리 3D 지형·건물·캐릭터": [
+"PLAY ON 3D's own low-poly 3D terrain, buildings, characters",
+"PLAY ON 3D自作のローポリ3D地形・建物・キャラクター",
+"PLAY ON 3D 自制低多边形3D地形·建筑·角色",
+"Địa hình, công trình, nhân vật 3D low-poly do PLAY ON 3D tự làm",
+"Medan, bangunan, karakter 3D low-poly buatan PLAY ON 3D",
+"Terreno, edificios y personajes 3D low-poly propios de PLAY ON 3D"
+],
+"인천공항·남산·경복궁·제주·해운대·울릉도·독도 행사장 3D 공간": [
+"3D spaces: Incheon Airport · Namsan · Gyeongbokgung · Jeju · Haeundae · Ulleungdo · Dokdo venue",
+"仁川空港・南山・景福宮・済州・海雲台・鬱陵島・独島会場の3D空間",
+"仁川机场·南山·景福宫·济州·海云台·郁陵岛·独岛会场3D空间",
+"Không gian 3D: Sân bay Incheon · Namsan · Gyeongbokgung · Jeju · Haeundae · Ulleungdo · Hội trường Dokdo",
+"Ruang 3D: Bandara Incheon · Namsan · Gyeongbokgung · Jeju · Haeundae · Ulleungdo · Lokasi Dokdo",
+"Espacios 3D: Aeropuerto de Incheon · Namsan · Gyeongbokgung · Jeju · Haeundae · Ulleungdo · Sede de Dokdo"
+],
+"PLAY ON 3D 자체 제작 (외부 모델 0개 · 절차적 생성)": [
+"Made by PLAY ON 3D (0 external models · procedurally generated)",
+"PLAY ON 3D自作（外部モデル0・プロシージャル生成）",
+"PLAY ON 3D 自制（外部模型0 · 程序化生成）",
+"PLAY ON 3D tự làm (0 mô hình ngoài · tạo bằng thuật toán)",
+"Buatan PLAY ON 3D (0 model eksternal · dibuat prosedural)",
+"Creado por PLAY ON 3D (0 modelos externos · generación procedural)"
+],
+"CSV / 엑셀(.xlsx) 문제 업로드 · 학습 결과 다운로드": [
+"CSV / Excel (.xlsx) question upload · learning results download",
+"CSV／Excel(.xlsx)問題アップロード・学習結果ダウンロード",
+"CSV / Excel(.xlsx) 题目上传 · 学习结果下载",
+"Tải câu hỏi CSV / Excel (.xlsx) · tải kết quả học tập",
+"Unggah soal CSV / Excel (.xlsx) · unduh hasil belajar",
+"Subida de preguntas CSV / Excel (.xlsx) · descarga de resultados"
+],
+"초대 링크 QR코드 생성": [
+"Invite link QR code generation",
+"招待リンクQRコード生成",
+"邀请链接二维码生成",
+"Tạo mã QR link mời",
+"Pembuatan kode QR tautan undangan",
+"Generación de código QR del enlace de invitación"
+],
+"이모지 (기기 내장 폰트)": [
+"Emoji (device built-in font)",
+"絵文字（端末内蔵フォント）",
+"表情符号（设备内置字体）",
+"Emoji (phông chữ có sẵn của máy)",
+"Emoji (font bawaan perangkat)",
+"Emoji (fuente integrada del dispositivo)"
+],
+"공간·게임 아이콘": [
+"Space & game icons",
+"空間・ゲームアイコン",
+"空间·游戏图标",
+"Biểu tượng không gian & trò chơi",
+"Ikon ruang & game",
+"Iconos de espacios y juegos"
+],
+"운영체제 기본 이모지 폰트": [
+"OS default emoji font",
+"OS標準の絵文字フォント",
+"操作系统默认表情字体",
+"Phông emoji mặc định của hệ điều hành",
+"Font emoji bawaan sistem operasi",
+"Fuente emoji predeterminada del sistema"
+],
+"태극기 도형": [
+"Taegeukgi flag graphic",
+"太極旗図形",
+"太极旗图形",
+"Hình cờ Taegeukgi",
+"Grafis bendera Taegeukgi",
+"Gráfico de la bandera Taegeukgi"
+],
+"국기 아이콘·간판·인증서": [
+"Flag icons · signs · certificates",
+"国旗アイコン・看板・証明書",
+"国旗图标·招牌·证书",
+"Biểu tượng cờ · biển hiệu · chứng nhận",
+"Ikon bendera · papan nama · sertifikat",
+"Iconos de bandera · carteles · certificados"
+],
+"대한민국 정부 고시 태극기 제작 규격 (절차적 SVG·Canvas)": [
+"Korean government official Taegeukgi standard (procedural SVG/Canvas)",
+"大韓民国政府告示の太極旗製作規格（プロシージャルSVG・Canvas）",
+"大韩民国政府公告的太极旗制作规范（程序化 SVG·Canvas）",
+"Tiêu chuẩn Taegeukgi do chính phủ Hàn Quốc công bố (SVG·Canvas thủ tục)",
+"Standar Taegeukgi resmi pemerintah Korea (SVG·Canvas prosedural)",
+"Norma oficial de la Taegeukgi del Gobierno de Corea (SVG/Canvas procedural)"
+],
+"의왕시 · 의왕시 독도사랑회 로고": [
+"Uiwang City · Uiwang Dokdo Love Association logo",
+"義王市・義王市独島愛会ロゴ",
+"议旺市 · 议旺市独岛之爱会标志",
+"Logo TP Uiwang · Hội Yêu Dokdo Uiwang",
+"Logo Kota Uiwang · Asosiasi Cinta Dokdo Uiwang",
+"Logo Ciudad de Uiwang · Asociación Amor a Dokdo de Uiwang"
+],
+"대여 공간 로고 자리": [
+"Rental space logo slot",
+"レンタルスペースのロゴ枠",
+"租赁空间标志位",
+"Ô logo không gian cho thuê",
+"Slot logo ruang sewa",
+"Espacio para logo del espacio en alquiler"
+],
+"원본 로고는 승인본 수령 후 교체 예정 (현재는 플레이스홀더)": [
+"Official logos will be replaced once approved versions arrive (placeholder for now)",
+"公式ロゴは承認版の受領後に差し替え予定（現在はプレースホルダー）",
+"官方标志将在收到批准版后替换（目前为占位符）",
+"Logo chính thức sẽ thay khi nhận bản được duyệt (hiện là ô tạm)",
+"Logo resmi akan diganti setelah versi terverifikasi diterima (sekarang placeholder)",
+"Los logos oficiales se sustituirán al recibir la versión aprobada (por ahora, marcador de posición)"
+],
+"🏢 의왕시 · 의왕시 독도사랑회 로고는 승인된 원본을 받기 전까지 플레이스홀더로 표시하며, 승인본을 받으면 [📤 승인본 업로드] 슬롯으로 교체합니다. 무단 복제하지 않습니다.": [
+"🏢 The Uiwang City and Uiwang Dokdo Love Association logos show as placeholders until the approved originals arrive; once received, replace them via the [📤 Upload approved logo] slot. Nothing is copied without permission.",
+"🏢 義王市・義王市独島愛会のロゴは承認版を受領するまでプレースホルダーで表示し、受領後は[📤 承認版をアップロード]枠で差し替えます。無断複製はしません。",
+"🏢 议旺市和议旺市独岛之爱会的标志在收到批准原件前显示为占位符，收到后通过[📤 上传批准版]位置替换。绝不擅自复制。",
+"🏢 Logo TP Uiwang và Hội Yêu Dokdo Uiwang hiển thị ô tạm đến khi nhận bản gốc được duyệt; khi có thể thay qua ô [📤 Tải lên bản được duyệt]. Không sao chép trái phép.",
+"🏢 Logo Kota Uiwang dan Asosiasi Cinta Dokdo Uiwang ditampilkan sebagai placeholder sampai versi resmi diterima; setelah itu ganti lewat slot [📤 Unggah logo resmi]. Tidak menyalin tanpa izin.",
+"🏢 Los logos de Ciudad de Uiwang y la Asociación Amor a Dokdo de Uiwang aparecen como marcadores hasta recibir los originales aprobados; luego se sustituyen en el espacio [📤 Subir logo aprobado]. No se copia nada sin permiso."
+],
+"대한민국 (KR)": [
+"South Korea (KR)",
+"大韓民国 (KR)",
+"大韩民国 (KR)",
+"Hàn Quốc (KR)",
+"Korea Selatan (KR)",
+"Corea del Sur (KR)"
+],
+"미국 (US)": [
+"United States (US)",
+"アメリカ (US)",
+"美国 (US)",
+"Hoa Kỳ (US)",
+"Amerika Serikat (US)",
+"Estados Unidos (US)"
+],
+"일본 (JP)": [
+"Japan (JP)",
+"日本 (JP)",
+"日本 (JP)",
+"Nhật Bản (JP)",
+"Jepang (JP)",
+"Japón (JP)"
+],
+"중국 (CN)": [
+"China (CN)",
+"中国 (CN)",
+"中国 (CN)",
+"Trung Quốc (CN)",
+"Tiongkok (CN)",
+"China (CN)"
+],
+"베트남 (VN)": [
+"Vietnam (VN)",
+"ベトナム (VN)",
+"越南 (VN)",
+"Việt Nam (VN)",
+"Vietnam (VN)",
+"Vietnam (VN)"
+],
+"필리핀 (PH)": [
+"Philippines (PH)",
+"フィリピン (PH)",
+"菲律宾 (PH)",
+"Philippines (PH)",
+"Filipina (PH)",
+"Filipinas (PH)"
+],
+"태국 (TH)": [
+"Thailand (TH)",
+"タイ (TH)",
+"泰国 (TH)",
+"Thái Lan (TH)",
+"Thailand (TH)",
+"Tailandia (TH)"
+],
+"인도네시아 (ID)": [
+"Indonesia (ID)",
+"インドネシア (ID)",
+"印度尼西亚 (ID)",
+"Indonesia (ID)",
+"Indonesia (ID)",
+"Indonesia (ID)"
+],
+"우즈베키스탄 (UZ)": [
+"Uzbekistan (UZ)",
+"ウズベキスタン (UZ)",
+"乌兹别克斯坦 (UZ)",
+"Uzbekistan (UZ)",
+"Uzbekistan (UZ)",
+"Uzbekistán (UZ)"
+],
+"몽골 (MN)": [
+"Mongolia (MN)",
+"モンゴル (MN)",
+"蒙古 (MN)",
+"Mông Cổ (MN)",
+"Mongolia (MN)",
+"Mongolia (MN)"
+],
+"튀니지 (TN)": [
+"Tunisia (TN)",
+"チュニジア (TN)",
+"突尼斯 (TN)",
+"Tunisia (TN)",
+"Tunisia (TN)",
+"Túnez (TN)"
+],
+"프랑스 (FR)": [
+"France (FR)",
+"フランス (FR)",
+"法国 (FR)",
+"Pháp (FR)",
+"Prancis (FR)",
+"Francia (FR)"
+],
+"독일 (DE)": [
+"Germany (DE)",
+"ドイツ (DE)",
+"德国 (DE)",
+"Đức (DE)",
+"Jerman (DE)",
+"Alemania (DE)"
+],
+"브라질 (BR)": [
+"Brazil (BR)",
+"ブラジル (BR)",
+"巴西 (BR)",
+"Brazil (BR)",
+"Brasil (BR)",
+"Brasil (BR)"
+],
+"기타 (ETC)": [
+"Other (ETC)",
+"その他 (ETC)",
+"其他 (ETC)",
+"Khác (ETC)",
+"Lainnya (ETC)",
+"Otros (ETC)"
+],
+"🇺🇸 미국": [
+"🇺🇸 United States",
+"🇺🇸 アメリカ",
+"🇺🇸 美国",
+"🇺🇸 Hoa Kỳ",
+"🇺🇸 Amerika Serikat",
+"🇺🇸 Estados Unidos"
+],
+"🇯🇵 일본": [
+"🇯🇵 Japan",
+"🇯🇵 日本",
+"🇯🇵 日本",
+"🇯🇵 Nhật Bản",
+"🇯🇵 Jepang",
+"🇯🇵 Japón"
+],
+"🇨🇳 중국": [
+"🇨🇳 China",
+"🇨🇳 中国",
+"🇨🇳 中国",
+"🇨🇳 Trung Quốc",
+"🇨🇳 Tiongkok",
+"🇨🇳 China"
+],
+"🇻🇳 베트남": [
+"🇻🇳 Vietnam",
+"🇻🇳 ベトナム",
+"🇻🇳 越南",
+"🇻🇳 Việt Nam",
+"🇻🇳 Vietnam",
+"🇻🇳 Vietnam"
+],
+"🇹🇳 튀니지": [
+"🇹🇳 Tunisia",
+"🇹🇳 チュニジア",
+"🇹🇳 突尼斯",
+"🇹🇳 Tunisia",
+"🇹🇳 Tunisia",
+"🇹🇳 Túnez"
+],
+"한국 역사": [
+"Korean History",
+"韓国歴史",
+"韩国历史",
+"Lịch sử Hàn Quốc",
+"Sejarah Korea",
+"Historia de Corea"
+],
+"한국 문화": [
+"Korean Culture",
+"韓国文化",
+"韩国文化",
+"Văn hóa Hàn Quốc",
+"Budaya Korea",
+"Cultura de Corea"
+],
+"한국어": [
+"Korean Language",
+"韓国語",
+"韩语",
+"Tiếng Hàn",
+"Bahasa Korea",
+"Idioma coreano"
+],
+"영어": [
+"English",
+"英語",
+"英语",
+"Tiếng Anh",
+"Bahasa Inggris",
+"Inglés"
+],
+"세계 상식": [
+"World Trivia",
+"世界常識",
+"世界常识",
+"Kiến thức thế giới",
+"Pengetahuan Dunia",
+"Cultura general del mundo"
+],
+"과학·수학": [
+"Science · Math",
+"科学・数学",
+"科学·数学",
+"Khoa học · Toán",
+"Sains · Matematika",
+"Ciencia · Matemáticas"
+],
+"역사·문화": [
+"History · Culture",
+"歴史・文化",
+"历史·文化",
+"Lịch sử · Văn hóa",
+"Sejarah · Budaya",
+"Historia · Cultura"
+],
+"기타": [
+"Other",
+"その他",
+"其他",
+"Khác",
+"Lainnya",
+"Otros"
+],
+"객관식": [
+"Multiple choice",
+"選択式",
+"选择题",
+"Trắc nghiệm",
+"Pilihan ganda",
+"Opción múltiple"
+],
+"객관식 (4지선다)": [
+"Multiple choice (4 options)",
+"選択式（4択）",
+"选择题（4选1）",
+"Trắc nghiệm (4 đáp án)",
+"Pilihan ganda (4 opsi)",
+"Opción múltiple (4 opciones)"
+],
+"OX 퀴즈": [
+"True/False (O/X)",
+"○×クイズ",
+"判断题（O/X）",
+"Câu đúng/sai (O/X)",
+"Kuis Benar/Salah (O/X)",
+"Verdadero/Falso (O/X)"
+],
+"빈칸": [
+"Fill in the blank",
+"穴埋め",
+"填空题",
+"Điền khuyết",
+"Isian",
+"Completar"
+],
+"빈칸 채우기": [
+"Fill in the blank",
+"穴埋め",
+"填空题",
+"Điền vào chỗ trống",
+"Isi bagian kosong",
+"Completar el espacio"
+],
+"단어 배열": [
+"Word order",
+"単語並べ替え",
+"词语排序",
+"Sắp xếp từ",
+"Urutkan kata",
+"Ordenar palabras"
+],
+"단어배열": [
+"Word order",
+"単語並べ替え",
+"词语排序",
+"Sắp xếp từ",
+"Urutkan kata",
+"Ordenar palabras"
+],
+"정답 1": [
+"Answer 1",
+"正解1",
+"正确答案1",
+"Đáp án 1",
+"Jawaban 1",
+"Respuesta 1"
+],
+"정답 2": [
+"Answer 2",
+"正解2",
+"正确答案2",
+"Đáp án 2",
+"Jawaban 2",
+"Respuesta 2"
+],
+"정답 3": [
+"Answer 3",
+"正解3",
+"正确答案3",
+"Đáp án 3",
+"Jawaban 3",
+"Respuesta 3"
+],
+"정답 4": [
+"Answer 4",
+"正解4",
+"正确答案4",
+"Đáp án 4",
+"Jawaban 4",
+"Respuesta 4"
+],
+"@보기 1": [
+"Option 1",
+"選択肢1",
+"选项1",
+"Lựa chọn 1",
+"Opsi 1",
+"Opción 1"
+],
+"@보기 2": [
+"Option 2",
+"選択肢2",
+"选项2",
+"Lựa chọn 2",
+"Opsi 2",
+"Opción 2"
+],
+"@보기 3 (선택)": [
+"Option 3 (optional)",
+"選択肢3（任意）",
+"选项3（可选）",
+"Lựa chọn 3 (tùy chọn)",
+"Opsi 3 (opsional)",
+"Opción 3 (opcional)"
+],
+"@보기 4 (선택)": [
+"Option 4 (optional)",
+"選択肢4（任意）",
+"选项4（可选）",
+"Lựa chọn 4 (tùy chọn)",
+"Opsi 4 (opsional)",
+"Opción 4 (opcional)"
+],
+"간편 방 만들기 1분이면 끝!": [
+"Quick Room Creation — done in 1 minute!",
+"簡単部屋作り 1分で完了！",
+"快速创建房间，1分钟搞定！",
+"Tạo phòng nhanh, xong trong 1 phút!",
+"Buat Ruangan Cepat, selesai 1 menit!",
+"Crear sala rápida: ¡listo en 1 minuto!"
+],
+"3D 공간 선택": [
+"Choose 3D space",
+"3D空間を選ぶ",
+"选择3D空间",
+"Chọn không gian 3D",
+"Pilih ruang 3D",
+"Elige espacio 3D"
+],
+"미니게임 선택": [
+"Choose mini games",
+"ミニゲームを選ぶ",
+"选择小游戏",
+"Chọn trò chơi nhỏ",
+"Pilih mini game",
+"Elige minijuegos"
+],
+"교육 문제 선택": [
+"Choose quiz questions",
+"問題を選ぶ",
+"选择题目",
+"Chọn câu hỏi",
+"Pilih soal",
+"Elige las preguntas"
+],
+"어떤 3D 공간에서 놀까요?": [
+"Which 3D space shall we play in?",
+"どの3D空間で遊ぶ？",
+"在哪个3D空间玩呢？",
+"Chúng ta chơi ở không gian 3D nào?",
+"Mau bermain di ruang 3D yang mana?",
+"¿En qué espacio 3D jugamos?"
+],
+"여러 개를 골라도 돼요! 고른 공간은 공간 이동 버튼으로 자유롭게 오가요.": [
+"You can pick several! Move freely between the chosen spaces with the space tab buttons.",
+"複数選んでもOK！選んだ空間は「空間移動」ボタンで自由に行き来できます。",
+"可以选多个！用“空间切换”按钮在所选空间之间自由切换。",
+"Có thể chọn nhiều! Di chuyển tự do giữa các không gian đã chọn bằng nút chuyển không gian.",
+"Boleh pilih beberapa! Berpindah bebas antar ruang pilihan dengan tombol pindah ruang.",
+"¡Puedes elegir varios! Muévete entre los espacios elegidos con los botones de cambio de espacio."
+],
+"전체 선택": [
+"Select all",
+"すべて選択",
+"全选",
+"Chọn tất cả",
+"Pilih semua",
+"Seleccionar todo"
+],
+"선택 해제": [
+"Clear selection",
+"選択解除",
+"取消选择",
+"Bỏ chọn",
+"Batalkan pilihan",
+"Quitar selección"
+],
+"어떤 미니게임을 할까요?": [
+"Which mini games shall we play?",
+"どのミニゲームをする？",
+"玩哪些小游戏呢？",
+"Chơi trò chơi nhỏ nào?",
+"Main mini game apa?",
+"¿Qué minijuegos jugamos?"
+],
+"고른 게임은 공간에 자동으로 설치(연결)돼요. 여러 개를 골라도 돼요!": [
+"The games you pick are installed (connected) in the space automatically. Pick as many as you like!",
+"選んだゲームは空間に自動で設置（連携）されます。複数選んでもOK！",
+"选中的游戏会自动安装（连接）到空间里。可以选多个！",
+"Trò chơi bạn chọn được tự động lắp (kết nối) vào không gian. Chọn nhiều cũng được!",
+"Game yang dipilih terpasang (terhubung) otomatis di ruang. Boleh pilih beberapa!",
+"Los juegos que elijas se instalan (conectan) solos en el espacio. ¡Puedes elegir varios!"
+],
+"게임을 고르면 아래에 자동 설치 위치가 표시돼요.": [
+"When you pick a game, its auto-install spot is shown below.",
+"ゲームを選ぶと、下に自動設置位置が表示されます。",
+"选择游戏后，下方会显示自动安装位置。",
+"Khi chọn trò chơi, vị trí lắp tự động được hiển thị bên dưới.",
+"Saat memilih game, lokasi pemasangan otomatis tampil di bawah.",
+"Al elegir un juego, debajo se muestra su ubicación de instalación automática."
+],
+"교육 문제를 준비해요": [
+"Prepare quiz questions",
+"問題を準備する",
+"准备题目",
+"Chuẩn bị câu hỏi",
+"Siapkan soal",
+"Preparar las preguntas"
+],
+"기본 문제로 바로 시작해도 되고, 내 문제를 올리거나 직접 추가하면 5개 게임 모두에서 함께 출제돼요!": [
+"Start right away with built-in questions, or upload/add your own — they appear in all 5 games!",
+"基本問題ですぐ始めてもOK。自分の問題をアップ・追加すると5つのゲームすべてで出題されます！",
+"可以直接用内置题目开始，上传或添加自己的题目后，5款游戏都会一起出题！",
+"Bắt đầu ngay với câu hỏi có sẵn, hoặc tải lên / thêm câu của bạn — tất cả 5 trò chơi đều dùng!",
+"Langsung mulai dengan soal bawaan, atau unggah/tambah soal sendiri — semuanya dipakai di 5 game!",
+"Empieza con las preguntas incluidas o sube/añade las tuyas: ¡salen en los 5 juegos!"
+],
+"🎯 게임 성공 후 출제할 문제 수": [
+"🎯 Questions after winning a game",
+"🎯 ゲーム成功後に出題する問題数",
+"🎯 游戏成功后出题数量",
+"🎯 Số câu hỏi sau khi thắng game",
+"🎯 Jumlah soal setelah menang game",
+"🎯 Preguntas tras ganar un juego"
+],
+"3문제 기본": [
+"3 questions <small>default</small>",
+"3問<small>基本</small>",
+"3题<small>默认</small>",
+"3 câu <small>mặc định</small>",
+"3 soal <small>bawaan</small>",
+"3 preguntas <small>por defecto</small>"
+],
+"📚 기본 내장 한국 상식 문제은행": [
+"📚 Built-in Korea quiz bank",
+"📚 内蔵の韓国常識問題バンク",
+"📚 内置韩国常识题库",
+"📚 Ngân hàng câu hỏi kiến thức Hàn Quốc",
+"📚 Bank soal pengetahuan Korea bawaan",
+"📚 Banco de preguntas de cultura de Corea"
+],
+"객관식 · OX · 빈칸 · 단어배열이 골고루 들어 있어요. 따로 준비할 게 없어요!": [
+"Multiple choice, O/X, fill-in-the-blank, and word order are all included. Nothing to prepare!",
+"選択式・○×・穴埋め・単語並べ替えがバランスよく入っています。準備不要！",
+"选择题、判断题、填空题、词语排序应有尽有。无需另行准备！",
+"Có đủ trắc nghiệm, O/X, điền khuyết và sắp xếp từ. Không cần chuẩn bị gì!",
+"Ada pilihan ganda, O/X, isian, dan urutkan kata. Tidak perlu menyiapkan apa pun!",
+"Incluye opción múltiple, O/X, completar y ordenar palabras. ¡No hay que preparar nada!"
+],
+"📤 CSV / 엑셀(.xlsx) 문제 업로드": [
+"📤 Upload CSV / Excel (.xlsx) questions",
+"📤 CSV／Excel(.xlsx)問題アップロード",
+"📤 上传 CSV / Excel(.xlsx) 题目",
+"📤 Tải câu hỏi CSV / Excel (.xlsx)",
+"📤 Unggah soal CSV / Excel (.xlsx)",
+"📤 Subir preguntas CSV / Excel (.xlsx)"
+],
+"샘플 양식에 맞춰 적은 파일을 올리면 한 번에 등록돼요. 등록한 문제는 내 문제로 저장되어 모든 게임에서 재사용돼요.": [
+"Upload a file written to the sample format and it is registered all at once. Registered questions are saved as My Questions and reused in every game.",
+"サンプル形式に沿って書いたファイルをアップすると一括登録できます。登録した問題は「自分の問題」として保存され、すべてのゲームで再利用されます。",
+"按示例格式填写的文件上传后会一次性登记。登记的问题保存为“我的题目”，在所有游戏中重复使用。",
+"Tải tệp viết theo mẫu lên là đăng ký cùng lúc. Câu hỏi đã đăng ký được lưu là Câu của tôi và dùng lại ở mọi game.",
+"Unggah berkas sesuai format contoh dan langsung terdaftar sekaligus. Soal tersimpan sebagai Soal Saya dan dipakai ulang di semua game.",
+"Sube un archivo con el formato de ejemplo y se registra de una vez. Las preguntas quedan como Mis preguntas y se reutilizan en todos los juegos."
+],
+"📤 문제 파일 올리기": [
+"📤 Upload question file",
+"📤 問題ファイルをアップロード",
+"📤 上传题目文件",
+"📤 Tải tệp câu hỏi lên",
+"📤 Unggah berkas soal",
+"📤 Subir archivo de preguntas"
+],
+"⬇ 샘플 양식(.xlsx)": [
+"⬇ Sample template (.xlsx)",
+"⬇ サンプル形式(.xlsx)",
+"⬇ 示例模板(.xlsx)",
+"⬇ Mẫu (.xlsx)",
+"⬇ Format contoh (.xlsx)",
+"⬇ Plantilla de ejemplo (.xlsx)"
+],
+"⬇ 샘플 양식(.csv)": [
+"⬇ Sample template (.csv)",
+"⬇ サンプル形式(.csv)",
+"⬇ 示例模板(.csv)",
+"⬇ Mẫu (.csv)",
+"⬇ Format contoh (.csv)",
+"⬇ Plantilla de ejemplo (.csv)"
+],
+"✏️ 직접 문제 추가": [
+"✏️ Add a question manually",
+"✏️ 問題を自分で追加",
+"✏️ 手动添加题目",
+"✏️ Tự thêm câu hỏi",
+"✏️ Tambah soal manual",
+"✏️ Añadir pregunta manualmente"
+],
+"내 문제": [
+"My Questions",
+"自分の問題",
+"我的题目",
+"Câu của tôi",
+"Soal Saya",
+"Mis preguntas"
+],
+"왼쪽 동그라미로 정답 보기를 하나만 고르세요. 보기는 2개 이상 채우면 돼요.": [
+"Pick exactly one correct option with the circle on the left. Fill in at least 2 options.",
+"左の丸で正解の選択肢を1つだけ選んでください。選択肢は2つ以上入力してください。",
+"用左边的圆圈选出唯一的正确答案。选项填2个以上即可。",
+"Chọn đúng một đáp án bằng nút tròn bên trái. Điền ít nhất 2 lựa chọn.",
+"Pilih tepat satu jawaban benar dengan lingkaran di kiri. Isi minimal 2 opsi.",
+"Marca una sola opción correcta con el círculo de la izquierda. Rellena al menos 2 opciones."
+],
+"@예: 대한민국의 수도는 서울특별시입니다.": [
+"e.g. The capital of South Korea is Seoul.",
+"例：大韓民国の首都はソウル特別市です。",
+"例：大韩民国的首都是首尔特别市。",
+"VD: Thủ đô của Hàn Quốc là Seoul.",
+"Contoh: Ibu kota Korea Selatan adalah Seoul.",
+"Ej.: La capital de Corea del Sur es Seúl."
+],
+"＋ 문제 추가하기": [
+"＋ Add question",
+"＋ 問題を追加",
+"＋ 添加题目",
+"＋ Thêm câu hỏi",
+"＋ Tambah soal",
+"＋ Añadir pregunta"
+],
+"아직 올린 문제가 없어요.위에서 파일을 올리거나 문제를 직접 추가해 보세요.추가한 문제는 5개 게임 모두에서 기본 문제와 함께 출제돼요.": [
+"No questions uploaded yet. Upload a file above or add a question manually. Added questions appear in all 5 games along with the built-in ones.",
+"まだアップロードした問題はありません。上からファイルをアップするか、問題を直接追加してみてください。追加した問題は5つのゲームすべてで基本問題と一緒に出題されます。",
+"还没有上传题目。请在上方上传文件或手动添加题目。添加的题目会和内置题目一起出现在5款游戏中。",
+"Chưa có câu hỏi nào. Hãy tải tệp lên hoặc thêm câu hỏi ở trên. Câu đã thêm sẽ xuất hiện cùng câu có sẵn trong cả 5 trò chơi.",
+"Belum ada soal yang diunggah. Unggah berkas di atas atau tambah soal manual. Soal yang ditambahkan muncul bersama soal bawaan di 5 game.",
+"Aún no hay preguntas subidas. Sube un archivo arriba o añade una pregunta manualmente. Las añadidas salen en los 5 juegos junto a las incluidas."
+],
+"🏷 방 이름 (선택 — 비워 두면 \"우리 반 3D 게임 월드\")": [
+"🏷 Room name (optional — leave blank for \"Our Class 3D Game World\")",
+"🏷 部屋の名前（任意 — 空欄なら「私たちのクラス3Dゲームワールド」）",
+"🏷 房间名称（可选 — 留空则为“我们班的3D游戏世界”）",
+"🏷 Tên phòng (tùy chọn — bỏ trống là \"Thế giới trò chơi 3D của lớp\")",
+"🏷 Nama ruangan (opsional — kosongkan untuk \"Dunia Game 3D Kelas Kami\")",
+"🏷 Nombre de la sala (opcional — vacío: \"Mundo de juego 3D de nuestra clase\")"
+],
+"@예: 3학년 2반 한국 상식 대회": [
+"e.g. Grade 3 Class 2 Korea Trivia Contest",
+"例：3年2組 韓国常識大会",
+"例：三年级二班 韩国常识大赛",
+"VD: Lớp 3A2 Cuộc thi kiến thức Hàn Quốc",
+"Contoh: Kelas 3-2 Lomba Pengetahuan Korea",
+"Ej.: 3.º B Concurso de cultura de Corea"
+],
+"방이 완성됐어요!": [
+"Your room is ready!",
+"部屋が完成しました！",
+"房间已创建完成！",
+"Phòng của bạn đã xong!",
+"Ruangan Anda siap!",
+"¡Tu sala está lista!"
+],
+"아래 초대 링크나 QR코드를 친구들에게 보여 주면 바로 입장할 수 있어요.": [
+"Show the invite link or QR code below to friends and they can join right away.",
+"下の招待リンクやQRコードを友だちに見せると、すぐに参加できます。",
+"把下方的邀请链接或二维码给朋友看，他们就能直接进入。",
+"Đưa link mời hoặc mã QR bên dưới cho bạn bè là vào ngay.",
+"Tunjukkan tautan undangan atau kode QR di bawah kepada teman agar langsung bergabung.",
+"Muestra el enlace de invitación o el código QR de abajo a tus amigos y entran al instante."
+],
+"초대 링크 (원클릭 복사)": [
+"Invite link (one-click copy)",
+"招待リンク（ワンクリックコピー）",
+"邀请链接（一键复制）",
+"Link mời (sao chép một chạm)",
+"Tautan undangan (salin sekali klik)",
+"Enlace de invitación (copiar con un clic)"
+],
+"📋 복사": [
+"📋 Copy",
+"📋 コピー",
+"📋 复制",
+"📋 Sao chép",
+"📋 Salin",
+"📋 Copiar"
+],
+"📱 폰 카메라로 QR을 찍으면 바로 입장!": [
+"📱 Scan the QR with your phone camera to join!",
+"📱 スマホカメラでQRを読み取るとすぐ入場！",
+"📱 用手机相机扫二维码即可直接进入！",
+"📱 Quét mã QR bằng camera điện thoại để vào ngay!",
+"📱 Pindai QR dengan kamera ponsel untuk langsung masuk!",
+"📱 ¡Escanea el QR con la cámara del móvil para entrar!"
+],
+"지금 입장하기 →": [
+"Enter Now →",
+"今すぐ入場 →",
+"立即进入 →",
+"Vào ngay →",
+"Masuk Sekarang →",
+"Entrar ahora →"
+],
+"공간을 하나 이상 골라 주세요": [
+"Please choose at least one space",
+"空間を1つ以上選んでください",
+"请至少选择一个空间",
+"Hãy chọn ít nhất một không gian",
+"Pilih minimal satu ruang",
+"Elige al menos un espacio"
+],
+"게임을 하나 이상 골라 주세요": [
+"Please choose at least one game",
+"ゲームを1つ以上選んでください",
+"请至少选择一个游戏",
+"Hãy chọn ít nhất một trò chơi",
+"Pilih minimal satu game",
+"Elige al menos un juego"
+],
+"🚀 방 만들기 완료!": [
+"🚀 Finish creating room!",
+"🚀 部屋作りを完了！",
+"🚀 完成创建房间！",
+"🚀 Hoàn tất tạo phòng!",
+"🚀 Selesaikan pembuatan ruangan!",
+"🚀 ¡Terminar de crear la sala!"
+],
+"우리 반 3D 게임 월드": [
+"Our Class 3D Game World",
+"私たちのクラス3Dゲームワールド",
+"我们班的3D游戏世界",
+"Thế giới trò chơi 3D của lớp",
+"Dunia Game 3D Kelas Kami",
+"Mundo de juego 3D de nuestra clase"
+],
+"🏫 3D 공간": [
+"🏫 3D space",
+"🏫 3D空間",
+"🏫 3D空间",
+"🏫 Không gian 3D",
+"🏫 Ruang 3D",
+"🏫 Espacio 3D"
+],
+"🎮 미니게임": [
+"🎮 Mini games",
+"🎮 ミニゲーム",
+"🎮 小游戏",
+"🎮 Trò chơi nhỏ",
+"🎮 Mini game",
+"🎮 Minijuegos"
+],
+"🧠 문제": [
+"🧠 Questions",
+"🧠 問題",
+"🧠 题目",
+"🧠 Câu hỏi",
+"🧠 Soal",
+"🧠 Preguntas"
+],
+"🔗 입장 방법": [
+"🔗 How to join",
+"🔗 入場方法",
+"🔗 入场方式",
+"🔗 Cách vào",
+"🔗 Cara masuk",
+"🔗 Cómo entrar"
+],
+"링크 클릭 또는 QR 촬영": [
+"Click the link or scan the QR",
+"リンクをクリックまたはQRを読み取り",
+"点击链接或扫描二维码",
+"Nhấp link hoặc quét QR",
+"Klik tautan atau pindai QR",
+"Clic en el enlace o escanear el QR"
+],
+"🏢 기관 전용 상설 공간 · 가맹점처럼 바로 개설": [
+"🏢 Dedicated permanent space for institutions · open like a franchise",
+"🏢 機関専用の常設空間・加盟店のようにすぐ開設",
+"🏢 机构专用常设空间 · 像加盟店一样直接开设",
+"🏢 Không gian cố định riêng cho tổ chức · mở ngay như nhượng quyền",
+"🏢 Ruang permanen khusus institusi · langsung dibuka seperti franchise",
+"🏢 Espacio permanente para instituciones · abre como una franquicia"
+],
+"학교·학원·기관이 우리만의 상설 3D 공간을 만들고, 링크·QR로 학생을 초대하고, 학습 통계까지 한 곳에서 관리해요.": [
+"Schools, academies, and institutions create their own permanent 3D space, invite students by link/QR, and manage learning statistics in one place.",
+"学校・塾・機関が自分だけの常設3D空間を作り、リンク・QRで生徒を招待し、学習統計まで一か所で管理します。",
+"学校、学院、机构打造专属的常设3D空间，通过链接·二维码邀请学生，并在一处管理学习统计。",
+"Trường học, trung tâm, tổ chức tạo không gian 3D cố định riêng, mời học sinh bằng link/QR và quản lý thống kê học tập ở một nơi.",
+"Sekolah, bimbingan belajar, dan institusi membuat ruang 3D permanen sendiri, mengundang siswa lewat tautan/QR, dan mengelola statistik belajar di satu tempat.",
+"Escuelas, academias e instituciones crean su propio espacio 3D permanente, invitan a los estudiantes con enlace/QR y gestionan las estadísticas en un solo lugar."
+],
+"＋ 새 대여 공간 만들기": [
+"＋ Create new rental space",
+"＋ 新しいレンタルスペースを作る",
+"＋ 新建租赁空间",
+"＋ Tạo không gian cho thuê mới",
+"＋ Buat ruang sewa baru",
+"＋ Crear nuevo espacio en alquiler"
+],
+"1 기관 정보 · 전용 주소 만들기": [
+"1 Institution info · custom address",
+"1 機関情報・専用アドレス作成",
+"1 机构信息 · 创建专属地址",
+"1 Thông tin tổ chức · tạo địa chỉ riêng",
+"1 Info institusi · buat alamat khusus",
+"1 Datos de la institución · dirección propia"
+],
+"2 3D 공간 · 미니게임 고르기": [
+"2 Choose 3D space · mini games",
+"2 3D空間・ミニゲームを選ぶ",
+"2 选择3D空间 · 小游戏",
+"2 Chọn không gian 3D · trò chơi nhỏ",
+"2 Pilih ruang 3D · mini game",
+"2 Elegir espacio 3D · minijuegos"
+],
+"3 문제은행 올리고 공개하기": [
+"3 Upload question bank & publish",
+"3 問題バンクをアップして公開",
+"3 上传题库并公开",
+"3 Tải ngân hàng câu hỏi & công khai",
+"3 Unggah bank soal & publikasikan",
+"3 Subir banco de preguntas y publicar"
+],
+"🎫 입장 링크 · QR · 관리자 통계 자동 발급": [
+"🎫 Entry link · QR · admin stats issued automatically",
+"🎫 入場リンク・QR・管理者統計を自動発行",
+"🎫 自动发放入场链接 · 二维码 · 管理统计",
+"🎫 Link vào · QR · thống kê quản trị được cấp tự động",
+"🎫 Tautan masuk · QR · statistik admin terbit otomatis",
+"🎫 Enlace de entrada · QR · estadísticas de admin generados automáticamente"
+],
+"ℹ️ 1차 버전: 새로 만든 대여 공간과 플레이 기록은 이 브라우저(localStorage)에 즉시 저장되어 새로고침해도 유지돼요. 기관별 서버 분리·학생 30명 동시 접속은 2차에서 Firebase / Colyseus로 연결할 예정이며, 지금은 0원으로 운영돼요.": [
+"ℹ️ v1: New rental spaces and play records are saved right away in this browser (localStorage) and stay after refresh. Per-institution servers and 30 simultaneous students will connect via Firebase / Colyseus in v2; for now it runs at zero cost.",
+"ℹ️ 第1版：新しく作ったレンタルスペースとプレイ記録はこのブラウザ（localStorage）に即保存され、再読み込みしても残ります。機関別サーバー分離・生徒30名同時接続は第2版でFirebase／Colyseusにつなぐ予定で、今は0円で運営しています。",
+"ℹ️ 第1版：新建的租赁空间和游戏记录会立即保存在本浏览器（localStorage）中，刷新后仍会保留。按机构分离服务器、30名学生同时在线将在第2版通过 Firebase / Colyseus 连接，目前零成本运营。",
+"ℹ️ Bản 1: Không gian cho thuê mới và bản ghi chơi được lưu ngay trong trình duyệt này (localStorage), giữ nguyên khi tải lại. Máy chủ riêng theo tổ chức và 30 học sinh đồng thời sẽ nối qua Firebase / Colyseus ở bản 2; hiện vận hành 0 đồng.",
+"ℹ️ Versi 1: Ruang sewa baru dan catatan permainan langsung tersimpan di browser ini (localStorage) dan tetap ada setelah dimuat ulang. Server terpisah per institusi dan 30 siswa bersamaan akan dihubungkan via Firebase / Colyseus di versi 2; saat ini berjalan tanpa biaya.",
+"ℹ️ Versión 1: los nuevos espacios en alquiler y los registros de juego se guardan al instante en este navegador (localStorage) y siguen ahí al recargar. Los servidores por institución y 30 estudiantes simultáneos se conectarán con Firebase / Colyseus en la versión 2; por ahora funciona sin coste."
+],
+"카드에서 바로 입장하거나, 초대 링크·QR을 보내고, 관리자 통계를 확인하세요.": [
+"Enter right from a card, send the invite link/QR, or check admin statistics.",
+"カードからすぐ入場するか、招待リンク・QRを送って、管理者統計を確認しましょう。",
+"直接从卡片进入，发送邀请链接·二维码，或查看管理统计。",
+"Vào ngay từ thẻ, gửi link mời/QR, hoặc xem thống kê quản trị.",
+"Masuk langsung dari kartu, kirim tautan/QR undangan, atau lihat statistik admin.",
+"Entra desde la tarjeta, envía el enlace/QR de invitación o consulta las estadísticas."
+],
+"3개 코스 → 울릉도 → 독도": [
+"3 courses → Ulleungdo → Dokdo",
+"3コース → 鬱陵島 → 独島",
+"3条路线 → 郁陵岛 → 独岛",
+"3 tuyến → Ulleungdo → Dokdo",
+"3 rute → Ulleungdo → Dokdo",
+"3 rutas → Ulleungdo → Dokdo"
+],
+"인천공항 · 제주 · 부산 3개 출발 코스에서 울릉도를 거쳐 독도 최종 행사장까지! 게임 미션을 깨고 명예 방문 인증서를 받아요.": [
+"From 3 departure routes — Incheon Airport · Jeju · Busan — through Ulleungdo to the Dokdo final venue! Clear game missions and receive an honorary visit certificate.",
+"仁川空港・済州・釜山の3出発コースから鬱陵島を経て独島最終会場まで！ゲームミッションをクリアして名誉訪問証書をもらいましょう。",
+"从仁川机场 · 济州 · 釜山3条出发路线，经郁陵岛到独岛最终会场！完成游戏任务，领取名誉访问证书。",
+"Từ 3 tuyến xuất phát — Sân bay Incheon · Jeju · Busan — qua Ulleungdo đến hội trường cuối ở Dokdo! Vượt nhiệm vụ game và nhận chứng nhận khách danh dự.",
+"Dari 3 rute keberangkatan — Bandara Incheon · Jeju · Busan — lewat Ulleungdo hingga lokasi akhir Dokdo! Selesaikan misi game dan dapatkan sertifikat kunjungan kehormatan.",
+"¡Desde 3 rutas — Aeropuerto de Incheon · Jeju · Busan — pasando por Ulleungdo hasta la sede final de Dokdo! Supera las misiones y recibe tu certificado de visita honorífica."
+],
+"담당자": [
+"Contact",
+"担当者",
+"负责人",
+"Phụ trách",
+"Penanggung jawab",
+"Responsable"
+],
+"전용 주소": [
+"Custom URL",
+"専用アドレス",
+"专属地址",
+"Địa chỉ riêng",
+"Alamat khusus",
+"Dirección propia"
+],
+"코스": [
+"Course",
+"コース",
+"路线",
+"Tuyến",
+"Rute",
+"Ruta"
+],
+"행사장": [
+"Venue",
+"会場",
+"会场",
+"Hội trường",
+"Lokasi acara",
+"Sede"
+],
+"미션": [
+"Missions",
+"ミッション",
+"任务",
+"Nhiệm vụ",
+"Misi",
+"Misiones"
+],
+"🏃 장애물 계주 박터뜨리기 방탈출 · 문제 3문항": [
+"🏃 Hurdles, relay, gourd popping, escape · 3 questions",
+"🏃 障害物・リレー・風船割り・脱出・問題3問",
+"🏃 障碍赛 · 接力 · 打葫芦 · 密室逃脱 · 3道题",
+"🏃 Vượt rào, tiếp sức, đập bầu, giải cứu · 3 câu hỏi",
+"🏃 Rintangan, estafet, pecahkan labu, ruang pelarian · 3 soal",
+"🏃 Vallas, relevos, globos, escape · 3 preguntas"
+],
+"뱡문": [
+"Visits",
+"訪問",
+"访问",
+"Lượt xem",
+"Kunjungan",
+"Visitas"
+],
+"방문": [
+"Visits",
+"訪問",
+"访问",
+"Lượt vào",
+"Kunjungan",
+"Visitas"
+],
+"학생": [
+"Students",
+"生徒",
+"学生",
+"Học sinh",
+"Siswa",
+"Estudiantes"
+],
+"게임 참여": [
+"Game plays",
+"ゲーム参加",
+"游戏参与",
+"Lượt chơi game",
+"Ikut game",
+"Participación en juegos"
+],
+"🌏 체험관 입장": [
+"🌏 Enter Pavilion",
+"🌏 体験館へ入場",
+"🌏 进入体验馆",
+"🌏 Vào nhà trải nghiệm",
+"🌏 Masuk Paviliun",
+"🌏 Entrar al pabellón"
+],
+"🔗 초대 링크/QR": [
+"🔗 Invite link/QR",
+"🔗 招待リンク／QR",
+"🔗 邀请链接/二维码",
+"🔗 Link mời/QR",
+"🔗 Tautan/QR undangan",
+"🔗 Enlace/QR de invitación"
+],
+"📊 관리자 통계": [
+"📊 Admin stats",
+"📊 管理者統計",
+"📊 管理统计",
+"📊 Thống kê quản trị",
+"📊 Statistik admin",
+"📊 Estadísticas de admin"
+],
+"입장코드 DOKDO": [
+"Entry code DOKDO",
+"入場コード DOKDO",
+"入场码 DOKDO",
+"Mã vào DOKDO",
+"Kode masuk DOKDO",
+"Código de entrada DOKDO"
+],
+"입장코드 BAEW": [
+"Entry code BAEW",
+"入場コード BAEW",
+"入场码 BAEW",
+"Mã vào BAEW",
+"Kode masuk BAEW",
+"Código de entrada BAEW"
+],
+"코리언클릭 국제교육원": [
+"KoreanClick International Education Institute",
+"コリアンクリック国際教育学院",
+"KoreanClick 国际教育学院",
+"Học viện Giáo dục Quốc tế KoreanClick",
+"Lembaga Pendidikan Internasional KoreanClick",
+"Instituto Internacional de Educación KoreanClick"
+],
+"동해 바다 위 독도에서 여는 행사 공간! 독도 골든벨 + 100m 달리기 + 박 터뜨리기.": [
+"An event space on Dokdo in the East Sea! Dokdo Golden Bell + 100m sprint + gourd popping.",
+"東海の独島で開くイベント空間！独島ゴールデンベル＋100m走＋風船割り。",
+"在东海独岛举行的活动空间！独岛黄金钟 + 100米赛跑 + 打葫芦。",
+"Không gian sự kiện trên đảo Dokdo giữa Biển Đông! Chuông Vàng Dokdo + chạy 100m + đập bầu.",
+"Ruang acara di Pulau Dokdo di Laut Timur! Lonceng Emas Dokdo + lari 100m + pecahkan labu.",
+"¡Espacio de eventos en Dokdo, en el mar del Este! Campana de Oro de Dokdo + carrera de 100 m + globos."
+],
+"배움누리": [
+"Baeumnuri",
+"ペウムヌリ",
+"배움누리",
+"Baeumnuri",
+"Baeumnuri",
+"Baeumnuri"
+],
+"배움누리 데모 학원": [
+"Baeumnuri Demo Academy",
+"ペウムヌリ デモ学院",
+"배움누리 示范学院",
+"Học viện demo Baeumnuri",
+"Akademi Demo Baeumnuri",
+"Academia demo Baeumnuri"
+],
+"🏫 배움누리 데모 학원": [
+"🏫 Baeumnuri Demo Academy",
+"🏫 ペウムヌリ デモ学院",
+"🏫 배움누리 示范学院",
+"🏫 Học viện demo Baeumnuri",
+"🏫 Akademi Demo Baeumnuri",
+"🏫 Academia demo Baeumnuri"
+],
+"학교·놀이공원 2개 공간에 미니게임 5종이 자동으로 연결된 학원 예시 공간.": [
+"Sample academy space with 5 mini games auto-connected across school and amusement park.",
+"学校・遊園地の2空間にミニゲーム5種が自動連携された学院の例。",
+"在学校、游乐园两个空间中自动连接5款小游戏的学院示例空间。",
+"Không gian mẫu của học viện với 5 trò chơi nhỏ tự kết nối ở trường học và công viên.",
+"Contoh ruang akademi dengan 5 mini game terhubung otomatis di sekolah dan taman hiburan.",
+"Espacio de ejemplo de academia con 5 minijuegos conectados en la escuela y el parque."
+],
+"원장님": [
+"Director",
+"院長",
+"院长",
+"Giám đốc",
+"Kepala",
+"Director"
+],
+"🧠 기본 94문항 + 게임 성공 후 3문제": [
+"🧠 94 built-in questions + 3 questions after winning",
+"🧠 基本94問＋ゲーム成功後3問",
+"🧠 内置94题 + 游戏成功后3题",
+"🧠 94 câu có sẵn + 3 câu sau khi thắng",
+"🧠 94 soal bawaan + 3 soal setelah menang",
+"🧠 94 preguntas incluidas + 3 tras ganar"
+],
+"🚀 공간 입장": [
+"🚀 Enter space",
+"🚀 空間に入場",
+"🚀 进入空间",
+"🚀 Vào không gian",
+"🚀 Masuk ruang",
+"🚀 Entrar al espacio"
+],
+"샘플": [
+"Sample",
+"サンプル",
+"示例",
+"Mẫu",
+"Contoh",
+"Ejemplo"
+],
+"공간": [
+"Spaces",
+"空間",
+"空间",
+"Không gian",
+"Ruang",
+"Espacios"
+],
+"게임": [
+"Games",
+"ゲーム",
+"游戏",
+"Trò chơi",
+"Game",
+"Juegos"
+],
+"문제": [
+"Questions",
+"問題",
+"题目",
+"Câu hỏi",
+"Soal",
+"Preguntas"
+],
+"📊 공간 대여자 관리자 페이지": [
+"📊 Space Renters Admin Page",
+"📊 スペース貸出者管理者ページ",
+"📊 空间租赁者管理页面",
+"📊 Trang quản trị người thuê không gian",
+"📊 Halaman Admin Penyewa Ruang",
+"📊 Página de administración del arrendatario"
+],
+"공간 대여자 전용 · 실시간 학습 현황": [
+"For space renters · live learning status",
+"スペース貸出者専用・リアルタイム学習状況",
+"空间租赁者专用 · 实时学习状况",
+"Dành cho người thuê không gian · tình hình học tập trực tiếp",
+"Khusus penyewa ruang · status belajar langsung",
+"Solo para arrendatarios · estado de aprendizaje en vivo"
+],
+"우리 반 학습 현황을 한눈에": [
+"Our class learning status at a glance",
+"クラスの学習状況をひと目で",
+"班级学习情况一目了然",
+"Tình hình học tập của lớp bạn trong nháy mắt",
+"Status belajar kelas Anda sekilas",
+"Estado de aprendizaje de tu clase de un vistazo"
+],
+"방문 · 게임 참여/성공 · 과목별 정답률 · 유효 학습시간 · 미션 상태(초록/노랑/빨강)를 확인하고, 학습 결과를 엑셀로 내려받아요.": [
+"Check visits, game plays/success, accuracy by subject, effective study time, and mission status (green/yellow/red), and download learning results as Excel.",
+"訪問・ゲーム参加／成功・科目別正答率・有効学習時間・ミッション状態（緑／黄／赤）を確認し、学習結果をExcelでダウンロードできます。",
+"查看访问 · 游戏参与/成功 · 各科正确率 · 有效学习时间 · 任务状态（绿/黄/红），并可把学习结果下载为 Excel。",
+"Xem lượt vào, tham gia/thắng game, tỉ lệ đúng theo môn, thời gian học hiệu quả, trạng thái nhiệm vụ (xanh/vàng/đỏ) và tải kết quả học tập ra Excel.",
+"Lihat kunjungan, ikut/menang game, akurasi per mapel, waktu belajar efektif, status misi (hijau/kuning/merah), dan unduh hasil belajar ke Excel.",
+"Consulta visitas, participación/éxito en juegos, precisión por materia, tiempo efectivo de estudio y estado de misiones (verde/amarillo/rojo), y descarga los resultados en Excel."
+],
+"데모 학생 포함": [
+"Include demo students",
+"デモ生徒を含む",
+"包含示例学生",
+"Gồm học sinh demo",
+"Termasuk siswa demo",
+"Incluir estudiantes demo"
+],
+"⬇ 학습 결과 엑셀(.xlsx) 다운로드": [
+"⬇ Download learning results (.xlsx)",
+"⬇ 学習結果Excel(.xlsx)ダウンロード",
+"⬇ 下载学习结果 Excel(.xlsx)",
+"⬇ Tải kết quả học tập (.xlsx)",
+"⬇ Unduh hasil belajar (.xlsx)",
+"⬇ Descargar resultados de aprendizaje (.xlsx)"
+],
+"⬇ 문제 샘플 양식": [
+"⬇ Question sample template",
+"⬇ 問題サンプル形式",
+"⬇ 题目示例模板",
+"⬇ Mẫu câu hỏi",
+"⬇ Format contoh soal",
+"⬇ Plantilla de preguntas"
+],
+"📚 일반 학습 현황": [
+"📚 General learning status",
+"📚 一般学習状況",
+"📚 一般学习状况",
+"📚 Tình hình học tập chung",
+"📚 Status belajar umum",
+"📚 Estado general de aprendizaje"
+],
+"전체 학생 수": [
+"Total students",
+"全生徒数",
+"学生总数",
+"Tổng số học sinh",
+"Total siswa",
+"Total de estudiantes"
+],
+"접속 / 미접속": [
+"Online / Offline",
+"接続／未接続",
+"在线 / 离线",
+"Đang truy cập / Chưa",
+"Terhubung / Tidak",
+"Conectados / Sin conexión"
+],
+"지금 접속 중인 학생": [
+"Students online now",
+"現在接続中の生徒",
+"当前在线学生",
+"Học sinh đang truy cập",
+"Siswa yang online sekarang",
+"Estudiantes conectados ahora"
+],
+"누적 방문": [
+"Total visits",
+"累計訪問",
+"累计访问",
+"Tổng lượt vào",
+"Total kunjungan",
+"Visitas totales"
+],
+"입장 기록 합계": [
+"Sum of entry records",
+"入場記録の合計",
+"入场记录合计",
+"Tổng bản ghi vào",
+"Jumlah catatan masuk",
+"Suma de registros de entrada"
+],
+"게임 참여 / 성공": [
+"Game plays / wins",
+"ゲーム参加／成功",
+"游戏参与 / 成功",
+"Tham gia / thắng game",
+"Ikut / menang game",
+"Juegos jugados / ganados"
+],
+"누적 문제 풀이": [
+"Total questions answered",
+"累計問題解答",
+"累计答题",
+"Tổng câu hỏi đã giải",
+"Total soal dijawab",
+"Preguntas respondidas en total"
+],
+"전체 정답률": [
+"Overall accuracy",
+"全体正答率",
+"总正确率",
+"Tỉ lệ đúng tổng thể",
+"Akurasi keseluruhan",
+"Precisión general"
+],
+"정답 ÷ 전체 문제 풀이": [
+"Correct ÷ all questions answered",
+"正解 ÷ 全問題解答",
+"答对 ÷ 全部答题",
+"Đúng ÷ tổng câu đã trả lời",
+"Benar ÷ total soal dijawab",
+"Correctas ÷ total respondidas"
+],
+"유효 학습시간": [
+"Effective study time",
+"有効学習時間",
+"有效学习时间",
+"Thời gian học hiệu quả",
+"Waktu belajar efektif",
+"Tiempo efectivo de estudio"
+],
+"게임·문제 풀이 활동 시간": [
+"Time in games and quizzes",
+"ゲーム・問題解答の活動時間",
+"游戏·答题活动时间",
+"Thời gian hoạt động game & giải câu hỏi",
+"Waktu aktivitas game & menjawab soal",
+"Tiempo de actividad en juegos y preguntas"
+],
+"미션 완료 (초록)": [
+"Mission complete (green)",
+"ミッション完了（緑）",
+"任务完成（绿）",
+"Hoàn thành nhiệm vụ (xanh lá)",
+"Misi selesai (hijau)",
+"Misión completada (verde)"
+],
+"목표: 50문제 · 정답률 80%": [
+"Goal: 50 questions · 80% accuracy",
+"目標：50問・正答率80%",
+"目标：50题 · 正确率80%",
+"Mục tiêu: 50 câu · tỉ lệ đúng 80%",
+"Target: 50 soal · akurasi 80%",
+"Objetivo: 50 preguntas · 80% de precisión"
+],
+"진행 중 (노랑)": [
+"In progress (yellow)",
+"進行中（黄）",
+"进行中（黄）",
+"Đang học (vàng)",
+"Sedang berjalan (kuning)",
+"En progreso (amarillo)"
+],
+"학습 진행 중": [
+"Learning in progress",
+"学習進行中",
+"学习进行中",
+"Đang học tập",
+"Sedang belajar",
+"Aprendizaje en curso"
+],
+"미참여 / 미완료 (빨강)": [
+"Not joined / incomplete (red)",
+"未参加／未完了（赤）",
+"未参与 / 未完成（红）",
+"Chưa tham gia / chưa xong (đỏ)",
+"Belum ikut / belum selesai (merah)",
+"Sin participar / incompleto (rojo)"
+],
+"접속 기록 없음 또는 0문제": [
+"No access record or 0 questions",
+"接続記録なしまたは0問",
+"无访问记录或0题",
+"Không có bản ghi truy cập hoặc 0 câu",
+"Tidak ada catatan akses atau 0 soal",
+"Sin registro de acceso o 0 preguntas"
+],
+"📚 과목별 정답률": [
+"📚 Accuracy by subject",
+"📚 科目別正答率",
+"📚 各科正确率",
+"📚 Tỉ lệ đúng theo môn",
+"📚 Akurasi per mapel",
+"📚 Precisión por materia"
+],
+"🎮 게임별 참여 · 성공": [
+"🎮 Plays · wins by game",
+"🎮 ゲーム別参加・成功",
+"🎮 各游戏参与 · 成功",
+"🎮 Tham gia · thắng theo trò chơi",
+"🎮 Ikut · menang per game",
+"🎮 Participación · éxito por juego"
+],
+"👩‍🎓 학생별 학습 이력": [
+"👩‍🎓 Learning history by student",
+"👩‍🎓 生徒別学習履歴",
+"👩‍🎓 各学生学习记录",
+"👩‍🎓 Lịch sử học tập theo học sinh",
+"👩‍🎓 Riwayat belajar per siswa",
+"👩‍🎓 Historial de aprendizaje por estudiante"
+],
+"이름을 누르면 게임 · 문제 풀이 상세 이력이 열려요 · 완료 진행 중 미참여/미완료": [
+"Tap a name to open detailed game and quiz history · Complete · In progress · Not joined",
+"名前を押すとゲーム・問題解答の詳細履歴が開きます・完了 進行中 未参加／未完了",
+"点击名字可打开游戏 · 答题详细记录 · 完成 进行中 未参与/未完成",
+"Nhấn tên để mở lịch sử game và giải câu hỏi chi tiết · Xong · Đang học · Chưa tham gia",
+"Klik nama untuk membuka riwayat game dan soal · Selesai · Berjalan · Belum ikut",
+"Toca un nombre para ver el detalle de juegos y preguntas · Completado · En progreso · Sin participar"
+],
+"게임 참여/성공": [
+"Game plays / wins",
+"ゲーム参加／成功",
+"游戏参与/成功",
+"Tham gia/thắng game",
+"Ikut/menang game",
+"Juegos / victorias"
+],
+"총 문제": [
+"Total questions",
+"総問題数",
+"总题数",
+"Tổng câu hỏi",
+"Total soal",
+"Total preguntas"
+],
+"학습시간": [
+"Study time",
+"学習時間",
+"学习时间",
+"Thời gian học",
+"Waktu belajar",
+"Tiempo de estudio"
+],
+"상태": [
+"Status",
+"状態",
+"状态",
+"Trạng thái",
+"Status",
+"Estado"
+],
+"실제 기록": [
+"Real records",
+"実際の記録",
+"真实记录",
+"Bản ghi thực",
+"Catatan nyata",
+"Registros reales"
+],
+"데모": [
+"Demo",
+"デモ",
+"示例",
+"Demo",
+"Demo",
+"Demo"
+],
+"나": [
+"Me",
+"私",
+"我",
+"Tôi",
+"Saya",
+"Yo"
+],
+"🏆 랭킹 (게임 · 학습 · 종합)": [
+"🏆 Rankings (Game · Learning · Overall)",
+"🏆 ランキング（ゲーム・学習・総合）",
+"🏆 排行（游戏 · 学习 · 综合）",
+"🏆 Xếp hạng (Game · Học tập · Tổng hợp)",
+"🏆 Peringkat (Game · Belajar · Keseluruhan)",
+"🏆 Clasificación (Juego · Aprendizaje · General)"
+],
+"🎮 게임 랭킹": [
+"🎮 Game Ranking",
+"🎮 ゲームランキング",
+"🎮 游戏排行",
+"🎮 Xếp hạng game",
+"🎮 Peringkat Game",
+"🎮 Clasificación de juego"
+],
+"🧠 학습 랭킹": [
+"🧠 Learning Ranking",
+"🧠 学習ランキング",
+"🧠 学习排行",
+"🧠 Xếp hạng học tập",
+"🧠 Peringkat Belajar",
+"🧠 Clasificación de aprendizaje"
+],
+"⭐ 종합 랭킹": [
+"⭐ Overall Ranking",
+"⭐ 総合ランキング",
+"⭐ 综合排行",
+"⭐ Xếp hạng tổng hợp",
+"⭐ Peringkat Keseluruhan",
+"⭐ Clasificación general"
+],
+"순위": [
+"Rank",
+"順位",
+"名次",
+"Hạng",
+"Peringkat",
+"Puesto"
+],
+"이름": [
+"Name",
+"名前",
+"姓名",
+"Tên",
+"Nama",
+"Nombre"
+],
+"종합 점수": [
+"Overall score",
+"総合スコア",
+"综合得分",
+"Điểm tổng hợp",
+"Skor keseluruhan",
+"Puntuación general"
+],
+"게임 성공": [
+"Game wins",
+"ゲーム成功",
+"游戏成功",
+"Thắng game",
+"Menang game",
+"Victorias en juegos"
+],
+"🕒 최근 실제 플레이 기록": [
+"🕒 Recent real play records",
+"🕒 最近の実際のプレイ記録",
+"🕒 最近真实游戏记录",
+"🕒 Bản ghi chơi thực gần đây",
+"🕒 Catatan permainan nyata terbaru",
+"🕒 Registros reales recientes"
+],
+"이 기기에서 방금 플레이한 기록이 즉시 나타나요": [
+"Plays on this device show up right away",
+"この端末で今プレイした記録がすぐに表示されます",
+"在这台设备上刚玩的记录会立即显示",
+"Lượt chơi trên thiết bị này hiện ngay",
+"Permainan di perangkat ini langsung muncul",
+"Lo que juegas en este dispositivo aparece al instante"
+],
+"🧹 이 기기의 실제 기록 초기화": [
+"🧹 Reset real records on this device",
+"🧹 この端末の実際の記録を初期化",
+"🧹 重置本设备的真实记录",
+"🧹 Xóa bản ghi thực trên thiết bị này",
+"🧹 Reset catatan nyata di perangkat ini",
+"🧹 Restablecer los registros reales de este dispositivo"
+],
+"문제은행: 기본 94문항 + 내 문제 0문항 · PLAY ON 3D 1차 버전": [
+"Question bank: 94 built-in + 0 my questions · PLAY ON 3D v1",
+"問題バンク：基本94問＋自分の問題0問・PLAY ON 3D 第1版",
+"题库：内置94题 + 我的题目0题 · PLAY ON 3D 第1版",
+"Ngân hàng câu hỏi: 94 có sẵn + 0 câu của tôi · PLAY ON 3D bản 1",
+"Bank soal: 94 bawaan + 0 soal saya · PLAY ON 3D versi 1",
+"Banco de preguntas: 94 incluidas + 0 mías · PLAY ON 3D versión 1"
+],
+"독도 글로벌 체험관 (의왕시 × 의왕시 독도사랑회)": [
+"Dokdo Global Pavilion (Uiwang City × Uiwang Dokdo Love Association)",
+"独島グローバル体験館（義王市×義王市独島愛会）",
+"独岛全球体验馆（议旺市 × 议旺市独岛之爱会）",
+"Nhà trải nghiệm Dokdo toàn cầu (TP Uiwang × Hội Yêu Dokdo Uiwang)",
+"Paviliun Global Dokdo (Kota Uiwang × Asosiasi Cinta Dokdo Uiwang)",
+"Pabellón Global de Dokdo (Ciudad de Uiwang × Asociación Amor a Dokdo de Uiwang)"
+],
+"🛫 출발 코스별 진행 현황": [
+"🛫 Progress by departure course",
+"🛫 出発コース別の進行状況",
+"🛫 各出发路线进度",
+"🛫 Tiến độ theo tuyến xuất phát",
+"🛫 Progres per rute keberangkatan",
+"🛫 Progreso por ruta de salida"
+],
+"🌍 국가별 참여 현황": [
+"🌍 Participation by country",
+"🌍 国別参加状況",
+"🌍 各国参与情况",
+"🌍 Tham gia theo quốc gia",
+"🌍 Partisipasi per negara",
+"🌍 Participación por país"
+],
+"🧑‍🤝‍🧑 체험관 참가자 현황": [
+"🧑‍🤝‍🧑 Pavilion participants",
+"🧑‍🤝‍🧑 体験館参加者の状況",
+"🧑‍🤝‍🧑 体验馆参与者情况",
+"🧑‍🤝‍🧑 Người tham gia nhà trải nghiệm",
+"🧑‍🤝‍🧑 Peserta paviliun",
+"🧑‍🤝‍🧑 Participantes del pabellón"
+],
+"실제 플레이 기록 + 데모 참가자 · 미션 완료 → 독도 도착 → 행사장 집결 → 인증서": [
+"Real play records + demo participants · Mission complete → Arrive at Dokdo → Gather at venue → Certificate",
+"実際のプレイ記録＋デモ参加者・ミッション完了 → 独島到着 → 会場集結 → 証明書",
+"真实游戏记录 + 示例参与者 · 任务完成 → 到达独岛 → 会场集合 → 证书",
+"Bản ghi chơi thực + người tham gia demo · Hoàn thành nhiệm vụ → Đến Dokdo → Tập trung hội trường → Chứng nhận",
+"Catatan permainan nyata + peserta demo · Misi selesai → Tiba di Dokdo → Berkumpul di lokasi → Sertifikat",
+"Registros reales + participantes demo · Misión completada → Llegada a Dokdo → Reunión en la sede → Certificado"
+],
+"실시간 방문자": [
+"Live visitors",
+"リアルタイム訪問者",
+"实时访客",
+"Khách truy cập trực tiếp",
+"Pengunjung langsung",
+"Visitantes en vivo"
+],
+"최근 10분 내 활동한 참가자": [
+"Participants active in the last 10 minutes",
+"直近10分以内に活動した参加者",
+"最近10分钟内活跃的参与者",
+"Người tham gia hoạt động trong 10 phút qua",
+"Peserta aktif dalam 10 menit terakhir",
+"Participantes activos en los últimos 10 minutos"
+],
+"체험관 참가자 (회원)": [
+"Pavilion participants (members)",
+"体験館参加者（会員）",
+"体验馆参与者（会员）",
+"Người tham gia nhà trải nghiệm (hội viên)",
+"Peserta paviliun (anggota)",
+"Participantes del pabellón (miembros)"
+],
+"미션 완료": [
+"Missions complete",
+"ミッション完了",
+"任务完成",
+"Hoàn thành nhiệm vụ",
+"Misi selesai",
+"Misiones completadas"
+],
+"독도 도착 인원": [
+"Arrived at Dokdo",
+"独島到着人数",
+"到达独岛人数",
+"Đã đến Dokdo",
+"Tiba di Dokdo",
+"Llegaron a Dokdo"
+],
+"행사장 집결 인원": [
+"Gathered at venue",
+"会場集結人数",
+"会场集合人数",
+"Đã tập trung tại hội trường",
+"Berkumpul di lokasi",
+"Reunidos en la sede"
+],
+"독도 최종 행사장 입장": [
+"Entered the Dokdo final venue",
+"独島最終会場へ入場",
+"进入独岛最终会场",
+"Đã vào hội trường cuối Dokdo",
+"Masuk lokasi akhir Dokdo",
+"Entraron a la sede final de Dokdo"
+],
+"인증서 발급": [
+"Certificates issued",
+"証明書発行",
+"证书发放",
+"Đã cấp chứng nhận",
+"Sertifikat terbit",
+"Certificados emitidos"
+],
+"명예 방문 인증서": [
+"Honorary Visit Certificate",
+"名誉訪問証明書",
+"名誉访问证书",
+"Chứng nhận khách danh dự",
+"Sertifikat Kunjungan Kehormatan",
+"Certificado de visita honorífica"
+],
+"✈️ A코스 · 인천공항 출발": [
+"✈️ Course A · Depart Incheon Airport",
+"✈️ Aコース・仁川空港出発",
+"✈️ A路线 · 仁川机场出发",
+"✈️ Tuyến A · Xuất phát Sân bay Incheon",
+"✈️ Rute A · Berangkat Bandara Incheon",
+"✈️ Ruta A · Salida Aeropuerto de Incheon"
+],
+"✈️ A코스 · 인천공항": [
+"✈️ Course A · Incheon Airport",
+"✈️ Aコース・仁川空港",
+"✈️ A路线 · 仁川机场",
+"✈️ Tuyến A · Sân bay Incheon",
+"✈️ Rute A · Bandara Incheon",
+"✈️ Ruta A · Aeropuerto de Incheon"
+],
+"🍊 B코스 · 제주도 출발": [
+"🍊 Course B · Depart Jeju",
+"🍊 Bコース・済州島出発",
+"🍊 B路线 · 济州岛出发",
+"🍊 Tuyến B · Xuất phát Jeju",
+"🍊 Rute B · Berangkat Jeju",
+"🍊 Ruta B · Salida Jeju"
+],
+"🍊 B코스 · 제주도": [
+"🍊 Course B · Jeju",
+"🍊 Bコース・済州島",
+"🍊 B路线 · 济州岛",
+"🍊 Tuyến B · Jeju",
+"🍊 Rute B · Jeju",
+"🍊 Ruta B · Jeju"
+],
+"🌊 C코스 · 부산 출발": [
+"🌊 Course C · Depart Busan",
+"🌊 Cコース・釜山出発",
+"🌊 C路线 · 釜山出发",
+"🌊 Tuyến C · Xuất phát Busan",
+"🌊 Rute C · Berangkat Busan",
+"🌊 Ruta C · Salida Busan"
+],
+"🌊 C코스 · 부산": [
+"🌊 Course C · Busan",
+"🌊 Cコース・釜山",
+"🌊 C路线 · 釜山",
+"🌊 Tuyến C · Busan",
+"🌊 Rute C · Busan",
+"🌊 Ruta C · Busan"
+],
+"울릉도 완주": [
+"Ulleungdo complete",
+"鬱陵島完走",
+"郁陵岛完赛",
+"Hoàn thành Ulleungdo",
+"Ulleungdo selesai",
+"Ulleungdo completado"
+],
+"독도 도착": [
+"Arrived at Dokdo",
+"独島到着",
+"到达独岛",
+"Đến Dokdo",
+"Tiba di Dokdo",
+"Llegada a Dokdo"
+],
+"행사장 집결": [
+"Gathered at venue",
+"会場集結",
+"会场集合",
+"Tập trung hội trường",
+"Berkumpul di lokasi",
+"Reunión en la sede"
+],
+"참가자": [
+"Participant",
+"参加者",
+"参与者",
+"Người tham gia",
+"Peserta",
+"Participante"
+],
+"구분": [
+"Type",
+"区分",
+"类别",
+"Phân loại",
+"Kategori",
+"Tipo"
+],
+"국가": [
+"Country",
+"国",
+"国家",
+"Quốc gia",
+"Negara",
+"País"
+],
+"출발 코스": [
+"Departure course",
+"出発コース",
+"出发路线",
+"Tuyến xuất phát",
+"Rute keberangkatan",
+"Ruta de salida"
+],
+"미션 진행": [
+"Mission progress",
+"ミッション進行",
+"任务进度",
+"Tiến độ nhiệm vụ",
+"Progres misi",
+"Progreso de misiones"
+],
+"문제 정답률": [
+"Quiz accuracy",
+"問題正答率",
+"答题正确率",
+"Tỉ lệ đúng câu hỏi",
+"Akurasi soal",
+"Precisión del quiz"
+],
+"인증서": [
+"Certificate",
+"証明書",
+"证书",
+"Chứng nhận",
+"Sertifikat",
+"Certificado"
+],
+"최근 활동": [
+"Recent activity",
+"最近の活動",
+"最近活动",
+"Hoạt động gần đây",
+"Aktivitas terbaru",
+"Actividad reciente"
+],
+"✅ 도착": [
+"✅ Arrived",
+"✅ 到着",
+"✅ 到达",
+"✅ Đã đến",
+"✅ Tiba",
+"✅ Llegó"
+],
+"✅ 집결": [
+"✅ Gathered",
+"✅ 集結",
+"✅ 集合",
+"✅ Đã tập trung",
+"✅ Berkumpul",
+"✅ Reunido"
+],
+"아바타": [
+"Avatar",
+"アバター",
+"形象",
+"Nhân vật",
+"Avatar",
+"Avatar"
+],
+"랭킹": [
+"Ranking",
+"ランキング",
+"排行",
+"Xếp hạng",
+"Peringkat",
+"Clasificación"
+],
+"초대": [
+"Invite",
+"招待",
+"邀请",
+"Mời",
+"Undang",
+"Invitar"
+],
+"⚡ 설치된 게임": [
+"⚡ Installed games",
+"⚡ 設置されたゲーム",
+"⚡ 已安装游戏",
+"⚡ Trò chơi đã lắp",
+"⚡ Game terpasang",
+"⚡ Juegos instalados"
+],
+"@이동 조이스틱": [
+"Move joystick",
+"移動ジョイスティック",
+"移动摇杆",
+"Cần di chuyển",
+"Joystick gerak",
+"Joystick de movimiento"
+],
+"🕹 WASD/방향키 · 조이스틱으로 이동 · 게임 부스에 다가가거나 클릭!": [
+"🕹 WASD/arrows · joystick to move · approach or click a game booth!",
+"🕹 WASD／矢印・ジョイスティックで移動・ゲームブースに近づくかクリック！",
+"🕹 WASD/方向键 · 摇杆移动 · 走近或点击游戏摊位！",
+"🕹 WASD/mũi tên · cần điều khiển để di chuyển · đến gần hoặc nhấp quầy trò chơi!",
+"🕹 WASD/panah · joystick untuk bergerak · dekati atau klik stan game!",
+"🕹 WASD/flechas · joystick para moverte · ¡acércate o haz clic en un puesto de juego!"
+],
+"🧠 교육 문제": [
+"🧠 Quiz",
+"🧠 問題",
+"🧠 题目",
+"🧠 Câu hỏi",
+"🧠 Soal",
+"🧠 Preguntas"
+],
+"교육 문제": [
+"Quiz",
+"問題",
+"题目",
+"Câu hỏi",
+"Soal",
+"Preguntas"
+],
+"@정답을 입력하세요": [
+"Type your answer",
+"答えを入力してください",
+"请输入答案",
+"Nhập đáp án",
+"Ketik jawaban",
+"Escribe tu respuesta"
+],
+"확인": [
+"Check",
+"確認",
+"确认",
+"Kiểm tra",
+"Periksa",
+"Comprobar"
+],
+"단어를 차례대로 눌러 문장을 만드세요": [
+"Tap the words in order to make a sentence",
+"単語を順番に押して文を作りましょう",
+"按顺序点击词语组成句子",
+"Nhấn các từ theo thứ tự để tạo câu",
+"Ketuk kata secara berurutan untuk membuat kalimat",
+"Toca las palabras en orden para formar una frase"
+],
+"단어를 차례대로 배열해 문장을 만드세요.": [
+"Arrange the words in order to make a sentence.",
+"単語を順番に並べて文を作りましょう。",
+"把词语按顺序排列成句子。",
+"Sắp xếp các từ theo thứ tự thành câu.",
+"Susun kata-kata berurutan menjadi kalimat.",
+"Ordena las palabras para formar una frase."
+],
+"🎉 정답이에요!": [
+"🎉 Correct!",
+"🎉 正解です！",
+"🎉 答对了！",
+"🎉 Chính xác!",
+"🎉 Benar!",
+"🎉 ¡Correcto!"
+],
+"😅 아쉬워요, 정답은 하나예요!": [
+"😅 Almost — there is only one correct answer!",
+"😅 惜しい、正解は一つです！",
+"😅 可惜，正确答案只有一个！",
+"😅 Tiếc quá, chỉ có một đáp án đúng!",
+"😅 Sayang, jawabannya hanya satu!",
+"😅 Casi, ¡solo hay una respuesta correcta!"
+],
+"정답: ": [
+"Answer: ",
+"正解：",
+"正确答案：",
+"Đáp án: ",
+"Jawaban: ",
+"Respuesta: "
+],
+"내 답: ": [
+"Your answer: ",
+"あなたの答え：",
+"你的答案：",
+"Bạn chọn: ",
+"Jawaban Anda: ",
+"Tu respuesta: "
+],
+"없음": [
+"None",
+"なし",
+"无",
+"Không có",
+"Tidak ada",
+"Ninguna"
+],
+"문제 ": [
+"Question ",
+"問題 ",
+"题目 ",
+"Câu ",
+"Soal ",
+"Pregunta "
+],
+"개 중 ": [
+" — ",
+"問中",
+"题中",
+" — ",
+" — ",
+" — "
+],
+"개 정답!": [
+" correct!",
+"問正解！",
+"题答对！",
+" câu đúng!",
+" benar!",
+" correctas!"
+],
+"걸린 시간": [
+"Time taken",
+"かかった時間",
+"用时",
+"Thời gian",
+"Waktu",
+"Tiempo"
+],
+"학습 점수": [
+"Learning score",
+"学習スコア",
+"学习得分",
+"Điểm học tập",
+"Skor belajar",
+"Puntuación de aprendizaje"
+],
+"게임 점수와 학습 점수는 따로 저장돼요. 학습 점수는 문제 정답으로 쌓여요.": [
+"Game score and learning score are saved separately. Learning score builds up from correct answers.",
+"ゲームスコアと学習スコアは別々に保存されます。学習スコアは正解で貯まります。",
+"游戏得分和学习得分分开保存。学习得分通过答对题目累积。",
+"Điểm game và điểm học tập được lưu riêng. Điểm học tập tích lũy khi trả lời đúng.",
+"Skor game dan skor belajar disimpan terpisah. Skor belajar bertambah dari jawaban benar.",
+"La puntuación del juego y la de aprendizaje se guardan por separado. La de aprendizaje se acumula con las respuestas correctas."
+],
+"계속하기": [
+"Continue",
+"続ける",
+"继续",
+"Tiếp tục",
+"Lanjutkan",
+"Continuar"
+],
+"정답: O": [
+"Answer: O",
+"正解：O",
+"正确答案：O",
+"Đáp án: O",
+"Jawaban: O",
+"Respuesta: O"
+],
+"정답: X": [
+"Answer: X",
+"正解：X",
+"正确答案：X",
+"Đáp án: X",
+"Jawaban: X",
+"Respuesta: X"
+],
+"완주!": [
+"Finished!",
+"完走！",
+"完赛！",
+"Hoàn thành!",
+"Selesai!",
+"¡Completado!"
+],
+"내가 올린 문제": [
+"My question",
+"自分でアップした問題",
+"我上传的题目",
+"Câu tôi tải lên",
+"Soal saya",
+"Mi pregunta"
+],
+"🕹 달리기 버튼을 빠르게 누르면 더 빨라져요. 완주하면 문제가 나와요.": [
+"🕹 Tap the RUN button fast to speed up. Finish the race and a question appears.",
+"🕹 走るボタンを素早く押すと加速します。完走すると問題が出ます。",
+"🕹 快速连点跑步按钮会更快。跑完全程就会出题。",
+"🕹 Bấm nút CHẠY nhanh để tăng tốc. Về đích sẽ có câu hỏi.",
+"🕹 Ketuk tombol LARI cepat untuk lebih cepat. Selesai lari, muncul soal.",
+"🕹 Pulsa el botón CORRER rápido para acelerar. Al terminar sale una pregunta."
+],
+"🕹 점프 버튼을 누르면 허들을 뛰어넘어요. 허들 앞에서 문제가 나오면 맞혀서 통과!": [
+"🕹 Press JUMP to leap over hurdles. When a question appears at a hurdle, answer it to pass!",
+"🕹 ジャンプボタンでハードルを飛び越えます。ハードルの前で問題が出たら正解して突破！",
+"🕹 按跳跃按钮越过跨栏。在跨栏前出现题目时答对即可通过！",
+"🕹 Nhấn NHẢY để vượt rào. Khi có câu hỏi trước rào, trả lời đúng để qua!",
+"🕹 Tekan LOMPAT untuk melompati rintangan. Saat soal muncul di depan rintangan, jawab benar untuk lolos!",
+"🕹 Pulsa SALTAR para saltar las vallas. ¡Si sale una pregunta, aciértala para pasar!"
+],
+"🕹 달리기 버튼 연타로 달리고, 바통 구간에서 나오는 문제를 맞혀 바통을 전달!": [
+"🕹 Tap the RUN button to sprint, and answer the question at the baton zone to pass the baton!",
+"🕹 走るボタン連打で走り、バトンゾーンの問題に正解してバトンを渡そう！",
+"🕹 连点跑步按钮奔跑，答对接力区的题目来传递接力棒！",
+"🕹 Bấm nút CHẠY để chạy, trả lời đúng câu hỏi ở khu trao gậy để trao gậy!",
+"🕹 Ketuk tombol LARI untuk berlari, dan jawab soal di zona tongkat untuk menyerahkan tongkat!",
+"🕹 Pulsa el botón CORRER y acierta la pregunta de la zona de testigo para pasarlo."
+],
+"🕹 박을 누르거나 공 던지기 버튼을 누르면 공이 날아가요. 박이 터지면 문제가 나와요.": [
+"🕹 Tap a gourd or press THROW and the ball flies. When a gourd pops, a question appears.",
+"🕹 風船をタップするか投げるボタンを押すとボールが飛びます。風船が割れると問題が出ます。",
+"🕹 点葫芦或按投球按钮，球就会飞出去。葫芦爆开后会出题。",
+"🕹 Chạm vào bầu hoặc nhấn NÉM BÓNG để ném bóng. Bầu vỡ sẽ ra câu hỏi.",
+"🕹 Ketuk labu atau tekan LEMPAR, bola pun terlempar. Saat labu pecah, muncul soal.",
+"🕹 Toca un globo o pulsa LANZAR y la pelota sale. Al romperse un globo sale una pregunta."
+],
+"🕹 이동해서 빛나는 열쇠에 다가가면 문제가 나와요. 3개를 모두 얻고 문으로 나가면 탈출!": [
+"🕹 Move close to a glowing key to get a question. Collect all 3 and go out the door to escape!",
+"🕹 移動して光る鍵に近づくと問題が出ます。3つすべて集めてドアから出れば脱出！",
+"🕹 移动靠近闪光的钥匙就会出题。集齐3把后从门出去就逃出！",
+"🕹 Di chuyển đến gần chìa khóa phát sáng để có câu hỏi. Lấy đủ 3 chìa rồi ra cửa là thoát!",
+"🕹 Dekati kunci bersinar untuk mendapat soal. Kumpulkan ketiganya lalu keluar lewat pintu untuk kabur!",
+"🕹 Acércate a una llave brillante para recibir una pregunta. ¡Consigue las 3 y sal por la puerta para escapar!"
+],
+"전철을 타고 서울 남산타워에 도착! 올라가기!를 연타하고 점프!로 N서울타워 정상까지 올라가요.": [
+"Arrive at Namsan Seoul Tower by train! Tap CLIMB! and use JUMP! to reach the top of N Seoul Tower.",
+"電車でソウル南山タワーに到着！「上れ！」を連打し、「ジャンプ！」でNソウルタワーの頂上まで上りましょう。",
+"乘地铁到达首尔南山塔！连点“向上爬！”，用“跳跃！”登上N首尔塔顶。",
+"Đến Tháp Namsan Seoul bằng tàu! Bấm liên tục LEO! và dùng NHẢY! để lên đỉnh Tháp N Seoul.",
+"Tiba di Menara Namsan Seoul dengan kereta! Ketuk NAIK! dan gunakan LOMPAT! untuk mencapai puncak Menara N Seoul.",
+"¡Llegas a la Torre Namsan de Seúl en tren! Toca ¡SUBIR! y usa ¡SALTAR! para llegar a la cima de la N Seoul Tower."
+],
+"바다 위 성산일출봉에 도착! 올라가기!를 연타하고 점프!로 분화구 정상까지 올라가요.": [
+"Arrive at Seongsan Ilchulbong rising from the sea! Tap CLIMB! and use JUMP! to reach the crater top.",
+"海の上の城山日出峰に到着！「上れ！」を連打し、「ジャンプ！」で火口の頂上まで上りましょう。",
+"到达海上的城山日出峰！连点“向上爬！”，用“跳跃！”登上火山口山顶。",
+"Đến Seongsan Ilchulbong nhô lên giữa biển! Bấm liên tục LEO! và dùng NHẢY! để lên miệng núi lửa.",
+"Tiba di Seongsan Ilchulbong di atas laut! Ketuk NAIK! dan gunakan LOMPAT! untuk mencapai puncak kawah.",
+"¡Llegas a Seongsan Ilchulbong sobre el mar! Toca ¡SUBIR! y usa ¡SALTAR! para llegar al cráter."
+],
+"✨ 🎓 명예 방문 인증서 발급소 열기 다가와서 누르거나 E / 클릭": [
+"✨ Open Honorary Visit Certificate Desk <small>Approach & press, or E / click</small>",
+"✨ 名誉訪問証明書発行所を開く<small>近づいて押す、または E／クリック</small>",
+"✨ 打开名誉访问证书发放处<small>走近按下，或 E / 点击</small>",
+"✨ Mở Quầy cấp chứng nhận khách danh dự<small>Đến gần & nhấn, hoặc E / nhấp</small>",
+"✨ Buka Loket Sertifikat Kunjungan Kehormatan<small>Dekati & tekan, atau E / klik</small>",
+"✨ Abrir Mostrador del Certificado de Visita Honorífica<small>Acércate y pulsa, o E / clic</small>"
+],
+"✨ 🎤 메인 무대 · LED 스크린 열기 다가와서 누르거나 E / 클릭": [
+"✨ Open Main Stage · LED Screen <small>Approach & press, or E / click</small>",
+"✨ メインステージ・LEDスクリーンを開く<small>近づいて押す、または E／クリック</small>",
+"✨ 打开主舞台 · LED大屏<small>走近按下，或 E / 点击</small>",
+"✨ Mở Sân khấu chính · Màn hình LED<small>Đến gần & nhấn, hoặc E / nhấp</small>",
+"✨ Buka Panggung Utama · Layar LED<small>Dekati & tekan, atau E / klik</small>",
+"✨ Abrir Escenario principal · Pantalla LED<small>Acércate y pulsa, o E / clic</small>"
+],
+"✨ 🏛️ 독도 홍보관 열기 다가와서 누르거나 E / 클릭": [
+"✨ Open Dokdo Pavilion <small>Approach & press, or E / click</small>",
+"✨ 独島広報館を開く<small>近づいて押す、または E／クリック</small>",
+"✨ 打开独岛宣传馆<small>走近按下，或 E / 点击</small>",
+"✨ Mở Nhà trưng bày Dokdo<small>Đến gần & nhấn, hoặc E / nhấp</small>",
+"✨ Buka Paviliun Dokdo<small>Dekati & tekan, atau E / klik</small>",
+"✨ Abrir Pabellón de Dokdo<small>Acércate y pulsa, o E / clic</small>"
+],
+"✨ 📸 기념사진 포토존 열기 다가와서 누르거나 E / 클릭": [
+"✨ Open Photo Zone <small>Approach & press, or E / click</small>",
+"✨ 記念写真フォトゾーンを開く<small>近づいて押す、または E／クリック</small>",
+"✨ 打开纪念拍照区<small>走近按下，或 E / 点击</small>",
+"✨ Mở Khu chụp ảnh kỷ niệm<small>Đến gần & nhấn, hoặc E / nhấp</small>",
+"✨ Buka Zona Foto Kenangan<small>Dekati & tekan, atau E / klik</small>",
+"✨ Abrir Zona de fotos conmemorativa<small>Acércate y pulsa, o E / clic</small>"
+],
+"@효과음 켜기/끄기": [
+"Sound on/off",
+"効果音のオン／オフ",
+"音效开/关",
+"Bật/tắt âm thanh",
+"Nyalakan/matikan suara",
+"Sonido activado/desactivado"
+],
+"이동 조이스틱": [
+"Move joystick",
+"移動ジョイスティック",
+"移动摇杆",
+"Cần di chuyển",
+"Joystick gerak",
+"Joystick de movimiento"
+],
+"이름을 적어 주세요": [
+"Enter your name",
+"名前を入力してください",
+"请输入姓名",
+"Nhập tên của bạn",
+"Tulis nama Anda",
+"Escribe tu nombre"
+],
+"정답을 입력하세요": [
+"Type your answer",
+"答えを入力してください",
+"请输入答案",
+"Nhập đáp án",
+"Ketik jawaban",
+"Escribe tu respuesta"
+],
+"다음 관광지로 이동 중": [
+"Moving to the next attraction",
+"次の観光地へ移動中",
+"正在前往下一个景点",
+"Đang di chuyển đến điểm tham quan tiếp theo",
+"Menuju destinasi berikutnya",
+"Viajando a la siguiente atracción"
+],
+"미참여/미완료": [
+"Not joined",
+"未参加／未完了",
+"未参与/未完成",
+"Chưa tham gia",
+"Belum ikut",
+"Sin participar"
+],
+"미션을 나왔어요. 언제든 다시 도전할 수 있어요!": [
+"You left the mission. You can try again anytime!",
+"ミッションを出ました。いつでも再挑戦できます！",
+"已退出任务。随时可以再次挑战！",
+"Bạn đã rời nhiệm vụ. Có thể thử lại bất cứ lúc nào!",
+"Anda keluar dari misi. Bisa mencoba lagi kapan saja!",
+"Has salido de la misión. ¡Puedes intentarlo de nuevo cuando quieras!"
+],
+"방이 완성됐어요! 친구를 초대해 보세요 🎉": [
+"Your room is ready! Invite your friends 🎉",
+"部屋が完成しました！友だちを招待しよう 🎉",
+"房间创建完成！邀请朋友吧 🎉",
+"Phòng đã xong! Hãy mời bạn bè 🎉",
+"Ruangan sudah jadi! Undang teman-teman 🎉",
+"¡Tu sala está lista! Invita a tus amigos 🎉"
+],
+"보기 1": [
+"Option 1",
+"選択肢1",
+"选项1",
+"Lựa chọn 1",
+"Opsi 1",
+"Opción 1"
+],
+"보기 2": [
+"Option 2",
+"選択肢2",
+"选项2",
+"Lựa chọn 2",
+"Opsi 2",
+"Opción 2"
+],
+"보기 3 (선택)": [
+"Option 3 (optional)",
+"選択肢3（任意）",
+"选项3（可选）",
+"Lựa chọn 3 (tùy chọn)",
+"Opsi 3 (opsional)",
+"Opción 3 (opcional)"
+],
+"보기 4 (선택)": [
+"Option 4 (optional)",
+"選択肢4（任意）",
+"选项4（可选）",
+"Lựa chọn 4 (tùy chọn)",
+"Opsi 4 (opsional)",
+"Opción 4 (opcional)"
+],
+"예: 대한민국의 수도는 서울특별시입니다.": [
+"e.g. The capital of South Korea is Seoul.",
+"例：大韓民国の首都はソウル特別市です。",
+"例：大韩民国的首都是首尔特别市。",
+"VD: Thủ đô của Hàn Quốc là Seoul.",
+"Contoh: Ibu kota Korea Selatan adalah Seoul.",
+"Ej.: La capital de Corea del Sur es Seúl."
+],
+"예: 3학년 2반 한국 상식 대회": [
+"e.g. Grade 3 Class 2 Korea Trivia Contest",
+"例：3年2組 韓国常識大会",
+"例：三年级二班 韩国常识大赛",
+"VD: Lớp 3A2 Cuộc thi kiến thức Hàn Quốc",
+"Contoh: Kelas 3-2 Lomba Pengetahuan Korea",
+"Ej.: 3.º B Concurso de cultura de Corea"
+],
+"대한민국 태극기": [
+"Taegeukgi (flag of Korea)",
+"大韓民国太極旗",
+"大韩民国太极旗",
+"Cờ Taegeukgi Hàn Quốc",
+"Bendera Taegeukgi Korea",
+"Bandera Taegeukgi de Corea"
+],
+"출발": [
+"Depart",
+"出発",
+"出发",
+"Xuất phát",
+"Berangkat",
+"Salida"
+],
+"🧑 나": [
+"🧑 Me",
+"🧑 私",
+"🧑 我",
+"🧑 Tôi",
+"🧑 Saya",
+"🧑 Yo"
+],
+"⚡ 자동 연결 완료! 학교 안에 🏃 100m 달리기 부스 가 자동으로 설치돼요.": [
+"⚡ Auto-linked! A 🏃 100m Sprint booth is installed in School automatically.",
+"⚡ 自動連携完了！学校の中に🏃 100m走ブースが自動設置されます。",
+"⚡ 自动连接完成！学校中自动安装🏃 100米赛跑摊位。",
+"⚡ Đã tự kết nối! Quầy 🏃 Chạy 100m được tự động lắp trong Trường học.",
+"⚡ Terhubung otomatis! Stan 🏃 Lari 100m dipasang otomatis di Sekolah.",
+"⚡ ¡Vinculado! El puesto de 🏃 Carrera de 100 m se instala automáticamente en la Escuela."
+],
+"앱 설치": [
+"Install App",
+"アプリをインストール",
+"安装应用",
+"Cài ứng dụng",
+"Pasang Aplikasi",
+"Instalar app"
+],
+"📲 앱 설치": [
+"📲 Install App",
+"📲 アプリをインストール",
+"📲 安装应用",
+"📲 Cài ứng dụng",
+"📲 Pasang Aplikasi",
+"📲 Instalar app"
+],
+"✅ 앱 설치됨": [
+"✅ App installed",
+"✅ アプリインストール済み",
+"✅ 已安装应用",
+"✅ Đã cài ứng dụng",
+"✅ Aplikasi terpasang",
+"✅ App instalada"
+],
+"📲 PLAY ON 3D 앱 설치": [
+"📲 Install the PLAY ON 3D app",
+"📲 PLAY ON 3D アプリをインストール",
+"📲 安装 PLAY ON 3D 应用",
+"📲 Cài ứng dụng PLAY ON 3D",
+"📲 Pasang aplikasi PLAY ON 3D",
+"📲 Instalar la app PLAY ON 3D"
+],
+"홈 화면에 추가하면 앱처럼 전체 화면으로 열리고, 한 번 누르면 바로 시작해요!": [
+"Add it to your home screen to open full-screen like an app — one tap and you're in!",
+"ホーム画面に追加すると、アプリのように全画面で開き、ワンタップですぐ始められます！",
+"添加到主屏幕后，像应用一样全屏打开，一点即玩！",
+"Thêm vào màn hình chính để mở toàn màn hình như ứng dụng — chạm một lần là vào ngay!",
+"Tambahkan ke layar utama agar terbuka layar penuh seperti aplikasi — sekali ketuk langsung mulai!",
+"Añádela a la pantalla de inicio para abrirla a pantalla completa como una app: ¡un toque y listo!"
+],
+"💡 지금은 앱 안 브라우저예요. 오른쪽 위 ⋯ → 다른 브라우저로 열기(Chrome·Safari) 후 설치해 주세요.": [
+"💡 You're in an in-app browser. Tap ⋯ at the top right → Open in browser (Chrome·Safari), then install.",
+"💡 今はアプリ内ブラウザです。右上の⋯ → 別のブラウザで開く（Chrome・Safari）の後にインストールしてください。",
+"💡 当前是应用内浏览器。请点右上角 ⋯ → 用其他浏览器打开（Chrome·Safari）后再安装。",
+"💡 Bạn đang ở trình duyệt trong ứng dụng. Nhấn ⋯ ở góc trên phải → Mở bằng trình duyệt khác (Chrome·Safari) rồi cài đặt.",
+"💡 Anda sedang di browser dalam aplikasi. Ketuk ⋯ di kanan atas → Buka di browser lain (Chrome·Safari), lalu pasang.",
+"💡 Estás en el navegador integrado de una app. Toca ⋯ arriba a la derecha → Abrir en otro navegador (Chrome·Safari) y luego instala."
+],
+"1. 공유 버튼 누르기": [
+"1. Tap the Share button",
+"1. 共有ボタンを押す",
+"1. 点击分享按钮",
+"1. Nhấn nút Chia sẻ",
+"1. Ketuk tombol Bagikan",
+"1. Pulsa el botón Compartir"
+],
+"Safari 아래쪽(맥은 위쪽)의 공유 아이콘을 누르세요.": [
+"Tap the Share icon at the bottom of Safari (top on Mac).",
+"Safariの下側（Macは上側）の共有アイコンを押してください。",
+"点按 Safari 底部（Mac 为顶部）的分享图标。",
+"Nhấn biểu tượng Chia sẻ ở dưới Safari (trên Mac là phía trên).",
+"Ketuk ikon Bagikan di bagian bawah Safari (atas di Mac).",
+"Toca el icono Compartir en la parte inferior de Safari (arriba en Mac)."
+],
+"2. 홈 화면에 추가": [
+"2. Add to Home Screen",
+"2. ホーム画面に追加",
+"2. 添加到主屏幕",
+"2. Thêm vào màn hình chính",
+"2. Tambahkan ke Layar Utama",
+"2. Añadir a pantalla de inicio"
+],
+"메뉴에서 홈 화면에 추가를 선택하세요.": [
+"Choose \"Add to Home Screen\" from the menu.",
+"メニューから「ホーム画面に追加」を選んでください。",
+"在菜单中选择“添加到主屏幕”。",
+"Chọn \"Thêm vào màn hình chính\" trong menu.",
+"Pilih \"Tambahkan ke Layar Utama\" dari menu.",
+"Elige \"Añadir a pantalla de inicio\" en el menú."
+],
+"3. 추가 누르기": [
+"3. Tap Add",
+"3. 追加を押す",
+"3. 点击添加",
+"3. Nhấn Thêm",
+"3. Ketuk Tambah",
+"3. Pulsa Añadir"
+],
+"오른쪽 위 추가를 누르면 홈 화면에 PLAY ON 3D 앱이 생겨요!": [
+"Tap Add at the top right and the PLAY ON 3D app appears on your home screen!",
+"右上の「追加」を押すと、ホーム画面にPLAY ON 3Dアプリができます！",
+"点右上角“添加”，主屏幕上就会出现 PLAY ON 3D 应用！",
+"Nhấn Thêm ở góc trên phải, ứng dụng PLAY ON 3D sẽ xuất hiện trên màn hình chính!",
+"Ketuk Tambah di kanan atas, aplikasi PLAY ON 3D muncul di layar utama!",
+"Pulsa Añadir arriba a la derecha y la app PLAY ON 3D aparece en tu pantalla de inicio."
+],
+"1. 브라우저 메뉴 누르기": [
+"1. Open the browser menu",
+"1. ブラウザメニューを押す",
+"1. 打开浏览器菜单",
+"1. Mở menu trình duyệt",
+"1. Buka menu browser",
+"1. Abre el menú del navegador"
+],
+"Chrome 오른쪽 위 ⋮ 메뉴를 누르세요.": [
+"Tap the ⋮ menu at the top right of Chrome.",
+"Chrome右上の⋮メニューを押してください。",
+"点击 Chrome 右上角的 ⋮ 菜单。",
+"Nhấn menu ⋮ ở góc trên phải của Chrome.",
+"Ketuk menu ⋮ di kanan atas Chrome.",
+"Toca el menú ⋮ arriba a la derecha de Chrome."
+],
+"2. 앱 설치 · 홈 화면에 추가": [
+"2. Install app · Add to Home screen",
+"2. アプリをインストール・ホーム画面に追加",
+"2. 安装应用 · 添加到主屏幕",
+"2. Cài ứng dụng · Thêm vào màn hình chính",
+"2. Pasang aplikasi · Tambah ke layar utama",
+"2. Instalar app · Añadir a pantalla de inicio"
+],
+"앱 설치 또는 홈 화면에 추가를 선택하세요.": [
+"Choose \"Install app\" or \"Add to Home screen\".",
+"「アプリをインストール」または「ホーム画面に追加」を選んでください。",
+"选择“安装应用”或“添加到主屏幕”。",
+"Chọn \"Cài ứng dụng\" hoặc \"Thêm vào màn hình chính\".",
+"Pilih \"Pasang aplikasi\" atau \"Tambah ke layar utama\".",
+"Elige \"Instalar app\" o \"Añadir a pantalla de inicio\"."
+],
+"3. 설치 누르기": [
+"3. Tap Install",
+"3. インストールを押す",
+"3. 点击安装",
+"3. Nhấn Cài đặt",
+"3. Ketuk Pasang",
+"3. Pulsa Instalar"
+],
+"설치를 누르면 홈 화면에 PLAY ON 3D 앱이 생겨요!": [
+"Tap Install and the PLAY ON 3D app appears on your home screen!",
+"「インストール」を押すと、ホーム画面にPLAY ON 3Dアプリができます！",
+"点“安装”，主屏幕上就会出现 PLAY ON 3D 应用！",
+"Nhấn Cài đặt, ứng dụng PLAY ON 3D sẽ xuất hiện trên màn hình chính!",
+"Ketuk Pasang, aplikasi PLAY ON 3D muncul di layar utama!",
+"Pulsa Instalar y la app PLAY ON 3D aparece en tu pantalla de inicio."
+],
+"1. 주소창의 설치 아이콘": [
+"1. Install icon in the address bar",
+"1. アドレスバーのインストールアイコン",
+"1. 地址栏中的安装图标",
+"1. Biểu tượng cài đặt trên thanh địa chỉ",
+"1. Ikon pasang di bilah alamat",
+"1. Icono de instalación en la barra de direcciones"
+],
+"Chrome·Edge 주소창 오른쪽의 설치 아이콘을 누르세요.": [
+"Click the install icon on the right side of the Chrome/Edge address bar.",
+"Chrome・Edgeのアドレスバー右側のインストールアイコンを押してください。",
+"点击 Chrome·Edge 地址栏右侧的安装图标。",
+"Nhấp biểu tượng cài đặt bên phải thanh địa chỉ Chrome/Edge.",
+"Klik ikon pasang di sisi kanan bilah alamat Chrome/Edge.",
+"Haz clic en el icono de instalación a la derecha de la barra de direcciones de Chrome/Edge."
+],
+"2. 또는 브라우저 메뉴": [
+"2. Or the browser menu",
+"2. またはブラウザメニュー",
+"2. 或浏览器菜单",
+"2. Hoặc menu trình duyệt",
+"2. Atau menu browser",
+"2. O el menú del navegador"
+],
+"메뉴에서 저장 및 공유 → 앱으로 설치를 선택해도 돼요.": [
+"Or choose \"Save and share\" → \"Install as app\" from the menu.",
+"メニューから「保存と共有」→「アプリとしてインストール」を選んでもOKです。",
+"也可以在菜单中选择“保存并分享”→“作为应用安装”。",
+"Hoặc chọn \"Lưu và chia sẻ\" → \"Cài làm ứng dụng\" trong menu.",
+"Atau pilih \"Simpan dan bagikan\" → \"Pasang sebagai aplikasi\" dari menu.",
+"O elige \"Guardar y compartir\" → \"Instalar como app\" en el menú."
+],
+"설치를 누르면 바탕화면·시작 메뉴에 PLAY ON 3D 앱이 생겨요!": [
+"Click Install and the PLAY ON 3D app appears on your desktop/Start menu!",
+"「インストール」を押すと、デスクトップ・スタートメニューにPLAY ON 3Dアプリができます！",
+"点“安装”，桌面·开始菜单中就会出现 PLAY ON 3D 应用！",
+"Nhấn Cài đặt, ứng dụng PLAY ON 3D sẽ xuất hiện trên màn hình nền · menu Start!",
+"Klik Pasang, aplikasi PLAY ON 3D muncul di desktop · menu Start!",
+"Pulsa Instalar y la app PLAY ON 3D aparece en el escritorio y el menú Inicio."
+],
+"📲 지금 바로 설치하기": [
+"📲 Install now",
+"📲 今すぐインストール",
+"📲 立即安装",
+"📲 Cài ngay",
+"📲 Pasang sekarang",
+"📲 Instalar ahora"
+],
+"무료 · 설치 용량 거의 없음 · 브라우저 설정에서 언제든 삭제 가능": [
+"Free · almost no storage · remove anytime in browser settings",
+"無料・ほぼ容量なし・ブラウザ設定からいつでも削除可能",
+"免费 · 几乎不占空间 · 可随时在浏览器设置中删除",
+"Miễn phí · gần như không tốn dung lượng · xóa bất cứ lúc nào trong cài đặt trình duyệt",
+"Gratis · hampir tanpa penyimpanan · hapus kapan saja di pengaturan browser",
+"Gratis · casi sin almacenamiento · quítala cuando quieras en los ajustes del navegador"
+],
+"ⓘ 사진 출처": [
+"ⓘ Photo Credits",
+"ⓘ 写真出典",
+"ⓘ 照片出处",
+"ⓘ Nguồn ảnh",
+"ⓘ Sumber Foto",
+"ⓘ Créditos de fotos"
+],
+"대한민국": [
+"South Korea",
+"大韓民国",
+"大韩民国",
+"Hàn Quốc",
+"Korea Selatan",
+"Corea del Sur"
+],
+"미국": [
+"United States",
+"アメリカ",
+"美国",
+"Hoa Kỳ",
+"Amerika Serikat",
+"Estados Unidos"
+],
+"일본": [
+"Japan",
+"日本",
+"日本",
+"Nhật Bản",
+"Jepang",
+"Japón"
+],
+"중국": [
+"China",
+"中国",
+"中国",
+"Trung Quốc",
+"Tiongkok",
+"China"
+],
+"베트남": [
+"Vietnam",
+"ベトナム",
+"越南",
+"Việt Nam",
+"Vietnam",
+"Vietnam"
+],
+"필리핀": [
+"Philippines",
+"フィリピン",
+"菲律宾",
+"Philippines",
+"Filipina",
+"Filipinas"
+],
+"태국": [
+"Thailand",
+"タイ",
+"泰国",
+"Thái Lan",
+"Thailand",
+"Tailandia"
+],
+"인도네시아": [
+"Indonesia",
+"インドネシア",
+"印度尼西亚",
+"Indonesia",
+"Indonesia",
+"Indonesia"
+],
+"우즈베키스탄": [
+"Uzbekistan",
+"ウズベキスタン",
+"乌兹别克斯坦",
+"Uzbekistan",
+"Uzbekistan",
+"Uzbekistán"
+],
+"몽골": [
+"Mongolia",
+"モンゴル",
+"蒙古",
+"Mông Cổ",
+"Mongolia",
+"Mongolia"
+],
+"튀니지": [
+"Tunisia",
+"チュニジア",
+"突尼斯",
+"Tunisia",
+"Tunisia",
+"Túnez"
+],
+"프랑스": [
+"France",
+"フランス",
+"法国",
+"Pháp",
+"Prancis",
+"Francia"
+],
+"독일": [
+"Germany",
+"ドイツ",
+"德国",
+"Đức",
+"Jerman",
+"Alemania"
+],
+"브라질": [
+"Brazil",
+"ブラジル",
+"巴西",
+"Brazil",
+"Brasil",
+"Brasil"
+],
+"잠김": [
+"Locked",
+"ロック中",
+"已上锁",
+"Đang khóa",
+"Terkunci",
+"Bloqueada"
+],
+"열림!": [
+"Open!",
+"開いた！",
+"已打开！",
+"Đã mở!",
+"Terbuka!",
+"¡Abierta!"
+],
+"🚪 출구 (열쇠 3개 필요)": [
+"🚪 Exit (3 keys needed)",
+"🚪 出口（鍵3つ必要）",
+"🚪 出口（需要3把钥匙）",
+"🚪 Lối ra (cần 3 chìa khóa)",
+"🚪 Pintu keluar (butuh 3 kunci)",
+"🚪 Salida (se necesitan 3 llaves)"
+],
+"🏆 결승선": [
+"🏆 Finish Line",
+"🏆 ゴール",
+"🏆 终点线",
+"🏆 Vạch đích",
+"🏆 Garis finis",
+"🏆 Meta"
+],
+"🤝 바통 전달 구간": [
+"🤝 Baton Zone",
+"🤝 バトンゾーン",
+"🤝 接力区",
+"🤝 Khu trao gậy",
+"🤝 Zona Tongkat",
+"🤝 Zona de testigo"
+],
+"🎈 박 터뜨리기 부스": [
+"🎈 Gourd Popping Booth",
+"🎈 風船割りブース",
+"🎈 打葫芦摊位",
+"🎈 Quầy đập bầu",
+"🎈 Stan Pecahkan Labu",
+"🎈 Puesto de globos"
+],
+"⚡ 자동 연결 완료!": [
+"⚡ Auto-linked!",
+"⚡ 自動連携完了！",
+"⚡ 自动连接完成！",
+"⚡ Đã tự kết nối!",
+"⚡ Terhubung otomatis!",
+"⚡ ¡Vinculado automáticamente!"
+],
+"요리하기": [
+"Cooking",
+"料理する",
+"做料理",
+"Nấu ăn",
+"Memasak",
+"Cocinar"
+],
+"🍳 요리하기": [
+"🍳 Cooking",
+"🍳 料理する",
+"🍳 做料理",
+"🍳 Nấu ăn",
+"🍳 Memasak",
+"🍳 Cocinar"
+],
+"레시피 순서대로 재료를 톡톡 눌러 K-요리를 완성해요! 완성하면 문제가 나와요.": [
+"Tap the ingredients in recipe order to finish a Korean dish! Then a question appears.",
+"レシピの順番どおりに材料をトントン押してK-料理を完成させましょう！完成すると問題が出ます。",
+"按食谱顺序点一点食材，完成K-料理！完成后会出题。",
+"Chạm nguyên liệu theo thứ tự công thức để hoàn thành món Hàn! Xong sẽ ra câu hỏi.",
+"Ketuk bahan sesuai urutan resep untuk menyelesaikan masakan Korea! Lalu muncul soal.",
+"Toca los ingredientes en el orden de la receta para terminar un plato coreano. ¡Luego sale una pregunta!"
+],
+"레시피": [
+"Recipe",
+"レシピ",
+"食谱",
+"Công thức",
+"Resep",
+"Receta"
+],
+"넣기": [
+"Add",
+"入れる",
+"放入",
+"Cho vào",
+"Masukkan",
+"Añadir"
+],
+"떡": [
+"Rice cake",
+"餅",
+"年糕",
+"Bánh gạo",
+"Tteok (kue beras)",
+"Pastel de arroz"
+],
+"고추장": [
+"Gochujang",
+"コチュジャン",
+"辣椒酱",
+"Tương ớt Gochujang",
+"Gochujang",
+"Gochujang"
+],
+"치즈": [
+"Cheese",
+"チーズ",
+"奶酪",
+"Phô mai",
+"Keju",
+"Queso"
+],
+"밥": [
+"Rice",
+"ご飯",
+"米饭",
+"Cơm",
+"Nasi",
+"Arroz"
+],
+"나물": [
+"Seasoned greens",
+"ナムル",
+"拌菜",
+"Rau trộn",
+"Sayur berbumbu",
+"Verduras aliñadas"
+],
+"계란": [
+"Egg",
+"卵",
+"鸡蛋",
+"Trứng",
+"Telur",
+"Huevo"
+],
+"떡볶이": [
+"Tteokbokki",
+"トッポッキ",
+"炒年糕",
+"Tteokbokki",
+"Tteokbokki",
+"Tteokbokki"
+],
+"비빔밥": [
+"Bibimbap",
+"ビビンバ",
+"拌饭",
+"Bibimbap",
+"Bibimbap",
+"Bibimbap"
+],
+"완성!": [
+"Done!",
+"完成！",
+"完成！",
+"Hoàn thành!",
+"Selesai!",
+"¡Listo!"
+],
+"정말 맛있어 보여요!": [
+"It looks delicious!",
+"とてもおいしそう！",
+"看起来真好吃！",
+"Trông ngon quá!",
+"Terlihat lezat!",
+"¡Se ve delicioso!"
+],
+"순서대로 넣어요!": [
+"Add them in order!",
+"順番に入れましょう！",
+"请按顺序放入！",
+"Cho theo đúng thứ tự!",
+"Masukkan sesuai urutan!",
+"¡Añádelos en orden!"
+],
+"반짝이는 재료를 순서대로 눌러요!": [
+"Tap the sparkling ingredients in order!",
+"光る材料を順番に押そう！",
+"按顺序点击闪光的食材！",
+"Chạm nguyên liệu lấp lánh theo thứ tự!",
+"Ketuk bahan berkilau sesuai urutan!",
+"¡Toca los ingredientes brillantes en orden!"
+],
+"요리 완성!": [
+"Dish complete!",
+"料理完成！",
+"料理完成！",
+"Hoàn thành món ăn!",
+"Masakan selesai!",
+"¡Plato completado!"
+],
+"편의점 계산": [
+"Convenience Store Checkout",
+"コンビニ会計",
+"便利店结账",
+"Tính tiền cửa hàng tiện lợi",
+"Kasir Minimarket",
+"Cobro en la tienda"
+],
+"🏪 편의점 계산": [
+"🏪 Convenience Store Checkout",
+"🏪 コンビニ会計",
+"🏪 便利店结账",
+"🏪 Tính tiền cửa hàng tiện lợi",
+"🏪 Kasir Minimarket",
+"🏪 Cobro en la tienda"
+],
+"바구니 물건을 하나씩 눌러 계산하고, 거스름돈까지 맞혀요!": [
+"Scan the basket items one by one, then give the right change!",
+"かごの商品を1つずつ押して会計し、お釣りまで当てましょう！",
+"把篮子里的商品逐个点算，再算对找零！",
+"Quét từng món trong giỏ rồi tính đúng tiền thừa!",
+"Pindai barang keranjang satu per satu, lalu hitung kembalian dengan benar!",
+"Escanea los productos de la cesta y acierta el cambio."
+],
+"삼각김밥": [
+"Triangle kimbap",
+"三角キンパ",
+"三角紫菜包饭",
+"Cơm nắm tam giác",
+"Kimbap segitiga",
+"Kimbap triangular"
+],
+"우유": [
+"Milk",
+"牛乳",
+"牛奶",
+"Sữa",
+"Susu",
+"Leche"
+],
+"초콜릿": [
+"Chocolate",
+"チョコレート",
+"巧克力",
+"Sô-cô-la",
+"Cokelat",
+"Chocolate"
+],
+"합계": [
+"Total",
+"合計",
+"合计",
+"Tổng",
+"Total",
+"Total"
+],
+"0 / 3 물건 담기": [
+"0 / 3 items",
+"0 / 3 商品",
+"0 / 3 商品",
+"0 / 3 món",
+"0 / 3 barang",
+"0 / 3 productos"
+],
+"바구니 물건을 순서대로 톡톡 눌러 계산해요!": [
+"Tap the basket items one by one!",
+"かごの商品を順番にトントン押して会計！",
+"按顺序点一点篮子里的商品结账！",
+"Chạm lần lượt các món trong giỏ để tính tiền!",
+"Ketuk barang keranjang satu per satu!",
+"¡Toca los productos de la cesta uno por uno!"
+],
+"계산 완료!": [
+"Scanned!",
+"会計完了！",
+"结账完成！",
+"Đã tính tiền!",
+"Sudah dipindai!",
+"¡Cobrado!"
+],
+"손님이": [
+"The customer paid",
+"お客さんが",
+"顾客付了",
+"Khách đã trả",
+"Pelanggan membayar",
+"El cliente pagó"
+],
+"원을 냈어요": [
+"won",
+"ウォン",
+"韩元",
+"won",
+"won",
+"wones"
+],
+"거스름돈은 얼마일까요?": [
+"How much is the change?",
+"お釣りはいくら？",
+"找零是多少？",
+"Tiền thừa là bao nhiêu?",
+"Berapa kembaliannya?",
+"¿Cuánto es el cambio?"
+],
+"거스름돈을 골라 주세요!": [
+"Choose the change!",
+"お釣りを選んでください！",
+"请选择找零！",
+"Hãy chọn tiền thừa!",
+"Pilih kembaliannya!",
+"¡Elige el cambio!"
+],
+"정답!": [
+"Correct!",
+"正解！",
+"正确！",
+"Chính xác!",
+"Benar!",
+"¡Correcto!"
+],
+"거스름돈은": [
+"The change is",
+"お釣りは",
+"找零是",
+"Tiền thừa là",
+"Kembaliannya",
+"El cambio es"
+],
+"이에요!": [
+"!",
+"です！",
+"！",
+"!",
+"!",
+"!"
+],
+"다시 계산해 볼까요?": [
+"Let's count again!",
+"もう一度計算してみましょう！",
+"再算一次吧！",
+"Tính lại nhé!",
+"Ayo hitung lagi!",
+"¡Vamos a contar otra vez!"
+],
+"낸 돈": [
+"Paid",
+"払ったお金",
+"付的钱",
+"Tiền đã trả",
+"Dibayar",
+"Pagado"
+],
+"농구 슛": [
+"Basketball Shot",
+"バスケットシュート",
+"篮球投篮",
+"Ném bóng rổ",
+"Tembakan Basket",
+"Tiro de baloncesto"
+],
+"🏀 농구 슛": [
+"🏀 Basketball Shot",
+"🏀 バスケットシュート",
+"🏀 篮球投篮",
+"🏀 Ném bóng rổ",
+"🏀 Tembakan Basket",
+"🏀 Tiro de baloncesto"
+],
+"초록 구간에 맞춰 슛!을 눌러요. 3번 중 2번 넣으면 성공!": [
+"Press SHOOT when the marker is in the green zone. Make 2 of 3 shots to win!",
+"緑のゾーンでシュート！を押します。3回中2回入れば成功！",
+"在绿色区域按投篮！3次投中2次就成功！",
+"Nhấn NÉM! khi vạch ở vùng xanh. Vào 2/3 lần là thắng!",
+"Tekan TEMBAK! saat penanda di zona hijau. Masukkan 2 dari 3 untuk menang!",
+"¡Pulsa ¡TIRO! cuando el marcador esté en la zona verde. ¡Acierta 2 de 3 para ganar!"
+],
+"0 / 2 성공": [
+"0 / 2 made",
+"0 / 2 成功",
+"0 / 2 命中",
+"0 / 2 vào",
+"0 / 2 masuk",
+"0 / 2 acertados"
+],
+"초록 구간에서 슛을 누르면 들어가요!": [
+"Tap SHOOT in the green zone to score!",
+"緑のゾーンでシュートを押すと入ります！",
+"在绿色区域按投篮就会进球！",
+"Nhấn NÉM trong vùng xanh để ghi điểm!",
+"Tekan TEMBAK di zona hijau untuk mencetak skor!",
+"¡Pulsa TIRO en la zona verde para encestar!"
+],
+"슛!": [
+"SHOOT!",
+"シュート！",
+"投篮！",
+"NÉM!",
+"TEMBAK!",
+"¡TIRO!"
+],
+"초록 구간에서 톡": [
+"Tap in the green zone",
+"緑ゾーンでタップ",
+"在绿色区域点击",
+"Chạm ở vùng xanh",
+"Ketuk di zona hijau",
+"Toca en la zona verde"
+],
+"골인!": [
+"Score!",
+"ゴール！",
+"进球！",
+"Vào!",
+"Masuk!",
+"¡Gol!"
+],
+"아깝다!": [
+"So close!",
+"惜しい！",
+"差一点！",
+"Tiếc quá!",
+"Hampir!",
+"¡Casi!"
+],
+"다시 초록 구간에서!": [
+"Try the green zone again!",
+"もう一度緑ゾーンで！",
+"再试绿色区域！",
+"Thử lại vùng xanh!",
+"Coba zona hijau lagi!",
+"¡Prueba otra vez la zona verde!"
+],
+"시도": [
+"Try",
+"試行",
+"尝试",
+"Lần",
+"Percobaan",
+"Intento"
+],
+"기록": [
+"Score",
+"記録",
+"记录",
+"Kết quả",
+"Skor",
+"Resultado"
+],
+"농구 슛 완료!": [
+"Basketball done!",
+"バスケ完了！",
+"篮球完成！",
+"Xong bóng rổ!",
+"Basket selesai!",
+"¡Baloncesto completado!"
+],
+"축구 슛": [
+"Soccer Shot",
+"サッカーシュート",
+"足球射门",
+"Sút bóng",
+"Tendangan Bola",
+"Tiro de fútbol"
+],
+"⚽ 축구 슛": [
+"⚽ Soccer Shot",
+"⚽ サッカーシュート",
+"⚽ 足球射门",
+"⚽ Sút bóng",
+"⚽ Tendangan Bola",
+"⚽ Tiro de fútbol"
+],
+"골대 방향을 고르고 슛!을 눌러요. 골키퍼를 피해 2골을 넣으면 성공!": [
+"Choose a direction and press SHOOT! Score 2 goals past the keeper to win!",
+"ゴールの方向を選んでシュート！を押します。キーパーを避けて2点入れれば成功！",
+"选择球门方向后按射门！避开守门员进2球就成功！",
+"Chọn hướng và nhấn SÚT! Ghi 2 bàn qua thủ môn là thắng!",
+"Pilih arah dan tekan TEMBAK! Cetak 2 gol melewati kiper untuk menang!",
+"¡Elige dirección y pulsa ¡TIRO! Marca 2 goles superando al portero para ganar."
+],
+"0 / 2 골": [
+"0 / 2 goals",
+"0 / 2 ゴール",
+"0 / 2 球",
+"0 / 2 bàn",
+"0 / 2 gol",
+"0 / 2 goles"
+],
+"왼쪽 · 가운데 · 오른쪽 중 골대 방향을 고른 뒤 슛!": [
+"Pick left, center, or right, then shoot!",
+"左・中央・右から方向を選んでシュート！",
+"从左、中、右中选方向再射门！",
+"Chọn trái, giữa hoặc phải rồi sút!",
+"Pilih kiri, tengah, atau kanan lalu tembak!",
+"¡Elige izquierda, centro o derecha y tira!"
+],
+"왼쪽 · 오른쪽을 번갈아 누르면 헤엄쳐요!": [
+"Tap left and right alternately to swim!",
+"左右を交互に押すと泳ぎます！",
+"左右交替按就能游起来！",
+"Bấm trái và phải luân phiên để bơi!",
+"Ketuk kiri dan kanan bergantian untuk berenang!",
+"¡Pulsa izquierda y derecha alternando para nadar!"
+],
+"고른 방향으로 톡": [
+"Tap toward the chosen side",
+"選んだ方向へタップ",
+"朝所选方向点击",
+"Chạm theo hướng đã chọn",
+"Ketuk ke arah pilihan",
+"Toca hacia el lado elegido"
+],
+"골키퍼가 막았어요!": [
+"The keeper saved it!",
+"キーパーに止められた！",
+"被守门员扑出了！",
+"Thủ môn đã cản phá!",
+"Kiper menangkapnya!",
+"¡El portero lo paró!"
+],
+"다시 도전!": [
+"Try again!",
+"もう一度！",
+"再试一次！",
+"Thử lại!",
+"Coba lagi!",
+"¡Inténtalo otra vez!"
+],
+"축구 슛 완료!": [
+"Soccer done!",
+"サッカー完了！",
+"足球完成！",
+"Xong sút bóng!",
+"Sepak bola selesai!",
+"¡Fútbol completado!"
+],
+"수영 레이스": [
+"Swimming Race",
+"水泳レース",
+"游泳比赛",
+"Đua bơi",
+"Lomba Renang",
+"Carrera de natación"
+],
+"🏊 수영 레이스": [
+"🏊 Swimming Race",
+"🏊 水泳レース",
+"🏊 游泳比赛",
+"🏊 Đua bơi",
+"🏊 Lomba Renang",
+"🏊 Carrera de natación"
+],
+"왼쪽 · 오른쪽 버튼을 번갈아 톡톡! 25m 결승선을 먼저 통과해요.": [
+"Tap left and right alternately! Be first to the 25 m finish line.",
+"左右のボタンを交互にトントン！25mのゴールを先に切りましょう。",
+"左右按钮交替点！先到25米终点。",
+"Bấm trái và phải luân phiên! Về đích 25 m trước.",
+"Ketuk kiri dan kanan bergantian! Jadi yang pertama mencapai finis 25 m.",
+"¡Pulsa izquierda y derecha alternando! Sé el primero en la meta de 25 m."
+],
+"0m / 25m": [
+"0 m / 25 m",
+"0m / 25m",
+"0米 / 25米",
+"0 m / 25 m",
+"0 m / 25 m",
+"0 m / 25 m"
+],
+"왼팔": [
+"Left arm",
+"左腕",
+"左臂",
+"Tay trái",
+"Lengan kiri",
+"Brazo izquierdo"
+],
+"오른팔": [
+"Right arm",
+"右腕",
+"右臂",
+"Tay phải",
+"Lengan kanan",
+"Brazo derecho"
+],
+"번갈아 톡": [
+"Alternate taps",
+"交互にタップ",
+"交替点击",
+"Chạm luân phiên",
+"Ketuk bergantian",
+"Toques alternos"
+],
+"힘차게!": [
+"Power!",
+"力強く！",
+"用力！",
+"Mạnh lên!",
+"Semangat!",
+"¡Con fuerza!"
+],
+"남았어요!": [
+"to go!",
+"残り！",
+"剩余！",
+"còn lại!",
+"lagi!",
+"¡restantes!"
+],
+"결승선 통과!": [
+"Finish line!",
+"ゴール！",
+"冲过终点！",
+"Về đích!",
+"Garis finis!",
+"¡Meta!"
+],
+"위": [
+"",
+"位",
+"",
+"",
+"",
+""
+],
+"수영 완주!": [
+"Swim complete!",
+"水泳完走！",
+"游泳完赛！",
+"Bơi xong!",
+"Renang selesai!",
+"¡Natación completada!"
+],
+"볼링": [
+"Bowling",
+"ボウリング",
+"保龄球",
+"Bowling",
+"Boling",
+"Bolos"
+],
+"🎳 볼링": [
+"🎳 Bowling",
+"🎳 ボウリング",
+"🎳 保龄球",
+"🎳 Bowling",
+"🎳 Boling",
+"🎳 Bolos"
+],
+"방향을 고르고 파워를 맞춰 굴려요. 1번에 7개 이상 넘어뜨리면 성공!": [
+"Choose a direction and power, then roll. Knock down 7 or more pins to win!",
+"方向とパワーを合わせて転がします。1回で7本以上倒せば成功！",
+"选好方向和力度后投球。一次击倒7个以上就成功！",
+"Chọn hướng và lực rồi lăn bóng. Đổ 7 pin trở lên là thắng!",
+"Pilih arah dan kekuatan lalu gulirkan. Jatuhkan 7 pin atau lebih untuk menang!",
+"Elige dirección y fuerza y lanza. ¡Derriba 7 o más bolos para ganar!"
+],
+"0 / 7 핀": [
+"0 / 7 pins",
+"0 / 7 ピン",
+"0 / 7 瓶",
+"0 / 7 pin",
+"0 / 7 pin",
+"0 / 7 bolos"
+],
+"방향을 고르고 파워를 맞춰 톡!": [
+"Pick a direction, then tap to set power!",
+"方向を選んでパワーを合わせてタップ！",
+"选方向后点一下定力度！",
+"Chọn hướng rồi chạm để chọn lực!",
+"Pilih arah lalu ketuk untuk kekuatan!",
+"¡Elige dirección y toca para la fuerza!"
+],
+"굴리기!": [
+"Roll!",
+"転がす！",
+"投球！",
+"Lăn bóng!",
+"Gulirkan!",
+"¡Lanzar!"
+],
+"방향 → 파워 순서": [
+"Direction → power",
+"方向→パワー",
+"方向 → 力度",
+"Hướng → lực",
+"Arah → kekuatan",
+"Dirección → fuerza"
+],
+"파워를 맞춰 한 번 더 톡!": [
+"Tap again to set the power!",
+"もう一度タップでパワー！",
+"再点一下选力度！",
+"Chạm lần nữa để chọn lực!",
+"Ketuk lagi untuk kekuatan!",
+"¡Toca otra vez para la fuerza!"
+],
+"한 번 더!": [
+"One more!",
+"もう一回！",
+"再来一次！",
+"Thêm lần nữa!",
+"Sekali lagi!",
+"¡Una más!"
+],
+"핀": [
+"Pins",
+"ピン",
+"瓶",
+"Pin",
+"Pin",
+"Bolos"
+],
+"개!": [
+"!",
+"本！",
+"个！",
+"!",
+"!",
+"!"
+],
+"개": [
+"",
+"個",
+"个",
+"",
+"",
+""
+],
+"스트라이크!": [
+"Strike!",
+"ストライク！",
+"全中！",
+"Strike!",
+"Strike!",
+"¡Strike!"
+],
+"성공!": [
+"Success!",
+"成功！",
+"成功！",
+"Thành công!",
+"Berhasil!",
+"¡Éxito!"
+],
+"볼링 완료!": [
+"Bowling done!",
+"ボウリング完了！",
+"保龄球完成！",
+"Xong bowling!",
+"Boling selesai!",
+"¡Bolos completados!"
+],
+"학교 · 학원 모드": [
+"School · Academy Mode",
+"学校・塾モード",
+"学校 · 学院模式",
+"Chế độ trường · trung tâm",
+"Mode Sekolah · Bimbel",
+"Modo escuela · academia"
+],
+"🏫 학교 · 학원 모드": [
+"🏫 School · Academy Mode",
+"🏫 学校・塾モード",
+"🏫 学校 · 学院模式",
+"🏫 Chế độ trường · trung tâm",
+"🏫 Mode Sekolah · Bimbel",
+"🏫 Modo escuela · academia"
+],
+"이벤트 · 행사 모드": [
+"Event · Festival Mode",
+"イベント・行事モード",
+"活动 · 庆典模式",
+"Chế độ sự kiện · lễ hội",
+"Mode Acara · Festival",
+"Modo evento · festival"
+],
+"🎉 이벤트 · 행사 모드": [
+"🎉 Event · Festival Mode",
+"🎉 イベント・行事モード",
+"🎉 活动 · 庆典模式",
+"🎉 Chế độ sự kiện · lễ hội",
+"🎉 Mode Acara · Festival",
+"🎉 Modo evento · festival"
+],
+"내가 올린 수업 문제 · 교과 퀴즈로 풀어요": [
+"Solve with your uploaded class questions · subject quizzes",
+"アップした授業問題・教科クイズで解きます",
+"用你上传的课堂题目 · 学科测验来闯关",
+"Giải bằng câu hỏi lớp bạn tải lên · quiz môn học",
+"Selesaikan dengan soal kelas Anda · kuis mata pelajaran",
+"Resuelve con tus preguntas de clase · cuestionarios de asignaturas"
+],
+"기본 한국 상식 문제로 축제처럼 즐겨요": [
+"Festival fun with built-in Korea trivia",
+"基本の韓国常識でお祭り気分",
+"用内置韩国常识尽情玩",
+"Vui như lễ hội với kiến thức Hàn Quốc",
+"Seru seperti festival dengan pengetahuan Korea",
+"Diversión de festival con cultura coreana"
+],
+"🎯 게임 모드 선택": [
+"🎯 Choose game mode",
+"🎯 ゲームモードを選択",
+"🎯 选择游戏模式",
+"🎯 Chọn chế độ chơi",
+"🎯 Pilih mode game",
+"🎯 Elegir modo de juego"
+],
+"미니게임을 성공하면 이 모드의 문제가 자동으로 나와요.": [
+"Win a mini game and this mode's questions appear automatically.",
+"ミニゲームをクリアするとこのモードの問題が自動で出ます。",
+"小游戏成功后会自动出现该模式的题目。",
+"Thắng mini game, câu hỏi của chế độ này tự hiện ra.",
+"Menang mini game, soal mode ini muncul otomatis.",
+"Al ganar un minijuego salen las preguntas de este modo."
+],
+"업로드한 수업 문제 · 교과 퀴즈로 풀어요": [
+"Uploaded class questions · subject quizzes",
+"アップした授業問題・教科クイズ",
+"上传的课堂题目 · 学科测验",
+"Câu hỏi lớp đã tải · quiz môn học",
+"Soal kelas terunggah · kuis mapel",
+"Preguntas de clase subidas · cuestionarios"
+],
+"학교·학원": [
+"School·Academy",
+"学校・塾",
+"学校·学院",
+"Trường·Trung tâm",
+"Sekolah·Bimbel",
+"Escuela·Academia"
+],
+"이벤트·행사": [
+"Event·Festival",
+"イベント・行事",
+"活动·庆典",
+"Sự kiện·Lễ hội",
+"Acara·Festival",
+"Evento·Festival"
+],
+"학교 · 학원": [
+"School · Academy",
+"学校・塾",
+"学校 · 学院",
+"Trường · Trung tâm",
+"Sekolah · Bimbel",
+"Escuela · Academia"
+],
+"이벤트 · 행사": [
+"Event · Festival",
+"イベント・行事",
+"活动 · 庆典",
+"Sự kiện · Lễ hội",
+"Acara · Festival",
+"Evento · Festival"
+],
+"🎉 이벤트 · 행사 모드로 설정했어요": [
+"🎉 Set to Event · Festival mode",
+"🎉 イベント・行事モードに設定しました",
+"🎉 已设为活动 · 庆典模式",
+"🎉 Đã đặt chế độ sự kiện · lễ hội",
+"🎉 Diatur ke mode Acara · Festival",
+"🎉 Configurado en modo evento · festival"
+],
+"🏫 학교 · 학원 모드로 설정했어요": [
+"🏫 Set to School · Academy mode",
+"🏫 学校・塾モードに設定しました",
+"🏫 已设为学校 · 学院模式",
+"🏫 Đã đặt chế độ trường · trung tâm",
+"🏫 Diatur ke mode Sekolah · Bimbel",
+"🏫 Configurado en modo escuela · academia"
+],
+"🎉 이벤트 · 행사 모드로 바꿨어요": [
+"🎉 Switched to Event · Festival mode",
+"🎉 イベント・行事モードに変えました",
+"🎉 已切换到活动 · 庆典模式",
+"🎉 Đã chuyển sang chế độ sự kiện · lễ hội",
+"🎉 Beralih ke mode Acara · Festival",
+"🎉 Cambiado a modo evento · festival"
+],
+"🏫 학교 · 학원 모드로 바꿨어요": [
+"🏫 Switched to School · Academy mode",
+"🏫 学校・塾モードに変えました",
+"🏫 已切换到学校 · 学院模式",
+"🏫 Đã chuyển sang chế độ trường · trung tâm",
+"🏫 Beralih ke mode Sekolah · Bimbel",
+"🏫 Cambiado a modo escuela · academia"
+],
+"공간 1개 · 게임 1개": [
+"1 space · 1 game",
+"空間1・ゲーム1",
+"空间1 · 游戏1",
+"1 không gian · 1 game",
+"1 ruang · 1 game",
+"1 espacio · 1 juego"
+],
+"게임 성공 후 출제할 문제 수": [
+"Questions after winning a game",
+"ゲーム成功後に出題する問題数",
+"游戏成功后出题数量",
+"Số câu sau khi thắng game",
+"Jumlah soal setelah menang",
+"Preguntas tras ganar"
+],
+"문제 1개를 추가했어요! 5개 게임 모두에서 출제돼요 ✨": [
+"Added 1 question! It appears in every mini game ✨",
+"問題を1つ追加しました！すべてのゲームで出題されます ✨",
+"已添加1道题！所有小游戏都会出题 ✨",
+"Đã thêm 1 câu! Mọi mini game đều dùng ✨",
+"Menambahkan 1 soal! Muncul di semua mini game ✨",
+"¡Añadida 1 pregunta! Sale en todos los minijuegos ✨"
+]
+};
+
+// 숫자·날짜가 섞인 동적 문구 규칙 [정규식, [EN,JA,ZH,VI,ID,ES]] ($1·$2 = 캡처 그룹)
+export const DYN_RULES = [
+[
+"^(\\d+(?:\\.\\d+)?)초$",
+[
+"$1s",
+"$1秒",
+"$1秒",
+"$1 giây",
+"$1 dtk",
+"$1 s"
+]
+],
+[
+"^(\\d+)분 (\\d+)초$",
+[
+"$1m $2s",
+"$1分$2秒",
+"$1分$2秒",
+"$1 phút $2 giây",
+"$1 mnt $2 dtk",
+"$1 min $2 s"
+]
+],
+[
+"^(\\d+)시간 (\\d+)분$",
+[
+"$1h $2m",
+"$1時間$2分",
+"$1小时$2分",
+"$1 giờ $2 phút",
+"$1 jam $2 mnt",
+"$1 h $2 min"
+]
+],
+[
+"^(\\d+)명 / (\\d+)명$",
+[
+"$1 / $2 people",
+"$1人 / $2人",
+"$1人 / $2人",
+"$1 / $2 người",
+"$1 / $2 orang",
+"$1 / $2 personas"
+]
+],
+[
+"^(\\d+)명$",
+[
+"$1 people",
+"$1人",
+"$1人",
+"$1 người",
+"$1 orang",
+"$1 personas"
+]
+],
+[
+"^(\\d+)문항$",
+[
+"$1 questions",
+"$1問",
+"$1道题",
+"$1 câu",
+"$1 soal",
+"$1 preguntas"
+]
+],
+[
+"^(\\d+)문제$",
+[
+"$1 questions",
+"$1問",
+"$1道题",
+"$1 câu",
+"$1 soal",
+"$1 preguntas"
+]
+],
+[
+"^(\\d+)점$",
+[
+"$1 pts",
+"$1点",
+"$1分",
+"$1 điểm",
+"$1 poin",
+"$1 pts"
+]
+],
+[
+"^(\\d+)회$",
+[
+"$1 times",
+"$1回",
+"$1次",
+"$1 lần",
+"$1 kali",
+"$1 veces"
+]
+],
+[
+"^(\\d+)개$",
+[
+"$1",
+"$1個",
+"$1个",
+"$1",
+"$1",
+"$1"
+]
+],
+[
+"^(\\d+)곳$",
+[
+"$1 places",
+"$1か所",
+"$1处",
+"$1 nơi",
+"$1 tempat",
+"$1 lugares"
+]
+],
+[
+"^(\\d+)건$",
+[
+"$1",
+"$1件",
+"$1件",
+"$1",
+"$1",
+"$1"
+]
+],
+[
+"^(\\d+)위 / (\\d+)명$",
+[
+"#$1 of $2",
+"$1位/$2人",
+"第$1名 / $2人",
+"Hạng $1/$2",
+"Peringkat $1/$2",
+"$1.º de $2"
+]
+],
+[
+"^(\\d+)위 / (\\d+)팀$",
+[
+"#$1 of $2 teams",
+"$1位/$2チーム",
+"第$1名 / $2队",
+"Hạng $1/$2 đội",
+"Peringkat $1/$2 tim",
+"$1.º de $2 equipos"
+]
+],
+[
+"^(\\d+) / (\\d+) 계단 · (\\d+(?:\\.\\d+)?)m$",
+[
+"$1 / $2 stairs · $3 m",
+"$1 / $2段・$3m",
+"$1 / $2阶 · $3m",
+"$1 / $2 bậc · $3 m",
+"$1 / $2 tangga · $3 m",
+"$1 / $2 escalones · $3 m"
+]
+],
+[
+"^(\\d+) / (\\d+) 계단$",
+[
+"$1 / $2 stairs",
+"$1 / $2段",
+"$1 / $2阶",
+"$1 / $2 bậc",
+"$1 / $2 tangga",
+"$1 / $2 escalones"
+]
+],
+[
+"^(\\d+)m / (\\d+)m$",
+[
+"$1 m / $2 m",
+"$1m / $2m",
+"$1m / $2m",
+"$1 m / $2 m",
+"$1 m / $2 m",
+"$1 m / $2 m"
+]
+],
+[
+"^선택 (\\d+)개$",
+[
+"$1 selected",
+"$1個選択",
+"已选$1个",
+"Đã chọn $1",
+"$1 dipilih",
+"$1 seleccionados"
+]
+],
+[
+"^구간 (\\d+) / (\\d+) 완료$",
+[
+"Legs $1 / $2 done",
+"区間 $1 / $2 完了",
+"路段 $1 / $2 完成",
+"Chặng $1 / $2 hoàn thành",
+"Tahap $1 / $2 selesai",
+"Tramos $1 / $2 completados"
+]
+],
+[
+"^(\\d+) / (\\d+) 구간$",
+[
+"$1 / $2 legs",
+"$1 / $2区間",
+"$1 / $2段",
+"$1 / $2 chặng",
+"$1 / $2 tahap",
+"$1 / $2 tramos"
+]
+],
+[
+"^(\\d+)번 주자 \\(나\\)$",
+[
+"Runner $1 (Me)",
+"第$1走者（私）",
+"第$1棒（我）",
+"VĐV $1 (Tôi)",
+"Pelari $1 (Saya)",
+"Relevista $1 (Yo)"
+]
+],
+[
+"^(\\d+)번 주자 \\(팀원\\)$",
+[
+"Runner $1 (Teammate)",
+"第$1走者（チームメイト）",
+"第$1棒（队友）",
+"VĐV $1 (Đồng đội)",
+"Pelari $1 (Rekan)",
+"Relevista $1 (Compañero)"
+]
+],
+[
+"^(\\d+)월 (\\d+)일 (\\d+):(\\d+)$",
+[
+"$1/$2 $3:$4",
+"$1月$2日 $3:$4",
+"$1月$2日 $3:$4",
+"$2/$1 $3:$4",
+"$2/$1 $3:$4",
+"$2/$1 $3:$4"
+]
+],
+[
+"^(\\d+)회 참여 · (\\d+)회 성공 \\((\\d+)%\\)$",
+[
+"$1 plays · $2 wins ($3%)",
+"$1回参加・$2回成功（$3%）",
+"参加$1次 · 成功$2次（$3%）",
+"$1 lượt · $2 thắng ($3%)",
+"$1 kali · $2 menang ($3%)",
+"$1 jugadas · $2 victorias ($3%)"
+]
+],
+[
+"^(\\d+)명 출발$",
+[
+"$1 started",
+"$1人出発",
+"$1人出发",
+"$1 người xuất phát",
+"$1 berangkat",
+"$1 salieron"
+]
+],
+[
+"^정답 (\\d+) · 오답 (\\d+)$",
+[
+"Correct $1 · Wrong $2",
+"正解$1・不正解$2",
+"答对$1 · 答错$2",
+"Đúng $1 · Sai $2",
+"Benar $1 · Salah $2",
+"Correctas $1 · Incorrectas $2"
+]
+],
+[
+"^정답 (\\d+) / (\\d+) \\((\\d+)%\\)$",
+[
+"Correct $1 / $2 ($3%)",
+"正解$1 / $2（$3%）",
+"答对$1 / $2（$3%）",
+"Đúng $1 / $2 ($3%)",
+"Benar $1 / $2 ($3%)",
+"Correctas $1 / $2 ($3%)"
+]
+],
+[
+"^성공률 (\\d+)%$",
+[
+"$1% success",
+"成功率$1%",
+"成功率$1%",
+"Tỉ lệ thắng $1%",
+"Tingkat sukses $1%",
+"Éxito $1%"
+]
+],
+[
+"^문제 정답률 (\\d+)% \\((\\d+)/(\\d+)\\)$",
+[
+"Quiz accuracy $1% ($2/$3)",
+"問題正答率$1%（$2/$3）",
+"答题正确率$1%（$2/$3）",
+"Tỉ lệ đúng $1% ($2/$3)",
+"Akurasi soal $1% ($2/$3)",
+"Precisión $1% ($2/$3)"
+]
+],
+[
+"^실제 (\\d+)명 · 데모 (\\d+)명$",
+[
+"Real $1 · Demo $2",
+"実際$1人・デモ$2人",
+"真实$1人 · 示例$2人",
+"Thực $1 · Demo $2",
+"Nyata $1 · Demo $2",
+"Reales $1 · Demo $2"
+]
+],
+[
+"^실제 기록 (\\d+)명 · 데모 (\\d+)명$",
+[
+"Real records $1 · Demo $2",
+"実際の記録$1人・デモ$2人",
+"真实记录$1人 · 示例$2人",
+"Bản ghi thực $1 · Demo $2",
+"Catatan nyata $1 · Demo $2",
+"Registros reales $1 · Demo $2"
+]
+],
+[
+"^공간 (\\d+)개 · 게임 (\\d+)개 · 문제 (\\d+)개씩 출제$",
+[
+"$1 spaces · $2 games · $3 questions each",
+"空間$1個・ゲーム$2個・問題$3問ずつ出題",
+"空间$1个 · 游戏$2个 · 每题$3道",
+"$1 không gian · $2 trò chơi · $3 câu mỗi lượt",
+"$1 ruang · $2 game · $3 soal tiap kali",
+"$1 espacios · $2 juegos · $3 preguntas cada uno"
+]
+],
+[
+"^게임 성공 후 (\\d+)문제씩 · 기본 (\\d+)문항$",
+[
+"$1 questions after a win · $2 built-in",
+"ゲーム成功後$1問ずつ・基本$2問",
+"游戏成功后$1题 · 内置$2题",
+"$1 câu sau khi thắng · $2 câu có sẵn",
+"$1 soal setelah menang · $2 bawaan",
+"$1 preguntas tras ganar · $2 incluidas"
+]
+],
+[
+"^🧠 교육 문제 (\\d+) / (\\d+)$",
+[
+"🧠 Quiz $1 / $2",
+"🧠 問題 $1 / $2",
+"🧠 题目 $1 / $2",
+"🧠 Câu hỏi $1 / $2",
+"🧠 Soal $1 / $2",
+"🧠 Preguntas $1 / $2"
+]
+],
+[
+"^📚 기본 내장 한국 상식 문제은행 (\\d+)문항$",
+[
+"📚 Built-in Korea quiz bank · $1 questions",
+"📚 内蔵の韓国常識問題バンク $1問",
+"📚 内置韩国常识题库 $1题",
+"📚 Ngân hàng câu hỏi kiến thức Hàn Quốc · $1 câu",
+"📚 Bank soal pengetahuan Korea bawaan · $1 soal",
+"📚 Banco de preguntas de cultura de Corea · $1 preguntas"
+]
+],
+[
+"^(\\d+) / (\\d+) \\((\\d+)%\\)$",
+[
+"$1 / $2 ($3%)",
+"$1 / $2（$3%）",
+"$1 / $2（$3%）",
+"$1 / $2 ($3%)",
+"$1 / $2 ($3%)",
+"$1 / $2 ($3%)"
+]
+],
+[
+"^잠김 \\(열쇠 (\\d+)/3\\)$",
+[
+"Locked (keys $1/3)",
+"ロック中（鍵$1/3）",
+"已上锁（钥匙$1/3）",
+"Đang khóa (chìa $1/3)",
+"Terkunci (kunci $1/3)",
+"Bloqueada ($1/3 llaves)"
+]
+],
+[
+"^(\\d+)회 / (\\d+)회$",
+[
+"$1 / $2 times",
+"$1回 / $2回",
+"$1次 / $2次",
+"$1 / $2 lần",
+"$1 / $2 kali",
+"$1 / $2 veces"
+]
+]
+];
+
+export const PHRASE_EXTRA = [];

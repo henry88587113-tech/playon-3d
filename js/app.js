@@ -7,6 +7,8 @@ import { mountRentals } from './screens/rentals.js';
 import { mountDokdoGlobal } from './screens/dokdo-global.js';
 import { closeModal } from './core/ui.js';
 import { installFlagify } from './core/flags.js';
+import { initI18n, mountLangSwitch, applyI18n, t, tf, getLang, setLang, onLangChange } from './core/i18n.js';
+import { initPwa, mountInstallButtons } from './core/pwa.js';
 import * as store from './core/store.js';
 import * as quiz from './core/quiz-engine.js';
 
@@ -57,6 +59,7 @@ function render() {
     root.innerHTML = `<div class="fatal-err"><h2>화면을 여는 중 문제가 생겼어요</h2><p>${String(e && e.message || e)}</p><a class="btn btn-hero" href="#/">메인으로 돌아가기</a></div>`;
   }
   document.documentElement.dataset.route = r.name;
+  try { mountLangSwitch(root); mountInstallButtons(root); applyI18n(root); applyI18n(document.getElementById('modal-root')); } catch (e) { console.warn('[i18n]', e && e.message); }
   window.scrollTo(0, 0);
 }
 
@@ -72,8 +75,11 @@ window.__playon3d = {
   get wizard() { return debug.wizard ? debug.wizard() : null; },
   get admin() { return debug.admin ? debug.admin() : null; },
   store, quiz,
+  i18n: { t, tf, getLang, setLang, onLangChange },
 };
 
+initI18n();
+initPwa();
 render();
 // Windows/Linux Chrome에서 🇰🇷 이모지가 'KR' 문자로 보이는 문제 → 인라인 SVG 태극기로 자동 교체 (모달·토스트 포함)
 try { installFlagify(document.body); } catch (e) { console.warn('[flagify]', e && e.message); }

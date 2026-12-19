@@ -1,5 +1,8 @@
 // GAME 03. 계주 달리기 — 1번 주자(나)가 45m 달려 바통 구간에서 퀴즈 → 2번 주자에게 바통 전달 → 팀 승부
 import { THREE, toon, makeAvatar, randomAvatarConfig, buildTrack, makeConfetti, makeLabelSprite } from './common.js';
+import { makeSky } from '../three/engine.js';
+import { enhanceUlleung } from '../three/landmarks.js';
+import { t as tr, tf } from '../core/i18n.js';
 import { gateHtml, createGate } from './gate.js';
 import { sfx, unlockAudio } from '../core/sfx.js';
 
@@ -12,6 +15,9 @@ export function createRelay(ctx) {
 
   const group = new THREE.Group();
   scene.add(group);
+  const updaters = [];
+  if (ctx.theme) group.add(makeSky('#39a9ff', '#e3f6ff'));
+  if (ctx.theme === 'ulleung') enhanceUlleung(group, updaters, { length: LENGTH });
   const track = buildTrack({ length: LENGTH, width: 13, startZ: 0 });
   group.add(track.group);
 
@@ -182,6 +188,7 @@ export function createRelay(ctx) {
     ctx.finish({ success: true, gameScore: base + timeBonus + correctBonus, rank: teamRank, timeMs: timeSec * 1000, detail: { timeSec, teamRank, exchangeCorrect, correctBonus }, quiz });
   }
 
+    updaters.forEach((fn) => { try { fn(dt, t); } catch (_) {} });
   function update(dt, t, paused) {
     if (disposed) return;
     if (gate) gate.tick(dt);
@@ -252,13 +259,13 @@ export function createRelay(ctx) {
 
     const el = (id) => document.getElementById(id);
     if (el('g-timer')) {
-      el('g-timer').textContent = `${elapsed.toFixed(1)}초`;
+      el('g-timer').textContent = tr(`${elapsed.toFixed(1)}초`);
       const done = phase === 'leg2' || phase === 'finishing' ? Math.min(LENGTH, Math.round(-mate.z)) : Math.min(LEG, Math.round(-player.z));
       el('g-dist').textContent = `${done}m / ${LENGTH}m`;
       el('g-progress-fill').style.width = `${Math.min(100, (done / LENGTH) * 100)}%`;
-      el('g-leg').textContent = phase === 'leg2' || phase === 'finishing' ? '2번 주자 (팀원)' : '1번 주자 (나)';
+      el('g-leg').textContent = tr(phase === 'leg2' || phase === 'finishing' ? '2번 주자 (팀원)' : '1번 주자 (나)');
       const rank = phase === 'finishing' || phase === 'done' ? teamRank : computeRank();
-      el('g-rank').textContent = `${rank}위 / 2팀`;
+      el('g-rank').textContent = tr(`${rank}위 / 2팀`);
     }
   }
 

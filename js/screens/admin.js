@@ -26,7 +26,8 @@ export function mountAdmin(root, app, params = {}) {
     <header class="admin-nav">
       <a class="brand" href="#/"><span class="brand-mark">🎮</span><span class="brand-name">PLAY ON <b>3D</b></span></a>
       <div class="admin-nav-title">📊 공간 대여자 관리자 페이지</div>
-      <div class="admin-nav-links"><a href="#/create">＋ 방 만들기</a><a href="#/room/DOKDO">독도 행사 맵</a><a href="#/">홈으로</a></div>
+      <div class="admin-nav-links"><a href="#/create">＋ 방 만들기</a><a href="#/room/DOKDO">독도 행사 맵</a><a href="#/">홈으로</a><span class="install-slot" data-install-slot></span>
+        <span class="lang-slot" data-lang-slot></span></div>
     </header>
 
     <main class="admin-main">

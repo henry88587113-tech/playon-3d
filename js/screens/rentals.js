@@ -25,6 +25,8 @@ export function mountRentals(root, app) {
         <a class="nav-link active" href="#/rentals">대여 공간</a>
         <a class="nav-link" href="#/admin">관리자</a>
       </nav>
+      <span class="install-slot" data-install-slot></span>
+      <span class="lang-slot" data-lang-slot></span>
       <a class="nav-cta" href="#/create">＋ 무료 방 만들기</a>
     </header>
 

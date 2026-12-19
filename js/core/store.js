@@ -87,6 +87,7 @@ export function createRoom(cfg) {
     spaces: Array.from(new Set(cfg.spaces || ['school'])),
     games: Array.from(new Set(cfg.games || ['run100'])),
     quizCount: Math.max(1, Math.min(6, Number(cfg.quizCount) || 3)),
+    mode: cfg.mode === 'event' ? 'event' : 'school',
     createdAt: Date.now(),
     adapter: 'local',
   };
@@ -110,7 +111,7 @@ function b64urlDecode(s) {
 }
 
 export function roomLinkPayload(room) {
-  return b64urlEncode(JSON.stringify({ n: room.name, s: room.spaces, g: room.games, q: room.quizCount }));
+  return b64urlEncode(JSON.stringify({ n: room.name, s: room.spaces, g: room.games, q: room.quizCount, m: room.mode || 'school' }));
 }
 export function inviteUrl(room) {
   const base = `${location.origin}${location.pathname}`;
@@ -125,7 +126,7 @@ export function roomFromInvite(code, payloadB64) {
       try {
         const d = JSON.parse(json);
         if (!room || (room.createdAt || 0) === 0) {
-          room = { code, name: d.n, spaces: d.s, games: d.g, quizCount: d.q, createdAt: Date.now(), adapter: 'local', fromLink: true };
+          room = { code, name: d.n, spaces: d.s, games: d.g, quizCount: d.q, mode: d.m === 'event' ? 'event' : 'school', createdAt: Date.now(), adapter: 'local', fromLink: true };
           saveRoom(room);
         }
       } catch (_) {}
@@ -133,7 +134,7 @@ export function roomFromInvite(code, payloadB64) {
   }
   if (!room) {
     // 알 수 없는 코드로 들어온 경우: 기본 체험방으로 열어 준다
-    room = { code, name: '체험 게임방', spaces: ['school', 'park'], games: ['run100', 'gourd', 'escape'], quizCount: 3, createdAt: Date.now(), adapter: 'local', fromLink: true };
+    room = { code, name: '체험 게임방', spaces: ['school', 'park'], games: ['run100', 'gourd', 'escape', 'cooking', 'basketball'], quizCount: 3, mode: 'school', createdAt: Date.now(), adapter: 'local', fromLink: true };
     saveRoom(room);
   }
   return room;
@@ -145,6 +146,7 @@ export const DOKDO_PRESET = {
   spaces: ['dokdo'],
   games: ['run100', 'gourd'],
   quizCount: 3,
+  mode: 'event',
   createdAt: 0,
   adapter: 'local',
   preset: true,

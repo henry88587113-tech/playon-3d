@@ -151,5 +151,9 @@ export const LICENSE_INFO = [
   { name: 'qrcode-generator', use: '초대 링크 QR코드 생성', source: 'MIT License' },
   { name: '이모지 (기기 내장 폰트)', use: '공간·게임 아이콘', source: '운영체제 기본 이모지 폰트' },
   { name: '태극기 도형', use: '국기 아이콘·간판·인증서', source: '대한민국 정부 고시 태극기 제작 규격 (절차적 SVG·Canvas)' },
+  { name: '서울 광화문 · 북악산 배경 사진 (assets/seoul-backdrop.jpg)', use: '경복궁 광화문 · 서울역 3D 배경', source: 'Wikimedia Commons "Gwanghwamun December 2023.jpg" by Huntsmanleader · CC0 1.0 (상업적 이용 가능)' },
+  { name: '광화문 기와 · 단청 · 처마 · 궁장 사진 텍스처 (assets/gate-*.jpg)', use: '서울역 · 광화문 방탈출 장식', source: 'Wikimedia Commons "Gwanghwamun Close Up of Roof and Title.jpg" by Huntsmanleader · CC0 1.0' },
+  { name: '하늘 구름 사진 (assets/cloud-sky.jpg)', use: '3D 하늘 구름 배경', source: 'Wikimedia Commons "Kwanghwamun.JPG" by Pulgasari · Public Domain' },
+  { name: '3D 관광지 상징물 (인천공항 아치 터미널 · 비행기 · 공항철도 · 남산타워 · 벚꽃/케이블카 · 성산일출봉 · 돌하르방 · 유채꽃 · 풍력발전기 · 광안대교 · 감천문화마을 · 울릉도 · 독도 등대/태극기/파도 셰이더)', use: '관광지 실사급 생동감 업그레이드', source: 'PLAY ON 3D 자체 제작 (절차적 3D 모델 · 셰이더 · 캔버스 텍스처)' },
   { name: '의왕시 · 의왕시 독도사랑회 로고', use: '대여 공간 로고 자리', source: '원본 로고는 승인본 수령 후 교체 예정 (현재는 플레이스홀더)' },
 ];

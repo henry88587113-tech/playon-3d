@@ -24,6 +24,7 @@ export function mountCreate(root, app) {
     spaces: new Set(qs.space && SPACE_MAP[qs.space] ? [qs.space] : []),
     games: new Set(),
     quizCount: 3,
+    mode: 'school', // school(학교·학원 모드) | event(이벤트·행사 모드)
     roomName: '',
     room: null,
   };
@@ -34,6 +35,8 @@ export function mountCreate(root, app) {
     <header class="wiz-nav">
       <a class="brand" href="#/"><span class="brand-mark">🎮</span><span class="brand-name">PLAY ON <b>3D</b></span></a>
       <div class="wiz-title">간편 방 만들기 <small>1분이면 끝!</small></div>
+      <span class="install-slot" data-install-slot></span>
+      <span class="lang-slot" data-lang-slot></span>
       <a class="nav-cta nav-cta-ghost" href="#/">✕ 나가기</a>
     </header>
 
@@ -89,7 +92,20 @@ export function mountCreate(root, app) {
       <!-- STEP 3 -->
       <section class="wiz-step" id="wiz-step-3" hidden>
         <div class="wiz-head">
-          <div><span class="wiz-kicker">STEP 3</span><h2>교육 문제를 준비해요</h2><p>기본 문제로 바로 시작해도 되고, <b>내 문제를 올리거나 직접 추가</b>하면 5개 게임 모두에서 함께 출제돼요!</p></div>
+          <div><span class="wiz-kicker">STEP 3</span><h2>교육 문제를 준비해요</h2><p>기본 문제로 바로 시작해도 되고, <b>내 문제를 올리거나 직접 추가</b>하면 미니게임 모두에서 함께 출제돼요!</p></div>
+        </div>
+
+        <div class="mode-pick" id="mode-pick">
+          <button type="button" class="mode-card on" data-mode="school">
+            <span class="mode-emoji">🏫</span>
+            <span class="mode-body"><b>학교 · 학원 모드</b><small>내가 올린 수업 문제 · 교과 퀴즈로 풀어요</small></span>
+            <span class="mode-check">✓</span>
+          </button>
+          <button type="button" class="mode-card" data-mode="event">
+            <span class="mode-emoji">🎉</span>
+            <span class="mode-body"><b>이벤트 · 행사 모드</b><small>기본 한국 상식 문제로 축제처럼 즐겨요</small></span>
+            <span class="mode-check">✓</span>
+          </button>
         </div>
 
         <div class="q-section">
@@ -203,7 +219,7 @@ export function mountCreate(root, app) {
     if (!el) return;
     if (state.step === 1) el.textContent = s ? `선택한 공간 ${s}개 · 다음: 미니게임 고르기` : '공간을 하나 이상 골라 주세요';
     else if (state.step === 2) el.textContent = g ? `공간 ${s}개 · 게임 ${g}개 자동 연결 준비 완료!` : '게임을 하나 이상 골라 주세요';
-    else el.textContent = `공간 ${s}개 · 게임 ${g}개 · 문제 ${state.quizCount}개씩 출제`;
+    else el.textContent = `공간 ${s}개 · 게임 ${g}개 · ${state.mode === 'school' ? '🏫 학교·학원' : '🎉 이벤트·행사'} 모드`;
     $('#wiz-next').disabled = (state.step === 1 && s === 0) || (state.step === 2 && g === 0);
     $('#wiz-next').classList.toggle('disabled', $('#wiz-next').disabled);
   }
@@ -307,7 +323,7 @@ export function mountCreate(root, app) {
     if (built.errors.length) { toast(built.errors[0], 'err'); return; }
     const { added, skipped } = addCustomQuestions([built.question]);
     if (skipped.length) { toast('똑같은 문제가 이미 있어요', 'err'); return; }
-    toast(`문제 1개를 추가했어요! 5개 게임 모두에서 출제돼요 ✨`, 'ok');
+    toast(`문제 1개를 추가했어요! ${GAMES.length}개 게임 모두에서 출제돼요 ✨`, 'ok');
     $('#q-text').value = ''; $('#q-explain').value = '';
     [1, 2, 3, 4].forEach((n) => { const i = $('#q-opt-' + n); if (i) i.value = ''; });
     renderCustomList();
@@ -366,6 +382,7 @@ export function mountCreate(root, app) {
       spaces: [...state.spaces],
       games: [...state.games],
       quizCount: state.quizCount,
+      mode: state.mode,
     });
     state.room = room;
     const url = inviteUrl(room);
@@ -378,6 +395,7 @@ export function mountCreate(root, app) {
       <h3>${esc(room.name)}</h3>
       <div class="sum-row"><span>🏫 3D 공간</span><b>${room.spaces.map((id) => `${SPACE_MAP[id].emoji} ${SPACE_MAP[id].name}`).join(', ')}</b></div>
       <div class="sum-row"><span>🎮 미니게임</span><b>${room.games.map((id) => `${GAME_MAP[id].emoji} ${GAME_MAP[id].name}`).join(', ')}</b></div>
+      <div class="sum-row"><span>🎯 모드</span><b>${room.mode === 'event' ? '🎉 이벤트 · 행사 모드 (기본 한국 상식)' : '🏫 학교 · 학원 모드 (수업 문제)'}</b></div>
       <div class="sum-row"><span>🧠 문제</span><b>게임 성공 후 ${room.quizCount}문제씩 · 기본 ${BUILTIN_QUESTIONS.length}문항${customN ? ` + 내 문제 ${customN}문항` : ''}</b></div>
       <div class="sum-row"><span>🔗 입장 방법</span><b>링크 클릭 또는 QR 촬영</b></div>`;
     setStep(4);
@@ -391,10 +409,17 @@ export function mountCreate(root, app) {
     toast('초대 링크를 복사했어요! 📋', 'ok');
   });
 
+  $$('.mode-card').forEach((b) => b.addEventListener('click', () => {
+    state.mode = b.dataset.mode === 'event' ? 'event' : 'school';
+    $$('.mode-card').forEach((x) => x.classList.toggle('on', x === b));
+    updateSummary();
+    toast(state.mode === 'school' ? '🏫 학교 · 학원 모드로 설정했어요' : '🎉 이벤트 · 행사 모드로 설정했어요', 'ok');
+  }));
+
   refreshSpaces(); refreshGames(); renderCustomList(); setStep(1);
 
   // QA/디버그용
-  app.setDebug && app.setDebug({ wizard: () => ({ step: state.step, spaces: [...state.spaces], games: [...state.games], quizCount: state.quizCount }), gotoWizardStep: (n) => setStep(n) });
+  app.setDebug && app.setDebug({ wizard: () => ({ step: state.step, spaces: [...state.spaces], games: [...state.games], quizCount: state.quizCount, mode: state.mode, room: state.room ? state.room.code : null }), gotoWizardStep: (n) => setStep(n) });
 
   return () => {};
 }

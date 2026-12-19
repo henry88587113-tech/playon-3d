@@ -1,5 +1,8 @@
 // GAME 04. 박 터뜨리기 — 공을 던져 박을 2번 맞히면 터짐! 2개 터뜨리면 성공 → 공통 퀴즈
 import { THREE, toon, basicMat, canvasTex, makeAvatar, makeConfetti, makeLabelSprite } from './common.js';
+import { makeSky } from '../three/engine.js';
+import { enhanceUlleung } from '../three/landmarks.js';
+import { t as tr, tf } from '../core/i18n.js';
 import { gateHtml, createGate } from './gate.js';
 import { sfx, unlockAudio } from '../core/sfx.js';
 
@@ -7,6 +10,9 @@ export function createGourd(ctx) {
   const { scene, camera, quizCount = 3, canvas } = ctx;
   const group = new THREE.Group();
   scene.add(group);
+  const updaters = [];
+  if (ctx.theme) group.add(makeSky('#39a9ff', '#e3f6ff'));
+  if (ctx.theme === 'ulleung' || ctx.theme === 'jeju') enhanceUlleung(group, updaters, { length: 34 });
 
   // 바닥
   const tex = canvasTex(512, 512, (c, w, h) => {
@@ -208,6 +214,7 @@ export function createGourd(ctx) {
     ctx.finish({ success: false, gameScore: score, rank: null, timeMs: elapsed * 1000, detail: { broken: brokenCount, hits: hitCount, ballsLeft: 0 }, quiz: null });
   }
 
+    updaters.forEach((fn) => { try { fn(dt, t); } catch (_) {} });
   function update(dt, t, paused) {
     if (disposed) return;
     if (gate) gate.tick(dt);
@@ -270,9 +277,9 @@ export function createGourd(ctx) {
 
     const el = (id) => document.getElementById(id);
     if (el('g-balls')) {
-      el('g-balls').textContent = `${Math.max(0, ballsLeft)}개`;
+      el('g-balls').textContent = tr(`${Math.max(0, ballsLeft)}개`);
       el('g-broken').textContent = `${brokenCount} / 2`;
-      el('g-score').textContent = `${score}점`;
+      el('g-score').textContent = tr(`${score}점`);
     }
   }
 
