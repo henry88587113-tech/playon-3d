@@ -5880,6 +5880,366 @@ export const DICT = {
 "Đã thêm 1 câu! Mọi mini game đều dùng ✨",
 "Menambahkan 1 soal! Muncul di semua mini game ✨",
 "¡Añadida 1 pregunta! Sale en todos los minijuegos ✨"
+],
+"학습 효과": [
+"Learning Impact",
+"学習効果",
+"学习效果",
+"Hiệu quả học tập",
+"Efek Belajar",
+"Impacto del aprendizaje"
+],
+"왜 게임으로 배우면 더 잘 기억할까요?": [
+"Why do we remember better when we learn through games?",
+"なぜゲームで学ぶとよく覚えられるのでしょう？",
+"为什么用游戏学习记得更牢？",
+"Vì sao học qua trò chơi nhớ tốt hơn?",
+"Mengapa belajar lewat game lebih mudah diingat?",
+"¿Por qué recordamos mejor cuando aprendemos con juegos?"
+],
+"게임 기반 학습은 <b>재미</b>만이 아니라 <b>성적</b>에도 좋다는 연구 결과가 있습니다. 아래는 국제 학술지에 발표된 실제 연구 수치예요.": [
+"Research shows game-based learning helps <b>grades</b> as well as <b>fun</b>. These are real figures published in international journals.",
+"ゲームベース学習は<b>楽しさ</b>だけでなく<b>成績</b>にも良いという研究結果があります。以下は国際学術誌に発表された実際の研究数値です。",
+"研究表明，游戏化学习不仅<b>有趣</b>，对<b>成绩</b>也有帮助。以下是国际学术期刊发表的实际研究数据。",
+"Nghiên cứu cho thấy học qua trò chơi không chỉ <b>vui</b> mà còn tốt cho <b>điểm số</b>. Đây là số liệu thực tế công bố trên tạp chí quốc tế.",
+"Riset menunjukkan belajar berbasis game tidak hanya <b>seru</b> tetapi juga baik untuk <b>nilai</b>. Ini angka nyata dari jurnal internasional.",
+"Las investigaciones muestran que aprender con juegos mejora las <b>notas</b> además de la <b>diversión</b>. Estas son cifras reales publicadas en revistas internacionales."
+],
+"📚 국제 학술 연구 · 93편 종합 분석": [
+"📚 International research · meta-analysis of 93 studies",
+"📚 国際学術研究・93編の総合分析",
+"📚 国际学术研究 · 93篇综合分析",
+"📚 Nghiên cứu quốc tế · phân tích tổng hợp 93 bài",
+"📚 Riset internasional · meta-analisis 93 studi",
+"📚 Investigación internacional · metaanálisis de 93 estudios"
+],
+"시험 점수·최종 성적 <b>유의미하게 향상</b>": [
+"Test scores and final grades <b>improved significantly</b>",
+"テスト点数・最終成績が<b>有意に向上</b>",
+"考试分数·最终成绩<b>显著提升</b>",
+"Điểm thi · điểm cuối kỳ <b>tăng rõ rệt</b>",
+"Nilai ujian · nilai akhir <b>meningkat signifikan</b>",
+"Notas de examen y finales <b>mejoraron significativamente</b>"
+],
+"국제 학술지 93편 종합 분석에서 통계적으로 검증된 연구 비율": [
+"Share of studies with statistically verified gains in a meta-analysis of 93 papers",
+"国際学術誌93編の総合分析で統計的に検証された研究の割合",
+"93篇国际论文综合分析中经统计验证的研究比例",
+"Tỷ lệ nghiên cứu được kiểm định thống kê trong phân tích 93 bài",
+"Proporsi studi yang terverifikasi statistik dalam analisis 93 makalah",
+"Proporción de estudios con mejora verificada en el metaanálisis de 93 artículos"
+],
+"대만 영어 수업 (Hung, 2017)": [
+"English class in Taiwan (Hung, 2017)",
+"台湾の英語授業（Hung, 2017）",
+"台湾英语课（Hung, 2017）",
+"Lớp tiếng Anh tại Đài Loan (Hung, 2017)",
+"Kelas bahasa Inggris di Taiwan (Hung, 2017)",
+"Clase de inglés en Taiwán (Hung, 2017)"
+],
+"기존 수업 <b>77.45점</b> → 게임 기반 수업 <b>86.18점</b>": [
+"Traditional class <b>77.45</b> → game-based class <b>86.18</b>",
+"従来授業<b>77.45点</b> → ゲームベース授業<b>86.18点</b>",
+"传统课堂<b>77.45分</b> → 游戏化课堂<b>86.18分</b>",
+"Lớp truyền thống <b>77,45</b> → lớp game <b>86,18</b>",
+"Kelas biasa <b>77,45</b> → kelas berbasis game <b>86,18</b>",
+"Clase tradicional <b>77,45</b> → clase con juegos <b>86,18</b>"
+],
+"미국 Purdue대 (Bawa, 2018)": [
+"Purdue University, USA (Bawa, 2018)",
+"米国 Purdue大学（Bawa, 2018）",
+"美国普渡大学（Bawa, 2018）",
+"Đại học Purdue, Mỹ (Bawa, 2018)",
+"Universitas Purdue, AS (Bawa, 2018)",
+"Universidad Purdue, EE. UU. (Bawa, 2018)"
+],
+"기존 수업 <b>56.83점</b> → 게임 기반 수업 <b>79.56점</b>": [
+"Traditional class <b>56.83</b> → game-based class <b>79.56</b>",
+"従来授業<b>56.83点</b> → ゲームベース授業<b>79.56点</b>",
+"传统课堂<b>56.83分</b> → 游戏化课堂<b>79.56分</b>",
+"Lớp truyền thống <b>56,83</b> → lớp game <b>79,56</b>",
+"Kelas biasa <b>56,83</b> → kelas berbasis game <b>79,56</b>",
+"Clase tradicional <b>56,83</b> → clase con juegos <b>79,56</b>"
+],
+"기존 수업": [
+"Traditional class",
+"従来の授業",
+"传统课堂",
+"Lớp truyền thống",
+"Kelas biasa",
+"Clase tradicional"
+],
+"게임 기반 수업": [
+"Game-based class",
+"ゲームベース授業",
+"游戏化课堂",
+"Lớp học qua game",
+"Kelas berbasis game",
+"Clase con juegos"
+],
+"대만 영어 수업": [
+"English class in Taiwan",
+"台湾の英語授業",
+"台湾英语课",
+"Lớp tiếng Anh Đài Loan",
+"Kelas Inggris Taiwan",
+"Clase de inglés en Taiwán"
+],
+"미국 Purdue대": [
+"Purdue University, USA",
+"米国Purdue大学",
+"美国普渡大学",
+"Đại học Purdue, Mỹ",
+"Universitas Purdue, AS",
+"Universidad Purdue, EE. UU."
+],
+"0": [
+"0",
+"0",
+"0",
+"0",
+"0",
+"0"
+],
+"25": [
+"25",
+"25",
+"25",
+"25",
+"25",
+"25"
+],
+"50": [
+"50",
+"50",
+"50",
+"50",
+"50",
+"50"
+],
+"75": [
+"75",
+"75",
+"75",
+"75",
+"75",
+"75"
+],
+"100점": [
+"100",
+"100点",
+"100分",
+"100 điểm",
+"100",
+"100"
+],
+"※ 위 수치는 게임 기반 학습 플랫폼(Kahoot!)에 대한 국제 학술 연구 결과이며, 본 서비스의 자체 측정 결과가 아닙니다.": [
+"※ These figures come from international academic research on a game-based learning platform (Kahoot!) and are not our own measurement results.",
+"※ 上記の数値はゲームベース学習プラットフォーム（Kahoot!）に関する国際学術研究の結果であり、本サービスの独自測定結果ではありません。",
+"※ 以上数据来自针对游戏化学习平台（Kahoot!）的国际学术研究，并非本服务的自身测量结果。",
+"※ Các số liệu trên là kết quả nghiên cứu học thuật quốc tế về nền tảng học qua game (Kahoot!), không phải kết quả đo của dịch vụ này.",
+"※ Angka di atas berasal dari riset akademik internasional tentang platform belajar berbasis game (Kahoot!), bukan hasil pengukuran layanan ini.",
+"※ Estas cifras provienen de investigaciones académicas internacionales sobre una plataforma de aprendizaje con juegos (Kahoot!) y no son resultados propios de este servicio."
+],
+"출처 · Wang, A. I., & Tahir, R. (2020). Computers & Education, Vol. 149.": [
+"Source · Wang, A. I., & Tahir, R. (2020). Computers & Education, Vol. 149.",
+"出典・Wang, A. I., & Tahir, R. (2020). Computers & Education, Vol. 149.",
+"来源 · Wang, A. I., & Tahir, R. (2020). Computers & Education, Vol. 149.",
+"Nguồn · Wang, A. I., & Tahir, R. (2020). Computers & Education, Vol. 149.",
+"Sumber · Wang, A. I., & Tahir, R. (2020). Computers & Education, Vol. 149.",
+"Fuente · Wang, A. I., & Tahir, R. (2020). Computers & Education, Vol. 149."
+],
+"🌐 지금 바로 들어가는 라이브 3D 체험관": [
+"🌐 Live 3D pavilions you can enter now",
+"🌐 今すぐ入れるライブ3D体験館",
+"🌐 现在就能进入的实时3D体验馆",
+"🌐 Nhà trải nghiệm 3D đang mở ngay",
+"🌐 Paviliun 3D live yang bisa dimasuki",
+"🌐 Pabellones 3D en vivo disponibles"
+],
+"PLAY ON 3D 가족 사이트에서 <b>지금 열려 있는 3D 공간</b>이에요. 카드를 누르면 새 창에서 바로 시작해요.": [
+"These are <b>open 3D spaces</b> across PLAY ON 3D family sites. Tap a card to start in a new window.",
+"PLAY ON 3Dファミリーサイトで<b>今開いている3D空間</b>です。カードを押すと新しいウィンドウで始まります。",
+"这是 PLAY ON 3D 家族网站中<b>现已开放的3D空间</b>。点击卡片会在新窗口打开。",
+"Đây là các <b>không gian 3D đang mở</b> của các trang trong gia đình PLAY ON 3D. Chạm thẻ để mở trong cửa sổ mới.",
+"Ini <b>ruang 3D yang sedang terbuka</b> di situs keluarga PLAY ON 3D. Ketuk kartu untuk membuka di jendela baru.",
+"Estos son <b>espacios 3D abiertos</b> de los sitios de la familia PLAY ON 3D. Toca una tarjeta para abrirla en otra ventana."
+],
+"🟢 LIVE · 새 창에서 열림": [
+"🟢 LIVE · opens in a new window",
+"🟢 LIVE・新しいウィンドウで開く",
+"🟢 LIVE · 在新窗口打开",
+"🟢 LIVE · mở trong cửa sổ mới",
+"🟢 LIVE · terbuka di jendela baru",
+"🟢 LIVE · se abre en otra ventana"
+],
+"☕ 말문클릭 3D · 카페 탈출": [
+"☕ Malmun Click 3D · Cafe Escape",
+"☕ マルムンクリック3D・カフェ脱出",
+"☕ 말문클릭 3D · 咖啡馆逃脱",
+"☕ Malmun Click 3D · Thoát quán cà phê",
+"☕ Malmun Click 3D · Kabur Kafe",
+"☕ Malmun Click 3D · Escape del café"
+],
+"장소별 3D 방탈출로 한국어를 배우는 라이브 체험관. 카페·식당·병원 등 장소마다 미션과 문제가 이어져요.": [
+"A live pavilion for learning Korean with 3D escape rooms by place — cafes, restaurants, hospitals and more.",
+"場所ごとの3D脱出ゲームで韓国語を学ぶライブ体験館。カフェ・レストラン・病院など、場所ごとにミッションと問題が続きます。",
+"通过场所别3D密室逃脱学习韩语的实时体验馆。咖啡馆、餐厅、医院等每个场所都有任务和题目。",
+"Nhà trải nghiệm học tiếng Hàn bằng phòng giải cứu 3D theo địa điểm — quán cà phê, nhà hàng, bệnh viện…",
+"Paviliun belajar bahasa Korea lewat ruang pelarian 3D per lokasi — kafe, restoran, rumah sakit, dll.",
+"Pabellón para aprender coreano con escape rooms 3D por lugar: cafeterías, restaurantes, hospitales y más."
+],
+"입장하기 →": [
+"Enter →",
+"入場する →",
+"进入 →",
+"Vào →",
+"Masuk →",
+"Entrar →"
+],
+"🛠 준비 중": [
+"🛠 Coming soon",
+"🛠 準備中",
+"🛠 准备中",
+"🛠 Đang chuẩn bị",
+"🛠 Segera hadir",
+"🛠 Próximamente"
+],
+"🏫 영고학원 3D <small>(영어 영업용)</small>": [
+"🏫 Younggo Academy 3D <small>(English sales demo)</small>",
+"🏫 ヨンゴ学院3D<small>（英語営業用）</small>",
+"🏫 永高学院3D<small>（英语销售用）</small>",
+"🏫 Học viện Younggo 3D <small>(bản tiếng Anh để bán hàng)</small>",
+"🏫 Akademi Younggo 3D <small>(demo penjualan bahasa Inggris)</small>",
+"🏫 Academia Younggo 3D <small>(demo de ventas en inglés)</small>"
+],
+"학원 영업·상담용 영어 3D 체험 공간.": [
+"An English 3D demo space for academy sales and consultations.",
+"学院の営業・相談用の英語3D体験空間。",
+"学院销售·咨询用的英语3D体验空间。",
+"Không gian trải nghiệm 3D tiếng Anh để tư vấn, bán hàng cho học viện.",
+"Ruang demo 3D berbahasa Inggris untuk penjualan dan konsultasi akademi.",
+"Espacio demo 3D en inglés para ventas y consultas de academias."
+],
+"🏫 한겨레중학교 1~3층 반탈출": [
+"🏫 Han-gyeore Middle School · Floor 1–3 Class Escape",
+"🏫 ハンギョレ中学校1～3階クラス脱出",
+"🏫 韩겨레中学1~3层班级逃脱",
+"🏫 Trường THCS Han-gyeore · Thoát lớp tầng 1–3",
+"🏫 SMP Han-gyeore · Kabur Kelas Lantai 1–3",
+"🏫 Instituto Han-gyeore · Escape por clases, pisos 1–3"
+],
+"교실·복도·계단을 누비는 학교 층별 반탈출.": [
+"A floor-by-floor class escape across classrooms, corridors and stairs.",
+"教室・廊下・階段をめぐる学校の階別クラス脱出。",
+"穿梭教室、走廊、楼梯的学校分层班级逃脱。",
+"Thoát lớp theo từng tầng qua phòng học, hành lang và cầu thang.",
+"Kabur kelas per lantai melewati kelas, koridor, dan tangga.",
+"Escape por clases recorriendo aulas, pasillos y escaleras."
+],
+"🏛️ 의왕시청소년수련관": [
+"🏛️ Uiwang Youth Center",
+"🏛️ 義王市青少年修練館",
+"🏛️ 议旺市青少年修炼馆",
+"🏛️ Trung tâm Thanh thiếu niên Uiwang",
+"🏛️ Pusat Pemuda Uiwang",
+"🏛️ Centro Juvenil de Uiwang"
+],
+"청소년수련관 3D 공간에서 펼쳐지는 미션.": [
+"Missions in a 3D youth center space.",
+"青少年修練館の3D空間で繰り広げられるミッション。",
+"在青少年修炼馆3D空间展开的任务。",
+"Nhiệm vụ trong không gian 3D trung tâm thanh thiếu niên.",
+"Misi di ruang 3D pusat pemuda.",
+"Misiones en un espacio 3D del centro juvenil."
+],
+"곧 공개": [
+"Coming soon",
+"近日公開",
+"即将公开",
+"Sắp ra mắt",
+"Segera hadir",
+"Próximamente"
+],
+"🌐 라이브 대여 공간": [
+"🌐 Live rental spaces",
+"🌐 ライブレンタルスペース",
+"🌐 实时租赁空间",
+"🌐 Không gian cho thuê trực tiếp",
+"🌐 Ruang sewa live",
+"🌐 Espacios en alquiler en vivo"
+],
+"이미 운영 중인 <b>라이브 3D 대여 공간</b>이에요. <b>입장하기 →</b>를 누르면 실제 사이트로 이동합니다. (관리자 통계는 해당 사이트에서 확인)": [
+"These are <b>live 3D rental spaces</b> already running. <b>Enter →</b> takes you to the real site (admin stats are shown there).",
+"すでに運営中の<b>ライブ3Dレンタルスペース</b>です。<b>入場する →</b>を押すと実際のサイトへ移動します（管理者統計は該当サイトで確認）。",
+"这些是已运营的<b>实时3D租赁空间</b>。点击<b>进入 →</b>会跳到真实网站（管理统计在该网站查看）。",
+"Đây là các <b>không gian cho thuê 3D trực tiếp</b> đang hoạt động. Nhấn <b>Vào →</b> để đến trang thật (thống kê xem tại đó).",
+"Ini <b>ruang sewa 3D live</b> yang sudah berjalan. Tekan <b>Masuk →</b> untuk ke situs aslinya (statistik admin di sana).",
+"Son <b>espacios 3D en alquiler en vivo</b> ya en marcha. <b>Entrar →</b> te lleva al sitio real (las estadísticas se ven allí)."
+],
+"코리언클릭 · 장소별 3D 방탈출 · 지금 운영 중": [
+"KoreanClick · 3D escape rooms by place · running now",
+"コリアンクリック・場所別3D脱出・現在運営中",
+"KoreanClick · 场所别3D逃脱 · 正在运营",
+"KoreanClick · giải cứu 3D theo địa điểm · đang chạy",
+"KoreanClick · ruang pelarian 3D per lokasi · sedang berjalan",
+"KoreanClick · escape rooms 3D por lugar · en marcha"
+],
+"장소별(카페·식당·병원…) 3D 방탈출로 한국어 미션과 문제 풀이가 이어지는 라이브 공간입니다.": [
+"A live space where 3D escape rooms by place (cafe, restaurant, hospital…) carry Korean missions and quizzes.",
+"場所別（カフェ・レストラン・病院…）の3D脱出で韓国語ミッションと問題が続くライブ空間です。",
+"按场所（咖啡馆、餐厅、医院…）进行3D逃脱，串联韩语任务与答题的实时空间。",
+"Không gian trực tiếp với phòng giải cứu 3D theo địa điểm (quán cà phê, nhà hàng, bệnh viện…) kèm nhiệm vụ và câu hỏi tiếng Hàn.",
+"Ruang live dengan ruang pelarian 3D per lokasi (kafe, restoran, rumah sakit…) berisi misi dan soal bahasa Korea.",
+"Espacio en vivo con escape rooms 3D por lugar (cafetería, restaurante, hospital…) con misiones y preguntas en coreano."
+],
+"🌐 외부 라이브 주소로 이동": [
+"🌐 Opens the external live site",
+"🌐 外部ライブサイトへ移動",
+"🌐 跳转到外部实时网站",
+"🌐 Mở trang live bên ngoài",
+"🌐 Membuka situs live eksternal",
+"🌐 Abre el sitio en vivo externo"
+],
+"ℹ️ 관리자 안내: 이 공간의 방문·정답 통계는 말문클릭 3D 사이트의 관리 화면에서 확인하세요.": [
+"ℹ️ Admin note: visit and accuracy stats for this space are in the Malmun Click 3D admin screen.",
+"ℹ️ 管理者案内：この空間の訪問・正答統計はマルムンクリック3Dサイトの管理画面で確認してください。",
+"ℹ️ 管理员提示：该空间的访问·答题统计请在말문클릭 3D网站的管理界面查看。",
+"ℹ️ Ghi chú quản trị: thống kê truy cập và trả lời đúng của không gian này xem ở trang quản trị Malmun Click 3D.",
+"ℹ️ Catatan admin: statistik kunjungan dan akurasi ruang ini ada di layar admin Malmun Click 3D.",
+"ℹ️ Nota de administración: las estadísticas de visitas y aciertos de este espacio están en el panel de Malmun Click 3D."
+],
+"🏫 영고학원 3D (영어 영업용)": [
+"🏫 Younggo Academy 3D (English sales demo)",
+"🏫 ヨンゴ学院3D（英語営業用）",
+"🏫 永高学院3D（英语销售用）",
+"🏫 Học viện Younggo 3D (bản tiếng Anh)",
+"🏫 Akademi Younggo 3D (demo bahasa Inggris)",
+"🏫 Academia Younggo 3D (demo en inglés)"
+],
+"준비 중": [
+"Coming soon",
+"準備中",
+"准备中",
+"Đang chuẩn bị",
+"Segera hadir",
+"Próximamente"
+],
+"학원 상담·영업에 쓰는 영어 3D 체험 공간으로 곧 공개됩니다.": [
+"An English 3D demo space for academy consultations and sales, coming soon.",
+"学院の相談・営業に使う英語3D体験空間として近日公開。",
+"用于学院咨询·销售的英语3D体验空间，即将公开。",
+"Không gian trải nghiệm 3D tiếng Anh cho tư vấn, bán hàng học viện, sắp ra mắt.",
+"Ruang demo 3D bahasa Inggris untuk konsultasi dan penjualan akademi, segera hadir.",
+"Espacio demo 3D en inglés para consultas y ventas de academias, próximamente."
+],
+"1~3층 교실과 복도를 누비는 학교 반탈출 공간.": [
+"A school class-escape space across classrooms and corridors on floors 1–3.",
+"1～3階の教室と廊下をめぐる学校クラス脱出空間。",
+"穿梭1~3层教室与走廊的学校班级逃脱空间。",
+"Không gian thoát lớp học qua phòng học và hành lang tầng 1–3.",
+"Ruang kabur kelas melewati kelas dan koridor lantai 1–3.",
+"Espacio de escape por clases en aulas y pasillos de los pisos 1–3."
 ]
 };
 

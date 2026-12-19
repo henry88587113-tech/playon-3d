@@ -1191,3 +1191,66 @@ button.w-chip{cursor:pointer}
   .mg-aim-btn { width: 58px; height: 52px; font-size: 22px; }
   .mg-answer-btn { font-size: 15px; padding: 13px 6px; }
 }
+
+/* ================= 게임 기반 학습 효과 (연구 수치 + 막대그래프) ================= */
+.research { background: linear-gradient(180deg, #f7fbff 0%, #ffffff 100%); }
+.research-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+.research-card { background: #fff; border: 2px solid #e3ecff; border-radius: 20px; padding: 18px 18px 16px; box-shadow: 0 8px 20px rgba(35,60,120,0.07); text-align: left; }
+.research-card .rc-emoji { font-size: 24px; }
+.research-card .rc-num { font-size: 40px; font-weight: 900; color: #2d55c8; line-height: 1.1; margin: 4px 0 6px; letter-spacing: -1px; }
+.research-card .rc-num small { font-size: 18px; margin-left: 3px; color: #4a5878; }
+.research-card .rc-title { font-weight: 800; color: #1f2f5c; font-size: 14.5px; line-height: 1.4; }
+.research-card .rc-sub { margin-top: 6px; font-size: 12.5px; color: #5c6b8c; line-height: 1.5; }
+.research-chart-wrap { background: #fff; border: 2px solid #e3ecff; border-radius: 20px; padding: 18px 20px 12px; box-shadow: 0 8px 20px rgba(35,60,120,0.07); }
+.research-legend { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #4a5878; font-weight: 700; margin-bottom: 12px; flex-wrap: wrap; }
+.research-legend .lg { width: 14px; height: 14px; border-radius: 4px; display: inline-block; margin-left: 8px; }
+.research-legend .lg-a { background: #c3d3f2; }
+.research-legend .lg-b { background: linear-gradient(90deg, #4f7cff, #2f5be0); }
+.rc-row { display: grid; grid-template-columns: 152px 1fr; gap: 12px; align-items: center; margin-bottom: 14px; }
+.rc-label { font-weight: 800; color: #22315a; font-size: 13.5px; line-height: 1.35; }
+.rc-label small { font-weight: 700; color: #7a88a8; font-size: 11.5px; }
+.rc-bars { display: flex; flex-direction: column; gap: 6px; }
+.rc-bar { height: 26px; border-radius: 8px; width: calc(var(--v) * 1%); max-width: 100%; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; transition: width .8s ease; }
+.rc-bar span { font-size: 11.5px; font-weight: 900; color: #1f2f5c; white-space: nowrap; }
+.rc-bar.rc-a { background: #c3d3f2; }
+.rc-bar.rc-b { background: linear-gradient(90deg, #4f7cff, #2f5be0); }
+.rc-bar.rc-b span { color: #fff; }
+.rc-scale { display: flex; justify-content: space-between; margin-left: 164px; font-size: 11px; color: #8592b0; border-top: 1px dashed #dbe4f5; padding-top: 6px; }
+.research-note { margin: 14px 0 4px; font-size: 12.5px; color: #6b7a9c; line-height: 1.55; }
+.research-src { margin: 0; font-size: 12.5px; color: #4a5878; }
+.research-src a { color: #2d55c8; text-decoration: underline; word-break: break-all; }
+@media (max-width: 820px) {
+  .research-cards { grid-template-columns: 1fr; }
+  .rc-row { grid-template-columns: 1fr; gap: 6px; }
+  .rc-scale { margin-left: 0; }
+  .research-chart-wrap { padding: 14px 14px 10px; }
+}
+
+/* ================= 라이브 3D 체험관 (메인 · 대여 공간) ================= */
+.live-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.live-card { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 20px; background: #fff; border: 2px solid #e3ecff; box-shadow: 0 8px 20px rgba(35,60,120,0.07); text-decoration: none; color: inherit; transition: transform .12s, box-shadow .15s, border-color .15s; }
+a.live-card:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(47,91,224,0.16); border-color: #a9c0f5; }
+.live-card.is-live { border-color: #8fe0bd; background: linear-gradient(180deg, #f3fff9, #ffffff); }
+.live-art { width: 100%; height: 84px; border-radius: 14px; display: grid; place-items: center; font-size: 40px; background: color-mix(in srgb, var(--lc, #4f7cff) 16%, #ffffff); }
+.live-pill { display: inline-block; font-size: 11.5px; font-weight: 800; color: #148a5a; background: #e6fff2; border: 1.5px solid #8fe0bd; border-radius: 999px; padding: 3px 9px; margin-bottom: 6px; }
+.live-pill.soon { color: #6b5a00; background: #fff8d6; border-color: #ffd23c; }
+.live-body h3 { margin: 0 0 4px; font-size: 15px; color: #1f2f5c; line-height: 1.35; }
+.live-body h3 small { font-size: 11.5px; color: #5c6b8c; font-weight: 700; }
+.live-body p { margin: 0 0 8px; font-size: 12.5px; color: #5c6b8c; line-height: 1.5; }
+.live-cta { font-weight: 900; color: #2d55c8; font-size: 13.5px; }
+.live-cta.muted { color: #9aa6bf; }
+.rent-live-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.rent-live-card { display: block; padding: 16px; border-radius: 20px; background: #fff; border: 2px solid #e3ecff; box-shadow: 0 8px 20px rgba(35,60,120,0.07); text-decoration: none; color: inherit; }
+.rent-live-card.is-live { border-color: #8fe0bd; background: linear-gradient(180deg, #f3fff9, #ffffff); }
+.rent-live-card .rl-head { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+.rent-live-card .rl-emoji { font-size: 28px; }
+.rent-live-card .rl-head b { display: block; font-size: 15.5px; color: #1f2f5c; }
+.rent-live-card .rl-head small { display: block; font-size: 12px; color: #5c6b8c; }
+.rent-live-card .rl-head .live-pill { margin: 0 0 0 auto; }
+.rent-live-card .rl-desc { margin: 0 0 10px; font-size: 13px; color: #4a5878; line-height: 1.5; }
+.rent-live-card .rl-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: #7a88a8; border-top: 1px dashed #dbe4f5; padding-top: 10px; }
+.rent-live-card .rl-go { font-weight: 900; color: #2d55c8; }
+.rent-live-card .rl-go.muted { color: #9aa6bf; }
+.rent-live-card .rl-admin { margin: 8px 0 0; font-size: 11.5px; color: #7a88a8; line-height: 1.45; }
+@media (max-width: 900px) { .live-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rent-live-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .live-grid { grid-template-columns: 1fr; } }

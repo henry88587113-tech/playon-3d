@@ -15,6 +15,7 @@ export function mountHome(root, app) {
       <nav class="nav-links">
         <button type="button" class="nav-link" data-scroll="spaces">공간 템플릿</button>
         <button type="button" class="nav-link" data-scroll="games">미니게임</button>
+        <button type="button" class="nav-link" data-scroll="research">학습 효과</button>
         <a class="nav-link" href="#/create">방 만들기</a>
         <a class="nav-link" href="#/rentals">대여 공간</a>
         <a class="nav-link" href="#/admin">관리자</a>
@@ -65,6 +66,39 @@ export function mountHome(root, app) {
         <div class="gb-course-row"><span class="gb-course-tag" style="--c:#4f7cff">✈️ A 인천공항</span><span class="gb-arrow">→</span><span class="gb-course-tag" style="--c:#ff8a3c">🏝️ B 제주</span><span class="gb-arrow">→</span><span class="gb-course-tag" style="--c:#1fb573">🌊 C 부산</span></div>
         <div class="gb-route"><span>🛫 출발</span><i>→</i><span>🏯 관광지</span><i>→</i><span>🏝️ 울릉도</span><i>→</i><span class="gb-final">🇰🇷 독도 행사장</span></div>
         <div class="gb-features"><span>🎤 메인 무대 + LED</span><span>🏛️ 홍보관</span><span>📸 포토존</span><span>🎓 인증서 발급</span></div>
+      </div>
+    </section>
+
+    <section class="section live-venues" id="live-venues">
+      <div class="section-head">
+        <div>
+          <h2>🌐 지금 바로 들어가는 라이브 3D 체험관</h2>
+          <p>PLAY ON 3D 가족 사이트에서 <b>지금 열려 있는 3D 공간</b>이에요. 카드를 누르면 새 창에서 바로 시작해요.</p>
+        </div>
+        <span class="soft-badge">🟢 LIVE · 새 창에서 열림</span>
+      </div>
+      <div class="live-grid">
+        <a class="live-card is-live" href="https://henry88587113-tech.github.io/malmun-3d-town/" target="_blank" rel="noopener noreferrer">
+          <div class="live-art" style="--lc:#c9772e">☕</div>
+          <div class="live-body">
+            <span class="live-pill">🟢 지금 입장 가능</span>
+            <h3>☕ 말문클릭 3D · 카페 탈출</h3>
+            <p>장소별 3D 방탈출로 한국어를 배우는 라이브 체험관. 카페·식당·병원 등 장소마다 미션과 문제가 이어져요.</p>
+            <span class="live-cta">입장하기 →</span>
+          </div>
+        </a>
+        <div class="live-card is-soon">
+          <div class="live-art" style="--lc:#4f7cff">🏫</div>
+          <div class="live-body"><span class="live-pill soon">🛠 준비 중</span><h3>🏫 영고학원 3D <small>(영어 영업용)</small></h3><p>학원 영업·상담용 영어 3D 체험 공간.</p><span class="live-cta muted">곧 공개</span></div>
+        </div>
+        <div class="live-card is-soon">
+          <div class="live-art" style="--lc:#1fb573">🏫</div>
+          <div class="live-body"><span class="live-pill soon">🛠 준비 중</span><h3>🏫 한겨레중학교 1~3층 반탈출</h3><p>교실·복도·계단을 누비는 학교 층별 반탈출.</p><span class="live-cta muted">곧 공개</span></div>
+        </div>
+        <div class="live-card is-soon">
+          <div class="live-art" style="--lc:#e8483c">🏛️</div>
+          <div class="live-body"><span class="live-pill soon">🛠 준비 중</span><h3>🏛️ 의왕시청소년수련관</h3><p>청소년수련관 3D 공간에서 펼쳐지는 미션.</p><span class="live-cta muted">곧 공개</span></div>
+        </div>
       </div>
     </section>
 
@@ -126,6 +160,61 @@ export function mountHome(root, app) {
             </div>
           </article>`).join('')}
       </div>
+    </section>
+
+    <section class="section research" id="research">
+      <div class="section-head">
+        <div>
+          <h2>왜 게임으로 배우면 더 잘 기억할까요?</h2>
+          <p>게임 기반 학습은 <b>재미</b>만이 아니라 <b>성적</b>에도 좋다는 연구 결과가 있습니다. 아래는 국제 학술지에 발표된 실제 연구 수치예요.</p>
+        </div>
+        <span class="soft-badge">📚 국제 학술 연구 · 93편 종합 분석</span>
+      </div>
+
+      <div class="research-cards">
+        <article class="research-card">
+          <div class="rc-emoji">📈</div>
+          <div class="rc-num">70<small>%</small></div>
+          <div class="rc-title">시험 점수·최종 성적 <b>유의미하게 향상</b></div>
+          <div class="rc-sub">국제 학술지 93편 종합 분석에서 통계적으로 검증된 연구 비율</div>
+        </article>
+        <article class="research-card">
+          <div class="rc-emoji">🇹🇼</div>
+          <div class="rc-num">+8.73<small>점</small></div>
+          <div class="rc-title">대만 영어 수업 (Hung, 2017)</div>
+          <div class="rc-sub">기존 수업 <b>77.45점</b> → 게임 기반 수업 <b>86.18점</b></div>
+        </article>
+        <article class="research-card">
+          <div class="rc-emoji">🇺🇸</div>
+          <div class="rc-num">+22.73<small>점</small></div>
+          <div class="rc-title">미국 Purdue대 (Bawa, 2018)</div>
+          <div class="rc-sub">기존 수업 <b>56.83점</b> → 게임 기반 수업 <b>79.56점</b></div>
+        </article>
+      </div>
+
+      <div class="research-chart-wrap">
+        <div class="research-legend"><span class="lg lg-a"></span>기존 수업<span class="lg lg-b"></span>게임 기반 수업</div>
+        <div class="research-chart" role="img" aria-label="기존 수업과 게임 기반 수업의 점수 비교 막대그래프">
+          <div class="rc-row">
+            <div class="rc-label">대만 영어 수업<br><small>Hung, 2017</small></div>
+            <div class="rc-bars">
+              <div class="rc-bar rc-a" style="--v:77.45"><span>77.45점</span></div>
+              <div class="rc-bar rc-b" style="--v:86.18"><span>86.18점</span></div>
+            </div>
+          </div>
+          <div class="rc-row">
+            <div class="rc-label">미국 Purdue대<br><small>Bawa, 2018</small></div>
+            <div class="rc-bars">
+              <div class="rc-bar rc-a" style="--v:56.83"><span>56.83점</span></div>
+              <div class="rc-bar rc-b" style="--v:79.56"><span>79.56점</span></div>
+            </div>
+          </div>
+          <div class="rc-scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100점</span></div>
+        </div>
+      </div>
+
+      <p class="research-note">※ 위 수치는 게임 기반 학습 플랫폼(Kahoot!)에 대한 국제 학술 연구 결과이며, 본 서비스의 자체 측정 결과가 아닙니다.</p>
+      <p class="research-src">출처 · Wang, A. I., &amp; Tahir, R. (2020). Computers &amp; Education, Vol. 149. <a href="https://doi.org/10.1016/j.compedu.2020.103818" target="_blank" rel="noopener noreferrer">doi.org/10.1016/j.compedu.2020.103818</a></p>
     </section>
 
     <section class="steps" id="how">
