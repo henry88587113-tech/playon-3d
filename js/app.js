@@ -1,23 +1,23 @@
 // PLAY ON 3D — 앱 라우터 (#/ , #/create, #/room/:code, #/admin, #/tournaments, #/broadcast)
-import { mountHome } from './screens/home.js?v=20261220-morebtn';
-import { mountCreate } from './screens/create.js?v=20261220-morebtn';
-import { mountWorld } from './screens/world.js?v=20261220-morebtn';
-import { isWebGLError, reportWebGLError, showWebGLFallback } from './core/webgl-fallback.js?v=20261220-morebtn';
-import { mountAdmin } from './screens/admin.js?v=20261220-morebtn';
-import { mountRentals } from './screens/rentals.js?v=20261220-morebtn';
-import { mountDokdoGlobal } from './screens/dokdo-global.js?v=20261220-morebtn';
-import { mountTournaments } from './screens/tournaments.js?v=20261220-morebtn';
-import { mountBroadcast } from './screens/broadcast.js?v=20261220-morebtn';
-import { mountMy } from './screens/my.js?v=20261220-morebtn';
-import { mountVideos } from './screens/videos.js?v=20261220-morebtn';
-import { closeModal } from './core/ui.js?v=20261220-morebtn';
-import { installFlagify } from './core/flags.js?v=20261220-morebtn';
-import { initI18n, mountLangSwitch, applyI18n, t, tf, getLang, setLang, onLangChange } from './core/i18n.js?v=20261220-morebtn';
-import { initPwa, mountInstallButtons } from './core/pwa.js?v=20261220-morebtn';
-import { installAppInstallCounter } from './core/app-install-counter.js?v=20261220-morebtn';
-import { installSiteVisitCounter } from './core/site-visit-counter.js?v=20261220-morebtn';
-import * as store from './core/store.js?v=20261220-morebtn';
-import * as quiz from './core/quiz-engine.js?v=20261220-morebtn';
+import { mountHome } from './screens/home.js?v=20261220-more4';
+import { mountCreate } from './screens/create.js?v=20261220-more4';
+import { mountWorld } from './screens/world.js?v=20261220-more4';
+import { isWebGLError, reportWebGLError, showWebGLFallback } from './core/webgl-fallback.js?v=20261220-more4';
+import { mountAdmin } from './screens/admin.js?v=20261220-more4';
+import { mountRentals } from './screens/rentals.js?v=20261220-more4';
+import { mountDokdoGlobal } from './screens/dokdo-global.js?v=20261220-more4';
+import { mountTournaments } from './screens/tournaments.js?v=20261220-more4';
+import { mountBroadcast } from './screens/broadcast.js?v=20261220-more4';
+import { mountMy } from './screens/my.js?v=20261220-more4';
+import { mountVideos } from './screens/videos.js?v=20261220-more4';
+import { closeModal } from './core/ui.js?v=20261220-more4';
+import { installFlagify } from './core/flags.js?v=20261220-more4';
+import { initI18n, mountLangSwitch, applyI18n, t, tf, getLang, setLang, onLangChange } from './core/i18n.js?v=20261220-more4';
+import { initPwa, mountInstallButtons } from './core/pwa.js?v=20261220-more4';
+import { installAppInstallCounter } from './core/app-install-counter.js?v=20261220-more4';
+import { installSiteVisitCounter } from './core/site-visit-counter.js?v=20261220-more4';
+import * as store from './core/store.js?v=20261220-more4';
+import * as quiz from './core/quiz-engine.js?v=20261220-more4';
 
 const root = document.getElementById('app');
 let cleanup = null;
@@ -92,7 +92,7 @@ window.addEventListener('DOMContentLoaded', () => {});
 
 window.__playon3d = {
   version: '1.0.0',
-  build: '20261220-morebtn',
+  build: '20261220-more4',
   route: () => currentRoute,
   debug: () => debug,
   get world() { return debug.world ? debug.world() : null; },

@@ -1,16 +1,16 @@
 // PLAY ON 3D — 대여 공간 (플레이온 가맹점 스타일: 기관 전용 상설 3D 공간 생성·입장·초대·통계)
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-morebtn';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-morebtn';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261220-morebtn';
-import { spaceArt } from '../core/art.js?v=20261220-morebtn';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-more4';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-more4';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261220-more4';
+import { spaceArt } from '../core/art.js?v=20261220-more4';
 import {
   getRentals, createRental, deleteRental, rentalInviteUrl, rentalSummary, suggestSlug, slugifyRental,
   RENTAL_EMOJIS, RENTAL_THEMES, getCustomQuestions, addCustomQuestions, getLogos, saveLogo, clearLogo,
-} from '../core/store.js?v=20261220-morebtn';
-import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261220-morebtn';
-import { qrSvg } from '../core/qr.js?v=20261220-morebtn';
-import { toast, esc, openModal, closeModal, copyText } from '../core/ui.js?v=20261220-morebtn';
-import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261220-morebtn';
+} from '../core/store.js?v=20261220-more4';
+import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261220-more4';
+import { qrSvg } from '../core/qr.js?v=20261220-more4';
+import { toast, esc, openModal, closeModal, copyText } from '../core/ui.js?v=20261220-more4';
+import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261220-more4';
 
 export function mountRentals(root, app) {
   let wiz = null; // 새 대여 공간 만들기 상태
@@ -68,14 +68,14 @@ export function mountRentals(root, app) {
             <div class="hub-thumb" style="--c1:#8a4b1f;--c2:#f3b06a"><img class="hub-img" src="./assets/hub/malmun.jpg" alt="말문클릭 3D 카페 탈출" loading="lazy"><span class="hub-state live">🟢 LIVE</span><div class="hub-thumb-title">말문클릭 3D · 카페 탈출</div></div>
             <div class="hub-meta"><span class="hub-tag">한국어 · 카페</span><h3>코리언클릭 국제교육원</h3><div class="hub-foot"><span>외부 라이브 주소 · 통계는 해당 사이트</span><span class="hub-go">입장하기 →</span></div></div>
           </a>
-          <a class="hub-more-btn" href="https://henry88587113-tech.github.io/malmun-3d-town/#/more" target="_blank" rel="noopener noreferrer" data-more="malmun">🎮 일상·동물·우리집 3종 →</a>
+          <a class="hub-more-btn" href="https://henry88587113-tech.github.io/malmun-3d-town/#/more" target="_blank" rel="noopener noreferrer" data-more="malmun">🎮 일상·동물·우리집·드라이브 4종 →</a>
         </article>
         <article class="hub-card hub-card-more" data-cats="younggo">
           <a class="hub-card-link" href="https://henry88587113-tech.github.io/younggo-3d-escape/" target="_blank" rel="noopener noreferrer">
             <div class="hub-thumb" style="--c1:#20408f;--c2:#7fb4ff"><img class="hub-img" src="./assets/hub/younggo.jpg" alt="영고학원 3D" loading="lazy"><span class="hub-state live">🟢 LIVE</span><div class="hub-thumb-title">영고학원 3D 영어 방탈출</div></div>
             <div class="hub-meta"><span class="hub-tag">영어학원</span><h3>영고 · 영어 3D 방탈출</h3><div class="hub-foot"><span>외부 라이브 주소 · 통계는 해당 사이트</span><span class="hub-go">입장하기 →</span></div></div>
           </a>
-          <a class="hub-more-btn" href="https://henry88587113-tech.github.io/younggo-3d-escape/#/more" target="_blank" rel="noopener noreferrer" data-more="younggo">🎮 일상·동물·우리집 3종 →</a>
+          <a class="hub-more-btn" href="https://henry88587113-tech.github.io/younggo-3d-escape/#/more" target="_blank" rel="noopener noreferrer" data-more="younggo">🎮 일상·동물·우리집·드라이브 4종 →</a>
         </article>
         <a class="hub-card" href="https://henry88587113-tech.github.io/hangyeore-3d-school/" target="_blank" rel="noopener noreferrer" data-cats="school">
           <div class="hub-thumb" style="--c1:#0f7a4f;--c2:#8fe3b0"><img class="hub-img" src="./assets/hub/hangyeore.jpg?v=20261220-hy2" alt="한겨레중 3D" loading="lazy"><span class="hub-state live">🟢 LIVE</span><div class="hub-thumb-title">한겨레중 1~3층 반탈출</div></div>

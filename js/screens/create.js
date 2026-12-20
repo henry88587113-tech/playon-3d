@@ -1,15 +1,15 @@
 // PLAY ON 3D — 간편 방 만들기 (3단계 마법사: 공간 → 게임 → 문제 → 방 코드·링크·QR 발급)
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-morebtn';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-morebtn';
-import { BUILTIN_QUESTIONS, SUBJECTS } from '../data/questions.js?v=20261220-morebtn';
-import { spaceArt, gameArt } from '../core/art.js?v=20261220-morebtn';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-more4';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-more4';
+import { BUILTIN_QUESTIONS, SUBJECTS } from '../data/questions.js?v=20261220-more4';
+import { spaceArt, gameArt } from '../core/art.js?v=20261220-more4';
 import {
   createRoom, inviteUrl, getCustomQuestions, addCustomQuestions, removeCustomQuestion,
   normalizeText, uid,
-} from '../core/store.js?v=20261220-morebtn';
-import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, buildQuestionFromForm, TYPE_LABEL, triggerDownload } from '../core/question-bank.js?v=20261220-morebtn';
-import { qrSvg } from '../core/qr.js?v=20261220-morebtn';
-import { toast, esc, copyText } from '../core/ui.js?v=20261220-morebtn';
+} from '../core/store.js?v=20261220-more4';
+import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, buildQuestionFromForm, TYPE_LABEL, triggerDownload } from '../core/question-bank.js?v=20261220-more4';
+import { qrSvg } from '../core/qr.js?v=20261220-more4';
+import { toast, esc, copyText } from '../core/ui.js?v=20261220-more4';
 
 // 각 미니게임 고유 실제 3D 캡처 썸네일 (메인 페이지와 동일 · 실패 시 gameArt SVG로 자동 폴백)
 const GAME_IMG = {

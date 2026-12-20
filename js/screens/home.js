@@ -1,12 +1,12 @@
 // PLAY ON 3D — 메인 랜딩(로비): ZEP 스타일 밝고 직관적인 3D 교육 게임 플랫폼 첫 화면
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-morebtn';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-morebtn';
-import { spaceArt, gameArt } from '../core/art.js?v=20261220-morebtn';
-import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261220-morebtn';
-import { toast, copyText } from '../core/ui.js?v=20261220-morebtn';
-import { getLogos } from '../core/store.js?v=20261220-morebtn';
-import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261220-morebtn';
-import { VIDEO_GUIDES } from '../data/videos.js?v=20261220-morebtn';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-more4';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-more4';
+import { spaceArt, gameArt } from '../core/art.js?v=20261220-more4';
+import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261220-more4';
+import { toast, copyText } from '../core/ui.js?v=20261220-more4';
+import { getLogos } from '../core/store.js?v=20261220-more4';
+import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261220-more4';
+import { VIDEO_GUIDES } from '../data/videos.js?v=20261220-more4';
 
 // 실제 3D 캡처 썸네일 (없으면 기존 SVG 아트로 자동 폴백)
 const SPACE_IMG = {
@@ -38,9 +38,9 @@ async function sharePlayOnPage() {
   toast('링크가 복사됐어요!', 'ok');
 }
 function thumb(img, art, alt) { return img ? `<img class="card-img" src="${img}" alt="${alt}" loading="lazy">` : art; }
-import { createStage, THREE } from '../three/engine.js?v=20261220-morebtn';
-import { buildWorld } from '../three/worlds.js?v=20261220-morebtn';
-import { createAvatar } from '../three/avatar.js?v=20261220-morebtn';
+import { createStage, THREE } from '../three/engine.js?v=20261220-more4';
+import { buildWorld } from '../three/worlds.js?v=20261220-more4';
+import { createAvatar } from '../three/avatar.js?v=20261220-more4';
 
 export function mountHome(root, app) {
   const cleanups = [];
@@ -98,7 +98,7 @@ root.innerHTML = `
     <section class="section home-video-banner" id="home-videos">
       <div class="hvb-card">
         <a class="hvb-thumb" href="#/videos" id="home-videos-thumb" aria-label="영상 · 가이드 모음 보기">
-          <img src="./assets/videos/video-world-intro.jpg?v=20261220-morebtn" alt="PLAY ON 3D 영상 · 가이드 모음 대표 썸네일" loading="lazy">
+          <img src="./assets/videos/video-world-intro.jpg?v=20261220-more4" alt="PLAY ON 3D 영상 · 가이드 모음 대표 썸네일" loading="lazy">
           <span class="hvb-play" aria-hidden="true">▶</span>
           <span class="hvb-tag">🎬 ${VIDEO_GUIDES.length}편</span>
         </a>
@@ -195,7 +195,7 @@ root.innerHTML = `
               <div class="hub-foot"><span>장소별 3D 방탈출 · 한국어</span><span class="hub-go">입장하기 →</span></div>
             </div>
           </a>
-          <a class="hub-more-btn" href="https://henry88587113-tech.github.io/malmun-3d-town/#/more" target="_blank" rel="noopener noreferrer" data-more="malmun">🎮 일상·동물·우리집 3종 →</a>
+          <a class="hub-more-btn" href="https://henry88587113-tech.github.io/malmun-3d-town/#/more" target="_blank" rel="noopener noreferrer" data-more="malmun">🎮 일상·동물·우리집·드라이브 4종 →</a>
         </article>
         <article class="hub-card hub-card-more" data-cats="younggo">
           <a class="hub-card-link" href="https://henry88587113-tech.github.io/younggo-3d-escape/" target="_blank" rel="noopener noreferrer">
@@ -210,7 +210,7 @@ root.innerHTML = `
               <div class="hub-foot"><span>학원 상담 · 영업용</span><span class="hub-go">입장하기 →</span></div>
             </div>
           </a>
-          <a class="hub-more-btn" href="https://henry88587113-tech.github.io/younggo-3d-escape/#/more" target="_blank" rel="noopener noreferrer" data-more="younggo">🎮 일상·동물·우리집 3종 →</a>
+          <a class="hub-more-btn" href="https://henry88587113-tech.github.io/younggo-3d-escape/#/more" target="_blank" rel="noopener noreferrer" data-more="younggo">🎮 일상·동물·우리집·드라이브 4종 →</a>
         </article>
         <a class="hub-card" href="https://henry88587113-tech.github.io/hangyeore-3d-school/" target="_blank" rel="noopener noreferrer" data-cats="school">
           <div class="hub-thumb" data-hub="hangyeore" style="--c1:#0f7a4f;--c2:#8fe3b0">

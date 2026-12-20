@@ -1,12 +1,12 @@
 // GAME 05. 방탈출 — 방 안의 빛나는 열쇠 3개를 찾아 문제를 맞히고, 마지막 문을 열어 탈출!
-import { THREE, toon, basicMat, canvasTex, makeAvatar, makeConfetti, makeLabelSprite } from './common.js?v=20261220-morebtn';
-import { makeSky } from '../three/engine.js?v=20261220-morebtn';
-import { enhanceEscapeTheme } from '../three/landmarks.js?v=20261220-morebtn';
-import { t as tr, tf } from '../core/i18n.js?v=20261220-morebtn';
-import { gateHtml, createGate, setDiffHud } from './gate.js?v=20261220-morebtn';
-import { sfx, unlockAudio } from '../core/sfx.js?v=20261220-morebtn';
-import { DIFF3, diffIdx, diffBadge, getDifficulty } from '../core/stars.js?v=20261220-morebtn';
-import { screenShake } from '../core/fx.js?v=20261220-morebtn';
+import { THREE, toon, basicMat, canvasTex, makeAvatar, makeConfetti, makeLabelSprite } from './common.js?v=20261220-more4';
+import { makeSky } from '../three/engine.js?v=20261220-more4';
+import { enhanceEscapeTheme } from '../three/landmarks.js?v=20261220-more4';
+import { t as tr, tf } from '../core/i18n.js?v=20261220-more4';
+import { gateHtml, createGate, setDiffHud } from './gate.js?v=20261220-more4';
+import { sfx, unlockAudio } from '../core/sfx.js?v=20261220-more4';
+import { DIFF3, diffIdx, diffBadge, getDifficulty } from '../core/stars.js?v=20261220-more4';
+import { screenShake } from '../core/fx.js?v=20261220-more4';
 
 export function createEscape(ctx) {
   const { scene, camera, quizCount = 3 } = ctx;

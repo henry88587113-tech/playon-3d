@@ -1284,7 +1284,7 @@ a.live-card:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(47
 .hub-go { font-weight: 900; color: #2d55c8; white-space: nowrap; }
 .hub-go.soon { color: #b58a00; }
 .hub-go.plan { color: #a34567; }
-/* 20261220-morebtn: 말문클릭/영고 카드 — 메인 입장 링크 + 하단 3종 직행 버튼 */
+/* 20261220-more4: 말문클릭/영고 카드 — 메인 입장 링크 + 하단 3종 직행 버튼 */
 .hub-card-link { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; color: inherit; text-decoration: none; }
 .hub-card-more .hub-meta { padding-bottom: 11px; }
 .hub-more-btn { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 15px 15px; padding: 12px 12px; border-radius: 14px; background: linear-gradient(135deg, #7a4dff 0%, #2d6bff 55%, #1aa7ff 100%); color: #fff; font-size: 13.5px; font-weight: 900; line-height: 1.3; text-align: center; text-decoration: none; border: 1.5px solid rgba(255,255,255,.6); box-shadow: 0 8px 18px rgba(58,92,255,.30); transition: transform .12s, filter .15s, box-shadow .15s; }

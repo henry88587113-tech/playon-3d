@@ -1,11 +1,11 @@
 // GAME 12. 🎳 볼링 — 방향과 파워를 맞춰 굴려 핀을 쓰러뜨려요! 스트라이크! (터치 한 번 · 완성 후 자동 문제)
-import { THREE, toon, makeLabelSprite, sceneBase, bigButton, lerpCamera, progressHtml, setProgress } from './mini.js?v=20261220-morebtn';
-import { makeAvatar, makeConfetti } from './common.js?v=20261220-morebtn';
-import { gateHtml, createGate } from './gate.js?v=20261220-morebtn';
-import { sfx, unlockAudio } from '../core/sfx.js?v=20261220-morebtn';
-import { DIFF3, diffIdx, getDifficulty } from '../core/stars.js?v=20261220-morebtn';
-import { screenShake } from '../core/fx.js?v=20261220-morebtn';
-import { t } from '../core/i18n.js?v=20261220-morebtn';
+import { THREE, toon, makeLabelSprite, sceneBase, bigButton, lerpCamera, progressHtml, setProgress } from './mini.js?v=20261220-more4';
+import { makeAvatar, makeConfetti } from './common.js?v=20261220-more4';
+import { gateHtml, createGate } from './gate.js?v=20261220-more4';
+import { sfx, unlockAudio } from '../core/sfx.js?v=20261220-more4';
+import { DIFF3, diffIdx, getDifficulty } from '../core/stars.js?v=20261220-more4';
+import { screenShake } from '../core/fx.js?v=20261220-more4';
+import { t } from '../core/i18n.js?v=20261220-more4';
 
 export function createBowling(ctx) {
   const { scene, camera, quizCount = 3 } = ctx;
