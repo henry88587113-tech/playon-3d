@@ -1,20 +1,20 @@
 // PLAY ON 3D — 앱 라우터 (#/ , #/create, #/room/:code, #/admin, #/tournaments, #/broadcast)
-import { mountHome } from './screens/home.js?v=20261220-desk1';
-import { mountCreate } from './screens/create.js?v=20261220-desk1';
-import { mountWorld } from './screens/world.js?v=20261220-desk1';
-import { isWebGLError, reportWebGLError, showWebGLFallback } from './core/webgl-fallback.js?v=20261220-desk1';
-import { mountAdmin } from './screens/admin.js?v=20261220-desk1';
-import { mountRentals } from './screens/rentals.js?v=20261220-desk1';
-import { mountDokdoGlobal } from './screens/dokdo-global.js?v=20261220-desk1';
-import { mountTournaments } from './screens/tournaments.js?v=20261220-desk1';
-import { mountBroadcast } from './screens/broadcast.js?v=20261220-desk1';
-import { closeModal } from './core/ui.js?v=20261220-desk1';
-import { installFlagify } from './core/flags.js?v=20261220-desk1';
-import { initI18n, mountLangSwitch, applyI18n, t, tf, getLang, setLang, onLangChange } from './core/i18n.js?v=20261220-desk1';
-import { initPwa, mountInstallButtons } from './core/pwa.js?v=20261220-desk1';
-import { installAppInstallCounter } from './core/app-install-counter.js?v=20261220-desk1';
-import * as store from './core/store.js?v=20261220-desk1';
-import * as quiz from './core/quiz-engine.js?v=20261220-desk1';
+import { mountHome } from './screens/home.js?v=20261220-vmove1';
+import { mountCreate } from './screens/create.js?v=20261220-vmove1';
+import { mountWorld } from './screens/world.js?v=20261220-vmove1';
+import { isWebGLError, reportWebGLError, showWebGLFallback } from './core/webgl-fallback.js?v=20261220-vmove1';
+import { mountAdmin } from './screens/admin.js?v=20261220-vmove1';
+import { mountRentals } from './screens/rentals.js?v=20261220-vmove1';
+import { mountDokdoGlobal } from './screens/dokdo-global.js?v=20261220-vmove1';
+import { mountTournaments } from './screens/tournaments.js?v=20261220-vmove1';
+import { mountBroadcast } from './screens/broadcast.js?v=20261220-vmove1';
+import { closeModal } from './core/ui.js?v=20261220-vmove1';
+import { installFlagify } from './core/flags.js?v=20261220-vmove1';
+import { initI18n, mountLangSwitch, applyI18n, t, tf, getLang, setLang, onLangChange } from './core/i18n.js?v=20261220-vmove1';
+import { initPwa, mountInstallButtons } from './core/pwa.js?v=20261220-vmove1';
+import { installAppInstallCounter } from './core/app-install-counter.js?v=20261220-vmove1';
+import * as store from './core/store.js?v=20261220-vmove1';
+import * as quiz from './core/quiz-engine.js?v=20261220-vmove1';
 
 const root = document.getElementById('app');
 let cleanup = null;
@@ -44,6 +44,8 @@ function render() {
   if (cleanup) { try { cleanup(); } catch (e) { console.error(e); } cleanup = null; }
   debug = {};
   try { closeModal(); } catch (_) {}
+  // 화면을 이동할 때 이전 화면의 플로팅 언어 선택기·누적 퀴즈 세션을 반드시 정리
+  document.querySelectorAll('#global-lang-switch').forEach((el) => { try { el.remove(); } catch (_) {} });
   // 화면을 옴길 때 열려 있던 퀴즈 세션을 반드시 정리 (남아 있으면 게임이 0.0초에 멈춤)
   try { quiz.cancelQuiz(); } catch (_) {}
   document.body.classList.remove('quiz-open');
@@ -83,7 +85,7 @@ window.addEventListener('DOMContentLoaded', () => {});
 
 window.__playon3d = {
   version: '1.0.0',
-  build: '20261220-desk1',
+  build: '20261220-vmove1',
   route: () => currentRoute,
   debug: () => debug,
   get world() { return debug.world ? debug.world() : null; },

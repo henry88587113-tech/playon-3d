@@ -1,15 +1,23 @@
 // PLAY ON 3D — 간편 방 만들기 (3단계 마법사: 공간 → 게임 → 문제 → 방 코드·링크·QR 발급)
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-desk1';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-desk1';
-import { BUILTIN_QUESTIONS, SUBJECTS } from '../data/questions.js?v=20261220-desk1';
-import { spaceArt, gameArt } from '../core/art.js?v=20261220-desk1';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-vmove1';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-vmove1';
+import { BUILTIN_QUESTIONS, SUBJECTS } from '../data/questions.js?v=20261220-vmove1';
+import { spaceArt, gameArt } from '../core/art.js?v=20261220-vmove1';
 import {
   createRoom, inviteUrl, getCustomQuestions, addCustomQuestions, removeCustomQuestion,
   normalizeText, uid,
-} from '../core/store.js?v=20261220-desk1';
-import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, buildQuestionFromForm, TYPE_LABEL, triggerDownload } from '../core/question-bank.js?v=20261220-desk1';
-import { qrSvg } from '../core/qr.js?v=20261220-desk1';
-import { toast, esc, copyText } from '../core/ui.js?v=20261220-desk1';
+} from '../core/store.js?v=20261220-vmove1';
+import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, buildQuestionFromForm, TYPE_LABEL, triggerDownload } from '../core/question-bank.js?v=20261220-vmove1';
+import { qrSvg } from '../core/qr.js?v=20261220-vmove1';
+import { toast, esc, copyText } from '../core/ui.js?v=20261220-vmove1';
+
+// 각 미니게임 고유 실제 3D 캡처 썸네일 (메인 페이지와 동일 · 실패 시 gameArt SVG로 자동 폴백)
+const GAME_IMG = {
+  run100: './assets/games/run100.png', hurdle: './assets/games/hurdle.png', relay: './assets/games/relay.png',
+  gourd: './assets/games/gourd.png', escape: './assets/games/escape.png', cooking: './assets/games/cooking.png',
+  convenience: './assets/games/convenience.png', basketball: './assets/games/basketball.png',
+  soccer: './assets/games/soccer.png', swimming: './assets/games/swimming.png', bowling: './assets/games/bowling.png',
+};
 
 function subjectCounts() {
   const m = {};
@@ -78,7 +86,7 @@ export function mountCreate(root, app) {
         <div class="pick-grid game-pick-grid">
           ${GAMES.map((g) => `
             <button type="button" class="pick-card game-pick" data-pick-game="${g.id}" aria-pressed="false" style="--gc:${g.color}">
-              <div class="pick-art">${gameArt(g.id)}<span class="pick-check">✓</span><span class="pick-emoji">${g.emoji}</span></div>
+              <div class="pick-art">${GAME_IMG[g.id] ? `<img class="pick-img" src="${GAME_IMG[g.id]}" alt="${esc(g.name)}" loading="lazy" onerror="this.remove()">` : ''}${gameArt(g.id)}<span class="pick-check">✓</span><span class="pick-emoji">${g.emoji}</span></div>
               <div class="pick-body">
                 <h3>${g.name}</h3>
                 <p>${g.tagline}</p>

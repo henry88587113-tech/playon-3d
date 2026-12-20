@@ -1,5 +1,5 @@
 // PLAY ON 3D — 카툰 로우폴리 아바타 (캐릭터 컬러 · 헤어 스타일 · 의상 스타일)
-import { THREE, toon, makeLabelSprite } from './engine.js?v=20261220-desk1';
+import { THREE, toon, makeLabelSprite } from './engine.js?v=20261220-vmove1';
 
 export const AVATAR_COLORS = [
   { id: 'coral', hex: '#ff8a5b', name: '코랄' },
@@ -199,13 +199,29 @@ export function createAvatar(config = {}, opts = {}) {
   if (opts.name) setName(opts.name);
 
   // ---- 애니메이션 ----
+  // · 걷기: 부드러운 팔/다리 스윙 + 이동 방향으로 회전(위치·회전은 호출한 화면이 제어)
+  // · 앉기: 좌판 높이(y)에 엉덩이를 내리고 허벅지를 앞으로 굽혀 의자/벤치에 정확히 착석
+  // · 이모트: wave(손 흔들기) · bow(인사) · listen(듣기) · stand(일어서기)
   let phase = 0;
-  let emoteT = 0;
-  let emoteName = null;
+  let emote = null; // { name:'wave'|'bow'|'listen'|'stand', t:0, dur }
+  let sitLiftCur = 0;
+  let currentAnim = 'idle';
+
+  function play(name, { dur = 0 } = {}) {
+    if (name === 'wave') emote = { name: 'wave', t: 0, dur: dur || 1.7 };
+    else if (name === 'bow' || name === 'greet') emote = { name: 'bow', t: 0, dur: dur || 1.15 };
+    else if (name === 'listen') emote = { name: 'listen', t: 0, dur: dur || 2.4 };
+    else if (name === 'stand') emote = { name: 'stand', t: 0, dur: dur || 0.45 };
+    else emote = null;
+  }
+
   function update(dt, state = {}) {
     const speed = state.speed || 0;
     const grounded = state.grounded !== false;
-    const moving = speed > 0.15;
+    const sitting = !!state.sitting;
+    const liftTarget = sitting ? (state.sitLift ?? 0.58) : 0;
+    sitLiftCur += (liftTarget - sitLiftCur) * (1 - Math.exp(-dt * 14));
+    const moving = !sitting && speed > 0.15;
     const amount = Math.min(1, speed / 5);
     if (moving) phase += dt * (5 + speed * 1.15);
     const s = Math.sin(phase);
@@ -213,7 +229,12 @@ export function createAvatar(config = {}, opts = {}) {
     const k = 1 - Math.exp(-dt * 14);
     const lerp = (obj, prop, target) => { obj.rotation[prop] += (target - obj.rotation[prop]) * k; };
 
-    if (!grounded) {
+    if (sitting) {
+      // 좌판에 앉은 자세: 허벅지를 앞으로 하고 양손은 무릎·좌판 옆에
+      lerp(legL, 'x', -1.42); lerp(legR, 'x', -1.42);
+      lerp(armL, 'x', 0.32 + idle * 0.02); lerp(armR, 'x', 0.32 - idle * 0.02);
+      lerp(armL, 'z', 0.22); lerp(armR, 'z', -0.22);
+    } else if (!grounded) {
       lerp(legL, 'x', 0.55); lerp(legR, 'x', -0.35);
       lerp(armL, 'x', -2.4); lerp(armR, 'x', -2.4);
       lerp(armL, 'z', 0.25); lerp(armR, 'z', -0.25);
@@ -225,18 +246,41 @@ export function createAvatar(config = {}, opts = {}) {
       lerp(armL, 'z', moving ? 0.08 : 0.06 + idle * 0.02);
       lerp(armR, 'z', moving ? -0.08 : -0.06 - idle * 0.02);
     }
-    // 이모트(손 흔들기)
-    if (emoteName === 'wave') {
-      emoteT += dt;
-      armR.rotation.z = -2.3 + Math.sin(emoteT * 10) * 0.35;
-      armR.rotation.x = 0;
-      if (emoteT > 1.6) { emoteName = null; emoteT = 0; }
-    }
-    body.position.y = grounded ? (moving ? Math.abs(Math.sin(phase * 2)) * 0.05 * amount : Math.sin((state.t || 0) * 2) * 0.02) : 0.05;
-    body.rotation.x = moving ? 0.08 * amount : 0;
-    if (label) label.position.y = 2.52 + body.position.y;
-  }
-  function wave() { emoteName = 'wave'; emoteT = 0; }
 
-  return { group, config: cfg, setConfig: applyConfig, setName, update, wave, get height() { return 2.2; } };
+    let bodyRotX = sitting ? 0.04 : (moving ? 0.08 * amount : 0);
+    let headTiltZ = 0; let headTurnY = 0;
+    // 이모트(손 흔들기 · 인사 · 듣기 · 일어서기)
+    if (emote) {
+      emote.t += dt;
+      const ph = Math.min(1, emote.t / emote.dur);
+      if (emote.name === 'wave') {
+        armR.rotation.z = -2.3 + Math.sin(emote.t * 10) * 0.35;
+        armR.rotation.x = 0;
+        armL.rotation.x += (0.06 - armL.rotation.x) * k;
+      } else if (emote.name === 'bow') {
+        bodyRotX += Math.sin(ph * Math.PI) * 0.68;
+        headTiltZ = Math.sin(ph * Math.PI) * 0.12;
+        armL.rotation.x += (0.2 - armL.rotation.x) * k; armR.rotation.x += (0.2 - armR.rotation.x) * k;
+      } else if (emote.name === 'listen') {
+        headTiltZ = 0.13 + Math.sin(emote.t * 6) * 0.03;
+        headTurnY = Math.sin(emote.t * 3) * 0.15;
+      } else if (emote.name === 'stand') {
+        bodyRotX += Math.sin(ph * Math.PI) * 0.18;
+      }
+      if (emote.t >= emote.dur) emote = null;
+    }
+    head.rotation.z = headTiltZ; head.rotation.y = headTurnY;
+    body.position.y = sitting ? -sitLiftCur + Math.sin((state.t || 0) * 2) * 0.008 : (grounded ? (moving ? Math.abs(Math.sin(phase * 2)) * 0.05 * amount : Math.sin((state.t || 0) * 2) * 0.02) : 0.05);
+    body.rotation.x = bodyRotX;
+    if (label) label.position.y = 2.52 + body.position.y;
+    currentAnim = sitting ? 'sit' : (emote ? emote.name : (!grounded ? 'jump' : (moving ? 'walk' : 'idle')));
+  }
+  function wave() { play('wave'); }
+
+  return {
+    group, config: cfg, setConfig: applyConfig, setName, update, wave, play,
+    get animName() { return currentAnim; },
+    get isSitting() { return currentAnim === 'sit'; },
+    get height() { return 2.2; },
+  };
 }

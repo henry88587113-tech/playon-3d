@@ -184,6 +184,8 @@ kbd{background:#eef3ff;border:1px solid #c9d7ff;border-bottom-width:2px;border-r
 .pick-card.selected{border-color:var(--blue);box-shadow:0 0 0 4px rgba(79,124,255,.2),0 16px 30px rgba(79,124,255,.22)}
 .pick-art{position:relative;aspect-ratio:5/3;overflow:hidden;background:#e8f4ff}
 .pick-art svg{width:100%;height:100%}
+.pick-art .pick-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.pick-art .pick-check,.pick-art .pick-emoji,.pick-art .tpl-ribbon{z-index:2}
 .pick-emoji{position:absolute;left:12px;top:12px;width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.95);display:grid;place-items:center;font-size:23px;box-shadow:var(--shadow-s)}
 .pick-check{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;background:#fff;border:3px solid #cfdcf7;color:transparent;display:grid;place-items:center;font-weight:900;font-size:18px;transition:all .15s;box-shadow:var(--shadow-s)}
 .pick-card.selected .pick-check{background:var(--blue);border-color:var(--blue);color:#fff;transform:scale(1.08)}
@@ -1091,18 +1093,21 @@ button.w-chip{cursor:pointer}
   .res-grid{grid-template-columns:1fr 1fr;gap:8px}
 }
 
-/* ================= 다국어 언어 전환 (KO | EN | JA | ZH | VI | ID | ES) ================= */
+/* ================= 다국어 언어 전환 — 🌐 한국어 ▾ 드롭다운 (다른 3D 체험관 5곳과 동일한 공통 UI) ================= */
 .lang-slot { display: inline-flex; align-items: center; }
-.lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255,255,255,0.92); border: 1.5px solid #d5def2; box-shadow: 0 2px 8px rgba(35,60,120,0.10); white-space: nowrap; }
-.lang-switch .ls-btn { appearance: none; border: 0; background: transparent; color: #56658a; font-weight: 800; font-size: 11.5px; line-height: 1; padding: 6px 7px; border-radius: 999px; cursor: pointer; letter-spacing: .2px; transition: background .15s, color .15s, transform .1s; }
-.lang-switch .ls-btn:hover { background: #eef3ff; color: #2d55c8; }
-.lang-switch .ls-btn.on { background: linear-gradient(135deg, #4f7cff, #2f5be0); color: #fff; box-shadow: 0 2px 6px rgba(47,91,224,0.35); }
-.lang-switch .ls-btn:active { transform: scale(0.95); }
-.global-lang-switch { position: fixed; right: 12px; bottom: 12px; z-index: 9000; }
-.dg-venue-right .lang-switch .ls-btn, .world-top-right .lang-switch .ls-btn { padding: 5px 6px; font-size: 11px; }
+.lang-pick { position: relative; display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 30px 0 12px; border-radius: 999px; background: #eef4ff; border: 1.5px solid #bcd2f2; font-weight: 900; font-size: 13.5px; color: var(--navy); white-space: nowrap; cursor: pointer; box-shadow: 0 2px 8px rgba(37, 99, 235, .10); user-select: none; transition: background .15s; }
+.lang-pick:hover { background: #e2edff; }
+.lang-pick:focus-within { outline: 3px solid rgba(37, 99, 235, .35); outline-offset: 2px; }
+.lang-pick .lp-globe { font-size: 16px; line-height: 1; }
+.lang-pick .lp-label { pointer-events: none; }
+.lang-pick .lp-caret { position: absolute; right: 11px; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--muted); pointer-events: none; }
+.lang-pick .lang-select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; margin: 0; padding: 0; cursor: pointer; font-size: 16px; }
+.global-lang-pick { position: fixed; right: 12px; bottom: 12px; z-index: 9000; }
+.world-top-right .lang-pick, .dg-venue-right .lang-pick { min-height: 38px; font-size: 12.5px; padding: 0 26px 0 10px; gap: 4px; }
+.world-top-right .lang-pick .lp-globe, .dg-venue-right .lang-pick .lp-globe { font-size: 14px; }
+.world-top-right .lang-pick .lp-caret, .dg-venue-right .lang-pick .lp-caret { right: 9px; }
 @media (max-width: 720px) {
-  .lang-switch { padding: 2px; }
-  .lang-switch .ls-btn { font-size: 10.5px; padding: 5px 5.5px; }
+  .lang-pick { min-height: 42px; font-size: 13px; padding: 0 28px 0 11px; }
   .nav { flex-wrap: wrap; row-gap: 6px; }
   .nav .lang-slot { order: 5; }
   .wiz-nav .lang-slot, .admin-nav .lang-slot { margin-left: auto; }
@@ -1502,13 +1507,19 @@ img { max-width: 100%; }
    2026-12-20 🏆 3D 대회 · 반 대항전 + 📺 16:9 골드 중계화면 (tourn1)
    ========================================================= */
 
-/* ---- 상단 헤더: 🏆 대회 메뉴 추가 후에도 1280px 한 줄 정렬 유지 ---- */
+/* ---- 상단 헤더: 🏆 대회 메뉴 + 🌐 언어 드롭다운 후에도 1280px 모든 언어 한 줄 정렬 유지 ---- */
 @media (min-width: 1280px) and (max-width: 1439px) {
-  .nav { gap: 7px; }
+  .nav { gap: 5px; padding-left: 16px; padding-right: 16px; }
+  .nav .brand { gap: 7px; }
+  .nav .brand-mark { width: 34px; height: 34px; font-size: 18px; border-radius: 10px; }
+  .nav .brand-name { font-size: 18px; }
   .nav-links { gap: 0; }
-  .nav-link { font-size: 13px; padding: 8px 6px; }
-  .nav .lang-switch { padding: 2px; }
-  .nav .lang-switch .ls-btn { font-size: 10.5px; padding: 5px 4.5px; }
+  .nav-link { font-size: 12px; padding: 7px 4px; }
+  .nav-cta { font-size: 12.5px; padding: 9px 12px; }
+  .nav .pwa-install-btn { font-size: 11.5px; padding: 7px 8px; }
+  .nav .lang-pick { min-height: 38px; font-size: 12.5px; padding: 0 26px 0 10px; gap: 4px; }
+  .nav .lang-pick .lp-globe { font-size: 14px; }
+  .nav .lang-pick .lp-caret { right: 9px; }
 }
 .nav-link.tn-top-link { color: #8a6200; }
 .nav-link.tn-top-link:hover { background: #fff4d6; color: #6b4a00; }
@@ -1782,6 +1793,33 @@ img { max-width: 100%; }
 .bd[data-mode="1v1"] .bd-bar { height: 10px; }
 .bd[data-mode="1v1"] .bd-pct { width: 42px; font-size: 13.5px; }
 .bd[data-mode="1v1"] .bd-score { width: 58px; font-size: 14px; }
+/* 1:1 팀 색상 명확 구분: A팀(블루) vs B팀(주황·골드) */
+.bd-team-card[data-team="0"] { border-color: rgba(95, 160, 255, .7); background: linear-gradient(155deg, rgba(79, 124, 255, .3), rgba(8, 13, 28, .74)); box-shadow: 0 0 20px -12px rgba(79, 124, 255, .95); }
+.bd-team-card[data-team="1"] { border-color: rgba(255, 170, 60, .8); background: linear-gradient(155deg, rgba(255, 150, 40, .3), rgba(8, 13, 28, .74)); box-shadow: 0 0 20px -12px rgba(255, 150, 40, .95); }
+.bd-team-card[data-team="0"] .bd-team-name { color: #c2dcff; }
+.bd-team-card[data-team="1"] .bd-team-name { color: #ffd694; }
+.bd-team-card[data-team="0"] .bd-team-score { color: #8fc2ff; }
+.bd-team-card[data-team="1"] .bd-team-score { color: #ffc266; }
+.bd-team-card[data-team="0"] .bd-team-bar i { background: linear-gradient(90deg, #5fe0ff, #4f7cff); }
+.bd-team-card[data-team="1"] .bd-team-bar i { background: linear-gradient(90deg, #ffd23c, #ff8a1f); }
+.bd-team-card[data-team="0"] .bd-team-rank { background: linear-gradient(135deg, #7fb4ff, #3a63ff); color: #fff; }
+.bd-team-card[data-team="1"] .bd-team-rank { background: linear-gradient(135deg, #ffcf5a, #f59e0b); color: #3d2500; }
+.bd-team-card[data-team="0"] .bd-team-members { color: #bcd8ff; }
+.bd-team-card[data-team="1"] .bd-team-members { color: #ffe0b0; }
+.bd-team-card.is-first[data-team="0"] { border-color: rgba(127, 180, 255, .95); }
+.bd-team-card.is-first[data-team="1"] { border-color: rgba(255, 200, 90, .98); }
+.bd-tbar[data-team="0"] .bd-tbar-name { color: #8fc2ff; }
+.bd-tbar[data-team="1"] .bd-tbar-name { color: #ffc266; }
+.bd-tbar[data-team="0"] .bd-tbar-track i { background: linear-gradient(90deg, #5fe0ff, #4f7cff); }
+.bd-tbar[data-team="1"] .bd-tbar-track i { background: linear-gradient(90deg, #ffd23c, #ff8a1f); }
+.bd-tbar[data-team="0"] .bd-tbar-pct { color: #bcd8ff; }
+.bd-tbar[data-team="1"] .bd-tbar-pct { color: #ffd694; }
+.bd-row[data-team="0"] .bd-team-pill { background: linear-gradient(135deg, #7fb4ff, #4f7cff); color: #fff; }
+.bd-row[data-team="1"] .bd-team-pill { background: linear-gradient(135deg, #ffcf5a, #ff9a2b); color: #3d2500; }
+.bd-row[data-team="0"] .bd-bar i { background: linear-gradient(90deg, #5fe0ff, #4f7cff); }
+.bd-row[data-team="1"] .bd-bar i { background: linear-gradient(90deg, #ffd23c, #ff8a1f); }
+.bd-row[data-team="0"] .bd-score { color: #8fc2ff; }
+.bd-row[data-team="1"] .bd-score { color: #ffc266; }
 
 .bd-caster-tag { display: inline-block; font-size: 11px; font-weight: 900; color: #f6de94; letter-spacing: .04em; margin-bottom: 4px; }
 .bd-caster-line { margin: 0; font-size: 13.5px; line-height: 1.45; font-weight: 700; color: #f4f7ff; }
@@ -1861,10 +1899,9 @@ img { max-width: 100%; }
 }
 
 /* 중계 헤더 안의 7개국어 전환 (고정 글로벌 스위치가 중계 화면을 가리지 않도록 헤더 슬롯 사용) */
-.bd-lang .lang-switch { padding: 2px; background: rgba(0, 0, 0, .35); border-color: rgba(246, 222, 148, .35); box-shadow: none; }
-.bd-lang .lang-switch .ls-btn { font-size: 10.5px; padding: 4px 5px; color: #e5d9b5; }
-.bd-lang .lang-switch .ls-btn:hover { background: rgba(246, 222, 148, .16); color: #fff; }
-.bd-lang .lang-switch .ls-btn.on { background: linear-gradient(135deg, #f6de94, #c9a250); color: #241a00; box-shadow: none; }
+.bd-lang .lang-pick { min-height: 36px; font-size: 12.5px; padding: 0 26px 0 10px; gap: 4px; background: rgba(0, 0, 0, .35); border-color: rgba(246, 222, 148, .35); color: #e5d9b5; box-shadow: none; }
+.bd-lang .lang-pick:hover { background: rgba(0, 0, 0, .5); }
+.bd-lang .lang-pick .lp-caret { color: #e5d9b5; right: 9px; }
 @media (max-width: 900px) {
   .bd-lang .lang-switch .ls-btn { font-size: 10px; padding: 4px 4.5px; }
 }
@@ -1980,3 +2017,75 @@ img { max-width: 100%; }
 .webgl-fallback-note{margin:14px 0 0!important;font-size:12px!important;color:#7b8aa0!important;line-height:1.5!important}
 .webgl-fallback-note a{color:#2a4c7d;font-weight:800;text-decoration:underline}
 @media (min-width:560px){.webgl-fallback-btns{flex-direction:row}.webgl-fallback-btns .btn{flex:1}}
+
+/* =========================================================
+   2026-12-20 🎤 말로/⌨️ 자판 2모드 조작 + 정밀 동선 (20261220-vmove1)
+   ========================================================= */
+.world-subrow .vmode-bar { margin-left: auto; display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(8,20,44,.84); border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(8px); box-shadow: 0 6px 18px rgba(0,0,0,.28); }
+.vmode-bar .vm-btn { border: 0; background: transparent; color: #dbe7ff; font-weight: 900; font-size: 12.5px; padding: 8px 13px; border-radius: 999px; white-space: nowrap; cursor: pointer; opacity: .82; }
+.vmode-bar .vm-btn:hover { opacity: 1; }
+.vmode-bar .vm-btn.on { opacity: 1; }
+.vmode-bar .vm-btn[data-vmode="voice"].on { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; box-shadow: 0 2px 12px rgba(109,40,217,.5); }
+.vmode-bar .vm-btn[data-vmode="key"].on { background: linear-gradient(135deg, #ffcf5a, #f59e0b); color: #3d2500; box-shadow: 0 2px 10px rgba(245,158,11,.45); }
+
+/* 음성/명령 입력창 (🎤 말로 움직이기 모드에서 강조) */
+.vcmd-dock { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); width: min(640px, calc(100vw - 440px)); z-index: 24; display: none; flex-direction: column; gap: 6px; padding: 8px; border-radius: 20px; background: rgba(255,255,255,.96); border: 2px solid #c4b5fd; box-shadow: 0 14px 36px rgba(0,0,0,.4); }
+body.vmode-voice .vcmd-dock { display: flex; }
+body.vmode-key .vcmd-dock { display: none; }
+.vcmd-row { display: flex; gap: 6px; align-items: center; }
+.vcmd-input { flex: 1; min-width: 0; border: 1.5px solid #d8c9f8; background: #faf8ff; border-radius: 999px; padding: 10px 14px; font-weight: 800; font-size: 13.5px; color: var(--navy); outline: none; }
+.vcmd-input:focus { border-color: #7c3aed; box-shadow: 0 0 0 3px rgba(124,58,237,.18); }
+.vcmd-send { border: 0; border-radius: 999px; padding: 10px 14px; font-weight: 900; font-size: 13px; color: #fff; background: linear-gradient(135deg, #2563eb, #1d4ed8); box-shadow: 0 4px 12px rgba(37,99,235,.35); white-space: nowrap; cursor: pointer; }
+.vcmd-mic { border: 0; border-radius: 999px; padding: 10px 13px; font-weight: 900; font-size: 14px; color: #fff; background: linear-gradient(135deg, #8b5cf6, #6d28d9); box-shadow: 0 4px 12px rgba(109,40,217,.35); white-space: nowrap; cursor: pointer; }
+.vcmd-mic.listening { background: linear-gradient(135deg, #e2564a, #b91c1c); animation: micPulse 1s infinite; }
+@keyframes micPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(226,86,74,.55); } 50% { box-shadow: 0 0 0 8px rgba(226,86,74,0); } }
+.vcmd-chips { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 1px; scrollbar-width: none; }
+.vcmd-chips::-webkit-scrollbar { display: none; }
+.vcmd-chip { flex: none; border: 1.5px solid #d8c9f8; background: #f7f2ff; color: #4c1d95; border-radius: 999px; padding: 6px 10px; font-weight: 800; font-size: 12px; white-space: nowrap; cursor: pointer; }
+.vcmd-chip:hover { background: #ede3ff; }
+
+/* 모바일 터치 패드(D-pad) — ⌨️ 자판으로 움직이기 모드에서 강조 */
+.kbd-pad { position: absolute; left: 20px; bottom: 24px; z-index: 25; display: none; grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(3, 44px); gap: 4px; padding: 8px; border-radius: 24px; background: rgba(8,20,44,.72); border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(6px); box-shadow: 0 10px 26px rgba(0,0,0,.3); touch-action: none; }
+body.vmode-key .kbd-pad { display: grid; }
+body.vmode-key .world-joy { display: none; }
+.kbd-pad .kp-btn { border: 0; border-radius: 14px; background: rgba(255,255,255,.14); color: #fff; font-size: 17px; font-weight: 900; display: grid; place-items: center; cursor: pointer; touch-action: none; }
+.kbd-pad .kp-btn:hover { background: rgba(255,255,255,.24); }
+.kbd-pad .kp-btn:active { background: rgba(255,210,60,.5); }
+.kbd-pad .kp-up { grid-area: 1 / 2; } .kbd-pad .kp-left { grid-area: 2 / 1; } .kbd-pad .kp-right { grid-area: 2 / 3; } .kbd-pad .kp-down { grid-area: 3 / 2; }
+.kbd-pad .kp-mid { grid-area: 2 / 2; display: grid; place-items: center; font-size: 11px; font-weight: 900; color: #ffcf5a; background: rgba(255,255,255,.08); border-radius: 50%; }
+
+.move-hint { position: absolute; right: 14px; bottom: 124px; z-index: 16; display: none; background: rgba(8,20,44,.72); color: #dbe7ff; border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 800; border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(6px); pointer-events: none; max-width: min(360px, 70vw); text-align: right; }
+body.vmode-key .move-hint { display: block; }
+.world-help-chip { display: none; }
+.world.game-on .vcmd-dock, .world.game-on .kbd-pad, .world.game-on .move-hint { display: none !important; }
+/* 발자국 토스트가 음성 입력창·터치 패드를 가리지 않게 위로 살짝 올림 */
+body.vmode-voice #toast-wrap { bottom: 120px; }
+
+@media (max-width: 720px) {
+  .world-subrow .vmode-bar { margin-left: 0; }
+  .world-subrow .vmode-bar .vm-btn { font-size: 11px; padding: 6px 9px; }
+  .vcmd-dock { width: calc(100% - 16px); bottom: 158px; padding: 6px; border-radius: 16px; gap: 4px; }
+  .vcmd-input { padding: 9px 12px; font-size: 12.5px; }
+  .vcmd-send, .vcmd-mic { padding: 9px 11px; font-size: 12.5px; }
+  .vcmd-chip { font-size: 11px; padding: 5px 8px; }
+  body.vmode-voice .world-prompt { bottom: 262px; }
+  body.vmode-key .world-prompt { bottom: 222px; }
+  .kbd-pad { left: 12px; bottom: 20px; grid-template-columns: repeat(3, 38px); grid-template-rows: repeat(3, 38px); padding: 6px; gap: 3px; border-radius: 20px; }
+  .kbd-pad .kp-btn { font-size: 15px; border-radius: 12px; }
+  .kbd-pad .kp-mid { font-size: 10px; }
+  .move-hint { left: 50%; right: auto; bottom: 162px; transform: translateX(-50%); font-size: 10.5px; max-width: calc(100% - 20px); text-align: center; white-space: normal; }
+  body.vmode-voice #toast-wrap { bottom: 250px; }
+  body.vmode-key #toast-wrap { bottom: 172px; }
+  /* 방 만들기(마법사) 상단 헤더 — 🌐 드롭다운 포함 모바일 390px 안에 깔끔하게 */
+  .wiz-nav { flex-wrap: wrap; gap: 8px; padding: 10px 12px; }
+  .wiz-nav .brand-mark { width: 32px; height: 32px; font-size: 16px; border-radius: 9px; }
+  .wiz-nav .brand-name { font-size: 17px; }
+  .wiz-nav .wiz-title { order: 10; flex: 1 0 100%; text-align: left; font-size: 15px; }
+  .wiz-nav .wiz-title small { font-size: 11.5px; }
+  .wiz-nav .install-slot { margin-left: auto; }
+  .wiz-nav .lang-slot { margin-left: 0; }
+  .wiz-nav .nav-cta { padding: 9px 13px; font-size: 13px; }
+  .wiz-nav .brand-name { display: none; }
+  .wiz-nav .brand { gap: 0; }
+}
+

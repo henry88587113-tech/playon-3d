@@ -1,10 +1,10 @@
 // PLAY ON 3D — 절차적 카툰 로우폴리 3D 공간 6종 (학교·놀이공원·바닷가·부엌·회사·독도 행사 맵)
 // 외부 모델/CDN 없이 모든 에셋을 코드로 만들기 때문에 0원 · CORS 0 · 실패 0입니다.
-import { THREE, toon, basicMat, canvasTex, makeLabelSprite, makeSky, makeCloud, makeTree, makeFlower } from './engine.js?v=20261220-desk1';
-import { drawTaegeukgi } from '../core/flags.js?v=20261220-desk1';
-import { GAME_MAP } from '../data/games.js?v=20261220-desk1';
-import { BOOTH_SLOTS } from '../data/spaces.js?v=20261220-desk1';
-import { enhanceDokdoSea, enhanceDokdoVenue, makeDokdoIslets, makeWavingFlag, makeGullFlock } from './landmarks.js?v=20261220-desk1';
+import { THREE, toon, basicMat, canvasTex, makeLabelSprite, makeSky, makeCloud, makeTree, makeFlower } from './engine.js?v=20261220-vmove1';
+import { drawTaegeukgi } from '../core/flags.js?v=20261220-vmove1';
+import { GAME_MAP } from '../data/games.js?v=20261220-vmove1';
+import { BOOTH_SLOTS } from '../data/spaces.js?v=20261220-vmove1';
+import { enhanceDokdoSea, enhanceDokdoVenue, makeDokdoIslets, makeWavingFlag, makeGullFlock } from './landmarks.js?v=20261220-vmove1';
 
 export const WORLD_BOUNDS = { minX: -12.3, maxX: 12.3, minZ: -11.2, maxZ: 11.2 };
 
@@ -32,6 +32,40 @@ function flagPole(x, z, colorTop = '#e8483c', height = 3.6) {
   g.position.set(x, 0, z);
   return g;
 }
+
+// 벤치 (좌판 윗면 y = 0.63 — 착석 지점 등록에 쓰는 실제 좌표)
+function addBench(parent, x, z, rotY = 0) {
+  const bench = new THREE.Group();
+  bench.add(box(2.4, 0.16, 0.6, '#d79a5b', 0, 0.55, 0));
+  bench.add(box(2.4, 0.6, 0.14, '#d79a5b', 0, 0.92, -0.28));
+  bench.add(box(0.14, 0.5, 0.5, '#8a8f9c', -1, 0.25, 0)); bench.add(box(0.14, 0.5, 0.5, '#8a8f9c', 1, 0.25, 0));
+  bench.position.set(x, 0, z);
+  bench.rotation.y = rotY;
+  parent.add(bench);
+  return bench;
+}
+
+// 게임 부스·특별 체험을 가리키는 음성/명령 키워드 (한국어 + English)
+const GAME_CMD_KEYWORDS = {
+  run100: ['100m', '달리기', 'run', 'race', '트랙'],
+  hurdle: ['장애물', '허들', 'hurdle'],
+  relay: ['계주', 'relay'],
+  gourd: ['박 터뜨리기', '박 터뜨', '박', 'gourd', 'balloon', 'pop'],
+  escape: ['방탈출', '탈출', 'escape', 'secret door'],
+  cooking: ['요리', 'cook', 'cooking'],
+  convenience: ['편의점', '계산', 'convenience', 'store'],
+  basketball: ['농구', 'basketball', 'hoop'],
+  soccer: ['축구', 'soccer', 'football'],
+  swimming: ['수영', 'swim'],
+  bowling: ['볼링', 'bowling'],
+};
+const SPECIAL_CMD_KEYWORDS = {
+  dokdoQuiz: ['골든벨', '독도 골든벨', '독도', 'golden bell', 'dokdo', 'quiz', '퀴즈'],
+  certKiosk: ['인증서', '발급소', 'certificate', 'cert', 'kiosk'],
+  prHall: ['홍보관', '홍보', 'pr hall', 'publicity'],
+  photoZone: ['포토존', '포토', '사진', 'photo', 'photo zone'],
+  stage: ['무대', '메인 무대', 'stage'],
+};
 
 function fenceRing(parent, { minX = -13, maxX = 13, minZ = -12.2, maxZ = 12.2, color = '#ffffff', gapFront = 2.2 } = {}) {
   const postGeo = new THREE.CylinderGeometry(0.08, 0.08, 0.9, 6);
@@ -136,14 +170,8 @@ function buildSchool(group, updaters) {
   const board = box(1.8, 1.15, 0.12, '#ffffff', 0, 3.5, 0.1); hoop.add(board);
   const ring = M(new THREE.TorusGeometry(0.34, 0.05, 7, 14), toon('#ff7a3c'), 0, 3.18, 0.5); ring.rotation.x = Math.PI / 2; hoop.add(ring);
   hoop.position.set(11.4, 0, 5.4); hoop.rotation.y = -1.2; group.add(hoop);
-  // 벤치
-  [[-6.5, 1.2], [6.5, 1.2]].forEach(([x, z]) => {
-    const bench = new THREE.Group();
-    bench.add(box(2.4, 0.16, 0.6, '#d79a5b', 0, 0.55, 0));
-    bench.add(box(2.4, 0.6, 0.14, '#d79a5b', 0, 0.92, -0.28));
-    bench.add(box(0.14, 0.5, 0.5, '#8a8f9c', -1, 0.25, 0)); bench.add(box(0.14, 0.5, 0.5, '#8a8f9c', 1, 0.25, 0));
-    bench.position.set(x, 0, z); group.add(bench);
-  });
+  // 벤치 (좌판 윗면 y = 0.63)
+  [[-6.5, 1.2], [6.5, 1.2]].forEach(([x, z]) => addBench(group, x, z, 0));
   // 조회대
   const stage = new THREE.Group();
   stage.add(box(4.4, 0.5, 2.2, '#c7d5ea', 0, 0.25, 0, { recv: true }));
@@ -151,7 +179,21 @@ function buildSchool(group, updaters) {
   stage.add(cyl(0.06, 0.06, 1.5, 6, '#9aa7c2', 0, 1.35, -0.3));
   stage.add(sph(0.12, '#3d4a6e', 0, 2.14, -0.3));
   stage.position.set(0, 0, -8.2); group.add(stage);
-  return { colliders: [{ x: 0, z: -14.4, hw: 6.8, hd: 2.2 }, { x: 0, z: -8.2, hw: 2.3, hd: 1.2 }, { x: 11.4, z: 5.4, r: 0.5 }] };
+  return {
+    colliders: [
+      { x: 0, z: -14.4, hw: 6.8, hd: 2.2 }, { x: 0, z: -8.2, hw: 2.3, hd: 1.2 }, { x: 11.4, z: 5.4, r: 0.5 },
+      { x: -6.5, z: 1.2, hw: 1.25, hd: 0.42 }, { x: 6.5, z: 1.2, hw: 1.25, hd: 0.42 },
+    ],
+    seats: [
+      { id: 'bench-1', label: '벤치', x: -6.5, y: 0.63, z: 1.2, rotY: 0 },
+      { id: 'bench-2', label: '벤치', x: 6.5, y: 0.63, z: 1.2, rotY: 0 },
+    ],
+    landmarks: [
+      { id: 'stage', label: '무대', keywords: ['무대', '조회대', '단상', 'stage', 'platform'], x: 0, z: -5.8, faceYaw: Math.PI },
+      { id: 'school', label: '학교 건물', keywords: ['학교', '건물', 'school', 'building'], x: 0, z: -10.6, faceYaw: Math.PI },
+    ],
+    exit: { id: 'exit-s', label: '출구', keywords: ['출구', '학교 정문', 'exit'], x: 0, z: 10.4, faceYaw: 0 },
+  };
 }
 
 // =====================================================================
@@ -258,7 +300,21 @@ function buildPark(group, updaters) {
     l.add(cyl(0.36, 0.18, 0.26, 8, '#ffe066', 0, 3.82, 0));
     l.position.set(x, 0, z); group.add(l);
   });
-  return { colliders: [{ x: -11.6, z: 1.0, r: 2.7 }, { x: 11.4, z: 10.0, r: 1.2 }] };
+  // 광장 벤치 2개 (좌판 윗면 y = 0.63)
+  const seats = [];
+  [[-3.8, 6.3], [3.8, 6.3]].forEach(([x, z], i) => { addBench(group, x, z, 0); seats.push({ id: 'bench-' + (i + 1), label: '벤치', x, y: 0.63, z, rotY: 0 }); });
+  return {
+    colliders: [
+      { x: -11.6, z: 1.0, r: 2.7 }, { x: 11.4, z: 10.0, r: 1.2 },
+      { x: -3.8, z: 6.3, hw: 1.25, hd: 0.42 }, { x: 3.8, z: 6.3, hw: 1.25, hd: 0.42 },
+    ],
+    seats,
+    landmarks: [
+      { id: 'carousel', label: '회전목마', keywords: ['회전목마', '목마', 'carousel', 'merry go round', 'merry-go-round'], x: -7.9, z: 0.7, faceYaw: Math.atan2(-11.6 - (-7.9), 1.0 - 0.7) },
+      { id: 'ferris', label: '관람차', keywords: ['관람차', '바퀴', 'ferris', 'wheel'], x: 0, z: -10.4, faceYaw: Math.PI },
+    ],
+    exit: { id: 'exit-p', label: '입장 아치', keywords: ['출구', '입구 아치', '입구', '아치', 'exit', 'arch'], x: 9.6, z: 8.6, faceYaw: Math.atan2(11.4 - 9.6, 10.0 - 8.6) },
+  };
 }
 
 // =====================================================================
@@ -364,7 +420,22 @@ function buildBeach(group, updaters) {
   }
   updaters.push((dt, t) => { gulls.forEach((x, i) => { const a = t * 0.35 + i * 1.5; x.g.position.set(Math.cos(a) * x.r, x.y + Math.sin(t * 2 + i) * 0.4, -15 + Math.sin(a) * 4); x.g.rotation.y = -a; x.wl.rotation.z = Math.sin(t * 7 + i) * 0.5; x.wr.rotation.z = -Math.sin(t * 7 + i) * 0.5; }); });
   fenceRing(group, { color: '#ffffff', minZ: -12.0, gapFront: 2.2 });
-  return { colliders: [{ x: 6.6, z: -4.2, r: 1.5 }, { x: -7.2, z: 0.6, r: 0.5 }, { x: 7.4, z: 0.8, r: 0.5 }] };
+  // 해변 벤치 2개 (바다 쪽을 바라보고 앉음 · 좌판 윗면 y = 0.63)
+  const seats = [];
+  [[-4.5, 7.6], [4.5, 7.6]].forEach(([x, z], i) => { addBench(group, x, z, Math.PI); seats.push({ id: 'bench-' + (i + 1), label: '벤치', x, y: 0.63, z, rotY: Math.PI }); });
+  return {
+    colliders: [
+      { x: 6.6, z: -4.2, r: 1.5 }, { x: -7.2, z: 0.6, r: 0.5 }, { x: 7.4, z: 0.8, r: 0.5 },
+      { x: -4.5, z: 7.6, hw: 1.25, hd: 0.42 }, { x: 4.5, z: 7.6, hw: 1.25, hd: 0.42 },
+    ],
+    seats,
+    landmarks: [
+      { id: 'sandcastle', label: '모래성', keywords: ['모래성', '모래', 'sandcastle', 'castle'], x: 4.3, z: -4.2, faceYaw: Math.atan2(6.6 - 4.3, 0) },
+      { id: 'parasol', label: '파라솔', keywords: ['파라솔', '양산', '그늘', 'parasol', 'umbrella'], x: -7.2, z: 2.8, faceYaw: Math.PI },
+      { id: 'lighthouse', label: '등대', keywords: ['등대', '섬', 'lighthouse', 'island'], x: 10.0, z: -10.4, faceYaw: Math.atan2(13.5 - 10.0, -22 - (-10.4)) },
+    ],
+    exit: { id: 'exit-b', label: '출구', keywords: ['출구', 'exit'], x: 0, z: 10.4, faceYaw: 0 },
+  };
 }
 
 // =====================================================================
@@ -437,13 +508,15 @@ function buildKitchen(group, updaters) {
   island.add(box(0.9, 0.08, 0.6, '#d9a86b', -1.7, 1.33, 0.2));
   island.add(box(0.5, 0.05, 0.12, '#c9d3e6', -1.7, 1.41, 0.2));
   island.position.set(0, 0, -3.2); group.add(island);
-  // 스툴 3개
-  [[-1.8, -0.9], [0, -0.9], [1.8, -0.9]].forEach(([x, z]) => {
+  // 스툴 3개 (좌판 윗면 y = 1.08 — 착석 지점 등록)
+  const seats = [];
+  [[-1.8, -0.9], [0, -0.9], [1.8, -0.9]].forEach(([x, z], i) => {
     const st = new THREE.Group();
     st.add(cyl(0.42, 0.4, 0.16, 12, '#ffd23c', 0, 1.0, 0));
     st.add(cyl(0.07, 0.07, 1.0, 6, '#9aa7c2', 0, 0.5, 0));
     st.add(cyl(0.36, 0.4, 0.08, 10, '#9aa7c2', 0, 0.05, 0));
     st.position.set(x, 0, z - 1.8); group.add(st);
+    seats.push({ id: 'stool-' + (i + 1), label: '스툴', x, y: 1.08, z: z - 1.8, rotY: Math.PI });
   });
   // 선반 (오른쪽 벽) + 단지들
   group.add(box(0.5, 0.16, 12, '#d79a5b', 13.6, 3.2, -2)); group.add(box(0.5, 0.16, 12, '#d79a5b', 13.6, 4.4, -2));
@@ -462,7 +535,16 @@ function buildKitchen(group, updaters) {
     group.add(cyl(0.85, 0.5, 0.5, 14, '#ffd23c', x, 5.2, z));
     group.add(sph(0.35, '#fff6c9', x, 4.95, z, null, 10, 8));
   });
-  return { colliders: [{ x: 0, z: -3.2, hw: 2.8, hd: 1.4 }, { x: -11.6, z: -11.4, hw: 1.6, hd: 1.2 }, { x: 0, z: -12.2, hw: 12, hd: 1.2 }] };
+  return {
+    colliders: [{ x: 0, z: -3.2, hw: 2.8, hd: 1.4 }, { x: -11.6, z: -11.4, hw: 1.6, hd: 1.2 }, { x: 0, z: -12.2, hw: 12, hd: 1.2 }],
+    seats,
+    landmarks: [
+      { id: 'stove', label: '조리대', keywords: ['조리대', '가스레인지', '냄비', '부엌', 'stove', 'cooktop', 'kitchen'], x: 0, z: -10.3, faceYaw: Math.PI },
+      { id: 'island', label: '식탁', keywords: ['식탁', '아일랜드', '테이블', 'table', 'island'], x: 4.2, z: -3.2, faceYaw: -Math.PI / 2 },
+      { id: 'fridge', label: '냉장고', keywords: ['냉장고', 'fridge', 'refrigerator'], x: -8.8, z: -9.4, faceYaw: Math.atan2(-11.6 - (-8.8), -11.4 - (-9.4)) },
+    ],
+    exit: { id: 'exit-k', label: '출구', keywords: ['출구', 'exit'], x: 0, z: 10.4, faceYaw: 0 },
+  };
 }
 
 // =====================================================================
@@ -519,6 +601,14 @@ function buildOffice(group, updaters) {
     d.position.set(x, 0, z); d.rotation.y = ry; group.add(d);
   }
   desk(-7.2, -6.6, 0.5); desk(7.2, -6.6, -0.5); desk(-7.2, 1.2, 0.5, '#b8f0a0'); desk(7.2, 1.2, -0.5, '#ffd0e0');
+  // 등록 좌석: 사무 책상 의자 4개 + 회의실 의자(앞쪽 3개) — 좌판 윗면 y = 0.69
+  const seats = [];
+  const addDeskChair = (dx, dz, ry, n) => {
+    const cx = dx + 1.65 * Math.sin(ry); const cz = dz + 1.65 * Math.cos(ry);
+    seats.push({ id: 'chair-' + n, label: '의자', x: +cx.toFixed(2), y: 0.69, z: +cz.toFixed(2), rotY: ry + Math.PI });
+  };
+  addDeskChair(-7.2, -6.6, 0.5, 1); addDeskChair(7.2, -6.6, -0.5, 2); addDeskChair(-7.2, 1.2, 0.5, 3); addDeskChair(7.2, 1.2, -0.5, 4);
+  [[-1.6, -8.3], [0, -8.3], [1.6, -8.3]].forEach(([x, z], i) => seats.push({ id: 'meet-chair-' + (i + 1), label: '의자', x, y: 0.69, z, rotY: Math.PI }));
   // 칸막이(파티션)
   [[-7.2, -4.6], [7.2, -4.6]].forEach(([x, z]) => { const p = box(3.2, 1.7, 0.14, '#cfe0ff', x, 1.0, z); p.rotation.y = x < 0 ? 0.5 : -0.5; group.add(p); });
   // 회의실 테이블 (뒤쪽 중앙)
@@ -562,7 +652,16 @@ function buildOffice(group, updaters) {
     group.add(box(3.2, 0.16, 0.8, '#ffffff', x, 6.6, z, { cast: false }));
     group.add(box(2.9, 0.1, 0.55, '#fff6c9', x, 6.5, z, { cast: false }));
   });
-  return { colliders: [{ x: 0, z: -9.6, hw: 2.9, hd: 1.5 }, { x: -7.2, z: -6.6, hw: 1.7, hd: 1.2 }, { x: 7.2, z: -6.6, hw: 1.7, hd: 1.2 }, { x: -7.2, z: 1.2, hw: 1.7, hd: 1.2 }, { x: 7.2, z: 1.2, hw: 1.7, hd: 1.2 }, { x: -11.8, z: -3.6, hw: 0.8, hd: 0.8 }, { x: 11.8, z: -3.6, hw: 0.8, hd: 0.8 }] };
+  return {
+    colliders: [{ x: 0, z: -9.6, hw: 2.9, hd: 1.5 }, { x: -7.2, z: -6.6, hw: 1.7, hd: 1.2 }, { x: 7.2, z: -6.6, hw: 1.7, hd: 1.2 }, { x: -7.2, z: 1.2, hw: 1.7, hd: 1.2 }, { x: 7.2, z: 1.2, hw: 1.7, hd: 1.2 }, { x: -11.8, z: -3.6, hw: 0.8, hd: 0.8 }, { x: 11.8, z: -3.6, hw: 0.8, hd: 0.8 }],
+    seats,
+    landmarks: [
+      { id: 'conference', label: '회의실', keywords: ['회의실', '회의', '회의 테이블', 'conference', 'meeting'], x: 0, z: -7.0, faceYaw: Math.PI },
+      { id: 'desk', label: '사무실 책상', keywords: ['책상', '사무실', '사무 책상', 'desk', 'office'], x: 7.2, z: 3.6, faceYaw: Math.PI },
+      { id: 'cooler', label: '정수기', keywords: ['정수기', '물', 'water', 'cooler'], x: -10.2, z: -3.6, faceYaw: -Math.PI / 2 },
+    ],
+    exit: { id: 'exit-o', label: '출구', keywords: ['출구', 'exit'], x: 0, z: 10.4, faceYaw: 0 },
+  };
 }
 
 // =====================================================================
@@ -656,8 +755,22 @@ function buildDokdo(group, updaters) {
     f.position.set(Math.cos(a) * 11.6, 0, Math.sin(a) * 9.6);
     group.add(f);
   }
-  // 울타리 대신 섬 가장자리 돌
-  return { colliders: [{ x: 0, z: -4.6, r: 1.5 }, { x: 0, z: -9.6, hw: 5.6, hd: 1.8 }, { x: -5.9, z: 2.2, r: 1.3 }], radius: 13.2 };
+  // 울타리 대신 섬 가장자리 돌 + 벤치 2개 (좌판 윗면 y = 0.63 · 무대 쪽을 바라보고 앉음)
+  const seats = [];
+  [[-6.4, 6.2], [6.4, 6.2]].forEach(([x, z], i) => { addBench(group, x, z, Math.PI); seats.push({ id: 'bench-' + (i + 1), label: '벤치', x, y: 0.63, z, rotY: Math.PI }); });
+  return {
+    colliders: [
+      { x: 0, z: -4.6, r: 1.5 }, { x: 0, z: -9.6, hw: 5.6, hd: 1.8 }, { x: -5.9, z: 2.2, r: 1.3 },
+      { x: -6.4, z: 6.2, hw: 1.25, hd: 0.42 }, { x: 6.4, z: 6.2, hw: 1.25, hd: 0.42 },
+    ],
+    seats,
+    landmarks: [
+      { id: 'stage', label: '무대', keywords: ['무대', '단상', '무대 앞', 'stage'], x: 0, z: -7.0, faceYaw: Math.PI },
+      { id: 'stele', label: '비석', keywords: ['비석', '표석', '독도 표석', '돌', 'stone', 'stele', 'monument'], x: -5.38, z: 4.03, faceYaw: Math.atan2(-5.9 - (-5.38), 2.2 - 4.03) },
+    ],
+    exit: { id: 'exit-d', label: '출구', keywords: ['출구', 'exit'], x: 0, z: 10.1, faceYaw: 0 },
+    radius: 13.2,
+  };
 }
 
 // =====================================================================
@@ -1005,6 +1118,9 @@ function buildDokdoVenue(group, updaters, opts = {}) {
     const pot = new THREE.Group(); pot.add(cyl(0.5, 0.38, 0.7, 10, '#e2694f', 0, 0.35, 0)); pot.add(sph(0.72, '#3fbe6a', 0, 1.25, 0, null, 9, 7)); pot.add(sph(0.46, '#54d97a', 0.4, 1.6, 0.1, null, 9, 7));
     pot.position.set(x, 0, z); group.add(pot);
   });
+  // 광장 벤치 2개 (좌판 윗면 y = 0.63 · 무대 쪽을 바라보고 앉음)
+  const seats = [];
+  [[-4.6, 10.6], [4.6, 10.6]].forEach(([x, z], i) => { addBench(group, x, z, Math.PI); seats.push({ id: 'bench-' + (i + 1), label: '벤치', x, y: 0.63, z, rotY: Math.PI }); });
   // 배경: 독도 두 섬 + 등대 + 배 + 갈매기
   function islet(x, z, scale, lighthouse) {
     const g = new THREE.Group();
@@ -1034,8 +1150,54 @@ function buildDokdoVenue(group, updaters, opts = {}) {
       { x: 0, z: 0.8, r: 1.7 }, // 인증서 발급소
       { x: -8.8, z: 2.4, r: 2.2 }, { x: 8.8, z: 2.4, r: 2.0 },
       { x: -10.6, z: -7.6, r: 1.2 }, { x: 10.6, z: -7.6, r: 1.2 },
+      { x: -4.6, z: 10.6, hw: 1.25, hd: 0.42 }, { x: 4.6, z: 10.6, hw: 1.25, hd: 0.42 },
     ],
+    seats,
+    landmarks: [],
+    exit: { id: 'exit-v', label: '출구', keywords: ['출구', 'exit'], x: 0, z: 11.6, faceYaw: 0 },
   };
+}
+
+// =====================================================================
+// 등록 지점 도우미 — 사람 같은 정밀 동선용 실제 좌표(좌석·랜드마크·포탈·출구)
+// =====================================================================
+function insideCollider(x, z, colliders, pad = 0.62) {
+  for (const c of colliders) {
+    if (c.r != null) { if (Math.hypot(x - c.x, z - c.z) < c.r + pad) return true; }
+    else if (c.hw != null) { if (Math.abs(x - c.x) < c.hw + pad && Math.abs(z - c.z) < c.hd + pad) return true; }
+  }
+  return false;
+}
+
+// 좌석 앞·뒤 중 장애물 없이 설 수 있는 자유 지점 — 걷기 목표로 사용 (바닥에 무릎 꿇기 0)
+function computeApproach(seat, bounds, colliders) {
+  const fx = Math.sin(seat.rotY || 0); const fz = Math.cos(seat.rotY || 0);
+  const tryDir = (sx, sz) => {
+    for (let d = 1.15; d <= 3.2; d += 0.15) {
+      const ax = seat.x + sx * d; const az = seat.z + sz * d;
+      if (ax < bounds.minX + 0.3 || ax > bounds.maxX - 0.3 || az < bounds.minZ + 0.3 || az > bounds.maxZ - 0.3) continue;
+      if (!insideCollider(ax, az, colliders, 0.62)) return { x: +ax.toFixed(2), z: +az.toFixed(2) };
+    }
+    return null;
+  };
+  const front = tryDir(fx, fz);   // 앉을 때 바라보는 쪽 앞
+  const back = tryDir(-fx, -fz);  // 등받이 뒤쪽
+  const cands = [front, back].filter(Boolean);
+  if (!cands.length) return { x: +(seat.x - fx * 1.25).toFixed(2), z: +(seat.z - fz * 1.25).toFixed(2) };
+  // 광장(스폰) 쪽에서 걸어가기 쉬운 쪽 우선
+  cands.sort((a, b) => Math.hypot(a.x, a.z - 3.2) - Math.hypot(b.x, b.z - 3.2));
+  return { x: cands[0].x, z: cands[0].z };
+}
+
+// 포탈/체험 지점 앞에 설 수 있는 자유 지점 (스폰 쪽을 바라보는 방향으로 baseDist~maxDist)
+function freeStandPoint(px, pz, towardX, towardZ, baseDist, maxDist, bounds, colliders) {
+  let dx = towardX - px; let dz = towardZ - pz; const len = Math.hypot(dx, dz) || 1; dx /= len; dz /= len;
+  for (let d = baseDist; d <= maxDist + 0.001; d += 0.1) {
+    const sx = Math.max(bounds.minX + 0.3, Math.min(bounds.maxX - 0.3, px + dx * d));
+    const sz = Math.max(bounds.minZ + 0.3, Math.min(bounds.maxZ - 0.3, pz + dz * d));
+    if (!insideCollider(sx, sz, colliders, 0.62)) return { x: +sx.toFixed(2), z: +sz.toFixed(2) };
+  }
+  return { x: +(px + dx * baseDist).toFixed(2), z: +(pz + dz * baseDist).toFixed(2) };
 }
 
 // =====================================================================
@@ -1077,18 +1239,43 @@ export function buildWorld(spaceId, { installedGames = [], logos = {} } = {}) {
   booths.forEach((b) => colliders.push({ x: b.x, z: b.z, r: 1.35 }));
 
   const specials = spaceId === 'dokdo'
-    ? [{ id: 'dokdoQuiz', x: 0, z: -4.6, radius: 2.5, label: '🇰🇷 독도 골든벨', color: '#e8483c' }]
+    ? [{ id: 'dokdoQuiz', x: 0, z: -4.6, radius: 2.5, standDist: 2.2, label: '🇰🇷 독도 골든벨', color: '#e8483c' }]
     : spaceId === 'dokdovenue' ? [
-      { id: 'certKiosk', x: 0, z: 0.8, radius: 2.5, label: '🎓 명예 방문 인증서 발급소', color: '#1fb573' },
-      { id: 'prHall', x: -8.8, z: 2.4, radius: 2.6, label: '🏛️ 독도 홍보관', color: '#4f7cff' },
-      { id: 'photoZone', x: 8.8, z: 2.4, radius: 2.5, label: '📸 기념사진 포토존', color: '#ff5fa2' },
-      { id: 'stage', x: 0, z: -6.2, radius: 2.8, label: '🎤 메인 무대 · LED 스크린', color: '#e8483c' },
+      { id: 'certKiosk', x: 0, z: 0.8, radius: 2.5, standDist: 2.35, label: '🎓 명예 방문 인증서 발급소', color: '#1fb573' },
+      { id: 'prHall', x: -8.8, z: 2.4, radius: 2.6, standDist: 2.85, label: '🏛️ 독도 홍보관', color: '#4f7cff' },
+      { id: 'photoZone', x: 8.8, z: 2.4, radius: 2.5, standDist: 2.65, label: '📸 기념사진 포토존', color: '#ff5fa2' },
+      { id: 'stage', x: 0, z: -6.2, radius: 2.8, standDist: 2.2, label: '🎤 메인 무대 · LED 스크린', color: '#e8483c' },
     ] : [];
+
+  const spawn = { x: 0, z: spaceId === 'dokdo' ? 3.6 : spaceId === 'dokdovenue' ? 6.2 : 3.2, ry: Math.PI };
+
+  // ---- 사람 같은 정밀 동선용 등록 지점 (실제 좌표 · 앉을 좌판 높이 y · 바라볼 방향 faceYaw) ----
+  const seats = (res.seats || []).map((s) => ({ ...s, approach: computeApproach(s, bounds, colliders) }));
+  const landmarks = (res.landmarks || []).map((l) => ({ ...l, standX: l.x, standZ: l.z }));
+  const portals = [];
+  booths.forEach((b) => {
+    const g = GAME_MAP[b.gameId];
+    if (!g) return;
+    const kws = [g.name, b.gameId].concat(GAME_CMD_KEYWORDS[b.gameId] || []);
+    const pt = freeStandPoint(b.x, b.z, spawn.x, spawn.z, 2.15, 2.55, bounds, colliders);
+    portals.push({
+      type: 'game', id: b.gameId, label: `${g.emoji} ${g.name}`, keywords: kws, x: b.x, z: b.z,
+      standX: pt.x, standZ: pt.z, faceYaw: Math.atan2(b.x - pt.x, b.z - pt.z),
+    });
+  });
+  specials.forEach((sp) => {
+    const pt = freeStandPoint(sp.x, sp.z, spawn.x, spawn.z, sp.standDist || 2.2, Math.min(3.4, (sp.radius || 2.2) + 0.7), bounds, colliders);
+    portals.push({
+      type: 'special', id: sp.id, label: sp.label, keywords: SPECIAL_CMD_KEYWORDS[sp.id] || [sp.label], x: sp.x, z: sp.z,
+      standX: pt.x, standZ: pt.z, faceYaw: Math.atan2(sp.x - pt.x, sp.z - pt.z), radius: sp.radius,
+    });
+  });
+  const exit = res.exit || null;
 
   return {
     id: spaceId,
-    group, sky, bounds, colliders, booths, specials,
-    spawn: { x: 0, z: spaceId === 'dokdo' ? 3.6 : spaceId === 'dokdovenue' ? 6.2 : 3.2, ry: Math.PI },
+    group, sky, bounds, colliders, booths, specials, seats, landmarks, portals, exit,
+    spawn,
     fog: def.fog,
     update(dt, t) { updaters.forEach((fn) => fn(dt, t)); booths.forEach((b) => b.update(dt, t)); },
     dispose() { updaters.length = 0; },

@@ -1,34 +1,37 @@
 // PLAY ON 3D — 3D 게임 월드 화면 (공간 이동 · 아바타 이동 · 자동 설치 게임 부스 · 아바타/랭킹 · 독도 골든벨)
-import { THREE, createStage } from '../three/engine.js?v=20261220-desk1';
-import { buildWorld } from '../three/worlds.js?v=20261220-desk1';
-import { createAvatar, AVATAR_COLORS, HAIR_STYLES, OUTFIT_STYLES } from '../three/avatar.js?v=20261220-desk1';
-import { SPACE_MAP } from '../data/spaces.js?v=20261220-desk1';
-import { GAME_MAP } from '../data/games.js?v=20261220-desk1';
+import { THREE, createStage } from '../three/engine.js?v=20261220-vmove1';
+import { buildWorld } from '../three/worlds.js?v=20261220-vmove1';
+import { createAvatar, AVATAR_COLORS, HAIR_STYLES, OUTFIT_STYLES } from '../three/avatar.js?v=20261220-vmove1';
+import { SPACE_MAP } from '../data/spaces.js?v=20261220-vmove1';
+import { GAME_MAP } from '../data/games.js?v=20261220-vmove1';
 import {
   roomFromInvite, getRoom, saveRoom, DOKDO_PRESET, getProfile, saveProfile,
   recordVisit, recordGame, recordSession, getRecords, getRentalBySlug,
-} from '../core/store.js?v=20261220-desk1';
-import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261220-desk1';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261220-desk1';
-import { t } from '../core/i18n.js?v=20261220-desk1';
-import { soundBtnHtml, bindSoundBtn, unlockAudio } from '../core/sfx.js?v=20261220-desk1';
-import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261220-desk1';
-import { toast, esc, openModal, closeModal, isModalOpen, fmtTime, copyText } from '../core/ui.js?v=20261220-desk1';
-import { isWebGLError, reportWebGLError, showWebGLFallback } from '../core/webgl-fallback.js?v=20261220-desk1';
-import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261220-desk1';
-import { inviteUrl, roomLinkPayload } from '../core/store.js?v=20261220-desk1';
-import { qrSvg } from '../core/qr.js?v=20261220-desk1';
-import { createRun100 } from '../games/run100.js?v=20261220-desk1';
-import { createHurdle } from '../games/hurdle.js?v=20261220-desk1';
-import { createRelay } from '../games/relay.js?v=20261220-desk1';
-import { createGourd } from '../games/gourd.js?v=20261220-desk1';
-import { createEscape } from '../games/escape.js?v=20261220-desk1';
-import { createCooking } from '../games/cooking.js?v=20261220-desk1';
-import { createConvenience } from '../games/convenience.js?v=20261220-desk1';
-import { createBasketball } from '../games/basketball.js?v=20261220-desk1';
-import { createSoccer } from '../games/soccer.js?v=20261220-desk1';
-import { createSwimming } from '../games/swimming.js?v=20261220-desk1';
-import { createBowling } from '../games/bowling.js?v=20261220-desk1';
+} from '../core/store.js?v=20261220-vmove1';
+import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261220-vmove1';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261220-vmove1';
+import { t, applyI18n, getLang } from '../core/i18n.js?v=20261220-vmove1';
+import { mountModeToggle, getControlMode } from '../core/control-mode.js?v=20261220-vmove1';
+import { createActionQueue } from '../core/action-queue.js?v=20261220-vmove1';
+import { speechSupported, createRecognizer, parseCommandChain, SPEECH_LANG } from '../core/voice.js?v=20261220-vmove1';
+import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261220-vmove1';
+import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261220-vmove1';
+import { toast, esc, openModal, closeModal, isModalOpen, fmtTime, copyText } from '../core/ui.js?v=20261220-vmove1';
+import { isWebGLError, reportWebGLError, showWebGLFallback } from '../core/webgl-fallback.js?v=20261220-vmove1';
+import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261220-vmove1';
+import { inviteUrl, roomLinkPayload } from '../core/store.js?v=20261220-vmove1';
+import { qrSvg } from '../core/qr.js?v=20261220-vmove1';
+import { createRun100 } from '../games/run100.js?v=20261220-vmove1';
+import { createHurdle } from '../games/hurdle.js?v=20261220-vmove1';
+import { createRelay } from '../games/relay.js?v=20261220-vmove1';
+import { createGourd } from '../games/gourd.js?v=20261220-vmove1';
+import { createEscape } from '../games/escape.js?v=20261220-vmove1';
+import { createCooking } from '../games/cooking.js?v=20261220-vmove1';
+import { createConvenience } from '../games/convenience.js?v=20261220-vmove1';
+import { createBasketball } from '../games/basketball.js?v=20261220-vmove1';
+import { createSoccer } from '../games/soccer.js?v=20261220-vmove1';
+import { createSwimming } from '../games/swimming.js?v=20261220-vmove1';
+import { createBowling } from '../games/bowling.js?v=20261220-vmove1';
 
 const GAME_FACTORY = { run100: createRun100, hurdle: createHurdle, relay: createRelay, gourd: createGourd, escape: createEscape, cooking: createCooking, convenience: createConvenience, basketball: createBasketball, soccer: createSoccer, swimming: createSwimming, bowling: createBowling };
 
@@ -77,6 +80,7 @@ export function mountWorld(root, app, params = {}) {
       <div class="world-subrow">
         <div class="world-game-chips" id="w-game-chips"></div>
         <div class="world-dokdo-hud" id="w-dokdo-hud" hidden>🇰🇷 독도 스탬프 <b id="w-stamp">0</b> / 3</div>
+        <div class="vmode-bar" id="w-vmode"></div>
       </div>
     </header>
 
@@ -91,6 +95,24 @@ export function mountWorld(root, app, params = {}) {
       <button type="button" class="w-act w-act-go" id="w-act-btn">⚡<small>시작</small></button>
     </div>
     <div class="world-help-chip">🕹 WASD/방향키 · 조이스틱으로 이동 · 게임 부스에 다가가거나 클릭!</div>
+
+    <div class="vcmd-dock" id="w-vcmd">
+      <div class="vcmd-row">
+        <input type="text" class="vcmd-input" id="w-vcmd-input" maxlength="120" autocomplete="off" spellcheck="false" enterkeyhint="send" placeholder="명령을 입력하거나 🎤로 말하세요">
+        <button type="button" class="vcmd-send" id="w-vcmd-send" aria-label="실행">▶</button>
+        <button type="button" class="vcmd-mic" id="w-vcmd-mic" aria-label="🎤 말하기" title="🎤 말하기">🎤</button>
+      </div>
+      <div class="vcmd-chips" id="w-vcmd-chips"></div>
+    </div>
+
+    <div class="kbd-pad" id="w-kbdpad" role="group" aria-label="이동 패드">
+      <button type="button" class="kp-btn kp-up" data-kdir="up" aria-label="앞으로">▲</button>
+      <button type="button" class="kp-btn kp-left" data-kdir="left" aria-label="왼쪽">◀</button>
+      <span class="kp-mid" aria-hidden="true">이동</span>
+      <button type="button" class="kp-btn kp-right" data-kdir="right" aria-label="오른쪽">▶</button>
+      <button type="button" class="kp-btn kp-down" data-kdir="down" aria-label="뒤로">▼</button>
+    </div>
+    <div class="move-hint" id="w-movehint">방향키 · 터치 패드로 걷고, 마우스·손가락으로 드래그해 시점을 돌려요</div>
 
     <div class="game-layer" id="game-layer" hidden>
       <div class="game-header">
@@ -141,7 +163,14 @@ export function mountWorld(root, app, params = {}) {
   const profile0 = getProfile();
   const playerAvatar = createAvatar(profile0.avatar, { name: profile0.name });
   stage.scene.add(playerAvatar.group);
-  const player = { x: 0, z: 3.2, y: 0, vy: 0, facing: Math.PI, speed: 0 };
+  const player = {
+    x: 0, z: 3.2, y: 0, vy: 0, facing: Math.PI, speed: 0,
+    sitting: false, seat: null, sitLift: 0, sitGlide: null, rising: false, riseT: 0, riseFrom: 0, faceTarget: null,
+  };
+  // 카메라 오빗(마우스·손가락 드래그 회전)
+  const camOrbit = { yaw: 0, pitch: 0.0 };
+  // 모바일 터치 패드(D-pad) 입력
+  const pad = { dirs: new Map(), burst: null, burstUntil: 0 };
 
   let world = null;
   let activeGame = null;
@@ -178,7 +207,10 @@ export function mountWorld(root, app, params = {}) {
     if (keys.has('KeyD') || keys.has('ArrowRight')) mx += 1;
     if (keys.has('KeyW') || keys.has('ArrowUp')) mz += 1;
     if (keys.has('KeyS') || keys.has('ArrowDown')) mz -= 1;
-    mx += joy.x; mz += -joy.y;
+    let px = 0; let py = 0;
+    pad.dirs.forEach((v) => { px += v.mx; py += v.mz; });
+    if (!px && !py && pad.burst && performance.now() < pad.burstUntil) { px = pad.burst.mx; py = pad.burst.mz; }
+    mx += joy.x + px; mz += -joy.y + py;
     const len = Math.hypot(mx, mz);
     if (len > 1) { mx /= len; mz /= len; }
     return { mx, mz };
@@ -225,8 +257,237 @@ export function mountWorld(root, app, params = {}) {
   const promptEl = $('#w-prompt');
   promptEl.addEventListener('click', () => interact());
 
+  // =========================================================================
+  // 공통 2모드 조작 — [🎤 말로 움직이기 | ⌨️ 자판으로 움직이기] + 정밀 동선
+  // =========================================================================
+  const vmodeHost = $('#w-vmode');
+  const vcmdInput = $('#w-vcmd-input');
+  const vcmdSend = $('#w-vcmd-send');
+  const vcmdMic = $('#w-vcmd-mic');
+  const vcmdChips = $('#w-vcmd-chips');
+  const kbdPad = $('#w-kbdpad');
+
+  // 공간별 연속 명령 칩 (한국어 원문 그대로가 js/data/i18n-dict.js 사전 키)
+  const SPACE_CHIPS = {
+    school: ['일어나서 무대로 가', '벤치에 앉아', '무대로 가서 손 흔들어', '점프해', '게임 부스로 가', '출구로 가'],
+    park: ['회전목마로 가서 인사해', '벤치에 앉아', '관람차로 가', '점프해', '게임 부스로 가', '출구로 가'],
+    beach: ['모래성 앞으로 가서 인사해', '벤치에 앉아', '파라솔로 가', '점프해', '게임 부스로 가', '출구로 가'],
+    kitchen: ['조리대 앞으로 가서 인사해', '스툴에 앉아', '식탁으로 가', '점프해', '게임 부스로 가', '출구로 가'],
+    office: ['회의실로 가서 인사해', '의자에 앉아', '책상으로 가', '점프해', '게임 부스로 가', '출구로 가'],
+    dokdo: ['비석 앞으로 걸어가서 인사해', '벤치에 앉아', '무대로 가서 손 흔들어', '점프해', '골든벨로 가', '출구로 가'],
+    dokdovenue: ['무대로 가서 손 흔들어', '벤치에 앉아', '포토존으로 가', '홍보관으로 가', '점프해', '출구로 가'],
+  };
+  function renderVcmdChips() {
+    const list = SPACE_CHIPS[currentSpace] || SPACE_CHIPS.school;
+    vcmdChips.innerHTML = list.map((cmd) => `<button type="button" class="vcmd-chip" data-cmd="${esc(cmd)}">${esc(cmd)}</button>`).join('');
+    try { applyI18n(vcmdChips); } catch (_) {}
+  }
+  vcmdChips.addEventListener('click', (e) => {
+    const b = e.target && e.target.closest ? e.target.closest('.vcmd-chip') : null;
+    if (!b) return;
+    vcmdInput.value = b.dataset.cmd || '';
+    submitVcmd(b.dataset.cmd || '');
+  });
+
+  // ---------------- 정밀 이동: 등록 지점 좌표 · 연속 행동 체인 (action-queue.js) ----------------
+  let motion = null;
+  let motionResolve = null;
+
+  function ctxPoints() {
+    if (!world) return { seats: [], landmarks: [], portals: [], exit: null, player: { x: player.x, z: player.z } };
+    return { seats: world.seats || [], landmarks: world.landmarks || [], portals: world.portals || [], exit: world.exit || null, player: { x: player.x, z: player.z } };
+  }
+  function lerpAngle(a, b, k) {
+    let d = ((b - a + Math.PI) % (Math.PI * 2)) - Math.PI;
+    if (d < -Math.PI) d += Math.PI * 2;
+    return a + d * k;
+  }
+  function finishMotion(ok) {
+    const fn = motionResolve; motionResolve = null; motion = null;
+    if (fn) fn(ok);
+  }
+  function cancelMotion() {
+    if (motion || motionResolve) { motion = null; const fn = motionResolve; motionResolve = null; if (fn) fn(false); }
+  }
+  function walkToPoint(tx, tz, { speed = 4.6, faceYaw = null, onArrive = null } = {}) {
+    cancelMotion();
+    player.faceTarget = null;
+    return new Promise((resolve) => {
+      motion = { tx, tz, speed, faceYaw, onArrive, avoidT: 0, avoidSign: 0, stuckT: 0 };
+      motionResolve = resolve;
+    });
+  }
+  function startStandUp() {
+    if (!player.sitting) return false;
+    player.sitting = false; player.seat = null;
+    player.rising = true; player.riseT = 0; player.riseFrom = player.y;
+    return true;
+  }
+
+  const queue = createActionQueue({ onCancel: cancelMotion });
+  // 프레임 속도와 무관하게 상태(착석 글라이드·일어서기·점프 착지)가 끝날 때까지 기다리는 헬퍼
+  function waitFor(cond, ctx, timeoutMs = 3200) {
+    return new Promise((resolve) => {
+      const t0 = performance.now();
+      const tick = () => {
+        if (ctx.cancelled()) return resolve(false);
+        if (cond() || performance.now() - t0 > timeoutMs) return resolve(true);
+        setTimeout(tick, 50);
+      };
+      tick();
+    });
+  }
+
+  async function sitDownAt(seat, ctx) {
+    if (!seat) { toast(t('여기에는 앉을 자리가 없어요.'), 'err'); return false; }
+    if (player.sitting) { startStandUp(); await waitFor(() => !player.rising, ctx); if (ctx.cancelled()) return false; }
+    // 1) 좌석 앞·뒤의 자유 지점까지 정확히 걷기
+    const ax = seat.approach ? seat.approach.x : seat.x; const az = seat.approach ? seat.approach.z : seat.z;
+    const ok = await walkToPoint(ax, az, { speed: 4.4, faceYaw: seat.rotY });
+    if (ctx.cancelled() || !ok) return false;
+    // 2) 좌판 윗면 높이 y에 정확히 착석 (0.3초 동안 미끄러지듯 앉음)
+    player.sitGlide = {
+      fromX: player.x, fromZ: player.z, fromY: player.y, fromRot: player.facing,
+      toX: seat.x, toZ: seat.z, toY: seat.y, toRot: seat.rotY == null ? player.facing : seat.rotY, t: 0, dur: 0.3,
+    };
+    player.sitting = true; player.seat = seat; player.speed = 0; player.faceTarget = null;
+    toast(`🪑 ${t('앉았어요!')}`, 'ok');
+    await waitFor(() => !player.sitGlide, ctx, 2400);
+    return true;
+  }
+
+  async function runCommand(cmd, ctx) {
+    if (ctx.cancelled()) return;
+    if (cmd.type === 'stand') {
+      if (player.sitting) { startStandUp(); toast(`🧍 ${t('일어섰어요!')}`, 'ok'); await waitFor(() => !player.rising, ctx, 2000); }
+      else { playerAvatar.play('stand'); toast(t('이미 서 있어요.')); await ctx.sleep(260); }
+      return;
+    }
+    if (cmd.type === 'sit') {
+      const seats = world.seats || [];
+      const seat = cmd.target || seats.slice().sort((a, b) => Math.hypot(a.x - player.x, a.z - player.z) - Math.hypot(b.x - player.x, b.z - player.z))[0];
+      await sitDownAt(seat, ctx);
+      return;
+    }
+    if (cmd.type === 'jump') {
+      if (player.sitting) { startStandUp(); await waitFor(() => !player.rising, ctx); if (ctx.cancelled()) return; }
+      if (player.y <= 0.001 && !player.rising) { player.vy = 8.2; jumpQueued = false; toast(`🦘 ${t('점프!')}`, 'ok'); }
+      await waitFor(() => player.y <= 0.001 && player.vy <= 0 && !player.rising, ctx, 2200);
+      return;
+    }
+    if (cmd.type === 'wave') {
+      playerAvatar.play('wave'); toast(`👋 ${t('손을 흔들어요!')}`, 'ok'); await ctx.sleep(520);
+      return;
+    }
+    if (cmd.type === 'greet') {
+      playerAvatar.play('bow'); toast(`🙇 ${t('인사해요!')}`, 'ok'); await ctx.sleep(620);
+      return;
+    }
+    if (cmd.type === 'go' && cmd.target) {
+      const tg = cmd.target;
+      if (player.sitting) { startStandUp(); await waitFor(() => !player.rising, ctx); if (ctx.cancelled()) return; }
+      const tx = tg.standX != null ? tg.standX : (tg.x != null ? tg.x : player.x);
+      const tz = tg.standZ != null ? tg.standZ : (tg.z != null ? tg.z : player.z);
+      const ok = await walkToPoint(tx, tz, { speed: 4.6, faceYaw: tg.faceYaw != null ? tg.faceYaw : null });
+      if (ctx.cancelled() || !ok) return;
+      const label = tg.label ? t(tg.label) : '';
+      toast(`📍 ${t('도착!')}${label ? ` · ${label}` : ''}`, 'ok');
+      await ctx.sleep(120);
+      return;
+    }
+    toast(t('무슨 명령인지 모르겠어요. 예) “벤치에 앉아”, “무대로 가”, “손 흔들어”'), 'err');
+  }
+
+  function handleCommand(raw) {
+    const text = String(raw || '').trim();
+    if (!text) return [];
+    const cmds = parseCommandChain(text, ctxPoints());
+    if (!cmds.length) { toast(t('무슨 명령인지 모르겠어요. 예) “벤치에 앉아”, “무대로 가”, “손 흔들어”'), 'err'); return []; }
+    const steps = cmds.map((cmd) => ({ label: cmd.text || text, run: (ctx) => runCommand(cmd, ctx) }));
+    queue.run(steps);
+    return cmds;
+  }
+  function submitVcmd(text) {
+    const txt = String(text || '').trim();
+    if (!txt) { try { vcmdInput.focus(); } catch (_) {} return; }
+    try { sfx.tap(); } catch (_) {}
+    handleCommand(txt);
+  }
+
+  // ---------------- 음성 입력 (SpeechRecognition) ----------------
+  let recog = null; let listening = false;
+  function setMicUI() {
+    if (!vcmdMic) return;
+    vcmdMic.classList.toggle('listening', listening);
+    vcmdMic.textContent = listening ? '🎙️' : '🎤';
+  }
+  function stopListenUI() { listening = false; setMicUI(); if (playerAvatar.animName === 'listen') playerAvatar.play('idle'); }
+  function toggleVoice() {
+    if (listening) { try { recog && recog.stop(); } catch (_) {} stopListenUI(); return; }
+    if (!speechSupported()) { toast(t('이 브라우저는 음성 인식을 지원하지 않아요. 아래 명령 칩을 눌러 주세요!'), 'err'); return; }
+    recog = createRecognizer({
+      lang: SPEECH_LANG[getLang()] || 'ko-KR',
+      onStart: () => { listening = true; setMicUI(); playerAvatar.play('listen'); },
+      onResult: (text) => {
+        if (!text) { toast(t('말을 못 들었어요. 다시 한 번 말해 주세요.')); return; }
+        vcmdInput.value = text;
+        submitVcmd(text);
+      },
+      onError: (err) => { stopListenUI(); if (err === 'not-allowed' || err === 'service-not-allowed') toast(t('마이크를 쓸 수 없어요. 아래 명령 칩을 눌러 주세요!'), 'err'); else if (err === 'no-speech') toast(t('말을 못 들었어요. 다시 한 번 말해 주세요.')); },
+      onEnd: () => stopListenUI(),
+    });
+    if (!recog) { toast(t('이 브라우저는 음성 인식을 지원하지 않아요. 아래 명령 칩을 눌러 주세요!'), 'err'); return; }
+    try { recog.start(); } catch (_) { toast(t('마이크를 쓸 수 없어요. 아래 명령 칩을 눌러 주세요!'), 'err'); }
+  }
+  vcmdSend.addEventListener('click', () => submitVcmd(vcmdInput.value));
+  vcmdInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); submitVcmd(vcmdInput.value); } });
+  vcmdMic.addEventListener('click', toggleVoice);
+
+  // ---------------- 2모드 토글 (localStorage 저장) ----------------
+  const vmode = mountModeToggle(vmodeHost, {
+    voiceLabel: '🎤 말로 움직이기', keyLabel: '⌨️ 자판으로 움직이기',
+    onChange: (m) => { try { vcmdInput.blur(); } catch (_) {} if (m === 'voice') { try { vcmdInput.focus({ preventScroll: true }); } catch (_) {} } },
+  });
+
+  // ---------------- 마우스 · 손가락 드래그로 시점 회전 ----------------
+  let drag = null; let dragMoved = false;
+  canvas.addEventListener('pointerdown', (e) => {
+    if (activeGame || isQuizOpen() || isModalOpen()) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, yaw: camOrbit.yaw, pitch: camOrbit.pitch };
+    dragMoved = false;
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x; const dy = e.clientY - drag.y;
+    if (Math.hypot(dx, dy) > 6) dragMoved = true;
+    if (!dragMoved) return;
+    camOrbit.yaw = drag.yaw - dx * 0.007;
+    camOrbit.pitch = Math.max(-0.28, Math.min(0.72, drag.pitch + dy * 0.0035));
+  });
+  const endDrag = (e) => { if (drag && e.pointerId === drag.id) drag = null; };
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+
+  // ---------------- 모바일 터치 패드(D-pad) — 자판 모드 강조 ----------------
+  const PAD_DIRS = { up: { mx: 0, mz: 1 }, down: { mx: 0, mz: -1 }, left: { mx: -1, mz: 0 }, right: { mx: 1, mz: 0 } };
+  kbdPad.querySelectorAll('.kp-btn').forEach((b) => {
+    const dir = PAD_DIRS[b.dataset.kdir]; if (!dir) return;
+    const press = (e) => {
+      e.preventDefault();
+      pad.dirs.set(b, dir); pad.burst = dir; pad.burstUntil = performance.now() + 200;
+      try { b.setPointerCapture && b.setPointerCapture(e.pointerId); } catch (_) {}
+    };
+    const release = () => { pad.dirs.delete(b); };
+    b.addEventListener('pointerdown', press);
+    b.addEventListener('pointerup', release);
+    b.addEventListener('pointercancel', release);
+    b.addEventListener('pointerleave', release);
+  });
+
   // ---------------- 월드 로딩/전환 ----------------
   function loadWorld(spaceId) {
+    try { queue.cancel(); } catch (_) {}
     if (world) {
       stage.scene.remove(world.group);
       if (world.sky) stage.scene.remove(world.sky);
@@ -237,7 +498,10 @@ export function mountWorld(root, app, params = {}) {
     stage.scene.add(world.group);
     if (world.sky) stage.scene.add(world.sky);
     stage.scene.fog = new THREE.Fog(world.fog || '#dff3ff', 34, 105);
-    player.x = world.spawn.x; player.z = world.spawn.z; player.y = 0; player.vy = 0; player.facing = world.spawn.ry;
+    player.x = world.spawn.x; player.z = world.spawn.z; player.y = 0; player.vy = 0; player.facing = world.spawn.ry; player.speed = 0;
+    player.sitting = false; player.seat = null; player.sitLift = 0; player.sitGlide = null; player.rising = false; player.faceTarget = null;
+    camOrbit.yaw = 0; camOrbit.pitch = 0;
+    renderVcmdChips();
     playerAvatar.group.position.set(player.x, 0, player.z);
     playerAvatar.group.rotation.y = player.facing;
     stage.camera.position.set(player.x * 0.55, 5.6, player.z + 8.8);
@@ -374,8 +638,7 @@ export function mountWorld(root, app, params = {}) {
     world.group.visible = true;
     playerAvatar.group.visible = true;
     delete canvas.dataset.game;
-    stage.camera.position.set(player.x * 0.55, 5.6, player.z + 8.8);
-    stage.camera.lookAt(player.x * 0.6, 1.5, player.z - 1.5);
+    updateCamera(0, true);
   }
 
   function finishGame(result) {
@@ -466,6 +729,7 @@ export function mountWorld(root, app, params = {}) {
   const raycaster = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
   canvas.addEventListener('click', (e) => {
+    if (dragMoved) { dragMoved = false; return; }
     if (activeGame || isQuizOpen() || isModalOpen() || !world) return;
     const r = canvas.getBoundingClientRect();
     ndc.x = ((e.clientX - r.left) / r.width) * 2 - 1;
@@ -633,44 +897,130 @@ export function mountWorld(root, app, params = {}) {
     return best;
   }
 
+  function updateCamera(dt, instant = false) {
+    const cam = stage.camera;
+    const horiz = 8.8 * Math.cos(camOrbit.pitch * 0.75);
+    const tx = player.x + Math.sin(camOrbit.yaw) * horiz;
+    const ty = 5.7 + camOrbit.pitch * 4.4;
+    const tz = player.z + Math.cos(camOrbit.yaw) * horiz;
+    const k = instant ? 1 : Math.min(1, dt * 4.5);
+    cam.position.x += (tx - cam.position.x) * k;
+    cam.position.y += (ty - cam.position.y) * k;
+    cam.position.z += (tz - cam.position.z) * k;
+    cam.lookAt(player.x, 1.5, player.z);
+  }
+
   function updateWorld(dt, t) {
     paused = isQuizOpen() || isModalOpen() || document.hidden;
-    const mv = paused ? { mx: 0, mz: 0 } : getWorldMove();
-    const moving = Math.hypot(mv.mx, mv.mz) > 0.08;
+    const raw = paused ? { mx: 0, mz: 0 } : getWorldMove();
+    const inputMoving = Math.hypot(raw.mx, raw.mz) > 0.08;
+    // 사람 손(방향키·조이스틱·터치 패드)이 들어오면 진행 중인 자동 명령 체인은 즉시 취소
+    if (inputMoving && (motion || queue.busy)) { try { queue.cancel(); } catch (_) {} }
+    // 카메라(드래그로 돌려놓은 시점) 기준으로 이동 방향 변환
+    const cs = Math.cos(camOrbit.yaw); const ss = Math.sin(camOrbit.yaw);
+    const wx = raw.mx * cs - raw.mz * ss;
+    const wz = -raw.mx * ss - raw.mz * cs;
     const SPEED = 6.6;
-    if (moving && !paused) {
-      let nx = player.x + mv.mx * SPEED * dt;
-      let nz = player.z - mv.mz * SPEED * dt;
+
+    if (motion && !paused) {
+      // 등록 지점 좌표로 정밀하게 걷기 (도착하면 faceYaw 로 정면 회전)
+      const dx = motion.tx - player.x; const dz = motion.tz - player.z;
+      const dist = Math.hypot(dx, dz);
+      if (dist < 0.14) {
+        if (motion.faceYaw != null) player.faceTarget = motion.faceYaw;
+        player.speed = 0;
+        const cb = motion.onArrive; finishMotion(true);
+        if (cb) { try { cb(); } catch (_) {} }
+      } else {
+        let dirX = dx / dist; let dirZ = dz / dist;
+        // 막히면 살짝 옆으로 비켜서 장애물을 돌아갑니다
+        if (motion.avoidT > 0) {
+          motion.avoidT -= dt;
+          const a = motion.avoidSign * 0.85; const c = Math.cos(a); const s = Math.sin(a);
+          const ax = dirX * c - dirZ * s; const az = dirX * s + dirZ * c; dirX = ax; dirZ = az;
+        }
+        const step = Math.min(dist, motion.speed * dt);
+        let nx = player.x + dirX * step; let nz = player.z + dirZ * step;
+        const res = resolveCollisions(nx, nz);
+        const b = world.bounds;
+        nx = Math.max(b.minX, Math.min(b.maxX, res.x));
+        nz = Math.max(b.minZ, Math.min(b.maxZ, res.z));
+        const movedLen = Math.hypot(nx - player.x, nz - player.z);
+        if (movedLen < step * 0.4) {
+          motion.stuckT += dt;
+          if (motion.stuckT > 0.16 && motion.avoidT <= 0) {
+            motion.avoidT = 0.55; motion.stuckT = 0;
+            if (!motion.avoidSign) motion.avoidSign = (player.x * dirZ - player.z * dirX) > 0 ? 1 : -1;
+          }
+        } else motion.stuckT = Math.max(0, motion.stuckT - dt * 0.5);
+        player.x = nx; player.z = nz;
+        player.facing = lerpAngle(player.facing, Math.atan2(dirX, dirZ), Math.min(1, dt * 10));
+        player.speed = motion.speed;
+      }
+    } else if (inputMoving && !paused) {
+      player.faceTarget = null;
+      if (player.sitting) startStandUp();
+      let nx = player.x + wx * SPEED * dt;
+      let nz = player.z + wz * SPEED * dt;
       const res = resolveCollisions(nx, nz);
       nx = res.x; nz = res.z;
       const b = world.bounds;
       nx = Math.max(b.minX, Math.min(b.maxX, nx));
       nz = Math.max(b.minZ, Math.min(b.maxZ, nz));
       player.x = nx; player.z = nz;
-      const target = Math.atan2(mv.mx, -mv.mz);
-      let diff = target - player.facing; while (diff > Math.PI) diff -= Math.PI * 2; while (diff < -Math.PI) diff += Math.PI * 2;
-      player.facing += diff * Math.min(1, dt * 12);
+      player.facing = lerpAngle(player.facing, Math.atan2(wx, wz), Math.min(1, dt * 12));
       player.speed = SPEED;
-    } else player.speed = 0;
-    // 점프
-    if (jumpQueued && !paused && player.y <= 0.001) { player.vy = 8.2; }
-    jumpQueued = false;
-    if (player.y > 0 || player.vy > 0) {
-      player.vy -= 21 * dt; player.y += player.vy * dt;
-      if (player.y <= 0) { player.y = 0; player.vy = 0; }
+    } else {
+      player.speed = 0;
     }
+
+    // 앉기(착석 글라이드) · 앉은 자세 유지 · 일어서기 · 점프
+    if (player.sitGlide) {
+      const g = player.sitGlide; g.t += dt;
+      const k = Math.min(1, g.t / g.dur); const e = k * k * (3 - 2 * k);
+      player.x = g.fromX + (g.toX - g.fromX) * e;
+      player.z = g.fromZ + (g.toZ - g.fromZ) * e;
+      player.y = g.fromY + (g.toY - g.fromY) * e;
+      player.facing = lerpAngle(g.fromRot, g.toRot, e);
+      player.sitLift = 0.58 * e; player.speed = 0;
+      if (k >= 1) { player.sitGlide = null; player.x = g.toX; player.z = g.toZ; player.y = g.toY; player.sitLift = 0.58; player.facing = g.toRot; }
+      jumpQueued = false;
+    } else if (player.sitting) {
+      player.y = player.seat ? player.seat.y : player.y;
+      player.sitLift = 0.58; player.vy = 0; player.speed = 0;
+      jumpQueued = false;
+    } else if (player.rising) {
+      player.riseT += dt; const k = Math.min(1, player.riseT / 0.34); const e = k * k * (3 - 2 * k);
+      player.y = player.riseFrom * (1 - e); player.sitLift = 0.58 * (1 - e); player.vy = 0;
+      jumpQueued = false;
+      if (k >= 1) { player.rising = false; player.y = 0; player.sitLift = 0; }
+    } else {
+      player.sitLift = 0;
+      if (jumpQueued && !paused && player.y <= 0.001) { player.vy = 8.2; }
+      jumpQueued = false;
+      if (player.y > 0 || player.vy > 0) {
+        player.vy -= 21 * dt; player.y += player.vy * dt;
+        if (player.y <= 0) { player.y = 0; player.vy = 0; }
+      }
+    }
+
+    // 도착 후 바라볼 방향으로 부드럽게 회전 (손이 움직이면 해제)
+    if (!motion && !inputMoving && player.faceTarget != null && !player.sitting && !player.sitGlide) {
+      player.facing = lerpAngle(player.facing, player.faceTarget, Math.min(1, dt * 9));
+      if (Math.abs(lerpAngle(player.facing, player.faceTarget, 1) - player.facing) < 0.02) { player.facing = player.faceTarget; player.faceTarget = null; }
+    }
+
     playerAvatar.group.position.set(player.x, player.y, player.z);
     playerAvatar.group.rotation.y = player.facing;
-    playerAvatar.update(dt, { speed: player.speed, grounded: player.y <= 0.001, t });
+    const seatedPose = player.sitting || !!player.sitGlide;
+    playerAvatar.update(dt, {
+      speed: player.speed, grounded: player.rising || (player.y <= 0.001 && !seatedPose), t,
+      sitting: seatedPose, sitLift: player.sitLift,
+    });
     world.update(dt, t);
 
-    // 카메라
-    const cam = stage.camera;
-    const tx = player.x * 0.55; const ty = 5.7; const tz = player.z + 8.8;
-    cam.position.x += (tx - cam.position.x) * Math.min(1, dt * 4.5);
-    cam.position.y += (ty - cam.position.y) * Math.min(1, dt * 4.5);
-    cam.position.z += (tz - cam.position.z) * Math.min(1, dt * 4.5);
-    cam.lookAt(player.x * 0.65, 1.5, player.z - 1.6);
+    // 카메라 (드래그로 돌린 시점 반영)
+    updateCamera(dt);
 
     // 프롬프트
     const near = paused ? nearTarget : findNear();
@@ -714,10 +1064,13 @@ export function mountWorld(root, app, params = {}) {
     world: () => ({
       code: room.code, roomName: room.name, spaces: room.spaces, games: room.games, quizCount: room.quizCount,
       space: currentSpace, pos: { x: +player.x.toFixed(2), z: +player.z.toFixed(2), y: +player.y.toFixed(2) },
-      camera: { fov: Math.round(stage.camera.fov), aspect: +stage.camera.aspect.toFixed(2) },
+      camera: { fov: Math.round(stage.camera.fov), aspect: +stage.camera.aspect.toFixed(2), yaw: +camOrbit.yaw.toFixed(3), pitch: +camOrbit.pitch.toFixed(3) },
       facing: +player.facing.toFixed(2), near: nearTarget ? { type: nearTarget.type, id: nearTarget.id } : null,
       activeGame: activeGame ? activeGame.id : null, gameState: activeGame ? activeGame.state : null, gameFinished,
       quiz: getQuizState(), stamps, paused,
+      mode: getControlMode(), sitting: !!player.sitting, seat: player.seat ? { id: player.seat.id, y: player.seat.y } : null,
+      anim: playerAvatar.animName, queueBusy: !!queue.busy, queueLabel: queue.label || '',
+      seats: world?.seats || [], landmarks: world?.landmarks || [], portals: world?.portals || [], exit: world?.exit || null,
       booths: (world?.booths || []).map((b) => ({ gameId: b.gameId, x: b.x, z: b.z })),
       specials: world?.specials || [],
     }),
@@ -726,6 +1079,10 @@ export function mountWorld(root, app, params = {}) {
       switchSpace: (id) => switchSpace(id),
       teleport: (x, z) => { player.x = x; player.z = z; },
       interact: () => interact(),
+      command: (text) => handleCommand(text),
+      parse: (text) => parseCommandChain(text, ctxPoints()),
+      stand: () => startStandUp(),
+      setMode: (m) => vmode.set(m),
     },
   });
 
@@ -733,6 +1090,8 @@ export function mountWorld(root, app, params = {}) {
     disposed = true;
     quizOnlySeq += 1;
     clearQuizOnlyTimer();
+    try { queue.cancel(); } catch (_) {}
+    try { recog && recog.stop(); } catch (_) {}
     try { cancelQuiz(); } catch (_) {}
     window.removeEventListener('keydown', onKeyDown);
     window.removeEventListener('keyup', onKeyUp);

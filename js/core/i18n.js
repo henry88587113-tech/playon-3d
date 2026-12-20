@@ -2,7 +2,7 @@
 // · 브라우저 자동번역(notranslate)은 그대로 잠가 두고, 우리 사전으로만 번역합니다.
 // · 화면이 그려진 뒤(DOM) + 나중에 뜨는 모달·퀴즈·토스트(MutationObserver)까지 자동 번역합니다.
 // · 한국어 원문을 기억해 두었다가 언어를 바꾸면 원문에서 다시 번역하므로 전환이 즉시·정확합니다.
-import { DICT, DYN_RULES, PHRASE_EXTRA } from '../data/i18n-dict.js?v=20261220-desk1';
+import { DICT, DYN_RULES, PHRASE_EXTRA } from '../data/i18n-dict.js?v=20261220-vmove1';
 
 export const LANGS = [
   { code: 'ko', label: 'KO', name: '한국어', htmlLang: 'ko' },
@@ -335,29 +335,49 @@ export function installI18nObserver() {
   if (lang !== 'ko') retranslateAll();
 }
 
-// ---------------- 언어 전환 버튼 ----------------
+// ---------------- 언어 전환 드롭다운 (🌐 한국어 ▾ — 다른 3D 체험관 5곳과 동일한 공통 UI) ----------------
 export function langSwitchHtml() {
-  return `<div class="lang-switch" role="group" aria-label="Language" data-i18n-skip="1">${LANGS.map((l) => `<button type="button" class="ls-btn${l.code === lang ? ' on' : ''}" data-lang="${l.code}" title="${l.name}">${l.label}</button>`).join('')}</div>`;
+  const cur = langInfo();
+  return `<label class="lang-pick" title="Language" data-i18n-skip="1" translate="no">
+    <span class="lp-globe" aria-hidden="true">🌐</span>
+    <span class="lp-label" data-lang-label>${cur.name}</span>
+    <span class="lp-caret" aria-hidden="true">▾</span>
+    <select class="lang-select" aria-label="Language">
+      ${LANGS.map((l) => `<option value="${l.code}"${getLang() === l.code ? ' selected' : ''}>${l.name}</option>`).join('')}
+    </select>
+  </label>`;
 }
 export function renderSwitches() {
-  document.querySelectorAll('.lang-switch .ls-btn').forEach((b) => b.classList.toggle('on', b.dataset.lang === lang));
+  const cur = langInfo();
+  document.querySelectorAll('.lang-pick').forEach((pick) => {
+    const lab = pick.querySelector('[data-lang-label]');
+    if (lab) lab.textContent = cur.name;
+    const sel = pick.querySelector('.lang-select');
+    if (sel && sel.value !== lang) sel.value = lang;
+  });
 }
 export function bindLangSwitch(root = document) {
-  root.querySelectorAll('.lang-switch .ls-btn').forEach((b) => {
-    if (b.dataset.bound) return; b.dataset.bound = '1';
-    b.addEventListener('click', () => setLang(b.dataset.lang));
+  root.querySelectorAll('.lang-pick .lang-select').forEach((sel) => {
+    if (sel.dataset.bound) return;
+    sel.dataset.bound = '1';
+    sel.addEventListener('change', () => {
+      const code = sel.value;
+      if (code === lang) return;
+      setLang(code);
+      renderSwitches();
+    });
   });
 }
 export function mountLangSwitch(root) {
-  // 화면 헤더의 [data-lang-slot] 자리에 언어 버튼을 넣습니다. (없으면 우상단 고정)
+  // 라우트가 바뀔 때마다 이전 화면이 만든 플로팅 언어 선택기를 반드시 먼저 제거 (하단 버튼 가림 방지)
+  document.querySelectorAll('#global-lang-switch').forEach((el) => { try { el.remove(); } catch (_) {} });
+  // 화면 헤더의 [data-lang-slot] 자리에 🌐 언어 드롭다운을 넣습니다. (없으면 우하단 고정)
   const slots = root.querySelectorAll('[data-lang-slot]');
   if (slots.length) slots.forEach((s) => { s.innerHTML = langSwitchHtml(); });
   else {
-    const old = document.getElementById('global-lang-switch');
-    if (old) old.remove();
     const box = document.createElement('div');
-    box.id = 'global-lang-switch'; box.className = 'lang-switch global-lang-switch'; box.setAttribute('data-i18n-skip', '1');
-    box.innerHTML = LANGS.map((l) => `<button type="button" class="ls-btn${l.code === lang ? ' on' : ''}" data-lang="${l.code}" title="${l.name}">${l.label}</button>`).join('');
+    box.id = 'global-lang-switch'; box.className = 'global-lang-pick';
+    box.innerHTML = langSwitchHtml();
     document.body.appendChild(box);
   }
   bindLangSwitch(root); bindLangSwitch(document);

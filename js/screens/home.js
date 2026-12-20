@@ -1,11 +1,11 @@
 // PLAY ON 3D — 메인 랜딩(로비): ZEP 스타일 밝고 직관적인 3D 교육 게임 플랫폼 첫 화면
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-desk1';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-desk1';
-import { spaceArt, gameArt } from '../core/art.js?v=20261220-desk1';
-import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261220-desk1';
-import { openModal, closeModal, toast, copyText } from '../core/ui.js?v=20261220-desk1';
-import { unlockAudio } from '../core/sfx.js?v=20261220-desk1';
-import { getLogos } from '../core/store.js?v=20261220-desk1';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-vmove1';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-vmove1';
+import { spaceArt, gameArt } from '../core/art.js?v=20261220-vmove1';
+import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261220-vmove1';
+import { openModal, closeModal, toast, copyText } from '../core/ui.js?v=20261220-vmove1';
+import { unlockAudio } from '../core/sfx.js?v=20261220-vmove1';
+import { getLogos } from '../core/store.js?v=20261220-vmove1';
 
 // 실제 3D 캡처 썸네일 (없으면 기존 SVG 아트로 자동 폴백)
 const SPACE_IMG = {
@@ -67,9 +67,9 @@ async function sharePlayOnPage() {
   toast('링크가 복사됐어요!', 'ok');
 }
 function thumb(img, art, alt) { return img ? `<img class="card-img" src="${img}" alt="${alt}" loading="lazy">` : art; }
-import { createStage, THREE } from '../three/engine.js?v=20261220-desk1';
-import { buildWorld } from '../three/worlds.js?v=20261220-desk1';
-import { createAvatar } from '../three/avatar.js?v=20261220-desk1';
+import { createStage, THREE } from '../three/engine.js?v=20261220-vmove1';
+import { buildWorld } from '../three/worlds.js?v=20261220-vmove1';
+import { createAvatar } from '../three/avatar.js?v=20261220-vmove1';
 
 export function mountHome(root, app) {
   const cleanups = [];
