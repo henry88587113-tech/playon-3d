@@ -4,7 +4,7 @@
 // · #/broadcast?mode=3v3&space=dokdo&official=1 → 저장하지 않는 시연 미리보기
 // · 종료 시 우승 시상식(1·2·3위 + 팡파레·컨페티)
 import {
-  TOURN_MODE_MAP, TOURN_SPACE_MAP, getTournament, finishTournament, startTournamentDemo, simulate, casterLine, fmtRemain, makePreviewRoom,
+  TOURN_MODE_MAP, TOURN_SPACE_MAP, getTournament, finishTournament, startTournamentDemo, simulate, casterLine, fmtRemain, makePreviewRoom, teamName,
 } from '../core/tournament.js?v=20261220-tourn1';
 import { toast } from '../core/ui.js?v=20261220-tourn1';
 import { applyI18n, getLang, onLangChange } from '../core/i18n.js?v=20261220-tourn1';
@@ -13,6 +13,21 @@ import { sfx, unlockAudio } from '../core/sfx.js?v=20261220-tourn1';
 const SPACE_LABEL = { dokdo: '독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };
 const SPACE_TAG = { dokdo: '독도 글로벌 체험관', malmun: '말문클릭 카페 탈출', younggo: '영고학원 3D 방탈출', hangyeore: '한겨레중 1~3층 반탈출', uiwang: '의왕시청소년수련관 3D' };
 const MODE_SHORT = { '1v1': '1:1', '2v2': '2:2', '3v3': '3:3', '30': '30명' };
+// 시연 미리보기 방 이름 (7개국어 — 무대 하단에 표시)
+const PREVIEW_NAMES = {
+  official: {
+    ko: '배틀링고 × PLAY ON 3D 공식 대회', en: 'BattleLingo × PLAY ON 3D Official Tournament', ja: 'バトルリンゴ × PLAY ON 3D 公式大会',
+    zh: 'BattleLingo × PLAY ON 3D 官方比赛', vi: 'Giải chính thức BattleLingo × PLAY ON 3D', id: 'Turnamen Resmi BattleLingo × PLAY ON 3D', es: 'Torneo oficial BattleLingo × PLAY ON 3D',
+  },
+  class: {
+    ko: '반 대항전 미리보기', en: 'Class Battle Preview', ja: 'クラス対抗戦プレビュー',
+    zh: '班级对抗赛预览', vi: 'Xem trước trận lớp đấu lớp', id: 'Pratinjau Pertandingan Antarkelas', es: 'Vista previa del duelo de clases',
+  },
+};
+function previewRoomName(isPreview, kind, lang) {
+  const row = PREVIEW_NAMES[kind === 'official' ? 'official' : 'class'];
+  return row[lang] || row.ko;
+}
 
 function setI18nText(el, koText) {
   if (!el) return;
@@ -154,7 +169,7 @@ export function mountBroadcast(root, app) {
   $('#bd-mode').textContent = MODE_SHORT[room.mode] || room.mode;
   $('#bd-code').textContent = preview ? '#DEMO' : `#${room.code}`;
   if (preview && previewOfficial) $('#bd-demo-text').textContent = '🧪 시연 미리보기 · 단독 모드';
-  $('#bd-stage-title').textContent = room.name;
+  $('#bd-stage-title').textContent = preview ? previewRoomName(true, room.kind, getLang()) : room.name;
   $('#bd-sm-short').textContent = MODE_SHORT[room.mode] || room.mode;
   $('#bd-sm-tail').textContent = mode.teams ? `${mode.players}명` : '단체전';
   $('#bd-board-count').textContent = String(room.participants.length);
@@ -311,7 +326,7 @@ export function mountBroadcast(root, app) {
 
     // 1위 스포트라이트
     const teamMode = isTeams;
-    const leadName = teamMode ? (st.leaderTeam ? st.leaderTeam.name : '-') : (st.leader ? st.leader.name : '-');
+    const leadName = teamMode ? (st.leaderTeam ? teamName(st.leaderTeam.name, getLang()) : '-') : (st.leader ? st.leader.name : '-');
     const leadPct = teamMode ? (st.leaderTeam ? st.leaderTeam.progress : 0) : (st.leader ? st.leader.progress : 0);
     const leadScore = teamMode ? (st.leaderTeam ? st.leaderTeam.score : 0) : (st.leader ? st.leader.score : 0);
     $('#bd-leader-name').textContent = leadName;
@@ -453,6 +468,7 @@ export function mountBroadcast(root, app) {
   // ---------- 언어 변경 시 캐스터·동적 문구 즉시 갱신 ----------
   const offLang = onLangChange(() => {
     lastCaster = '';
+    if (preview) $('#bd-stage-title').textContent = previewRoomName(true, room.kind, getLang());
     try { tick(); } catch (_) {}
     syncFsLabel();
   });
