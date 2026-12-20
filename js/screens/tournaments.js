@@ -1007,7 +1007,7 @@ export function mountTournaments(root, app) {
         : `<p class="qk-fb no"><span>아쉬워요! 정답은</span> <b data-i18n-skip="1">${esc(q.answer)}</b></p>`;
     }
     return `<div class="qk-q-card" data-qtype="${q.type}">
-      <div class="qk-q-meta"><span class="qk-q-num"><span>문제</span> <b>${st.qIndex + 1}</b> / <b>${st.qCount}</b></span><span class="qk-q-sub" data-i18n-skip="1">${esc(q.subject || '')}</span></div>
+      ${q.subject ? `<div class="qk-q-meta"><span class="qk-q-sub" data-i18n-skip="1">${esc(q.subject)}</span></div>` : ''}
       <p class="qk-q-text" data-i18n-skip="1">${esc(q.q)}</p>
       <div class="qk-opts ${q.type === 'ox' ? 'is-ox' : ''}">${opts}</div>
       ${fb}

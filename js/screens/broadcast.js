@@ -7,7 +7,7 @@ import {
   TOURN_MODE_MAP, TOURN_SPACE_MAP, getTournament, finishTournament, startTournamentDemo, simulate, casterLine, fmtRemain, makePreviewRoom, teamName,
 } from '../core/tournament.js?v=20261221-quick1';
 import { toast, esc } from '../core/ui.js?v=20261221-quick1';
-import { applyI18n, getLang, onLangChange } from '../core/i18n.js?v=20261221-quick1';
+import { applyI18n, getLang, onLangChange, mountLangSwitch } from '../core/i18n.js?v=20261221-quick1';
 import { sfx, unlockAudio } from '../core/sfx.js?v=20261221-quick1';
 import { subscribeRoom, computeRoomState, POLL_MS } from '../core/live-room.js?v=20261221-quick1';
 
@@ -661,6 +661,7 @@ function mountCloudBroadcast(root, app, code) {
     $('#bd-bt-team').hidden = !isTeams;
     $('#bd-bt-30').hidden = !!isTeams;
     applyI18n(root);
+    try { mountLangSwitch(root); } catch (_) {}
     boardSig = '';
     buildBoard();
     bindCloudFs();
