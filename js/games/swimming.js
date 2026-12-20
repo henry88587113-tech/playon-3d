@@ -1,11 +1,11 @@
 // GAME 11. 🏊 수영 레이스 — 좌/우 버튼을 번갈아 터치하며 25m 결승선 골인 (터치 한 번 · 완성 후 자동 문제)
-import { THREE, toon, makeLabelSprite, sceneBase, bigButton, lerpCamera, progressHtml, setProgress } from './mini.js?v=20261220-tourn1';
-import { makeAvatar, makeConfetti } from './common.js?v=20261220-tourn1';
-import { gateHtml, createGate } from './gate.js?v=20261220-tourn1';
-import { sfx, unlockAudio } from '../core/sfx.js?v=20261220-tourn1';
-import { DIFF3, diffIdx, getDifficulty } from '../core/stars.js?v=20261220-tourn1';
-import { screenShake } from '../core/fx.js?v=20261220-tourn1';
-import { t } from '../core/i18n.js?v=20261220-tourn1';
+import { THREE, toon, makeLabelSprite, sceneBase, bigButton, lerpCamera, progressHtml, setProgress } from './mini.js?v=20261220-err1';
+import { makeAvatar, makeConfetti } from './common.js?v=20261220-err1';
+import { gateHtml, createGate } from './gate.js?v=20261220-err1';
+import { sfx, unlockAudio } from '../core/sfx.js?v=20261220-err1';
+import { DIFF3, diffIdx, getDifficulty } from '../core/stars.js?v=20261220-err1';
+import { screenShake } from '../core/fx.js?v=20261220-err1';
+import { t } from '../core/i18n.js?v=20261220-err1';
 
 const LEN = 25;
 

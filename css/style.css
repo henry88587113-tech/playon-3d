@@ -1946,3 +1946,19 @@ img { max-width: 100%; }
   .bd-lang .lang-switch .ls-btn { padding: 4px 4px; font-size: 10px; }
   .bd-meta { padding: 6px 11px; font-size: 12.5px; gap: 8px; }
 }
+
+/* ── WebGL을 열 수 없을 때 안전 화면 (3D 없이 2D 문제 풀이로 우회) ── */
+.webgl-fallback{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;box-sizing:border-box;
+  background:linear-gradient(160deg,#eef5ff 0%,#f8fbff 55%,#fff7e8 100%)}
+.webgl-fallback-card{width:100%;max-width:580px;background:#fff;border:1px solid #d9e5f7;border-radius:24px;padding:28px 22px;
+  text-align:center;box-shadow:0 18px 44px rgba(38,72,130,.14);font-family:inherit}
+.webgl-fallback-emoji{font-size:56px;line-height:1;margin-bottom:10px}
+.webgl-fallback-room{display:inline-block;margin-bottom:8px;padding:4px 11px;border-radius:999px;background:#eef4ff;color:#2a4c7d;font-size:12px;font-weight:800}
+.webgl-fallback-card h2{margin:0 0 10px;font-size:22px;font-weight:900;color:#12294d;letter-spacing:-.02em;word-break:keep-all}
+.webgl-fallback-card p{margin:0 0 18px;font-size:14.5px;line-height:1.65;color:#4b5d78;word-break:keep-all}
+.webgl-fallback-btns{display:flex;flex-direction:column;gap:10px}
+.webgl-fallback-btns .btn{width:100%;justify-content:center;min-height:48px;font-size:15px;border-radius:14px;cursor:pointer;
+  text-decoration:none;display:inline-flex;align-items:center;box-sizing:border-box}
+.webgl-fallback-note{margin:14px 0 0!important;font-size:12px!important;color:#7b8aa0!important;line-height:1.5!important}
+.webgl-fallback-note a{color:#2a4c7d;font-weight:800;text-decoration:underline}
+@media (min-width:560px){.webgl-fallback-btns{flex-direction:row}.webgl-fallback-btns .btn{flex:1}}

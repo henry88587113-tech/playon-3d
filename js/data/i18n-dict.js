@@ -8368,6 +8368,54 @@ export const DICT = {
 "🔁 Mỗi nhà 3D đều có nút <b>← Hub PLAY ON 3D</b> ở góc phải (đã áp dụng cho cả 6 nơi: Dokdo, Malmun Click, Younggo, THCS Hangyeore, Trung tâm Uiwang và Phòng trưng bày Chi hội Uiwang Hội Yêu Dokdo).",
 "🔁 Setiap paviliun 3D punya tombol <b>← Hub PLAY ON 3D</b> di kanan atas (sudah diterapkan di 6 tempat: Dokdo, Malmun Click, Younggo, SMP Hangyeore, Pusat Uiwang dan Galeri Cabang Uiwang Perkumpulan Cinta Dokdo).",
 "🔁 Cada pabellón 3D tiene un botón <b>← Hub PLAY ON 3D</b> arriba a la derecha (aplicado en los 6: Dokdo, Malmun Click, Younggo, Instituto Hangyeore, Centro de Uiwang y Exposición de la Sucursal Uiwang de la Asociación Amor por Dokdo)."
+],
+"3D 화면을 열 수 없어요": [
+"Can't open the 3D screen",
+"3D画面を開けません",
+"无法打开3D画面",
+"Không thể mở màn hình 3D",
+"Tidak dapat membuka layar 3D",
+"No se puede abrir la pantalla 3D"
+],
+"이 기기·브라우저에서 3D 화면을 열지 못했어요. 탭을 닫고 다시 열거나, 아래 버튼으로 3D 없이 바로 문제만 풀 수 있어요!": [
+"This device or browser couldn't open the 3D screen. Close and reopen the tab, or use the button below to solve questions right away without 3D!",
+"この端末・ブラウザでは3D画面を開けませんでした。タブを閉じて開き直すか、下のボタンから3Dなしで問題だけすぐに解けます！",
+"此设备或浏览器无法打开3D画面。请关闭标签页后重新打开，或点击下方按钮直接在没有3D的情况下做题！",
+"Thiết bị hoặc trình duyệt này không thể mở màn hình 3D. Hãy đóng và mở lại thẻ, hoặc nhấn nút bên dưới để giải đề ngay mà không cần 3D!",
+"Perangkat atau browser ini tidak dapat membuka layar 3D. Tutup dan buka kembali tab, atau gunakan tombol di bawah untuk langsung mengerjakan soal tanpa 3D!",
+"Este dispositivo o navegador no pudo abrir la pantalla 3D. ¡Cierra y vuelve a abrir la pestaña, o usa el botón de abajo para resolver preguntas sin 3D!"
+],
+"🔄 다시 시도": [
+"🔄 Try again",
+"🔄 もう一度試す",
+"🔄 重试",
+"🔄 Thử lại",
+"🔄 Coba lagi",
+"🔄 Intentar de nuevo"
+],
+"📝 2D 문제 풀이만 바로 열기": [
+"📝 Open 2D quiz only now",
+"📝 2D問題演習だけすぐに開く",
+"📝 直接打开2D只做题",
+"📝 Mở ngay chỉ giải đề 2D",
+"📝 Langsung buka soal 2D saja",
+"📝 Abrir solo preguntas 2D ahora"
+],
+"💡 3D가 안 되는 기기에서도 문제 풀이·학습 기록은 그대로 저장돼요.": [
+"💡 Even on devices without 3D, your quiz answers and learning records are saved as usual.",
+"💡 3Dが使えない端末でも、問題演習・学習記録はそのまま保存されます。",
+"💡 即使在不支持3D的设备上，做题和学习记录也会照常保存。",
+"💡 Ngay cả trên thiết bị không có 3D, kết quả giải đề và lịch sử học tập vẫn được lưu như bình thường.",
+"💡 Bahkan di perangkat tanpa 3D, jawaban soal dan catatan belajar tetap tersimpan seperti biasa.",
+"💡 Incluso en dispositivos sin 3D, tus respuestas y registros de aprendizaje se guardan igual que siempre."
+],
+"🏠 홈으로 돌아가기": [
+"🏠 Back to home",
+"🏠 ホームへ戻る",
+"🏠 返回首页",
+"🏠 Về trang chủ",
+"🏠 Kembali ke beranda",
+"🏠 Volver al inicio"
 ]
 };
 

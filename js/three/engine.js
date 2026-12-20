@@ -1,7 +1,7 @@
 // PLAY ON 3D — Three.js 렌더링 엔진 (무료 오픈소스 Three.js r160, 로컬 번들)
 // 밝은 주광 · 그림자 · 하늘 그라데이션 · 안개 · 카툰(툰 셰이딩) 로우폴리 공통 유틸
-import * as THREE from '../vendor/three.module.min.js?v=20261220-tourn1';
-import { drawTaegeukgi } from '../core/flags.js?v=20261220-tourn1';
+import * as THREE from '../vendor/three.module.min.js?v=20261220-err1';
+import { drawTaegeukgi } from '../core/flags.js?v=20261220-err1';
 
 export { THREE };
 
@@ -194,7 +194,21 @@ export function makeFlower(color = '#ff7aa8') {
 
 // ---------------- Stage: 렌더러 + 장면 + 루프 ----------------
 export function createStage(canvas, { shadowSize = 2048, pixelRatioCap = 2 } = {}) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  // WebGL 화면 만들기: 안티앨리어싱·고성능 옵션이 막힌 기기·브라우저는 antialias:false로 딱 1번만 다시 시도
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  } catch (firstErr) {
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
+      console.warn('[webgl] antialias:false 재시도로 3D 화면을 열었어요', firstErr && firstErr.message);
+    } catch (secondErr) {
+      const webglErr = new Error((secondErr && secondErr.message) || (firstErr && firstErr.message) || 'Error creating WebGL context.');
+      webglErr.isWebGLError = true;
+      webglErr.cause = secondErr || firstErr;
+      throw webglErr;
+    }
+  }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelRatioCap));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true;
