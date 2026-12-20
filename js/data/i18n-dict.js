@@ -9499,7 +9499,7 @@ export const DICT = {
 "🏫 학교 · 기관 · 전시": ["🏫 School · Institution · Exhibit", "🏫 学校・機関・展示", "🏫 学校 · 机构 · 展览", "🏫 Trường · Viện · Triển lãm", "🏫 Sekolah · Instansi · Pameran", "🏫 Escuela · Institución · Exposición"],
 "카테고리": ["Category", "カテゴリ", "分类", "Danh mục", "Kategori", "Categoría"],
 
-  // ---------- 20261220-more4: 리얼 라이프 3D 마을 허브 8번째 LIVE ----------
+  // ---------- 20261221-quick1: 리얼 라이프 3D 마을 허브 8번째 LIVE ----------
   "🟢 LIVE 8 · 전체 체험관 오픈!": ["🟢 LIVE 8 · All pavilions open!", "🟢 LIVE 8・全体験館オープン！", "🟢 LIVE 8 · 全部体验馆开放！", "🟢 LIVE 8 · Mở cửa toàn bộ nhà trải nghiệm!", "🟢 LIVE 8 · Semua paviliun dibuka!", "🟢 LIVE 8 · ¡Todos los pabellones abiertos!"],
   "이 페이지 하나만 열면 독도 · 말문클릭 · 영고 · 한겨레중 · 의왕수련관 · 독도사랑회 의왕지회 전시관 · AI 동물 헌터 3D · 리얼 라이프 3D 마을 — 8개 3D 체험관으로 바로 들어갈 수 있어요. 각 체험관에는 ← PLAY ON 3D 허브로 돌아가기 동선을 연결합니다.": ["Open just this page to enter the <b>Dokdo · Malmun Click · Younggo · Hangyeore Middle School · Uiwang Youth Center · Dokdo Love Association Uiwang Branch Exhibit · AI Animal Hunter 3D · Real Life 3D Town</b> — 8 3D pavilions. Each pavilion gets a <b>← Back to PLAY ON 3D Hub</b> path.", "このページ1つで<b>独島・マルムンクリック・ヨンゴ・ハンギョレ中・義王修練館・独島愛会義王支部展示館・AIアニマルハンター3D・リアルライフ3Dタウン</b> — 8つの3D体験館へすぐ入れます。各体験館には<b>← PLAY ON 3Dハブに戻る</b>動線をつなぎます。", "打开这一页即可进入<b>独岛·Malmun Click·永高·韩民族中·义王修炼馆·独岛爱会义王支部展览馆·AI动物猎人3D·真实生活3D小镇</b> — 8个3D体验馆。每个体验馆都连上<b>← 返回 PLAY ON 3D 枢纽</b>的动线。", "Mở trang này để vào các nhà 3D <b>Dokdo · Malmun Click · Younggo · THCS Hangyeore · Trung tâm Uiwang · Phòng trưng bày Chi hội Uiwang Hội Yêu Dokdo · AI Thợ Săn Động Vật 3D · Thị trấn 3D Đời Thực</b> — 8 nhà 3D. Mỗi nơi có đường dẫn <b>← Về trung tâm PLAY ON 3D</b>.", "Buka halaman ini untuk masuk paviliun 3D <b>Dokdo · Malmun Click · Younggo · SMP Hangyeore · Pusat Uiwang · Galeri Cabang Uiwang Perkumpulan Cinta Dokdo · AI Pemburu Hewan 3D · Kota 3D Kehidupan Nyata</b> — 8 paviliun 3D. Setiap paviliun punya jalur <b>← Kembali ke Hub PLAY ON 3D</b>.", "Abre esta página para entrar en los pabellones 3D <b>Dokdo · Malmun Click · Younggo · Instituto Hangyeore · Centro de Uiwang · Exposición de la Sucursal Uiwang de la Asociación Amor por Dokdo · Cazador de Animales IA 3D · Pueblo 3D de la Vida Real</b> — 8 pabellones 3D. Cada uno tendrá <b>← Volver al Hub PLAY ON 3D</b>."],
   "🏙️ 리얼 라이프 3D 마을": ["🏙️ Real Life 3D Town", "🏙️ リアルライフ3Dタウン", "🏙️ 真实生活3D小镇", "🏙️ Thị trấn 3D Đời Thực", "🏙️ Kota 3D Kehidupan Nyata", "🏙️ Pueblo 3D de la Vida Real"],
@@ -9510,7 +9510,7 @@ export const DICT = {
   "사진 출처 · 독도·말문클릭·독도사랑회 의왕지회 전시관·AI 동물 헌터 3D·리얼 라이프 3D 마을 = 실제 3D 캡처 / 영고 = Wikimedia Commons CC0 (제작자: Wikideas1 · TheCatalyst31) / 의왕시청소년수련관·한겨레중학교 = 제공 사진": ["Photo credits · Dokdo, Malmun Click, Dokdo Love Association Uiwang Branch Exhibit, AI Animal Hunter 3D, Real Life 3D Town = real 3D captures / Younggo = Wikimedia Commons CC0 (authors: Wikideas1 · TheCatalyst31) / Uiwang Youth Center, Hangyeore Middle School = photo provided", "写真出典 · 独島・マルムンクリック・独島愛会義王支部展示館・AIアニマルハンター3D・リアルライフ3Dタウン = 実際の3Dキャプチャ / ヨンゴ = Wikimedia Commons CC0（作者: Wikideas1 · TheCatalyst31）/ 義王修練館・ハンギョレ中 = 提供写真", "照片来源 · 独岛·Malmun Click·独岛爱会义王支部展览馆·AI动物猎人3D·真实生活3D小镇 = 实际3D截图 / 永高 = Wikimedia Commons CC0（作者：Wikideas1 · TheCatalyst31）/ 义王修炼馆·韩民族中学 = 提供照片", "Nguồn ảnh · Dokdo, Malmun Click, Phòng trưng bày Chi hội Uiwang Hội Yêu Dokdo, AI Thợ Săn Động Vật 3D, Thị trấn 3D Đời Thực = ảnh chụp 3D thực tế / Younggo = Wikimedia Commons CC0 (tác giả: Wikideas1 · TheCatalyst31) / Trung tâm Uiwang, THCS Hangyeore = ảnh được cung cấp", "Sumber foto · Dokdo, Malmun Click, Galeri Cabang Uiwang Perkumpulan Cinta Dokdo, AI Pemburu Hewan 3D, Kota 3D Kehidupan Nyata = tangkapan 3D asli / Younggo = Wikimedia Commons CC0 (pembuat: Wikideas1 · TheCatalyst31) / Pusat Uiwang, SMP Hangyeore = foto disediakan", "Créditos de fotos · Dokdo, Malmun Click, Exposición de la Sucursal Uiwang de la Asociación Amor por Dokdo, Cazador de Animales IA 3D, Pueblo 3D de la Vida Real = capturas 3D reales / Younggo = Wikimedia Commons CC0 (autores: Wikideas1 · TheCatalyst31) / Centro de Uiwang, Instituto Hangyeore = foto proporcionada"],
   "PLAY ON 3D 체험관": ["PLAY ON 3D Pavilion", "PLAY ON 3D体験館", "PLAY ON 3D体验馆", "Nhà trải nghiệm PLAY ON 3D", "Paviliun PLAY ON 3D", "Pabellón PLAY ON 3D"],
 
-  // ---------- 20261220-more4: #/videos 월드 영상 2편만 (일반 사이트 가이드 2편 제거) ----------
+  // ---------- 20261221-quick1: #/videos 월드 영상 2편만 (일반 사이트 가이드 2편 제거) ----------
   "월드 전체 소개 · 한겨레중 수업 가이드 — 2편을 한 곳에서 영상으로 확인해 보세요.": ["World overview · Hangyeore class guide — check out both videos in one place.", "ワールド全体紹介・ハンギョレ中授業ガイド — 2本の動画を一か所でチェック！", "世界整体介绍 · 汉江中学课堂指南 — 两个视频集中在一处观看。", "Giới thiệu toàn bộ thế giới · Hướng dẫn lớp học trường Hangyeore — xem cả 2 video ở một nơi.", "Pengenalan seluruh dunia · Panduan kelas Hangyeore — lihat kedua video di satu tempat.", "Presentación del mundo · Guía de clase de Hangyeore — mira los dos videos en un solo lugar."],
   "※ 영상은 실제 PLAY ON 3D 화면으로 만든 공식 안내 영상이에요.": ["※ These are official guide videos made from real PLAY ON 3D screens.", "※ 動画は実際のPLAY ON 3D画面で作った公式案内動画です。", "※ 这些是用真实 PLAY ON 3D 画面制作的官方介绍视频。", "※ Đây là video hướng dẫn chính thức quay từ màn hình PLAY ON 3D thực tế.", "※ Ini video panduan resmi yang dibuat dari layar PLAY ON 3D asli.", "※ Son videos guía oficiales hechos con pantallas reales de PLAY ON 3D."],
 "🏙️ 리얼 라이프 마을 · 🐾 동물 헌터 포함": [
@@ -9522,7 +9522,7 @@ export const DICT = {
 "🏙️ Pueblo 3D de la Vida Real · 🐾 Cazador de Animales IA 3D incluido"
 ],
 
-  // ---------- 20261220-more4: 말문클릭/영고 카드 하단 [🎮 일상·동물·우리집·드라이브 4종 →] 직행 버튼 ----------
+  // ---------- 20261221-quick1: 말문클릭/영고 카드 하단 [🎮 일상·동물·우리집·드라이브 4종 →] 직행 버튼 ----------
   "🎮 일상·동물·우리집·드라이브 4종 →": [
     "🎮 Daily · Animals · My Home · Drive — 4 games →",
     "🎮 日常・動物・わが家・ドライブ 4種 →",
@@ -10089,3 +10089,1251 @@ export const DYN_RULES = [
 ];
 
 export const PHRASE_EXTRA = [];
+
+
+
+
+
+/* ==== ⚡ 간편 실시간 대결 (2026-12-21) 추가 사전 ==== */
+Object.assign(DICT, {
+  "친구 폰·PC와 바로 겨루는 간편 실시간 대결, 배틀링고 정식 토너먼트, 로그인 없이 구경하는 혼자 시연 미리보기를 한 곳에서 열어요.": [
+    "Jump into Quick Live Battles with friends on different phones or PCs, official BattleLingo tournaments, and a no-login Solo Demo Preview — all in one place.",
+    "友だちのスマホ・PCとすぐに対戦できるかんたんリアルタイム対決、バトルリンゴ公式トーナメント、ログイン不要のひとりデモプレビューを一か所で開けます。",
+    "在这里可以一站式开启和朋友手机·电脑直接对战的快捷实时对决、BattleLingo 官方锦标赛，以及无需登录的单人演示预览。",
+    "Tại đây bạn có thể mở ngay Đấu nhanh trực tiếp với bạn bè trên điện thoại·PC khác, Giải đấu chính thức BattleLingo và Xem trước thử một mình không cần đăng nhập.",
+    "Buka Pertandingan Cepat Langsung bersama teman di ponsel·PC berbeda, Turnamen Resmi BattleLingo, dan Pratinjau Demo Solo tanpa login — semuanya di satu tempat.",
+    "Abre en un solo lugar las Batallas Rápidas en vivo con amigos en otros móviles·PC, los torneos oficiales de BattleLingo y la Vista previa de demostración en solitario sin iniciar sesión."
+  ],
+  "🟢 간편 실시간 대결 · 🔐 방 만들기·입장은 로그인": [
+    "🟢 Quick Live Battle · 🔐 Login to create or join a room",
+    "🟢 かんたんリアルタイム対決 · 🔐 部屋作成・参加はログイン",
+    "🟢 快捷实时对决 · 🔐 创建·加入房间需登录",
+    "🟢 Đấu nhanh trực tiếp · 🔐 Tạo·vào phòng cần đăng nhập",
+    "🟢 Pertandingan Cepat Langsung · 🔐 Buat·masuk ruangan perlu login",
+    "🟢 Batalla Rápida en Vivo · 🔐 Inicia sesión para crear·entrar a una sala"
+  ],
+  "NEW · 간편 실시간 대결": [
+    "NEW · Quick Live Battle",
+    "NEW · かんたんリアルタイム対決",
+    "NEW · 快捷实时对决",
+    "MỚI · Đấu nhanh trực tiếp",
+    "BARU · Pertandingan Cepat Langsung",
+    "NUEVO · Batalla Rápida en Vivo"
+  ],
+  "⚡ 간편 실시간 대결": [
+    "⚡ Quick Live Battle",
+    "⚡ かんたんリアルタイム対決",
+    "⚡ 快捷实时对决",
+    "⚡ Đấu nhanh trực tiếp",
+    "⚡ Pertandingan Cepat Langsung",
+    "⚡ Batalla Rápida en Vivo"
+  ],
+  "간편 실시간 대결": [
+    "Quick Live Battle",
+    "かんたんリアルタイム対決",
+    "快捷实时对决",
+    "Đấu nhanh trực tiếp",
+    "Pertandingan Cepat Langsung",
+    "Batalla Rápida en Vivo"
+  ],
+  "로그인만 하면 끝! 4자리 코드·QR로 다른 폰·PC에서 바로 1:1 · 2:2 · 3:3 · 최대 30명 실시간 대결": [
+    "Just log in! Share a 4-digit code or QR and battle live 1:1 · 2:2 · 3:3 · up to 30 players on different phones or PCs.",
+    "ログインするだけ！4桁コード・QRで別のスマホ・PCからすぐに 1:1・2:2・3:3・最大30人のリアルタイム対決。",
+    "登录即可！用4位代码·QR，在别的手机·电脑上马上进行 1:1 · 2:2 · 3:3 · 最多30人实时对决。",
+    "Chỉ cần đăng nhập! Dùng mã 4 số·QR để đấu trực tiếp 1:1 · 2:2 · 3:3 · tối đa 30 người trên điện thoại·PC khác.",
+    "Cukup login! Bagikan kode 4 angka·QR dan bertanding langsung 1:1 · 2:2 · 3:3 · hingga 30 pemain di ponsel·PC berbeda.",
+    "¡Solo inicia sesión! Comparte un código de 4 dígitos o QR y compite en vivo 1:1 · 2:2 · 3:3 · hasta 30 jugadores en otros móviles·PC."
+  ],
+  "4자리 코드 · QR 초대 · 실시간 중계 · 0원": [
+    "4-digit code · QR invite · live broadcast · free",
+    "4桁コード・QR招待・リアルタイム中継・無料",
+    "4位代码 · QR 邀请 · 实时转播 · 免费",
+    "Mã 4 số · Mời bằng QR · Phát trực tiếp · Miễn phí",
+    "Kode 4 angka · Undangan QR · Siaran langsung · Gratis",
+    "Código de 4 dígitos · Invitación QR · Transmisión en vivo · Gratis"
+  ],
+  "⚡ 간편 실시간 대결 시작 →": [
+    "⚡ Start a Quick Live Battle →",
+    "⚡ かんたんリアルタイム対決を始める →",
+    "⚡ 开始快捷实时对决 →",
+    "⚡ Bắt đầu đấu nhanh trực tiếp →",
+    "⚡ Mulai Pertandingan Cepat Langsung →",
+    "⚡ Empezar una Batalla Rápida en Vivo →"
+  ],
+  "👀 혼자 시연 미리보기": [
+    "👀 Solo Demo Preview",
+    "👀 ひとりデモプレビュー",
+    "👀 单人演示预览",
+    "👀 Xem trước thử một mình",
+    "👀 Pratinjau Demo Solo",
+    "👀 Vista previa de demostración en solitario"
+  ],
+  "로그인 없이 3클릭으로 방 만들기 → QR 초대 → 시연 경기 → 16:9 중계": [
+    "No login needed: 3 clicks to create a room → QR invite → demo match → 16:9 broadcast",
+    "ログイン不要：3クリックで部屋作成 → QR招待 → デモ試合 → 16:9中継",
+    "无需登录：3次点击创建房间 → QR 邀请 → 演示比赛 → 16:9 转播",
+    "Không cần đăng nhập: 3 lần nhấn tạo phòng → Mời bằng QR → Trận demo → Phát 16:9",
+    "Tanpa login: 3 klik buat ruangan → Undangan QR → Pertandingan demo → Siaran 16:9",
+    "Sin login: 3 clics para crear sala → Invitación QR → Partida demo → Transmisión 16:9"
+  ],
+  "로그인 불필요 · 3클릭 개설 · 시연 경기 · 중계·시상식": [
+    "No login · 3-click setup · demo match · broadcast & podium",
+    "ログイン不要・3クリック開設・デモ試合・中継・表彰式",
+    "无需登录 · 3次点击创建 · 演示比赛 · 转播·颁奖",
+    "Không cần đăng nhập · Tạo 3 lần nhấn · Trận demo · Phát·Trao giải",
+    "Tanpa login · Buat 3 klik · Pertandingan demo · Siaran·Podium",
+    "Sin login · Creación en 3 clics · Partida demo · Transmisión·Podio"
+  ],
+  "👀 혼자 시연 미리보기 열기 →": [
+    "👀 Open Solo Demo Preview →",
+    "👀 ひとりデモプレビューを開く →",
+    "👀 打开单人演示预览 →",
+    "👀 Mở xem trước thử một mình →",
+    "👀 Buka Pratinjau Demo Solo →",
+    "👀 Abrir Vista previa en solitario →"
+  ],
+  "⚡ 간편 실시간 대결 · 🏆 3D 대회 · 반 대항전": [
+    "⚡ Quick Live Battle · 🏆 3D Tournament · Class Battle",
+    "⚡ かんたんリアルタイム対決 · 🏆 3D大会・クラス対抗戦",
+    "⚡ 快捷实时对决 · 🏆 3D 大赛 · 班级对抗赛",
+    "⚡ Đấu nhanh trực tiếp · 🏆 Giải 3D · Trận đấu lớp",
+    "⚡ Pertandingan Cepat Langsung · 🏆 Turnamen 3D · Pertandingan Antarkelas",
+    "⚡ Batalla Rápida en Vivo · 🏆 Torneo 3D · Duelo de clases"
+  ],
+  "친구와 다른 폰·PC로 바로 겨루고 싶을 땐 간편 실시간 대결(로그인 후 4자리 코드·QR), 정식 대회는 배틀링고와 함께, 로그인 없이 구경만 할 땐 혼자 시연 미리보기를 눌러요.": [
+    "Want to battle right now with friends on different phones or PCs? Use <b>Quick Live Battle</b> (4-digit code · QR after login). For official tournaments, join BattleLingo. To just look around without login, tap <b>Solo Demo Preview</b>.",
+    "友だちの別のスマホ・PCとすぐ対戦したいときは<b>かんたんリアルタイム対決</b>（ログイン後に4桁コード・QR）、公式大会はバトルリンゴと、ログインなしで見るだけなら<b>ひとりデモプレビュー</b>を押してください。",
+    "想马上和朋友用不同手机·电脑对战就点<b>快捷实时对决</b>（登录后用4位代码·QR）；正式比赛用 BattleLingo；不想登录只想看看就点<b>单人演示预览</b>。",
+    "Muốn đấu ngay với bạn bè trên điện thoại·PC khác? Hãy dùng <b>Đấu nhanh trực tiếp</b> (đăng nhập rồi dùng mã 4 số·QR); giải chính thức dùng BattleLingo; chỉ xem thử không cần đăng nhập thì nhấn <b>Xem trước thử một mình</b>.",
+    "Mau langsung bertanding dengan teman di ponsel·PC berbeda? Pakai <b>Pertandingan Cepat Langsung</b> (kode 4 angka · QR setelah login). Untuk turnamen resmi, gunakan BattleLingo. Ingin lihat-lihat tanpa login? Tekan <b>Pratinjau Demo Solo</b>.",
+    "¿Quieres competir ya con amigos en otros móviles·PC? Usa <b>Batalla Rápida en Vivo</b> (código de 4 dígitos · QR tras iniciar sesión). Para torneos oficiales, usa BattleLingo. Si solo quieres mirar sin iniciar sesión, pulsa <b>Vista previa de demostración en solitario</b>."
+  ],
+  "🟢 간편 실시간 대결 — 다른 폰·PC와 실시간 동기화": [
+    "🟢 Quick Live Battle — synced in real time across phones & PCs",
+    "🟢 かんたんリアルタイム対決 — 別のスマホ・PCとリアルタイム同期",
+    "🟢 快捷实时对决 — 与其他手机·电脑实时同步",
+    "🟢 Đấu nhanh trực tiếp — Đồng bộ thời gian thực giữa các điện thoại·PC",
+    "🟢 Pertandingan Cepat Langsung — Tersinkron real-time antar ponsel & PC",
+    "🟢 Batalla Rápida en Vivo — Sincronizada en tiempo real entre móviles y PC"
+  ],
+  "🔐 방 만들기·입장은 로그인 필요": [
+    "🔐 Login required to create or join a room",
+    "🔐 部屋の作成・参加にはログインが必要",
+    "🔐 创建·加入房间需要登录",
+    "🔐 Tạo·vào phòng cần đăng nhập",
+    "🔐 Buat·masuk ruangan perlu login",
+    "🔐 Inicia sesión para crear·entrar a una sala"
+  ],
+  "👀 혼자 시연 미리보기는 로그인 없이 OK": [
+    "👀 Solo Demo Preview works without login",
+    "👀 ひとりデモプレビューはログイン不要でOK",
+    "👀 单人演示预览无需登录即可使用",
+    "👀 Xem trước thử một mình dùng được không cần đăng nhập",
+    "👀 Pratinjau Demo Solo bisa tanpa login",
+    "👀 La Vista previa en solitario funciona sin iniciar sesión"
+  ],
+  "로그인 필요": [
+    "Login required",
+    "ログインが必要",
+    "需要登录",
+    "Cần đăng nhập",
+    "Perlu login",
+    "Inicio de sesión necesario"
+  ],
+  "Google로 계속하기": [
+    "Continue with Google",
+    "Google で続ける",
+    "使用 Google 继续",
+    "Tiếp tục với Google",
+    "Lanjutkan dengan Google",
+    "Continuar con Google"
+  ],
+  "또는 이메일로": [
+    "or with email",
+    "またはメールで",
+    "或使用邮箱",
+    "hoặc bằng email",
+    "atau dengan email",
+    "o con correo"
+  ],
+  "표시 이름 (친구들에게 보여요)": [
+    "Display name (shown to friends)",
+    "表示名（友だちに表示されます）",
+    "显示名称（会展示给朋友）",
+    "Tên hiển thị (bạn bè sẽ thấy)",
+    "Nama tampilan (ditampilkan ke teman)",
+    "Nombre visible (lo verán tus amigos)"
+  ],
+  "비밀번호 (6자 이상)": [
+    "Password (6+ characters)",
+    "パスワード（6文字以上）",
+    "密码（6位以上）",
+    "Mật khẩu (từ 6 ký tự)",
+    "Kata sandi (min. 6 karakter)",
+    "Contraseña (6+ caracteres)"
+  ],
+  "로그인은 playon-academy 계정 하나로 PLAY ON 3D · 플레이온 · 영고 · 말문클릭에서 함께 써요. 방을 만들거나 들어갈 때만 필요해요.": [
+    "Use one playon-academy account across PLAY ON 3D, PLAY ON, YoungGo, and Malmun Click. Login is only needed when creating or joining a room.",
+    "ログインは playon-academy アカウント1つで PLAY ON 3D・プレイオン・ヨンゴ・マルムンクリックで共通です。部屋を作る・入るときだけ必要です。",
+    "一个 playon-academy 账号可在 PLAY ON 3D · PLAY ON · YoungGo · Malmun Click 通用。只有创建或加入房间时需要登录。",
+    "Dùng một tài khoản playon-academy cho PLAY ON 3D · PLAY ON · YoungGo · Malmun Click. Chỉ cần đăng nhập khi tạo hoặc vào phòng.",
+    "Satu akun playon-academy berlaku untuk PLAY ON 3D · PLAY ON · YoungGo · Malmun Click. Login hanya diperlukan saat membuat atau masuk ruangan.",
+    "Una cuenta playon-academy sirve para PLAY ON 3D · PLAY ON · YoungGo · Malmun Click. Solo hace falta iniciar sesión al crear o entrar a una sala."
+  ],
+  "🟢 로그인됨": [
+    "🟢 Logged in",
+    "🟢 ログイン中",
+    "🟢 已登录",
+    "🟢 Đã đăng nhập",
+    "🟢 Sudah login",
+    "🟢 Sesión iniciada"
+  ],
+  "🔓 로그인 전": [
+    "🔓 Not logged in",
+    "🔓 未ログイン",
+    "🔓 未登录",
+    "🔓 Chưa đăng nhập",
+    "🔓 Belum login",
+    "🔓 Sin iniciar sesión"
+  ],
+  "🔐 로그인": [
+    "🔐 Log in",
+    "🔐 ログイン",
+    "🔐 登录",
+    "🔐 Đăng nhập",
+    "🔐 Login",
+    "🔐 Iniciar sesión"
+  ],
+  "로그아웃": [
+    "Log out",
+    "ログアウト",
+    "退出登录",
+    "Đăng xuất",
+    "Keluar",
+    "Cerrar sesión"
+  ],
+  "가입 중...": [
+    "Signing up...",
+    "登録中...",
+    "注册中...",
+    "Đang đăng ký...",
+    "Mendaftar...",
+    "Registrando..."
+  ],
+  "로그인 중...": [
+    "Logging in...",
+    "ログイン中...",
+    "登录中...",
+    "Đang đăng nhập...",
+    "Sedang login...",
+    "Iniciando sesión..."
+  ],
+  "간편 실시간 대결 방은 로그인한 뒤에 만들 수 있어요! 로그인하면 바로 이어서 만들어져요.": [
+    "You can create a Quick Live Battle room after logging in! Once you log in, it continues right away.",
+    "かんたんリアルタイム対決の部屋はログイン後に作れます！ログインするとそのまま続けて作成されます。",
+    "登录后才能创建快捷实时对决房间！登录后会立即接着创建。",
+    "Bạn có thể tạo phòng Đấu nhanh trực tiếp sau khi đăng nhập! Đăng nhập xong sẽ tiếp tục tạo ngay.",
+    "Kamu bisa membuat ruangan Pertandingan Cepat Langsung setelah login! Setelah login, pembuatan langsung dilanjutkan.",
+    "Puedes crear una sala de Batalla Rápida en Vivo después de iniciar sesión. Al iniciar sesión, continúa al instante."
+  ],
+  "친구 방에 들어가려면 로그인해 주세요! 입력한 4자리 코드는 그대로 유지돼요.": [
+    "Log in to join your friend’s room! Your 4-digit code is kept right here.",
+    "友だちの部屋に入るにはログインしてください！入力した4桁コードはそのまま残ります。",
+    "要加入朋友的房间请先登录！输入的4位代码会保留不变。",
+    "Hãy đăng nhập để vào phòng của bạn bè! Mã 4 số bạn đã nhập vẫn được giữ nguyên.",
+    "Login untuk masuk ke ruangan temanmu! Kode 4 angka yang dimasukkan tetap tersimpan.",
+    "Inicia sesión para entrar a la sala de tu amigo. El código de 4 dígitos se conserva."
+  ],
+  "하고 있던 대결을 이어서 하려면 로그인해 주세요!": [
+    "Log in to continue your match!",
+    "進行中の対決を続けるにはログインしてください！",
+    "要继续刚才的对决请先登录！",
+    "Hãy đăng nhập để tiếp tục trận đấu đang dở!",
+    "Login untuk melanjutkan pertandinganmu!",
+    "Inicia sesión para continuar tu partida."
+  ],
+  "간편 실시간 대결은 로그인 후에 이용할 수 있어요!": [
+    "Quick Live Battle is available after logging in!",
+    "かんたんリアルタイム対決はログイン後に利用できます！",
+    "快捷实时对决登录后才能使用！",
+    "Đấu nhanh trực tiếp dùng được sau khi đăng nhập!",
+    "Pertandingan Cepat Langsung bisa dipakai setelah login!",
+    "La Batalla Rápida en Vivo está disponible tras iniciar sesión."
+  ],
+  "이메일 또는 비밀번호가 올바르지 않아요. 다시 확인해 주세요.": [
+    "Email or password is incorrect. Please check and try again.",
+    "メールまたはパスワードが正しくありません。もう一度確認してください。",
+    "邮箱或密码不正确，请再确认一下。",
+    "Email hoặc mật khẩu không đúng. Vui lòng kiểm tra lại.",
+    "Email atau kata sandi salah. Silakan periksa lagi.",
+    "El correo o la contraseña no son correctos. Revísalos de nuevo."
+  ],
+  "이미 가입된 이메일이에요. 로그인 탭에서 로그인해 주세요.": [
+    "This email is already registered. Please log in from the Login tab.",
+    "すでに登録済みのメールです。ログインタブからログインしてください。",
+    "该邮箱已注册，请在“登录”标签中登录。",
+    "Email này đã được đăng ký. Hãy đăng nhập ở thẻ Đăng nhập.",
+    "Email ini sudah terdaftar. Silakan login di tab Login.",
+    "Este correo ya está registrado. Inicia sesión desde la pestaña Iniciar sesión."
+  ],
+  "이메일 주소 형식을 확인해 주세요. (예: name@example.com)": [
+    "Please check the email address format. (e.g. name@example.com)",
+    "メールアドレスの形式を確認してください。（例：name@example.com）",
+    "请检查邮箱地址格式。（例：name@example.com）",
+    "Hãy kiểm tra định dạng email. (VD: name@example.com)",
+    "Periksa format alamat email. (contoh: name@example.com)",
+    "Revisa el formato del correo. (ej.: name@example.com)"
+  ],
+  "비밀번호는 6자 이상으로 만들어 주세요.": [
+    "Please make your password at least 6 characters long.",
+    "パスワードは6文字以上にしてください。",
+    "密码请设置为6位以上。",
+    "Hãy tạo mật khẩu từ 6 ký tự trở lên.",
+    "Buat kata sandi minimal 6 karakter.",
+    "Crea tu contraseña con al menos 6 caracteres."
+  ],
+  "이메일과 비밀번호를 모두 입력해 주세요.": [
+    "Please enter both your email and password.",
+    "メールとパスワードを両方入力してください。",
+    "请输入邮箱和密码。",
+    "Vui lòng nhập cả email và mật khẩu.",
+    "Masukkan email dan kata sandi.",
+    "Introduce el correo y la contraseña."
+  ],
+  "이메일을 입력해 주세요.": [
+    "Please enter your email.",
+    "メールアドレスを入力してください。",
+    "请输入邮箱。",
+    "Vui lòng nhập email.",
+    "Masukkan email.",
+    "Introduce tu correo."
+  ],
+  "시도가 많았어요. 잠시 후 다시 시도해 주세요.": [
+    "Too many attempts. Please try again in a moment.",
+    "試行回数が多すぎます。少し時間をおいて再度お試しください。",
+    "尝试次数过多，请稍后再试。",
+    "Thử quá nhiều lần. Vui lòng thử lại sau ít phút.",
+    "Terlalu banyak percobaan. Coba lagi nanti.",
+    "Demasiados intentos. Inténtalo de nuevo en un momento."
+  ],
+  "이 로그인 방법을 지금은 사용할 수 없어요. Google 로그인을 이용해 주세요.": [
+    "This login method is unavailable right now. Please use Google login.",
+    "このログイン方法は現在使えません。Google ログインをご利用ください。",
+    "该登录方式暂时不可用，请使用 Google 登录。",
+    "Phương thức đăng nhập này tạm thời không dùng được. Hãy dùng đăng nhập Google.",
+    "Metode login ini sedang tidak tersedia. Gunakan login Google.",
+    "Este método no está disponible ahora. Usa el inicio de sesión con Google."
+  ],
+  "이메일 로그인이 잠시 꺼져 있어요. Google 로그인을 이용해 주세요.": [
+    "Email login is temporarily off. Please use Google login.",
+    "メールログインは一時的に停止中です。Google ログインをご利用ください。",
+    "邮箱登录暂时关闭，请使用 Google 登录。",
+    "Đăng nhập bằng email tạm thời tắt. Hãy dùng đăng nhập Google.",
+    "Login email sementara nonaktif. Gunakan login Google.",
+    "El inicio de sesión con correo está desactivado temporalmente. Usa Google."
+  ],
+  "Google 로그인 창을 닫았어요. 다시 시도해 주세요.": [
+    "You closed the Google login window. Please try again.",
+    "Google ログイン画面を閉じました。もう一度お試しください。",
+    "你关闭了 Google 登录窗口，请重试。",
+    "Bạn đã đóng cửa sổ đăng nhập Google. Hãy thử lại.",
+    "Kamu menutup jendela login Google. Coba lagi.",
+    "Cerraste la ventana de inicio de sesión de Google. Inténtalo de nuevo."
+  ],
+  "Google 로그인을 불러오지 못했어요. 잠시 후 다시 시도하거나 이메일로 로그인해 주세요.": [
+    "Could not load Google login. Try again in a moment, or log in with email.",
+    "Google ログインを読み込めませんでした。少し後で再試行するか、メールでログインしてください。",
+    "无法加载 Google 登录。请稍后重试，或用邮箱登录。",
+    "Không tải được đăng nhập Google. Thử lại sau hoặc đăng nhập bằng email.",
+    "Gagal memuat login Google. Coba lagi nanti atau login dengan email.",
+    "No se pudo cargar el inicio de sesión con Google. Inténtalo más tarde o usa tu correo."
+  ],
+  "Google 로그인에 실패했어요. 다시 시도해 주세요.": [
+    "Google login failed. Please try again.",
+    "Google ログインに失敗しました。もう一度お試しください。",
+    "Google 登录失败，请重试。",
+    "Đăng nhập Google thất bại. Hãy thử lại.",
+    "Login Google gagal. Coba lagi.",
+    "El inicio de sesión con Google falló. Inténtalo de nuevo."
+  ],
+  "이 주소에서는 Google 로그인을 쓸 수 없어요. 이메일로 로그인해 주세요.": [
+    "Google login is not available on this address. Please log in with email.",
+    "このアドレスでは Google ログインは使えません。メールでログインしてください。",
+    "此网址无法使用 Google 登录，请用邮箱登录。",
+    "Địa chỉ này không dùng được đăng nhập Google. Hãy đăng nhập bằng email.",
+    "Login Google tidak tersedia di alamat ini. Silakan login dengan email.",
+    "El inicio de sesión con Google no está disponible en esta dirección. Usa tu correo."
+  ],
+  "인터넷 연결을 확인한 뒤 다시 시도해 주세요.": [
+    "Check your internet connection and try again.",
+    "インターネット接続を確認してから再度お試しください。",
+    "请检查网络连接后重试。",
+    "Kiểm tra kết nối mạng rồi thử lại.",
+    "Periksa koneksi internet lalu coba lagi.",
+    "Comprueba tu conexión a internet e inténtalo de nuevo."
+  ],
+  "로그인이 필요해요. 다시 로그인해 주세요.": [
+    "You need to log in. Please log in again.",
+    "ログインが必要です。もう一度ログインしてください。",
+    "需要登录，请重新登录。",
+    "Cần đăng nhập. Vui lòng đăng nhập lại.",
+    "Perlu login. Silakan login lagi.",
+    "Necesitas iniciar sesión. Vuelve a iniciar sesión."
+  ],
+  "로그인에 실패했어요. 다시 시도해 주세요.": [
+    "Login failed. Please try again.",
+    "ログインに失敗しました。もう一度お試しください。",
+    "登录失败，请重试。",
+    "Đăng nhập thất bại. Hãy thử lại.",
+    "Login gagal. Coba lagi.",
+    "Inicio de sesión fallido. Inténtalo de nuevo."
+  ],
+  "Google 로그인 화면으로 이동해요...": [
+    "Taking you to the Google login screen...",
+    "Google ログイン画面に移動します...",
+    "正在前往 Google 登录页面...",
+    "Đang chuyển đến trang đăng nhập Google...",
+    "Mengarahkan ke layar login Google...",
+    "Te llevamos a la pantalla de inicio de sesión de Google..."
+  ],
+  "로그아웃했어요.": [
+    "Logged out.",
+    "ログアウトしました。",
+    "已退出登录。",
+    "Đã đăng xuất.",
+    "Sudah keluar.",
+    "Sesión cerrada."
+  ],
+  "① 이름 → ② 인원 → ③ 경기장을 고르고 간편 방 만들기만 누르면 끝! 4자리 코드나 QR을 친구에게 보여 주면 다른 폰·PC에서 바로 들어와요.": [
+    "Pick ① name → ② player count → ③ arena, then tap <b>Create Room</b>! Show the 4-digit code or QR to a friend — they join instantly from another phone or PC.",
+    "① 名前 → ② 人数 → ③ 会場を選んで<b>部屋作成</b>を押すだけ！4桁コードやQRを友だちに見せると、別のスマホ・PCからすぐ入れます。",
+    "① 名字 → ② 人数 → ③ 选择场地，然后按<b>创建房间</b>就完成了！把4位代码或 QR 给朋友看，他们就能从别的手机·电脑马上加入。",
+    "Chọn ① tên → ② số người → ③ sân đấu rồi nhấn <b>Tạo phòng nhanh</b>! Đưa mã 4 số hoặc QR cho bạn bè để họ vào ngay từ điện thoại·PC khác.",
+    "Pilih ① nama → ② jumlah pemain → ③ arena, lalu tekan <b>Buat Ruangan Cepat</b>! Tunjukkan kode 4 angka atau QR ke teman agar mereka langsung masuk dari ponsel·PC lain.",
+    "Elige ① nombre → ② número de jugadores → ③ arena y pulsa <b>Crear sala rápida</b>. Muestra el código de 4 dígitos o el QR a un amigo y entra al instante desde otro móvil·PC."
+  ],
+  "내 이름 (닉네임)": [
+    "My name (nickname)",
+    "名前（ニックネーム）",
+    "我的名字（昵称）",
+    "Tên của tôi (biệt danh)",
+    "Nama saya (nickname)",
+    "Mi nombre (apodo)"
+  ],
+  "인원 선택": [
+    "Choose players",
+    "人数を選ぶ",
+    "选择人数",
+    "Chọn số người",
+    "Pilih jumlah pemain",
+    "Elige jugadores"
+  ],
+  "경기장 선택": [
+    "Choose arena",
+    "会場を選ぶ",
+    "选择场地",
+    "Chọn sân đấu",
+    "Pilih arena",
+    "Elige arena"
+  ],
+  "최대 30명": [
+    "Up to 30 players",
+    "最大30人",
+    "最多30人",
+    "Tối đa 30 người",
+    "Hingga 30 pemain",
+    "Hasta 30 jugadores"
+  ],
+  "1명 대 1명": [
+    "1 vs 1",
+    "1対1",
+    "1 对 1",
+    "1 đấu 1",
+    "1 lawan 1",
+    "1 contra 1"
+  ],
+  "2명이 한 팀": [
+    "2 per team",
+    "2人が1チーム",
+    "2人为一队",
+    "2 người một đội",
+    "2 orang satu tim",
+    "2 por equipo"
+  ],
+  "3명이 한 팀": [
+    "3 per team",
+    "3人が1チーム",
+    "3人为一队",
+    "3 người một đội",
+    "3 orang satu tim",
+    "3 por equipo"
+  ],
+  "최대 30명 한 무대": [
+    "Up to 30 on one stage",
+    "最大30人が同じ舞台で",
+    "最多30人同场",
+    "Tối đa 30 người cùng sân",
+    "Hingga 30 orang di satu arena",
+    "Hasta 30 en un mismo escenario"
+  ],
+  "⚡ 간편 방 만들기": [
+    "⚡ Create Quick Room",
+    "⚡ かんたん部屋作成",
+    "⚡ 创建快捷房间",
+    "⚡ Tạo phòng nhanh",
+    "⚡ Buat Ruangan Cepat",
+    "⚡ Crear sala rápida"
+  ],
+  "방 만드는 중...": [
+    "Creating room...",
+    "部屋を作成中...",
+    "正在创建房间...",
+    "Đang tạo phòng...",
+    "Membuat ruangan...",
+    "Creando sala..."
+  ],
+  "🚪 친구가 만든 방에 들어가기": [
+    "🚪 Join a friend’s room",
+    "🚪 友だちの部屋に入る",
+    "🚪 加入朋友创建的房间",
+    "🚪 Vào phòng do bạn bè tạo",
+    "🚪 Masuk ke ruangan teman",
+    "🚪 Entrar a la sala de un amigo"
+  ],
+  "4자리 숫자 코드만 누르면 돼요": [
+    "Just tap in the 4-digit code",
+    "4桁の数字コードを入れるだけ",
+    "输入4位数字代码即可",
+    "Chỉ cần nhập mã 4 số",
+    "Cukup ketik kode 4 angka",
+    "Solo escribe el código de 4 dígitos"
+  ],
+  "🚪 코드로 입장": [
+    "🚪 Join with code",
+    "🚪 コードで参加",
+    "🚪 用代码加入",
+    "🚪 Vào bằng mã",
+    "🚪 Masuk dengan kode",
+    "🚪 Entrar con código"
+  ],
+  "로그인 없이 이 기기에서만 대회 분위기를 먼저 구경해요. 친구 폰·PC와는 연결되지 않아요.": [
+    "Try out the tournament vibe on this device only, without logging in. It does not connect to friends’ phones or PCs.",
+    "ログインなしでこの端末だけで大会の雰囲気を先に体験します。友だちのスマホ・PCとはつながりません。",
+    "无需登录，只在这台设备上先体验一下比赛氛围。不会连接到朋友的手机·电脑。",
+    "Xem thử không khí giải đấu chỉ trên thiết bị này, không cần đăng nhập. Không kết nối với điện thoại·PC của bạn bè.",
+    "Coba suasana turnamen di perangkat ini saja tanpa login. Tidak terhubung ke ponsel·PC teman.",
+    "Prueba el ambiente del torneo solo en este dispositivo y sin iniciar sesión. No se conecta con los móviles·PC de tus amigos."
+  ],
+  "초대 링크를 복사했어요! 📋": [
+    "Invite link copied! 📋",
+    "招待リンクをコピーしました！📋",
+    "已复制邀请链接！📋",
+    "Đã sao chép link mời! 📋",
+    "Tautan undangan disalin! 📋",
+    "¡Enlace de invitación copiado! 📋"
+  ],
+  "📋 링크 복사": [
+    "📋 Copy link",
+    "📋 リンクをコピー",
+    "📋 复制链接",
+    "📋 Sao chép link",
+    "📋 Salin tautan",
+    "📋 Copiar enlace"
+  ],
+  "📱 폰 카메라로 QR을 찍거나, 4자리 코드를 친구에게 알려 주세요": [
+    "Scan the QR with a phone camera, or tell the 4-digit code to your friend",
+    "スマホのカメラでQRを読み取るか、4桁コードを友だちに教えてください",
+    "用手机相机扫 QR，或把4位代码告诉朋友",
+    "Quét QR bằng camera điện thoại, hoặc đọc mã 4 số cho bạn bè",
+    "Pindai QR dengan kamera ponsel, atau beri tahu kode 4 angka ke teman",
+    "Escanea el QR con la cámara del móvil o di el código de 4 dígitos a tu amigo"
+  ],
+  "📺 16:9 중계 열기": [
+    "📺 Open 16:9 broadcast",
+    "📺 16:9 中継を開く",
+    "📺 打开 16:9 转播",
+    "📺 Mở phát trực tiếp 16:9",
+    "📺 Buka siaran 16:9",
+    "📺 Abrir transmisión 16:9"
+  ],
+  "▶ 게임 시작!": [
+    "▶ Start game!",
+    "▶ ゲーム開始！",
+    "▶ 开始游戏！",
+    "▶ Bắt đầu trò chơi!",
+    "▶ Mulai permainan!",
+    "▶ ¡Empezar partida!"
+  ],
+  "준비됐으면 게임 시작을 눌러요! 모든 기기에 3초 카운트다운 뒤 같은 문제가 나와요.": [
+    "When ready, press Start game! After a 3-second countdown, the same questions appear on every device.",
+    "準備ができたらゲーム開始を押しましょう！すべての端末に3秒カウントダウンの後、同じ問題が出ます。",
+    "准备好了就按“开始游戏”！所有设备经过3秒倒计时后会出现相同的问题。",
+    "Khi sẵn sàng, hãy nhấn Bắt đầu trò chơi! Sau 3 giây đếm ngược, mọi thiết bị sẽ hiện cùng câu hỏi.",
+    "Jika sudah siap, tekan Mulai permainan! Setelah hitung mundur 3 detik, soal yang sama muncul di semua perangkat.",
+    "Cuando estén listos, ¡pulsa Empezar partida! Tras 3 segundos de cuenta atrás, las mismas preguntas aparecen en cada dispositivo."
+  ],
+  "친구가 코드나 QR로 들어오면 여기에 바로 보여요. 최소 2명부터 시작할 수 있어요.": [
+    "Friends appear here as soon as they join by code or QR. You can start with 2 or more players.",
+    "友だちがコードやQRで入ると、ここにすぐ表示されます。2人から開始できます。",
+    "朋友用代码或 QR 加入后会马上显示在这里。至少2人才能开始。",
+    "Bạn bè vào bằng mã hoặc QR sẽ hiện ngay ở đây. Cần ít nhất 2 người để bắt đầu.",
+    "Teman akan langsung muncul di sini setelah masuk lewat kode atau QR. Minimal 2 pemain untuk mulai.",
+    "Los amigos aparecen aquí en cuanto entran con el código o el QR. Se puede empezar con 2 o más jugadores."
+  ],
+  "방장이 게임을 시작하기를 기다리는 중이에요!": [
+    "Waiting for the host to start the game!",
+    "ホストがゲームを始めるのを待っています！",
+    "正在等待房主开始游戏！",
+    "Đang chờ chủ phòng bắt đầu trò chơi!",
+    "Menunggu host memulai permainan!",
+    "¡Esperando a que el anfitrión inicie la partida!"
+  ],
+  "시작하면 3초 카운트다운 뒤 문제가 나와요. 이 화면을 그대로 켜 두세요.": [
+    "Once it starts, a 3-second countdown leads into the questions. Keep this screen open.",
+    "始まると3秒カウントダウンの後に問題が出ます。この画面をそのまま開いておいてください。",
+    "开始后经过3秒倒计时就会出现问题。请保持这个画面开着。",
+    "Khi bắt đầu, sau 3 giây đếm ngược câu hỏi sẽ hiện ra. Hãy để nguyên màn hình này.",
+    "Setelah mulai, hitung mundur 3 detik lalu soal muncul. Biarkan layar ini tetap terbuka.",
+    "Al empezar, tras 3 segundos de cuenta atrás salen las preguntas. Deja esta pantalla abierta."
+  ],
+  "빈 자리": [
+    "Open slot",
+    "空き枠",
+    "空位",
+    "Chỗ trống",
+    "Slot kosong",
+    "Puesto libre"
+  ],
+  "최대 30명 참가": [
+    "Up to 30 players",
+    "最大30人参加",
+    "最多30人参加",
+    "Tối đa 30 người tham gia",
+    "Hingga 30 pemain",
+    "Hasta 30 jugadores"
+  ],
+  "🏟️ 참가자": [
+    "🏟️ Players",
+    "🏟️ 参加者",
+    "🏟️ 参赛者",
+    "🏟️ Người chơi",
+    "🏟️ Peserta",
+    "🏟️ Jugadores"
+  ],
+  "⏳ 방장이 게임을 시작하기를 기다리는 중이에요!": [
+    "⏳ Waiting for the host to start the game!",
+    "⏳ ホストがゲームを始めるのを待っています！",
+    "⏳ 正在等待房主开始游戏！",
+    "⏳ Đang chờ chủ phòng bắt đầu trò chơi!",
+    "⏳ Menunggu host memulai permainan!",
+    "⏳ ¡Esperando a que el anfitrión inicie la partida!"
+  ],
+  "🕘 대기 중": [
+    "🕘 Waiting",
+    "🕘 待機中",
+    "🕘 等待中",
+    "🕘 Đang chờ",
+    "🕘 Menunggu",
+    "🕘 En espera"
+  ],
+  "👑 방장": [
+    "👑 Host",
+    "👑 ホスト",
+    "👑 房主",
+    "👑 Chủ phòng",
+    "👑 Host",
+    "👑 Anfitrión"
+  ],
+  "🎮 참가자": [
+    "🎮 Player",
+    "🎮 参加者",
+    "🎮 玩家",
+    "🎮 Người chơi",
+    "🎮 Pemain",
+    "🎮 Jugador"
+  ],
+  "🚪 방 닫기": [
+    "🚪 Close room",
+    "🚪 部屋を閉じる",
+    "🚪 关闭房间",
+    "🚪 Đóng phòng",
+    "🚪 Tutup ruangan",
+    "🚪 Cerrar sala"
+  ],
+  "🚪 나가기": [
+    "🚪 Leave",
+    "🚪 出る",
+    "🚪 离开",
+    "🚪 Rời phòng",
+    "🚪 Keluar",
+    "🚪 Salir"
+  ],
+  "방을 닫았어요.": [
+    "Room closed.",
+    "部屋を閉じました。",
+    "已关闭房间。",
+    "Đã đóng phòng.",
+    "Ruangan ditutup.",
+    "Sala cerrada."
+  ],
+  "방에서 나왔어요.": [
+    "You left the room.",
+    "部屋から出ました。",
+    "已离开房间。",
+    "Bạn đã rời phòng.",
+    "Kamu keluar dari ruangan.",
+    "Saliste de la sala."
+  ],
+  "방이 닫혔어요.": [
+    "The room was closed.",
+    "部屋が閉じられました。",
+    "房间已关闭。",
+    "Phòng đã đóng.",
+    "Ruangan ditutup.",
+    "La sala se cerró."
+  ],
+  "곧 시작!": [
+    "Starting soon!",
+    "まもなく開始！",
+    "即将开始！",
+    "Sắp bắt đầu!",
+    "Segera mulai!",
+    "¡Empieza pronto!"
+  ],
+  "곧 시작합니다!": [
+    "Starting soon!",
+    "まもなく始まります！",
+    "即将开始！",
+    "Sắp bắt đầu!",
+    "Segera dimulai!",
+    "¡Comenzando pronto!"
+  ],
+  "같은 문제가 모든 기기에 동시에 나와요!": [
+    "The same questions appear on every device at the same time!",
+    "同じ問題がすべての端末に同時に出ます！",
+    "相同的问题会同时出现在所有设备上！",
+    "Cùng câu hỏi sẽ hiện đồng thời trên mọi thiết bị!",
+    "Soal yang sama muncul serentak di semua perangkat!",
+    "¡Las mismas preguntas aparecen a la vez en todos los dispositivos!"
+  ],
+  "내 점수": [
+    "My score",
+    "自分のスコア",
+    "我的分数",
+    "Điểm của tôi",
+    "Skor saya",
+    "Mi puntuación"
+  ],
+  "문제를 불러오는 중이에요...": [
+    "Loading the question...",
+    "問題を読み込み中...",
+    "正在加载问题...",
+    "Đang tải câu hỏi...",
+    "Memuat soal...",
+    "Cargando la pregunta..."
+  ],
+  "빠르고 정확하게! 정답이면 점수가 더 높아요": [
+    "Be fast and accurate! Faster correct answers score more",
+    "速く正確に！正解だとスコアがもっと上がります",
+    "又快又准！答对得越快分数越高",
+    "Nhanh và chính xác! Trả lời đúng càng nhanh càng nhiều điểm",
+    "Cepat dan tepat! Jawaban benar yang lebih cepat dapat poin lebih tinggi",
+    "¡Rápido y preciso! Las respuestas correctas más rápidas dan más puntos"
+  ],
+  "아쉬워요! 정답은": [
+    "Not quite! The answer is",
+    "惜しい！正解は",
+    "可惜！答案是",
+    "Tiếc quá! Đáp án là",
+    "Sayang sekali! Jawabannya",
+    "¡Casi! La respuesta es"
+  ],
+  "🎉 정답!": [
+    "🎉 Correct!",
+    "🎉 正解！",
+    "🎉 答对了！",
+    "🎉 Chính xác!",
+    "🎉 Benar!",
+    "🎉 ¡Correcto!"
+  ],
+  "⚡ 실시간 순위": [
+    "⚡ Live Ranking",
+    "⚡ リアルタイム順位",
+    "⚡ 实时排名",
+    "⚡ Bảng xếp hạng trực tiếp",
+    "⚡ Peringkat Langsung",
+    "⚡ Clasificación en vivo"
+  ],
+  "아직 참가자가 없어요.": [
+    "No players yet.",
+    "まだ参加者がいません。",
+    "还没有参赛者。",
+    "Chưa có người chơi.",
+    "Belum ada peserta.",
+    "Aún no hay jugadores."
+  ],
+  "🏆 최종 결과": [
+    "🏆 Final Result",
+    "🏆 最終結果",
+    "🏆 最终结果",
+    "🏆 Kết quả cuối cùng",
+    "🏆 Hasil Akhir",
+    "🏆 Resultado final"
+  ],
+  "우승 팀이 가려졌어요!": [
+    "The winning team is decided!",
+    "優勝チームが決まりました！",
+    "冠军队伍已产生！",
+    "Đã xác định đội vô địch!",
+    "Tim juara sudah ditentukan!",
+    "¡Ya hay equipo ganador!"
+  ],
+  "순위가 가려졌어요!": [
+    "The final ranking is in!",
+    "順位が確定しました！",
+    "排名已揭晓！",
+    "Đã có bảng xếp hạng!",
+    "Peringkat akhir sudah keluar!",
+    "¡Ya está la clasificación final!"
+  ],
+  "내 순위": [
+    "My rank",
+    "自分の順位",
+    "我的排名",
+    "Thứ hạng của tôi",
+    "Peringkat saya",
+    "Mi puesto"
+  ],
+  "문제 정답": [
+    "correct",
+    "正解",
+    "答对",
+    "đúng",
+    "benar",
+    "acertadas"
+  ],
+  "🔁 같은 멤버로 다시 하기": [
+    "🔁 Rematch with same players",
+    "🔁 同じメンバーでもう一度",
+    "🔁 原班人马再来一局",
+    "🔁 Đấu lại cùng thành viên",
+    "🔁 Ulangi dengan pemain yang sama",
+    "🔁 Revancha con los mismos jugadores"
+  ],
+  "📺 16:9 중계 보기": [
+    "📺 Watch 16:9 broadcast",
+    "📺 16:9 中継を見る",
+    "📺 观看 16:9 转播",
+    "📺 Xem phát trực tiếp 16:9",
+    "📺 Tonton siaran 16:9",
+    "📺 Ver transmisión 16:9"
+  ],
+  "👀 혼자 시연 미리보기 — 3클릭으로 반 대항전 열기": [
+    "👀 Solo Demo Preview — open a class battle in 3 clicks",
+    "👀 ひとりデモプレビュー — 3クリックでクラス対抗戦を開く",
+    "👀 单人演示预览 — 3次点击开启班级对抗赛",
+    "👀 Xem trước thử một mình — Mở trận đấu lớp trong 3 lần nhấn",
+    "👀 Pratinjau Demo Solo — Buka pertandingan antarkelas dalam 3 klik",
+    "👀 Vista previa de demostración en solitario — Abre un duelo de clases en 3 clics"
+  ],
+  "로그인 없이 이 브라우저에서만 보는 시연이에요. ① 모드 → ② 경기장 → ③ 반/팀 이름 순서로 누르면 바로 방 코드와 QR이 만들어져요.": [
+    "This demo runs only in this browser, with no login. Pick ① mode → ② arena → ③ class/team name, and the room code and QR appear right away.",
+    "ログインなしでこのブラウザだけで見るデモです。① モード → ② 会場 → ③ クラス・チーム名の順に押すと、すぐに部屋コードとQRができます。",
+    "这是无需登录、只在此浏览器中观看的演示。按 ① 模式 → ② 场地 → ③ 班级/队伍名称 的顺序点击，马上生成房间代码和 QR。",
+    "Đây là bản xem thử chỉ trong trình duyệt này, không cần đăng nhập. Chọn ① chế độ → ② sân đấu → ③ tên lớp/đội là có ngay mã phòng và QR.",
+    "Ini demo tanpa login yang hanya berjalan di browser ini. Pilih ① mode → ② arena → ③ nama kelas/tim, lalu kode ruangan dan QR langsung muncul.",
+    "Esta demostración funciona solo en este navegador y sin iniciar sesión. Elige ① modo → ② arena → ③ nombre de clase/equipo y aparecen al instante el código de sala y el QR."
+  ],
+  "👀 혼자 시연 미리보기 방": [
+    "👀 Solo Demo Preview Room",
+    "👀 ひとりデモプレビュー部屋",
+    "👀 单人演示预览房间",
+    "👀 Phòng xem trước thử một mình",
+    "👀 Ruangan Pratinjau Demo Solo",
+    "👀 Sala de vista previa en solitario"
+  ],
+  "이 모드는 한 기기에서만 움직이는 시연이에요. 친구 폰·PC와 진짜로 겨루려면 ⚡ 간편 실시간 대결 탭에서 방을 만들어 주세요.": [
+    "This mode is a single-device demo only. To really compete with friends on other phones or PCs, create a room in the <b>⚡ Quick Live Battle</b> tab.",
+    "このモードは1台の端末だけで動くデモです。友だちのスマホ・PCと本当に対戦するには<b>⚡ かんたんリアルタイム対決</b>タブで部屋を作ってください。",
+    "此模式只在一台设备上演示。想和朋友用别的手机·电脑真正对战，请在<b>⚡ 快捷实时对决</b>标签中创建房间。",
+    "Chế độ này chỉ là xem thử trên một thiết bị. Muốn đấu thật với bạn bè trên điện thoại·PC khác, hãy tạo phòng ở thẻ <b>⚡ Đấu nhanh trực tiếp</b>.",
+    "Mode ini hanya demo di satu perangkat. Untuk benar-benar bertanding dengan teman di ponsel·PC lain, buat ruangan di tab <b>⚡ Pertandingan Cepat Langsung</b>.",
+    "Este modo es solo una demostración en un dispositivo. Para competir de verdad con amigos en otros móviles·PC, crea una sala en la pestaña <b>⚡ Batalla Rápida en Vivo</b>."
+  ],
+  "4자리 입장 코드": [
+    "4-digit room code",
+    "4桁の参加コード",
+    "4位房间代码",
+    "Mã phòng 4 số",
+    "Kode ruangan 4 angka",
+    "Código de sala de 4 dígitos"
+  ],
+  "중계 화면을 준비하고 있어요...": [
+    "Preparing the broadcast...",
+    "中継画面を準備しています...",
+    "正在准备转播画面...",
+    "Đang chuẩn bị màn hình phát trực tiếp...",
+    "Menyiapkan layar siaran...",
+    "Preparando la transmisión..."
+  ],
+  "간편 대결 방을 찾지 못했어요. 방장이 방을 닫았거나 24시간이 지나면 자동으로 사라져요.": [
+    "Could not find this Quick Battle room. It disappears if the host closes it or after 24 hours.",
+    "かんたん対決の部屋が見つかりません。ホストが閉じたか、24時間が過ぎると自動で消えます。",
+    "找不到快捷对决房间。房主关闭或超过24小时后会自动消失。",
+    "Không tìm thấy phòng Đấu nhanh. Phòng sẽ tự mất nếu chủ phòng đóng hoặc sau 24 giờ.",
+    "Ruangan Pertandingan Cepat tidak ditemukan. Ruangan hilang otomatis jika host menutupnya atau setelah 24 jam.",
+    "No se encontró la sala de Batalla Rápida. Desaparece si el anfitrión la cierra o después de 24 horas."
+  ],
+  "⚡ 간편 실시간 대결로 →": [
+    "⚡ To Quick Live Battle →",
+    "⚡ かんたんリアルタイム対決へ →",
+    "⚡ 前往快捷实时对决 →",
+    "⚡ Đến Đấu nhanh trực tiếp →",
+    "⚡ Ke Pertandingan Cepat Langsung →",
+    "⚡ Ir a Batalla Rápida en Vivo →"
+  ],
+  "📡 실시간 간편 대결": [
+    "📡 Live Quick Battle",
+    "📡 リアルタイムかんたん対決",
+    "📡 实时快捷对决",
+    "📡 Đấu nhanh trực tiếp",
+    "📡 Pertandingan Cepat Langsung",
+    "📡 Batalla Rápida en Vivo"
+  ],
+  "← 간편 대결": [
+    "← Quick Battle",
+    "← かんたん対決",
+    "← 快捷对决",
+    "← Đấu nhanh",
+    "← Pertandingan Cepat",
+    "← Batalla Rápida"
+  ],
+  "← 간편 대결로": [
+    "← Back to Quick Battle",
+    "← かんたん対決へ",
+    "← 返回快捷对决",
+    "← Về Đấu nhanh",
+    "← Kembali ke Pertandingan Cepat",
+    "← Volver a Batalla Rápida"
+  ],
+  "방장이 게임을 시작하면 중계가 시작돼요!": [
+    "The broadcast starts when the host begins the game!",
+    "ホストがゲームを始めると中継が始まります！",
+    "房主开始游戏后转播就会开始！",
+    "Phát trực tiếp sẽ bắt đầu khi chủ phòng bắt đầu trò chơi!",
+    "Siaran dimulai saat host memulai permainan!",
+    "¡La transmisión empieza cuando el anfitrión inicia la partida!"
+  ],
+  "중계할 방을 찾을 수 없어요": [
+    "Could not find the room to broadcast",
+    "中継する部屋が見つかりません",
+    "找不到要转播的房间",
+    "Không tìm thấy phòng để phát trực tiếp",
+    "Ruangan untuk siaran tidak ditemukan",
+    "No se encontró la sala para transmitir"
+  ],
+  "방이 닫혔어요": [
+    "The room was closed",
+    "部屋が閉じられました",
+    "房间已关闭",
+    "Phòng đã đóng",
+    "Ruangan ditutup",
+    "La sala se cerró"
+  ],
+  "방 번호를 만들지 못했어요. 다시 한 번 눌러 주세요.": [
+    "Could not make a room code. Please tap again.",
+    "部屋番号を作れませんでした。もう一度押してください。",
+    "未能生成房间号，请再按一次。",
+    "Không tạo được mã phòng. Hãy nhấn lại.",
+    "Gagal membuat nomor ruangan. Tekan lagi.",
+    "No se pudo crear el código de sala. Pulsa de nuevo."
+  ],
+  "지금 간편 대결 방이 너무 많아요. 잠시 후 다시 시도해 주세요.": [
+    "There are too many Quick Battle rooms right now. Please try again shortly.",
+    "今かんたん対決の部屋が多すぎます。少し後で再試行してください。",
+    "现在快捷对决房间太多了，请稍后再试。",
+    "Hiện có quá nhiều phòng Đấu nhanh. Hãy thử lại sau ít phút.",
+    "Terlalu banyak ruangan Pertandingan Cepat saat ini. Coba lagi sebentar lagi.",
+    "Ahora hay demasiadas salas de Batalla Rápida. Inténtalo de nuevo en un momento."
+  ],
+  "방을 찾을 수 없어요. 코드를 확인해 주세요.": [
+    "Room not found. Please check the code.",
+    "部屋が見つかりません。コードを確認してください。",
+    "找不到房间，请检查代码。",
+    "Không tìm thấy phòng. Hãy kiểm tra mã.",
+    "Ruangan tidak ditemukan. Periksa kodenya.",
+    "No se encontró la sala. Revisa el código."
+  ],
+  "방장만 할 수 있어요.": [
+    "Only the host can do that.",
+    "ホストだけができます。",
+    "只有房主可以操作。",
+    "Chỉ chủ phòng mới làm được.",
+    "Hanya host yang bisa.",
+    "Solo el anfitrión puede hacerlo."
+  ],
+  "최소 2명부터 시작할 수 있어요!": [
+    "You need at least 2 players to start!",
+    "2人以上から開始できます！",
+    "至少2人才能开始！",
+    "Cần ít nhất 2 người để bắt đầu!",
+    "Minimal 2 pemain untuk mulai!",
+    "¡Se necesitan al menos 2 jugadores para empezar!"
+  ],
+  "다른 친구가 동시에 눌렀어요. 다시 한 번 눌러 주세요.": [
+    "A friend tapped at the same time. Please tap once more.",
+    "友だちが同時に押しました。もう一度押してください。",
+    "朋友同时点击了，请再按一次。",
+    "Bạn bè vừa nhấn cùng lúc. Hãy nhấn lại một lần.",
+    "Teman menekan pada saat bersamaan. Tekan sekali lagi.",
+    "Un amigo pulsó al mismo tiempo. Pulsa una vez más."
+  ],
+  "방에 들어가지 못했어요. 다시 시도해 주세요.": [
+    "Could not join the room. Please try again.",
+    "部屋に入れませんでした。もう一度お試しください。",
+    "未能加入房间，请重试。",
+    "Không vào được phòng. Hãy thử lại.",
+    "Gagal masuk ruangan. Coba lagi.",
+    "No se pudo entrar a la sala. Inténtalo de nuevo."
+  ],
+  "방을 만들지 못했어요. 잠시 후 다시 시도해 주세요.": [
+    "Could not create the room. Please try again shortly.",
+    "部屋を作れませんでした。少し後で再試行してください。",
+    "未能创建房间，请稍后再试。",
+    "Không tạo được phòng. Hãy thử lại sau ít phút.",
+    "Gagal membuat ruangan. Coba lagi sebentar lagi.",
+    "No se pudo crear la sala. Inténtalo de nuevo en un momento."
+  ],
+  "4자리 숫자 입장 코드를 입력해 주세요.": [
+    "Please enter the 4-digit join code.",
+    "4桁の参加コードを入力してください。",
+    "请输入4位数字加入代码。",
+    "Vui lòng nhập mã vào phòng 4 số.",
+    "Masukkan kode gabung 4 angka.",
+    "Introduce el código de unión de 4 dígitos."
+  ],
+  "정원 마감! 이 방은 이미 가득 찼어요.": [
+    "Room full! This room is already at capacity.",
+    "定員いっぱい！この部屋はすでに満員です。",
+    "名额已满！这个房间已经满了。",
+    "Đã đủ người! Phòng này đã đầy.",
+    "Kuota penuh! Ruangan ini sudah penuh.",
+    "¡Aforo completo! Esta sala ya está llena."
+  ],
+  "이미 경기가 시작된 방이에요. 방장이 끝낸 뒤 다시 들어와 주세요.": [
+    "This match has already started. Join again after the host finishes.",
+    "すでに試合が始まった部屋です。ホストが終えた後にもう一度入ってください。",
+    "比赛已经开始，请在房主结束后再加入。",
+    "Trận đấu đã bắt đầu. Hãy vào lại sau khi chủ phòng kết thúc.",
+    "Pertandingan sudah dimulai. Masuk lagi setelah host selesai.",
+    "La partida ya empezó. Vuelve a entrar cuando el anfitrión termine."
+  ],
+  "이미 끝난 방이에요. 새 방을 만들어 보세요.": [
+    "This room has already ended. Try creating a new room.",
+    "すでに終わった部屋です。新しい部屋を作ってみてください。",
+    "这个房间已经结束，请创建新房间。",
+    "Phòng này đã kết thúc. Hãy tạo phòng mới.",
+    "Ruangan ini sudah berakhir. Coba buat ruangan baru.",
+    "Esta sala ya terminó. Crea una sala nueva."
+  ],
+  "입장 코드에 맞는 방을 찾을 수 없어요. 코드를 다시 확인해 주세요.": [
+    "No room matches that code. Please check the code again.",
+    "その参加コードの部屋が見つかりません。コードをもう一度確認してください。",
+    "找不到该加入代码的房间，请再核对代码。",
+    "Không tìm thấy phòng với mã này. Hãy kiểm tra lại mã.",
+    "Tidak ada ruangan dengan kode itu. Periksa lagi kodenya.",
+    "No hay ninguna sala con ese código. Revísalo de nuevo."
+  ],
+  "이 방은 시간이 지나 닫혔어요. 새 방을 만들어 주세요.": [
+    "This room has expired and closed. Please create a new room.",
+    "この部屋は時間が過ぎて閉じました。新しい部屋を作ってください。",
+    "该房间已过期关闭，请创建新房间。",
+    "Phòng này đã hết hạn và đóng. Hãy tạo phòng mới.",
+    "Ruangan ini kedaluwarsa dan ditutup. Silakan buat ruangan baru.",
+    "Esta sala caducó y se cerró. Crea una sala nueva."
+  ],
+  "이어서 하던 방을 찾을 수 없어요. 새 방을 만들어 보세요.": [
+    "Could not find the room you were in. Try creating a new room.",
+    "続けていた部屋が見つかりません。新しい部屋を作ってみてください。",
+    "找不到刚才继续的房间，试试创建新房间。",
+    "Không tìm thấy phòng đang chơi dở. Hãy tạo phòng mới.",
+    "Ruangan yang tadi tidak ditemukan. Coba buat ruangan baru.",
+    "No se encontró la sala que estabas usando. Crea una sala nueva."
+  ],
+  "이 대결에 참여한 기록이 없어요.": [
+    "No record of you joining this match.",
+    "この対決に参加した記録がありません。",
+    "没有你参加这场对决的记录。",
+    "Không có bản ghi bạn tham gia trận này.",
+    "Tidak ada catatan kamu ikut pertandingan ini.",
+    "No hay registro de que te unieras a esta partida."
+  ],
+  "방 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.": [
+    "Could not load the room info. Please try again shortly.",
+    "部屋の情報を読み込めませんでした。少し後で再試行してください。",
+    "未能加载房间信息，请稍后再试。",
+    "Không tải được thông tin phòng. Hãy thử lại sau ít phút.",
+    "Gagal memuat info ruangan. Coba lagi sebentar lagi.",
+    "No se pudo cargar la información de la sala. Inténtalo de nuevo en un momento."
+  ],
+  "이미 경기가 시작됐어요.": [
+    "The match has already started.",
+    "すでに試合が始まっています。",
+    "比赛已经开始了。",
+    "Trận đấu đã bắt đầu.",
+    "Pertandingan sudah dimulai.",
+    "La partida ya empezó."
+  ],
+  "게임을 시작하지 못했어요. 다시 시도해 주세요.": [
+    "Could not start the game. Please try again.",
+    "ゲームを開始できませんでした。もう一度お試しください。",
+    "未能开始游戏，请重试。",
+    "Không bắt đầu được trò chơi. Hãy thử lại.",
+    "Gagal memulai permainan. Coba lagi.",
+    "No se pudo iniciar la partida. Inténtalo de nuevo."
+  ],
+  "방장만 시작할 수 있어요.": [
+    "Only the host can start.",
+    "ホストだけが開始できます。",
+    "只有房主可以开始。",
+    "Chỉ chủ phòng mới bắt đầu được.",
+    "Hanya host yang bisa memulai.",
+    "Solo el anfitrión puede iniciar."
+  ],
+  "게임을 시작하지 못했어요. 잠시 후 다시 시도해 주세요.": [
+    "Could not start the game. Please try again shortly.",
+    "ゲームを開始できませんでした。少し後で再試行してください。",
+    "未能开始游戏，请稍后再试。",
+    "Không bắt đầu được trò chơi. Hãy thử lại sau ít phút.",
+    "Gagal memulai permainan. Coba lagi sebentar lagi.",
+    "No se pudo iniciar la partida. Inténtalo de nuevo en un momento."
+  ],
+  "다시 준비하지 못했어요. 잠시 후 다시 시도해 주세요.": [
+    "Could not reset for a rematch. Please try again shortly.",
+    "再準備できませんでした。少し後で再試行してください。",
+    "未能重新准备，请稍后再试。",
+    "Không chuẩn bị lại được. Hãy thử lại sau ít phút.",
+    "Gagal menyiapkan ulang. Coba lagi sebentar lagi.",
+    "No se pudo reiniciar la revancha. Inténtalo de nuevo en un momento."
+  ],
+  "로그인": [
+    "Log in",
+    "ログイン",
+    "登录",
+    "Đăng nhập",
+    "Login",
+    "Iniciar sesión"
+  ],
+  "회원가입": [
+    "Sign up",
+    "会員登録",
+    "注册",
+    "Đăng ký",
+    "Daftar",
+    "Registrarse"
+  ],
+  "이메일": [
+    "Email",
+    "メール",
+    "邮箱",
+    "Email",
+    "Email",
+    "Correo"
+  ],
+  "비밀번호": [
+    "Password",
+    "パスワード",
+    "密码",
+    "Mật khẩu",
+    "Kata sandi",
+    "Contraseña"
+  ],
+  "예: 민준": [
+    "e.g. Minjun",
+    "例：ミンジュン",
+    "例：敏俊",
+    "VD: Minjun",
+    "contoh: Minjun",
+    "ej.: Minjun"
+  ],
+  "말문클릭": [
+    "Malmun Click",
+    "マルムンクリック",
+    "Malmun Click",
+    "Malmun Click",
+    "Malmun Click",
+    "Malmun Click"
+  ],
+  "영고": [
+    "Younggo",
+    "ヨンゴ",
+    "永高",
+    "Younggo",
+    "Younggo",
+    "Younggo"
+  ],
+  "30명 단체전": [
+    "30-Player Showdown",
+    "30人団体戦",
+    "30人团体赛",
+    "Đấu đồng đội 30 người",
+    "Pertandingan 30 Pemain",
+    "Competencia de 30"
+  ],
+  "현재 1위": [
+    "Currently 1st",
+    "現在1位",
+    "当前第1名",
+    "Hiện đang hạng 1",
+    "Saat ini peringkat 1",
+    "Actualmente 1.º"
+  ],
+  "AI 캐스터": [
+    "AI Caster",
+    "AIキャスター",
+    "AI 解说",
+    "Bình luận viên AI",
+    "Komentator AI",
+    "Comentarista IA"
+  ],
+  "우승 시상식": [
+    "Championship Podium",
+    "優勝表彰式",
+    "冠军颁奖仪式",
+    "Lễ trao giải vô địch",
+    "Podium Juara",
+    "Podio de campeón"
+  ],
+  "전체 화면": [
+    "Fullscreen",
+    "全画面",
+    "全屏",
+    "Toàn màn hình",
+    "Layar penuh",
+    "Pantalla completa"
+  ]
+});
+DYN_RULES.push(...[
+  [
+    "^친구에게 방 코드 (\\d{4}) 를 알려 주면 함께 들어올 수 있어요\\.$",
+    [
+      "Tell friends the room code $1 so they can join too.",
+      "友だちに部屋コード$1を教えると一緒に入れます。",
+      "把房间代码 $1 告诉朋友，他们就能一起加入。",
+      "Hãy báo mã phòng $1 cho bạn bè để họ cùng vào.",
+      "Beri tahu teman kode ruangan $1 agar mereka bisa ikut masuk.",
+      "Dile a tus amigos el código de sala $1 para que entren contigo."
+    ]
+  ],
+  [
+    "^최대 (\\d+)명까지 들어올 수 있어요\\.$",
+    [
+      "Up to $1 players can join.",
+      "最大$1人まで参加できます。",
+      "最多可有 $1 人加入。",
+      "Tối đa $1 người có thể vào phòng.",
+      "Maksimal $1 pemain bisa bergabung.",
+      "Hasta $1 jugadores pueden entrar."
+    ]
+  ]
+]);

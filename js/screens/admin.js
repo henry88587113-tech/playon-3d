@@ -1,13 +1,13 @@
 // PLAY ON 3D — 공간 대여자 전용 관리자 페이지 (#/admin)
 // 실제 플레이 기록(이 기기 저장) + 데모 학생을 합쳐 핵심 지표 · 과목별 정답률 · 미션 상태 · 엑셀 다운로드를 제공
-import { buildAdminStats, studentTotals, missionStatus, GOAL, onStoreChange, resetRecords, getCustomQuestions, getRentalByCode, getDokdoStats, seedDemoSessions, clearDemoSessions, demoSummary, getVenueActivity } from '../core/store.js?v=20261220-more4';
-import { DOKDO_COURSES, COURSE_MAP } from '../data/dokdo-global.js?v=20261220-more4';
-import { GAME_MAP } from '../data/games.js?v=20261220-more4';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261220-more4';
-import { exportLearningReport } from '../core/excel.js?v=20261220-more4';
-import { downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261220-more4';
-import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261220-more4';
-import { toast, esc, fmtTime, fmtDate } from '../core/ui.js?v=20261220-more4';
+import { buildAdminStats, studentTotals, missionStatus, GOAL, onStoreChange, resetRecords, getCustomQuestions, getRentalByCode, getDokdoStats, seedDemoSessions, clearDemoSessions, demoSummary, getVenueActivity } from '../core/store.js?v=20261221-quick1';
+import { DOKDO_COURSES, COURSE_MAP } from '../data/dokdo-global.js?v=20261221-quick1';
+import { GAME_MAP } from '../data/games.js?v=20261221-quick1';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261221-quick1';
+import { exportLearningReport } from '../core/excel.js?v=20261221-quick1';
+import { downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261221-quick1';
+import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261221-quick1';
+import { toast, esc, fmtTime, fmtDate } from '../core/ui.js?v=20261221-quick1';
 
 const GAME_NAME = (id) => (GAME_MAP[id] ? `${GAME_MAP[id].emoji} ${GAME_MAP[id].name}` : id === 'dokdoQuiz' ? '🇰🇷 독도 골든벨' : id);
 

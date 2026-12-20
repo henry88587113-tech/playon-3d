@@ -388,7 +388,7 @@ function fill(tpl, vars) {
 }
 
 // 현재 상태 + 직전 상태(3초 전)를 비교해 "선두 교체"까지 잡아내는 한 줄 멘트
-export function casterLine(room, state, now = Date.now(), lang = 'ko') {
+export function casterLine(room, state, now = Date.now(), lang = 'ko', prevState = null) {
   const L = CASTER[LANG_KEYS.includes(lang) ? lang : 'ko'] || CASTER.ko;
   const sp = spaceName(room.space, lang);
   const mode = MODE_I18N[room.mode]?.[lang] || MODE_I18N['3v3'][lang];
@@ -413,7 +413,7 @@ export function casterLine(room, state, now = Date.now(), lang = 'ko') {
   }
   // 직전(3초 전) 선두와 비교
   try {
-    const prev = simulate(room, now - 3000);
+    const prev = prevState || simulate(room, now - 3000);
     if (state.teams.length) {
       if (prev.leaderTeam && state.leaderTeam && prev.leaderTeam.team !== state.leaderTeam.team) {
         return { kind: 'leadChange', text: fill(L.leadChange[tick % L.leadChange.length], { name: tn(state.leaderTeam.name), p: Math.round(state.leaderTeam.progress), score: state.leaderTeam.score }) };

@@ -1,12 +1,12 @@
 // PLAY ON 3D — 메인 랜딩(로비): ZEP 스타일 밝고 직관적인 3D 교육 게임 플랫폼 첫 화면
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-more4';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-more4';
-import { spaceArt, gameArt } from '../core/art.js?v=20261220-more4';
-import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261220-more4';
-import { toast, copyText } from '../core/ui.js?v=20261220-more4';
-import { getLogos } from '../core/store.js?v=20261220-more4';
-import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261220-more4';
-import { VIDEO_GUIDES } from '../data/videos.js?v=20261220-more4';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261221-quick1';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261221-quick1';
+import { spaceArt, gameArt } from '../core/art.js?v=20261221-quick1';
+import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261221-quick1';
+import { toast, copyText } from '../core/ui.js?v=20261221-quick1';
+import { getLogos } from '../core/store.js?v=20261221-quick1';
+import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261221-quick1';
+import { VIDEO_GUIDES } from '../data/videos.js?v=20261221-quick1';
 
 // 실제 3D 캡처 썸네일 (없으면 기존 SVG 아트로 자동 폴백)
 const SPACE_IMG = {
@@ -38,9 +38,9 @@ async function sharePlayOnPage() {
   toast('링크가 복사됐어요!', 'ok');
 }
 function thumb(img, art, alt) { return img ? `<img class="card-img" src="${img}" alt="${alt}" loading="lazy">` : art; }
-import { createStage, THREE } from '../three/engine.js?v=20261220-more4';
-import { buildWorld } from '../three/worlds.js?v=20261220-more4';
-import { createAvatar } from '../three/avatar.js?v=20261220-more4';
+import { createStage, THREE } from '../three/engine.js?v=20261221-quick1';
+import { buildWorld } from '../three/worlds.js?v=20261221-quick1';
+import { createAvatar } from '../three/avatar.js?v=20261221-quick1';
 
 export function mountHome(root, app) {
   const cleanups = [];
@@ -98,7 +98,7 @@ root.innerHTML = `
     <section class="section home-video-banner" id="home-videos">
       <div class="hvb-card">
         <a class="hvb-thumb" href="#/videos" id="home-videos-thumb" aria-label="영상 · 가이드 모음 보기">
-          <img src="./assets/videos/video-world-intro.jpg?v=20261220-more4" alt="PLAY ON 3D 영상 · 가이드 모음 대표 썸네일" loading="lazy">
+          <img src="./assets/videos/video-world-intro.jpg?v=20261221-quick1" alt="PLAY ON 3D 영상 · 가이드 모음 대표 썸네일" loading="lazy">
           <span class="hvb-play" aria-hidden="true">▶</span>
           <span class="hvb-tag">🎬 ${VIDEO_GUIDES.length}편</span>
         </a>
@@ -134,11 +134,18 @@ root.innerHTML = `
         <div>
           <span class="tb-kicker">🏆 NEW · 3D 대회</span>
           <h2>🏆 3D 대회 · 반 대항전</h2>
-          <p>배틀링고 정식 토너먼트와 PLAY ON 3D 가벼운 반 대항전을 한 곳에서 열어요.</p>
+          <p>친구 폰·PC와 바로 겨루는 간편 실시간 대결, 배틀링고 정식 토너먼트, 로그인 없이 구경하는 혼자 시연 미리보기를 한 곳에서 열어요.</p>
         </div>
-        <span class="soft-badge">🧪 단독·시연 모드 · 다기기 실시간 동기화 연결 준비됨</span>
+        <span class="soft-badge">🟢 간편 실시간 대결 · 🔐 방 만들기·입장은 로그인</span>
       </div>
       <div class="tb-grid">
+        <a class="tb-card tb-quick" href="#/tournaments?tab=quick" id="home-tourn-quick">
+          <span class="tb-tag">NEW · 간편 실시간 대결</span>
+          <h3>⚡ 간편 실시간 대결</h3>
+          <p class="tb-desc">로그인만 하면 끝! 4자리 코드·QR로 다른 폰·PC에서 바로 1:1 · 2:2 · 3:3 · 최대 30명 실시간 대결</p>
+          <p class="tb-points">4자리 코드 · QR 초대 · 실시간 중계 · 0원</p>
+          <span class="tb-go">⚡ 간편 실시간 대결 시작 →</span>
+        </a>
         <a class="tb-card tb-official" href="#/tournaments?tab=official" id="home-tourn-official">
           <span class="tb-tag">배틀링고 정식 대회</span>
           <h3>🏆 정식 토너먼트</h3>
@@ -148,10 +155,10 @@ root.innerHTML = `
         </a>
         <a class="tb-card tb-class" href="#/tournaments?tab=class" id="home-tourn-class">
           <span class="tb-tag">PLAY ON 3D 단독</span>
-          <h3>⚡ 가벼운 반 대항전</h3>
-          <p class="tb-desc">3클릭으로 방 만들기 → QR 초대 → 시연 경기 → 16:9 중계</p>
-          <p class="tb-points">3클릭 개설 · QR 초대 · 시연 경기 · 중계·시상식</p>
-          <span class="tb-go">3클릭으로 반 대항전 열기 →</span>
+          <h3>👀 혼자 시연 미리보기</h3>
+          <p class="tb-desc">로그인 없이 3클릭으로 방 만들기 → QR 초대 → 시연 경기 → 16:9 중계</p>
+          <p class="tb-points">로그인 불필요 · 3클릭 개설 · 시연 경기 · 중계·시상식</p>
+          <span class="tb-go">👀 혼자 시연 미리보기 열기 →</span>
         </a>
       </div>
     </section>

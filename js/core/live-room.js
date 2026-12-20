@@ -1,0 +1,720 @@
+/**
+ * live-room.js — ⚡ PLAY ON 3D 간편 실시간 대결 (playon-academy Firestore REST)
+ *
+ * · 전혀 다른 폰·PC에서 1:1 · 2:2 · 3:3 · 최대 30명이 같은 방(4자리 숫자 코드)에서 실시간으로 겨루는 방 저장소.
+ * · 저장 위치: playon-academy Firestore `playon3d_rooms/{4자리코드}` (기존 무료 프로젝트 그대로 · 새 서버 0원)
+ *    → 보안 규칙: 읽기 공개(중계 화면은 로그인 없이도 볼 수 있음) / 쓰기는 로그인 필수(playon-academy Auth 토큰).
+ *    → 로그인한 uid + displayName 을 모든 참가자 항목(uid · name)과 방장 소유(hostUid)에 기록합니다.
+ * · 비용 안전장치(0원):
+ *    - 프레임/초당 반복 쓰기 없음. 쓰기는 '사건' 때만: 방 만들기 · 입장 · 시작 · 답 선택(참가자당 최소 1.5초 간격) · 종료.
+ *    - 읽기는 단일 문서 GET 폴링(2.5초) — 탭이 숨겨지면 멈추고, 경기가 끝나면 멈춥니다.
+ *    - 방 문서에는 createdAt · expiresAt(24시간) 를 넣고, 만든 방이 너무 많으면(25개) 새 방 만들기를 막습니다.
+ *    - 만료된 방은 새 방을 만들 때 조용히 정리합니다.
+ * · Firebase SDK 없이 REST 로만 동작(추가 용량 0KB) · 모든 실패는 Error(code) 로만 던집니다.
+ */
+import { TOURN_MODE_MAP } from './tournament.js';
+import { BUILTIN_QUESTIONS } from '../data/questions.js';
+import { ensureFreshToken } from './auth.js';
+
+const FB = { projectId: 'playon-academy', apiKey: 'AIzaSyC9HzfiqS21HlJfK31lkr7YpIV4HLUTMqQ' };
+const DOCS = `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents`;
+export const ROOMS_COLLECTION = 'playon3d_rooms';
+export const ROOM_TTL_MS = 24 * 60 * 60 * 1000;
+export const MAX_ACTIVE_ROOMS = 25;
+export const QUIZ_COUNT = 5;
+export const PER_Q_MS = 6000;
+export const COUNTDOWN_MS = 3000;
+export const MIN_WRITE_GAP_MS = 1500;
+export const POLL_MS = 2500;
+
+export class RoomError extends Error {
+  constructor(code, message) {
+    super(message || code);
+    this.name = 'RoomError';
+    this.code = code || 'room-failed';
+  }
+}
+
+// ---------------- Firestore REST 값 변환 ----------------
+function encVal(v) {
+  if (v === null || v === undefined) return { nullValue: null };
+  if (typeof v === 'string') return { stringValue: v };
+  if (typeof v === 'boolean') return { booleanValue: v };
+  if (typeof v === 'number') return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
+  if (Array.isArray(v)) return { arrayValue: { values: v.map(encVal) } };
+  if (typeof v === 'object') return { mapValue: { fields: encFields(v) } };
+  return { nullValue: null };
+}
+function encFields(obj) {
+  const out = {};
+  Object.keys(obj || {}).forEach((k) => { if (obj[k] !== undefined) out[k] = encVal(obj[k]); });
+  return out;
+}
+function decVal(f) {
+  if (!f) return null;
+  if (f.stringValue !== undefined) return f.stringValue;
+  if (f.integerValue !== undefined) return Number(f.integerValue);
+  if (f.doubleValue !== undefined) return Number(f.doubleValue);
+  if (f.booleanValue !== undefined) return f.booleanValue;
+  if (f.timestampValue !== undefined) return f.timestampValue;
+  if (f.nullValue !== undefined) return null;
+  if (f.arrayValue) return (f.arrayValue.values || []).map(decVal);
+  if (f.mapValue) return decFields(f.mapValue.fields || {});
+  return null;
+}
+function decFields(fields) {
+  const out = {};
+  Object.keys(fields || {}).forEach((k) => { out[k] = decVal(fields[k]); });
+  return out;
+}
+function docName(code) { return `projects/${FB.projectId}/databases/(default)/documents/${ROOMS_COLLECTION}/${code}`; }
+
+function num(v) { const n = Number(v); return Number.isFinite(n) ? n : 0; }
+function clampPct(v) { return Math.max(0, Math.min(100, Math.round(num(v) * 10) / 10)); }
+
+export function normalizeCode(v) {
+  const digits = String(v == null ? '' : v).replace(/\D/g, '');
+  return digits.slice(0, 4);
+}
+
+function decodeRoom(doc) {
+  if (!doc || !doc.fields) return null;
+  const f = decFields(doc.fields);
+  const room = {
+    code: String(f.code || (doc.name || '').split('/').pop() || ''),
+    kind: f.kind || 'casual',
+    mode: f.mode || '1v1',
+    space: f.space || 'dokdo',
+    name: f.name || '',
+    hostUid: f.hostUid || '',
+    hostName: f.hostName || '',
+    createdAt: num(f.createdAt),
+    updatedAt: num(f.updatedAt),
+    expiresAt: num(f.expiresAt),
+    status: f.status || 'ready',
+    startedAt: num(f.startedAt),
+    finishedAt: num(f.finishedAt),
+    seed: num(f.seed),
+    qCount: num(f.qCount) || QUIZ_COUNT,
+    perQMs: num(f.perQMs) || PER_Q_MS,
+    countdownMs: num(f.countdownMs) || COUNTDOWN_MS,
+    teamNames: Array.isArray(f.teamNames) ? f.teamNames : [],
+    participants: Array.isArray(f.participants) ? f.participants.filter((p) => p && p.uid).map((p) => ({
+      uid: String(p.uid),
+      name: String(p.name || '?'),
+      displayName: String(p.displayName || p.name || '?'),
+      team: p.team == null ? null : num(p.team),
+      score: num(p.score),
+      correct: num(p.correct),
+      answered: num(p.answered),
+      progress: num(p.progress),
+      joinedAt: num(p.joinedAt),
+    })) : [],
+    version: num(f.version) || 1,
+    _updateTime: doc.updateTime || '',
+  };
+  return room;
+}
+
+async function fetchRaw(code) {
+  const c = normalizeCode(code);
+  if (!/^\d{4}$/.test(c)) return null;
+  const res = await fetch(`${DOCS}/${ROOMS_COLLECTION}/${c}?key=${FB.apiKey}`, { cache: 'no-store' });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new RoomError('read-failed', `HTTP ${res.status}`);
+  const doc = await res.json();
+  return { doc, room: decodeRoom(doc) };
+}
+
+/** 공개 읽기(로그인 없이도 가능) — 방 문서 하나를 읽습니다. 없으면 null */
+export async function getRoom(code) {
+  const raw = await fetchRaw(code);
+  return raw ? raw.room : null;
+}
+
+async function tokenOrThrow() {
+  let token = '';
+  try { token = await ensureFreshToken(); } catch (_) { token = ''; }
+  if (!token) throw new RoomError('auth-required');
+  return token;
+}
+
+async function commit(writes, token) {
+  let res;
+  try {
+    res = await fetch(`${DOCS}:commit?key=${FB.apiKey}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ writes }),
+    });
+  } catch (_) {
+    throw new RoomError('network');
+  }
+  const json = await res.json().catch(() => ({}));
+  if (res.ok) return json;
+  const status = (json && json.error && json.error.status) || '';
+  if (res.status === 401 || res.status === 403 || status === 'UNAUTHENTICATED' || status === 'PERMISSION_DENIED') {
+    throw new RoomError('auth-required');
+  }
+  if (status === 'ALREADY_EXISTS' || status === 'FAILED_PRECONDITION' || status === 'ABORTED' || res.status === 409) {
+    throw new RoomError('conflict');
+  }
+  if (status === 'NOT_FOUND' || res.status === 404) throw new RoomError('not-found');
+  throw new RoomError('write-failed', `HTTP ${res.status} ${status}`);
+}
+
+// ---------------- 방 개수 제한 / 만료 정리 (0원 안전장치) ----------------
+async function countActiveRooms(now) {
+  const q = {
+    structuredQuery: {
+      from: [{ collectionId: ROOMS_COLLECTION }],
+      where: { fieldFilter: { field: { fieldPath: 'expiresAt' }, op: 'GREATER_THAN', value: { integerValue: String(now) } } },
+      select: { fields: [{ fieldPath: '__name__' }] },
+      limit: MAX_ACTIVE_ROOMS + 1,
+    },
+  };
+  try {
+    const res = await fetch(`${DOCS}:runQuery?key=${FB.apiKey}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(q),
+    });
+    if (!res.ok) return 0;
+    const rows = await res.json().catch(() => []);
+    return Array.isArray(rows) ? rows.filter((r) => r && r.document).length : 0;
+  } catch (_) {
+    return 0;
+  }
+}
+
+async function cleanupExpiredRooms(token, now) {
+  const q = {
+    structuredQuery: {
+      from: [{ collectionId: ROOMS_COLLECTION }],
+      where: { fieldFilter: { field: { fieldPath: 'expiresAt' }, op: 'LESS_THAN_OR_EQUAL', value: { integerValue: String(now) } } },
+      select: { fields: [{ fieldPath: '__name__' }] },
+      limit: 4,
+    },
+  };
+  try {
+    const res = await fetch(`${DOCS}:runQuery?key=${FB.apiKey}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(q),
+    });
+    if (!res.ok) return;
+    const rows = await res.json().catch(() => []);
+    const names = (Array.isArray(rows) ? rows : []).map((r) => r && r.document && r.document.name).filter(Boolean);
+    if (!names.length) return;
+    await commit(names.map((name) => ({ delete: name })), token);
+  } catch (_) {}
+}
+
+// ---------------- 방 만들기 ----------------
+function randomCode() {
+  try {
+    const buf = new Uint32Array(1);
+    crypto.getRandomValues(buf);
+    return String(1000 + (buf[0] % 9000));
+  } catch (_) {
+    return String(1000 + Math.floor(Math.random() * 9000));
+  }
+}
+function randomSeed() { return Math.floor(Math.random() * 1e9) + 7; }
+function defaultNickname(user) {
+  const n = (user && user.displayName) || '';
+  if (n) return String(n).trim().slice(0, 20);
+  const e = (user && user.email) || '';
+  return (e.split('@')[0] || 'Player').replace(/[._-]+/g, ' ').trim().slice(0, 20) || 'Player';
+}
+
+function buildParticipant(user, nickname, team, now) {
+  const name = String(nickname || defaultNickname(user)).trim().slice(0, 20) || defaultNickname(user);
+  return {
+    uid: user.uid,
+    name,
+    displayName: user.displayName || name,
+    team: team == null ? null : team,
+    score: 0, correct: 0, answered: 0, progress: 0, joinedAt: now,
+  };
+}
+
+export async function createRoom({ mode = '1v1', space = 'dokdo', user, nickname = '' }) {
+  if (!user || !user.uid) throw new RoomError('auth-required');
+  const token = await tokenOrThrow();
+  const now = Date.now();
+  if ((await countActiveRooms(now)) >= MAX_ACTIVE_ROOMS) throw new RoomError('room-limit');
+  cleanupExpiredRooms(token, now).catch(() => {});
+
+  const m = TOURN_MODE_MAP[mode] ? mode : '1v1';
+  const mInfo = TOURN_MODE_MAP[m];
+  const sp = ['dokdo', 'malmun', 'younggo', 'hangyeore', 'uiwang'].includes(space) ? space : 'dokdo';
+  const nick = String(nickname || '').trim().slice(0, 20) || defaultNickname(user);
+
+  for (let attempt = 0; attempt < 12; attempt++) {
+    const code = randomCode();
+    // 이미 쓰는 코드면 다른 번호로
+    try {
+      const exists = await fetchRaw(code);
+      if (exists) continue;
+    } catch (_) { /* 읽기 실패 시 그대로 시도 */ }
+    const room = {
+      code, kind: 'casual', mode: m, space: sp,
+      name: `${TOURN_MODE_MAP[m].short} · ${nick}`,
+      hostUid: user.uid, hostName: nick,
+      createdAt: now, updatedAt: now, expiresAt: now + ROOM_TTL_MS,
+      status: 'ready', startedAt: 0, finishedAt: 0,
+      seed: 0, qCount: QUIZ_COUNT, perQMs: PER_Q_MS, countdownMs: COUNTDOWN_MS,
+      teamNames: mInfo.teams ? ['A팀', 'B팀'] : [],
+      participants: [buildParticipant(user, nick, mInfo.teams ? 0 : null, now)],
+      version: 1,
+    };
+    const write = {
+      update: { name: docName(code), fields: encFields(room) },
+      currentDocument: { exists: false },
+    };
+    try {
+      const out = await commit([write], token);
+      room._updateTime = (out && out.writeResults && out.writeResults[0] && out.writeResults[0].updateTime) || '';
+      return room;
+    } catch (e) {
+      if (e.code === 'conflict') continue; // 같은 코드를 다른 사람이 먼저 만들었음 → 다른 번호로
+      throw e;
+    }
+  }
+  throw new RoomError('no-code');
+}
+
+// ---------------- 방 입장 ----------------
+export async function joinRoom(code, user, nickname = '') {
+  if (!user || !user.uid) return { ok: false, error: 'auth-required' };
+  const c = normalizeCode(code);
+  if (!/^\d{4}$/.test(c)) return { ok: false, error: 'not-found' };
+  const token = await tokenOrThrow();
+  const mode = TOURN_MODE_MAP;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const raw = await fetchRaw(c);
+    if (!raw || !raw.room) return { ok: false, error: 'not-found' };
+    const room = raw.room;
+    const now = Date.now();
+    if (room.expiresAt && room.expiresAt < now) return { ok: false, error: 'expired', room };
+    const nick = String(nickname || '').trim().slice(0, 20) || defaultNickname(user);
+    const existing = room.participants.find((p) => p.uid === user.uid);
+    if (existing) {
+      if (existing.name === nick) return { ok: true, room, rejoined: true };
+      existing.name = nick;
+      room.version = num(room.version) + 1;
+      room.updatedAt = now;
+      try {
+        await commit([{
+          update: { name: docName(c), fields: encFields({ participants: room.participants, version: room.version, updatedAt: now }) },
+          updateMask: { fieldPaths: ['participants', 'version', 'updatedAt'] },
+          currentDocument: { updateTime: raw.doc.updateTime },
+        }], token);
+        return { ok: true, room, rejoined: true };
+      } catch (e) {
+        if (e.code === 'conflict') continue;
+        throw e;
+      }
+    }
+    if (room.status !== 'ready') return { ok: false, error: room.status === 'finished' ? 'finished' : 'started', room };
+    const mInfo = mode[room.mode] || mode['1v1'];
+    if (room.participants.length >= mInfo.players) return { ok: false, error: 'full', room };
+    // A팀/B팀 자동 균형 배정 (적은 팀으로)
+    let team = null;
+    if (mInfo.teams) {
+      const c0 = room.participants.filter((p) => p.team === 0).length;
+      const c1 = room.participants.filter((p) => p.team === 1).length;
+      team = c0 <= c1 ? 0 : 1;
+    }
+    room.participants.push(buildParticipant(user, nick, team, now));
+    room.version = num(room.version) + 1;
+    room.updatedAt = now;
+    try {
+      const out = await commit([{
+        update: { name: docName(c), fields: encFields({ participants: room.participants, version: room.version, updatedAt: now }) },
+        updateMask: { fieldPaths: ['participants', 'version', 'updatedAt'] },
+        currentDocument: { updateTime: raw.doc.updateTime },
+      }], token);
+      room._updateTime = (out && out.writeResults && out.writeResults[0] && out.writeResults[0].updateTime) || '';
+      return { ok: true, room };
+    } catch (e) {
+      if (e.code === 'conflict') continue; // 동시에 입장 → 다시 읽고 정원·팀 재계산
+      throw e;
+    }
+  }
+  throw new RoomError('conflict');
+}
+
+// ---------------- 방 나가기 / 닫기 ----------------
+export async function leaveRoom(code, uid) {
+  const c = normalizeCode(code);
+  const token = await tokenOrThrow();
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const raw = await fetchRaw(c);
+    if (!raw || !raw.room) return { ok: true };
+    const room = raw.room;
+    try {
+      if (room.hostUid === uid && room.status === 'ready') {
+        await commit([{ delete: docName(c), currentDocument: { updateTime: raw.doc.updateTime } }], token);
+        return { ok: true, closed: true };
+      }
+      const before = room.participants.length;
+      room.participants = room.participants.filter((p) => p.uid !== uid);
+      if (room.participants.length === before) return { ok: true };
+      room.version = num(room.version) + 1;
+      room.updatedAt = Date.now();
+      await commit([{
+        update: { name: docName(c), fields: encFields({ participants: room.participants, version: room.version, updatedAt: room.updatedAt }) },
+        updateMask: { fieldPaths: ['participants', 'version', 'updatedAt'] },
+        currentDocument: { updateTime: raw.doc.updateTime },
+      }], token);
+      return { ok: true };
+    } catch (e) {
+      if (e.code === 'conflict') continue;
+      if (e.code === 'not-found') return { ok: true };
+      throw e;
+    }
+  }
+  return { ok: true };
+}
+
+export async function closeRoom(code, uid) {
+  const c = normalizeCode(code);
+  const token = await tokenOrThrow();
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const raw = await fetchRaw(c);
+    if (!raw || !raw.room) return { ok: true, closed: true };
+    if (raw.room.hostUid !== uid) throw new RoomError('not-host');
+    try {
+      await commit([{ delete: docName(c), currentDocument: { updateTime: raw.doc.updateTime } }], token);
+      return { ok: true, closed: true };
+    } catch (e) {
+      if (e.code === 'conflict') continue;
+      if (e.code === 'not-found') return { ok: true, closed: true };
+      throw e;
+    }
+  }
+  throw new RoomError('conflict');
+}
+
+// ---------------- 게임 시작 / 다시 하기 / 종료 ----------------
+function resetParticipants(list) {
+  return list.map((p) => ({ ...p, score: 0, correct: 0, answered: 0, progress: 0 }));
+}
+
+export async function startRoom(code, uid) {
+  const c = normalizeCode(code);
+  const token = await tokenOrThrow();
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const raw = await fetchRaw(c);
+    if (!raw || !raw.room) throw new RoomError('not-found');
+    const room = raw.room;
+    if (room.hostUid !== uid) throw new RoomError('not-host');
+    if (room.status === 'live') return { ok: true, room };
+    if (room.status === 'finished') return { ok: false, error: 'already-started', room };
+    if (!room.participants.length) return { ok: false, error: 'need-players', room };
+    const now = Date.now();
+    const patch = {
+      status: 'live', startedAt: now, finishedAt: 0,
+      seed: randomSeed(), qCount: QUIZ_COUNT, perQMs: PER_Q_MS, countdownMs: COUNTDOWN_MS,
+      participants: resetParticipants(room.participants),
+      version: num(room.version) + 1, updatedAt: now,
+    };
+    try {
+      const out = await commit([{
+        update: { name: docName(c), fields: encFields(patch) },
+        updateMask: { fieldPaths: Object.keys(patch) },
+        currentDocument: { updateTime: raw.doc.updateTime },
+      }], token);
+      Object.assign(room, patch);
+      room._updateTime = (out && out.writeResults && out.writeResults[0] && out.writeResults[0].updateTime) || '';
+      return { ok: true, room };
+    } catch (e) {
+      if (e.code === 'conflict') continue;
+      throw e;
+    }
+  }
+  throw new RoomError('conflict');
+}
+
+export async function restartRoom(code, uid) {
+  const c = normalizeCode(code);
+  const token = await tokenOrThrow();
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const raw = await fetchRaw(c);
+    if (!raw || !raw.room) throw new RoomError('not-found');
+    const room = raw.room;
+    if (room.hostUid !== uid) throw new RoomError('not-host');
+    const now = Date.now();
+    const live = room.participants.filter((p) => p.uid);
+    const patch = {
+      status: 'ready', startedAt: 0, finishedAt: 0, seed: 0,
+      participants: resetParticipants(live), version: num(room.version) + 1, updatedAt: now,
+    };
+    try {
+      const out = await commit([{
+        update: { name: docName(c), fields: encFields(patch) },
+        updateMask: { fieldPaths: Object.keys(patch) },
+        currentDocument: { updateTime: raw.doc.updateTime },
+      }], token);
+      Object.assign(room, patch);
+      room._updateTime = (out && out.writeResults && out.writeResults[0] && out.writeResults[0].updateTime) || '';
+      return { ok: true, room };
+    } catch (e) {
+      if (e.code === 'conflict') continue;
+      throw e;
+    }
+  }
+  throw new RoomError('conflict');
+}
+
+/** 내 점수·진행률만 저장 (사건 때만 호출 · 호출부에서 1.5초 간격 제한) */
+export async function submitProgress(code, uid, patch) {
+  const c = normalizeCode(code);
+  const token = await tokenOrThrow();
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const raw = await fetchRaw(c);
+    if (!raw || !raw.room) throw new RoomError('not-found');
+    const room = raw.room;
+    if (room.status !== 'live') return room;
+    const p = room.participants.find((x) => x.uid === uid);
+    if (!p) throw new RoomError('not-in-room');
+    const next = {
+      score: num(patch.score),
+      correct: num(patch.correct),
+      answered: num(patch.answered),
+      progress: clampPct(patch.progress),
+    };
+    if (p.score === next.score && p.correct === next.correct && p.answered === next.answered && p.progress === next.progress) return room;
+    Object.assign(p, next);
+    room.version = num(room.version) + 1;
+    room.updatedAt = Date.now();
+    try {
+      await commit([{
+        update: { name: docName(c), fields: encFields({ participants: room.participants, version: room.version, updatedAt: room.updatedAt }) },
+        updateMask: { fieldPaths: ['participants', 'version', 'updatedAt'] },
+        currentDocument: { updateTime: raw.doc.updateTime },
+      }], token);
+      return room;
+    } catch (e) {
+      if (e.code === 'conflict') continue;
+      throw e;
+    }
+  }
+  throw new RoomError('conflict');
+}
+
+/** 시간이 다 됐을 때 방 상태를 finished 로 마무리 (참가자 누구나 1회 · 이미 끝났으면 쓰지 않음) */
+export async function finishRoom(code) {
+  const c = normalizeCode(code);
+  const token = await tokenOrThrow();
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const raw = await fetchRaw(c);
+    if (!raw || !raw.room) return null;
+    const room = raw.room;
+    if (room.status !== 'live') return room;
+    const now = Date.now();
+    const qCount = room.qCount || QUIZ_COUNT;
+    const participants = room.participants.map((p) => ({
+      ...p,
+      progress: p.answered >= qCount ? 100 : clampPct((p.answered / qCount) * 100),
+    }));
+    const patch = { status: 'finished', finishedAt: now, participants, version: num(room.version) + 1, updatedAt: now };
+    try {
+      await commit([{
+        update: { name: docName(c), fields: encFields(patch) },
+        updateMask: { fieldPaths: Object.keys(patch) },
+        currentDocument: { updateTime: raw.doc.updateTime },
+      }], token);
+      Object.assign(room, patch);
+      return room;
+    } catch (e) {
+      if (e.code === 'conflict') continue;
+      if (e.code === 'auth-required') throw e;
+      return null;
+    }
+  }
+  return null;
+}
+
+// ---------------- 실시간 폴링 (2.5초 · 숨긴 탭 정지 · 끝나면 정지) ----------------
+export function subscribeRoom(code, cb, { intervalMs = POLL_MS } = {}) {
+  let stopped = false;
+  let timer = null;
+  let inflight = false;
+  let lastRoom = null;
+  let lastError = null;
+
+  function schedule(ms) {
+    if (stopped) return;
+    clearTimeout(timer);
+    timer = setTimeout(fetchNow, ms);
+  }
+  async function fetchNow() {
+    if (stopped || inflight) return;
+    if (typeof document !== 'undefined' && document.hidden) return;
+    inflight = true;
+    try {
+      const room = await getRoom(code);
+      inflight = false;
+      if (stopped) return;
+      lastRoom = room; lastError = null;
+      cb(room, null);
+      if (!room) { stopped = true; return; }
+      if (room.status === 'finished') { stopped = true; return; }
+      schedule(intervalMs);
+    } catch (e) {
+      inflight = false;
+      if (stopped) return;
+      lastError = e;
+      cb(lastRoom, e);
+      schedule(4000);
+    }
+  }
+  function onVis() {
+    if (stopped) return;
+    if (document.hidden) { clearTimeout(timer); }
+    else { clearTimeout(timer); fetchNow(); }
+  }
+  document.addEventListener('visibilitychange', onVis);
+  fetchNow();
+  return {
+    stop() {
+      stopped = true;
+      clearTimeout(timer);
+      document.removeEventListener('visibilitychange', onVis);
+    },
+    refresh() {
+      if (stopped) { stopped = false; document.addEventListener('visibilitychange', onVis); }
+      clearTimeout(timer);
+      fetchNow();
+    },
+    get room() { return lastRoom; },
+    get error() { return lastError; },
+  };
+}
+
+// ---------------- 점수 저장 쓰로틀(최소 1.5초 간격) ----------------
+export function createProgressWriter(code, uid, { minGapMs = MIN_WRITE_GAP_MS, onError } = {}) {
+  let last = 0;
+  let timer = null;
+  let pending = null;
+  let inFlight = false;
+  async function run() {
+    if (inFlight || pending == null) return;
+    const wait = Math.max(0, last + minGapMs - Date.now());
+    if (wait > 0) {
+      clearTimeout(timer);
+      timer = setTimeout(run, wait);
+      return;
+    }
+    const patch = pending; pending = null;
+    last = Date.now(); inFlight = true;
+    try { await submitProgress(code, uid, patch); }
+    catch (e) { if (onError) { try { onError(e); } catch (_) {} } }
+    inFlight = false;
+    if (pending != null) run();
+  }
+  return {
+    push(patch) { pending = { ...patch }; run(); },
+    flush() { if (pending != null) { last = 0; clearTimeout(timer); run(); } },
+    stop() { clearTimeout(timer); pending = null; },
+  };
+}
+
+// ---------------- 방 상태 계산 (중계·게임 공용) ----------------
+export function roomDurationMs(room) {
+  const qCount = num(room && room.qCount) || QUIZ_COUNT;
+  const perQMs = num(room && room.perQMs) || PER_Q_MS;
+  const countdownMs = num(room && room.countdownMs) || COUNTDOWN_MS;
+  return countdownMs + qCount * perQMs;
+}
+
+export function computeRoomState(room, now = Date.now()) {
+  const mode = TOURN_MODE_MAP[room.mode] || TOURN_MODE_MAP['1v1'];
+  const qCount = num(room.qCount) || QUIZ_COUNT;
+  const perQMs = num(room.perQMs) || PER_Q_MS;
+  const countdownMs = num(room.countdownMs) || COUNTDOWN_MS;
+  const durationMs = countdownMs + qCount * perQMs;
+  const live = room.status === 'live' || room.status === 'finished';
+  const rawElapsed = live && room.startedAt ? Math.max(0, now - room.startedAt) : 0;
+  const isDone = room.status === 'finished' || (room.status === 'live' && rawElapsed >= durationMs);
+  const elapsedMs = Math.min(rawElapsed, durationMs);
+  const remainingMs = isDone ? 0 : Math.max(0, durationMs - rawElapsed);
+  let phase = 'ready';
+  if (room.status === 'finished') phase = 'finished';
+  else if (room.status === 'live') phase = rawElapsed < countdownMs ? 'countdown' : (rawElapsed >= durationMs ? 'finished' : 'question');
+  const qIndex = phase === 'question' ? Math.min(qCount - 1, Math.floor((rawElapsed - countdownMs) / perQMs))
+    : (phase === 'finished' ? qCount - 1 : 0);
+  const qElapsed = phase === 'question' ? (rawElapsed - countdownMs) - qIndex * perQMs : 0;
+  const qRemainingMs = phase === 'question' ? Math.max(0, perQMs - qElapsed) : 0;
+
+  const rows = (room.participants || []).map((p, i) => {
+    const answered = num(p.answered);
+    const progress = p.progress ? clampPct(p.progress) : clampPct((answered / qCount) * 100);
+    return {
+      id: p.uid, idx: i, uid: p.uid, name: p.name || '?', team: p.team == null ? null : p.team,
+      score: num(p.score), correct: num(p.correct), answered,
+      progress: isDone && answered >= qCount ? 100 : progress,
+      finished: isDone || answered >= qCount,
+      finishedMs: 0, joinedAt: num(p.joinedAt),
+    };
+  }).sort((a, b) => (b.score - a.score) || (b.correct - a.correct) || (a.joinedAt - b.joinedAt) || String(a.name).localeCompare(String(b.name)));
+  const ranked = rows.map((r, i) => ({ ...r, rank: i + 1 }));
+
+  let teams = [];
+  if (mode.teams) {
+    const map = {};
+    rows.forEach((r) => {
+      const k = r.team == null ? 0 : r.team;
+      const tm = map[k] || (map[k] = { team: k, count: 0, score: 0, progressSum: 0, finished: 0 });
+      tm.count += 1; tm.score += r.score; tm.progressSum += r.progress; if (r.finished) tm.finished += 1;
+    });
+    teams = Object.values(map).map((tm) => ({
+      ...tm,
+      name: (room.teamNames && room.teamNames[tm.team]) || (tm.team === 0 ? 'A팀' : 'B팀'),
+      progress: Math.round((tm.progressSum / Math.max(1, tm.count)) * 10) / 10,
+    })).sort((a, b) => (b.score - a.score) || (b.progress - a.progress) || (a.team - b.team));
+    teams.forEach((tm, k) => { tm.rank = k + 1; });
+  }
+
+  return {
+    live, isDone, phase, elapsedMs, rawElapsedMs: rawElapsed, durationMs, remainingMs,
+    qIndex, qRemainingMs, qCount, perQMs, countdownMs,
+    total: rows.length, finishedCount: rows.filter((r) => r.finished).length,
+    rows: ranked, ranked, teams, leader: ranked[0] || null, leaderTeam: teams[0] || null,
+  };
+}
+
+// ---------------- 동기화 문제 (같은 seed → 모든 기기에서 같은 문제) ----------------
+function mulberry32(a) {
+  let t = (Number(a) || 1) >>> 0;
+  return () => {
+    t += 0x6D2B79F5;
+    let r = Math.imul(t ^ (t >>> 15), 1 | t);
+    r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export function pickQuestions(seed, count = QUIZ_COUNT) {
+  const pool = BUILTIN_QUESTIONS.filter((q) => q && q.q && q.answer && (
+    (q.type === 'ox') || (q.type === 'mcq' && Array.isArray(q.options) && q.options.length >= 2)
+  )).map((q) => ({
+    id: q.id, subject: q.subject || '', q: q.q, type: q.type,
+    options: q.type === 'ox' ? ['O', 'X'] : q.options.slice(0, 4),
+    answer: String(q.answer),
+  }));
+  const rnd = mulberry32(seed || 1);
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, Math.max(1, Math.min(count || QUIZ_COUNT, pool.length)));
+}
+
+export function roomInviteUrl(code) {
+  const base = `${location.origin}${location.pathname}`;
+  return `${base}#/tournaments?tab=quick&join=${normalizeCode(code)}`;
+}
+export function roomBroadcastUrl(code) {
+  const base = `${location.origin}${location.pathname}`;
+  return `${base}#/broadcast?code=${normalizeCode(code)}`;
+}
