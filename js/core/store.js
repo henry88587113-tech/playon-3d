@@ -2,7 +2,8 @@
 // 실제 플레이 기록·문제·방 설정을 브라우저 localStorage에 저장합니다.
 // 2차에서 서버(Firebase/Colyseus)로 옮길 수 있도록 데이터 접근을 이 파일 하나로 모았습니다.
 
-import { DOKDO_COURSES, COURSE_MAP, COUNTRIES } from '../data/dokdo-global.js?v=20261220-uxfix1';
+import { DOKDO_COURSES, COURSE_MAP, COUNTRIES } from '../data/dokdo-global.js?v=20261220-uh1';
+import { recordUnifiedSession, getStudentKey } from './unified-history.js?v=20261220-uh1';
 
 const K = {
   profile: 'p3d.profile.v1',
@@ -454,7 +455,29 @@ export function recordAnswer({ roomCode, playerName, pid, gameId, q, correct, gi
   });
 }
 export function recordSession({ roomCode, playerName, pid, gameId, activeMs = 0, quizCount = 0, correctCount = 0 }) {
-  return pushRecord('sessions', { id: uid('s_'), ts: Date.now(), code: roomCode, name: playerName, pid, gameId, activeMs: Math.round(activeMs), quizCount, correctCount });
+  const item = pushRecord('sessions', { id: uid('s_'), ts: Date.now(), code: roomCode, name: playerName, pid, gameId, activeMs: Math.round(activeMs), quizCount, correctCount });
+  // 📊 통합 학습 관리 — 공용 키가 연결된 기기면 4개 사이트 공용 기록에도 남긴다(best-effort · 실패해도 게임은 그대로)
+  try {
+    if (getStudentKey()) {
+      const rec = getRecords();
+      const recentGame = (rec.games || []).slice().reverse().find((g) => g && g.pid === pid && g.gameId === gameId && Math.abs((Number(g.ts) || 0) - item.ts) < 20 * 60 * 1000);
+      const wrong = (rec.answers || [])
+        .filter((a) => a && a.pid === pid && a.gameId === gameId && !a.correct && Math.abs((Number(a.ts) || 0) - item.ts) < 30 * 60 * 1000)
+        .slice(-8)
+        .map((a) => ({ item: a.q, answer: a.expected || '', given: a.given || '' }));
+      recordUnifiedSession({
+        site: 'playon3d',
+        game: gameId,
+        minutes: activeMs ? Math.max(1, Math.round(Number(activeMs) / 60000)) : 1,
+        score: recentGame ? Math.round(Number(recentGame.gameScore) || 0) : 0,
+        total: Number(quizCount) || 0,
+        accuracy: quizCount ? Math.round(((Number(correctCount) || 0) / Number(quizCount)) * 100) : 0,
+        wrongItems: wrong,
+        id: `playon3d:${item.id}`,
+      }, { noQueue: true }).catch(() => {});
+    }
+  } catch (_) { /* 무시 */ }
+  return item;
 }
 export function resetRecords() { write(K.records, EMPTY_RECORDS()); }
 
@@ -581,7 +604,7 @@ export function missionStatus(s) {
 }
 
 // ---------------- 대여방 · 대여점별 활동 현황 (관리자 상단 대시보드) ----------------
-// 라이브 6곳(독도·말문클릭·영고·한겨레중·의왕수련관·독도사랑회 의왕지회 전시관) + localStorage로 새로 만든 대여방을 합쳐
+// 라이브 7곳(독도·말문클릭·영고·한겨레중·의왕수련관·독도사랑회 의왕지회 전시관·AI 동물 헌터 3D) + localStorage로 새로 만든 대여방을 합쳐
 // 이 기기에 저장된 실제 기록과 샘플(데모) 세션을 대여점별로 비교합니다. (서버 DB 미연결 1차 버전)
 export const LIVE_VENUES = [
   { id: 'dokdo-global', emoji: '🇰🇷', name: '독도 글로벌 체험관', org: '의왕시 × 의왕시 독도사랑회', codes: ['DOKDOG', 'DOKDO'] },
@@ -590,6 +613,7 @@ export const LIVE_VENUES = [
   { id: 'hangyeore', emoji: '🏫', name: '한겨레중학교 3D', org: '한겨레중학교', codes: ['HANGYEORE'] },
   { id: 'uiwang', emoji: '🏛️', name: '의왕시청소년수련관 3D', org: '의왕시청소년수련관', codes: ['UIWANG'] },
   { id: 'dokdo-exhibit', emoji: '🖼️', name: '독도사랑회 의왕지회 3D 디지털 전시관', org: '(사)영토지킴이 독도사랑회 의왕지회', codes: ['DOKDOEXHIBIT'] },
+  { id: 'animal-hunter', emoji: '🐾', name: 'AI 동물 헌터 3D', org: 'PLAY ON 3D 체험관', codes: ['ANIMALHUNTER'] },
 ];
 
 export function getVenueActivity({ includeDemo = true } = {}) {

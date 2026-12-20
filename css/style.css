@@ -2119,3 +2119,18 @@ body.vmode-voice #toast-wrap { bottom: 120px; }
   .world-prompt { bottom: 172px; font-size: 13px; padding: 9px 14px; border-radius: 20px; }
   body.vmode-voice .world-prompt { bottom: 208px; }
 }
+
+
+/* ================= 20261220-uh1 — 📊 내 학습 기록(통합 학습 관리) + 허브 7번째 카드 ================= */
+.my-page { min-height: 100vh; background: linear-gradient(180deg, #f2f6ff 0%, #ffffff 340px); color: #17223b; }
+.my-main { max-width: 1080px; margin: 0 auto; padding: 26px 20px 70px; }
+.my-hero { background: #fff; border: 1px solid #e2e8f4; border-radius: 22px; padding: 24px 26px; margin-bottom: 18px; box-shadow: 0 10px 28px rgba(35, 60, 120, .07); }
+.my-hero .hero-badge { display: inline-block; background: #eef4ff; color: #2d55c8; border: 1px solid #cfe0ff; font-size: 12px; font-weight: 900; padding: 5px 12px; border-radius: 999px; margin-bottom: 10px; }
+.my-hero h1 { font-size: 26px; font-weight: 900; margin: 0 0 6px; letter-spacing: -.02em; color: #17223b; }
+.my-hero p { margin: 0; color: #5a6884; font-size: 14px; line-height: 1.6; word-break: keep-all; }
+.my-page #uh-mount { max-width: 100%; }
+@media (max-width: 600px) {
+  .my-main { padding: 16px 12px 56px; }
+  .my-hero { padding: 18px 16px; border-radius: 18px; }
+  .my-hero h1 { font-size: 21px; }
+}

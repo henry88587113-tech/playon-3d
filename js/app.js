@@ -1,21 +1,22 @@
 // PLAY ON 3D — 앱 라우터 (#/ , #/create, #/room/:code, #/admin, #/tournaments, #/broadcast)
-import { mountHome } from './screens/home.js?v=20261220-uxfix1';
-import { mountCreate } from './screens/create.js?v=20261220-uxfix1';
-import { mountWorld } from './screens/world.js?v=20261220-uxfix1';
-import { isWebGLError, reportWebGLError, showWebGLFallback } from './core/webgl-fallback.js?v=20261220-uxfix1';
-import { mountAdmin } from './screens/admin.js?v=20261220-uxfix1';
-import { mountRentals } from './screens/rentals.js?v=20261220-uxfix1';
-import { mountDokdoGlobal } from './screens/dokdo-global.js?v=20261220-uxfix1';
-import { mountTournaments } from './screens/tournaments.js?v=20261220-uxfix1';
-import { mountBroadcast } from './screens/broadcast.js?v=20261220-uxfix1';
-import { closeModal } from './core/ui.js?v=20261220-uxfix1';
-import { installFlagify } from './core/flags.js?v=20261220-uxfix1';
-import { initI18n, mountLangSwitch, applyI18n, t, tf, getLang, setLang, onLangChange } from './core/i18n.js?v=20261220-uxfix1';
-import { initPwa, mountInstallButtons } from './core/pwa.js?v=20261220-uxfix1';
-import { installAppInstallCounter } from './core/app-install-counter.js?v=20261220-uxfix1';
-import { installSiteVisitCounter } from './core/site-visit-counter.js?v=20261220-uxfix1';
-import * as store from './core/store.js?v=20261220-uxfix1';
-import * as quiz from './core/quiz-engine.js?v=20261220-uxfix1';
+import { mountHome } from './screens/home.js?v=20261220-uh1';
+import { mountCreate } from './screens/create.js?v=20261220-uh1';
+import { mountWorld } from './screens/world.js?v=20261220-uh1';
+import { isWebGLError, reportWebGLError, showWebGLFallback } from './core/webgl-fallback.js?v=20261220-uh1';
+import { mountAdmin } from './screens/admin.js?v=20261220-uh1';
+import { mountRentals } from './screens/rentals.js?v=20261220-uh1';
+import { mountDokdoGlobal } from './screens/dokdo-global.js?v=20261220-uh1';
+import { mountTournaments } from './screens/tournaments.js?v=20261220-uh1';
+import { mountBroadcast } from './screens/broadcast.js?v=20261220-uh1';
+import { mountMy } from './screens/my.js?v=20261220-uh1';
+import { closeModal } from './core/ui.js?v=20261220-uh1';
+import { installFlagify } from './core/flags.js?v=20261220-uh1';
+import { initI18n, mountLangSwitch, applyI18n, t, tf, getLang, setLang, onLangChange } from './core/i18n.js?v=20261220-uh1';
+import { initPwa, mountInstallButtons } from './core/pwa.js?v=20261220-uh1';
+import { installAppInstallCounter } from './core/app-install-counter.js?v=20261220-uh1';
+import { installSiteVisitCounter } from './core/site-visit-counter.js?v=20261220-uh1';
+import * as store from './core/store.js?v=20261220-uh1';
+import * as quiz from './core/quiz-engine.js?v=20261220-uh1';
 
 const root = document.getElementById('app');
 let cleanup = null;
@@ -38,6 +39,7 @@ function parseHash() {
   if ((m = path.match(/^\/rent\/([A-Za-z0-9-]+)\/?$/))) return { name: 'world', query, path, params: { slug: m[1] } };
   if ((m = path.match(/^\/room\/([A-Za-z0-9_-]+)\/?$/))) return { name: 'world', query, path, params: { code: m[1], payload: query.c || null } };
   if ((m = path.match(/^\/admin\/?$/))) return { name: 'admin', query, path };
+  if ((m = path.match(/^\/my\/?$/))) return { name: 'my', query, path };
   return { name: 'home', query, path };
 }
 
@@ -64,6 +66,7 @@ function render() {
     else if (r.name === 'admin') cleanup = mountAdmin(root, api, r.query);
     else if (r.name === 'tournaments') cleanup = mountTournaments(root, api);
     else if (r.name === 'broadcast') cleanup = mountBroadcast(root, api);
+    else if (r.name === 'my') cleanup = mountMy(root, api);
     else cleanup = mountHome(root, api);
   } catch (e) {
     console.error(e);
@@ -86,7 +89,7 @@ window.addEventListener('DOMContentLoaded', () => {});
 
 window.__playon3d = {
   version: '1.0.0',
-  build: '20261220-uxfix1',
+  build: '20261220-uh1',
   route: () => currentRoute,
   debug: () => debug,
   get world() { return debug.world ? debug.world() : null; },

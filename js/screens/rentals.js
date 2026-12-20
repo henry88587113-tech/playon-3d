@@ -1,15 +1,15 @@
 // PLAY ON 3D — 대여 공간 (플레이온 가맹점 스타일: 기관 전용 상설 3D 공간 생성·입장·초대·통계)
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-uxfix1';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-uxfix1';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261220-uxfix1';
-import { spaceArt } from '../core/art.js?v=20261220-uxfix1';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-uh1';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-uh1';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261220-uh1';
+import { spaceArt } from '../core/art.js?v=20261220-uh1';
 import {
   getRentals, createRental, deleteRental, rentalInviteUrl, rentalSummary, suggestSlug, slugifyRental,
   RENTAL_EMOJIS, RENTAL_THEMES, getCustomQuestions, addCustomQuestions, getLogos, saveLogo, clearLogo,
-} from '../core/store.js?v=20261220-uxfix1';
-import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261220-uxfix1';
-import { qrSvg } from '../core/qr.js?v=20261220-uxfix1';
-import { toast, esc, openModal, closeModal, copyText } from '../core/ui.js?v=20261220-uxfix1';
+} from '../core/store.js?v=20261220-uh1';
+import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261220-uh1';
+import { qrSvg } from '../core/qr.js?v=20261220-uh1';
+import { toast, esc, openModal, closeModal, copyText } from '../core/ui.js?v=20261220-uh1';
 
 export function mountRentals(root, app) {
   let wiz = null; // 새 대여 공간 만들기 상태
@@ -53,7 +53,7 @@ export function mountRentals(root, app) {
 
     <section class="rent-section">
       <div class="section-head">
-        <div><h2><span>🌐 라이브 대여 공간</span> <span class="badge-count">6곳</span></h2><p>이미 운영 중인 <b>라이브 3D 대여 공간</b>이에요. <b>입장하기 →</b>를 누르면 실제 사이트로 이동합니다. (관리자 통계는 해당 사이트에서 확인)</p></div>
+        <div><h2><span>🌐 라이브 대여 공간</span> <span class="badge-count">7곳</span></h2><p>이미 운영 중인 <b>라이브 3D 대여 공간</b>이에요. <b>입장하기 →</b>를 누르면 실제 사이트로 이동합니다. (관리자 통계는 해당 사이트에서 확인)</p></div>
       </div>
       <div class="hub-grid">
         <a class="hub-card" href="#/dokdo-global">
@@ -79,6 +79,10 @@ export function mountRentals(root, app) {
         <a class="hub-card" href="https://henry88587113-tech.github.io/dokdo-uiwang-exhibit-3d/" target="_blank" rel="noopener noreferrer">
           <div class="hub-thumb" style="--c1:#134a8e;--c2:#7fc4ff"><img class="hub-img" src="./assets/hub/dokdo-uiwang-exhibit.jpg?v=20261220-live6" alt="독도사랑회 의왕지회 3D 디지털 전시관" loading="lazy"><span class="hub-state live">🟢 LIVE</span><div class="hub-thumb-title">독도사랑회 의왕지회 3D 디지털 전시관</div></div>
           <div class="hub-meta"><span class="hub-tag">독도 · 디지털 전시관</span><h3>(사)영토지킴이 독도사랑회 의왕지회</h3><div class="hub-foot"><span>외부 라이브 주소 · 통계는 해당 사이트</span><span class="hub-go">입장하기 →</span></div></div>
+        </a>
+        <a class="hub-card" href="https://henry88587113-tech.github.io/animal-hunter-3d/" target="_blank" rel="noopener noreferrer" id="rent-animal-hunter">
+          <div class="hub-thumb" style="--c1:#0f766e;--c2:#7ee8c6"><img class="hub-img" src="./assets/hub/animal-hunter.jpg?v=20261220-uh1" alt="AI 동물 헌터 3D" loading="lazy"><span class="hub-state live">🟢 LIVE</span><div class="hub-thumb-title">🐾 AI 동물 헌터 3D</div></div>
+          <div class="hub-meta"><span class="hub-tag">동물 · 3D 도감</span><h3>메아리와 말로 찾는 3D 도감</h3><div class="hub-foot"><span>외부 라이브 주소 · 통계는 해당 사이트</span><span class="hub-go">입장하기 →</span></div></div>
         </a>
       </div>
     </section>
