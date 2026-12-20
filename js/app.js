@@ -1,16 +1,19 @@
-// PLAY ON 3D — 앱 라우터 (#/ , #/create, #/room/:code, #/admin)
-import { mountHome } from './screens/home.js?v=20261220-mobfix1';
-import { mountCreate } from './screens/create.js?v=20261220-mobfix1';
-import { mountWorld } from './screens/world.js?v=20261220-mobfix1';
-import { mountAdmin } from './screens/admin.js?v=20261220-mobfix1';
-import { mountRentals } from './screens/rentals.js?v=20261220-mobfix1';
-import { mountDokdoGlobal } from './screens/dokdo-global.js?v=20261220-mobfix1';
-import { closeModal } from './core/ui.js?v=20261220-mobfix1';
-import { installFlagify } from './core/flags.js?v=20261220-mobfix1';
-import { initI18n, mountLangSwitch, applyI18n, t, tf, getLang, setLang, onLangChange } from './core/i18n.js?v=20261220-mobfix1';
-import { initPwa, mountInstallButtons } from './core/pwa.js?v=20261220-mobfix1';
-import * as store from './core/store.js?v=20261220-mobfix1';
-import * as quiz from './core/quiz-engine.js?v=20261220-mobfix1';
+// PLAY ON 3D — 앱 라우터 (#/ , #/create, #/room/:code, #/admin, #/tournaments, #/broadcast)
+import { mountHome } from './screens/home.js?v=20261220-tourn1';
+import { mountCreate } from './screens/create.js?v=20261220-tourn1';
+import { mountWorld } from './screens/world.js?v=20261220-tourn1';
+import { mountAdmin } from './screens/admin.js?v=20261220-tourn1';
+import { mountRentals } from './screens/rentals.js?v=20261220-tourn1';
+import { mountDokdoGlobal } from './screens/dokdo-global.js?v=20261220-tourn1';
+import { mountTournaments } from './screens/tournaments.js?v=20261220-tourn1';
+import { mountBroadcast } from './screens/broadcast.js?v=20261220-tourn1';
+import { closeModal } from './core/ui.js?v=20261220-tourn1';
+import { installFlagify } from './core/flags.js?v=20261220-tourn1';
+import { initI18n, mountLangSwitch, applyI18n, t, tf, getLang, setLang, onLangChange } from './core/i18n.js?v=20261220-tourn1';
+import { initPwa, mountInstallButtons } from './core/pwa.js?v=20261220-tourn1';
+import { installAppInstallCounter } from './core/app-install-counter.js?v=20261220-tourn1';
+import * as store from './core/store.js?v=20261220-tourn1';
+import * as quiz from './core/quiz-engine.js?v=20261220-tourn1';
 
 const root = document.getElementById('app');
 let cleanup = null;
@@ -28,6 +31,8 @@ function parseHash() {
   if ((m = path.match(/^\/create\/?$/))) return { name: 'create', query, path };
   if ((m = path.match(/^\/rentals\/?$/))) return { name: 'rentals', query, path };
   if ((m = path.match(/^\/dokdo-global\/?$/))) return { name: 'dokdo-global', query, path };
+  if ((m = path.match(/^\/tournaments\/?$/))) return { name: 'tournaments', query, path };
+  if ((m = path.match(/^\/broadcast\/?$/))) return { name: 'broadcast', query, path };
   if ((m = path.match(/^\/rent\/([A-Za-z0-9-]+)\/?$/))) return { name: 'world', query, path, params: { slug: m[1] } };
   if ((m = path.match(/^\/room\/([A-Za-z0-9_-]+)\/?$/))) return { name: 'world', query, path, params: { code: m[1], payload: query.c || null } };
   if ((m = path.match(/^\/admin\/?$/))) return { name: 'admin', query, path };
@@ -53,6 +58,8 @@ function render() {
     else if (r.name === 'dokdo-global') cleanup = mountDokdoGlobal(root, api);
     else if (r.name === 'world') cleanup = mountWorld(root, api, r.params);
     else if (r.name === 'admin') cleanup = mountAdmin(root, api, r.query);
+    else if (r.name === 'tournaments') cleanup = mountTournaments(root, api);
+    else if (r.name === 'broadcast') cleanup = mountBroadcast(root, api);
     else cleanup = mountHome(root, api);
   } catch (e) {
     console.error(e);
@@ -68,7 +75,7 @@ window.addEventListener('DOMContentLoaded', () => {});
 
 window.__playon3d = {
   version: '1.0.0',
-  build: '20261220-mobfix1',
+  build: '20261220-tourn1',
   route: () => currentRoute,
   debug: () => debug,
   get world() { return debug.world ? debug.world() : null; },
@@ -81,6 +88,8 @@ window.__playon3d = {
 
 initI18n();
 initPwa();
+// 📲 앱 설치(다운로드) 카운터 — bmn-monitor 「앱 설치 현황」의 playon3d 칸 (1기기 1회 · localhost 전송 안 함)
+try { installAppInstallCounter({ site: 'playon3d', site_label: 'PLAY ON 3D' }); } catch (e) { console.warn('[install-counter]', e && e.message); }
 render();
 // Windows/Linux Chrome에서 🇰🇷 이모지가 'KR' 문자로 보이는 문제 → 인라인 SVG 태극기로 자동 교체 (모달·토스트 포함)
 try { installFlagify(document.body); } catch (e) { console.warn('[flagify]', e && e.message); }

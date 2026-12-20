@@ -1,8 +1,8 @@
 // PLAY ON 3D — 관리자 학습 결과 엑셀(.xlsx) 내보내기 (SheetJS, 로컬 번들)
-import { buildAdminStats, studentTotals, missionStatus, GOAL, getDokdoStats } from './store.js?v=20261220-mobfix1';
-import { SUBJECTS } from '../data/questions.js?v=20261220-mobfix1';
-import { COURSE_MAP, COUNTRIES } from '../data/dokdo-global.js?v=20261220-mobfix1';
-import { TYPE_LABEL } from './question-bank.js?v=20261220-mobfix1';
+import { buildAdminStats, studentTotals, missionStatus, GOAL, getDokdoStats, getVenueActivity } from './store.js?v=20261220-tourn1';
+import { SUBJECTS } from '../data/questions.js?v=20261220-tourn1';
+import { COURSE_MAP, COUNTRIES } from '../data/dokdo-global.js?v=20261220-tourn1';
+import { TYPE_LABEL } from './question-bank.js?v=20261220-tourn1';
 
 function fmtDur(ms) {
   const min = Math.floor(ms / 60000);
@@ -65,6 +65,20 @@ export function buildWorkbook({ includeDemo = true, code = null, title = null } 
     ['과목별 정답률', '풀이', '정답', '정답률(%)'],
     ...Object.entries(subjAgg).map(([sub, [n, c]]) => [sub, n, c, n ? Math.round((c / n) * 100) : 0]),
   ];
+  // 🏢 대여방 · 대여점별 활동 현황 (요약 시트에 함께 포함 — 서버 DB 미연결 한계 명시)
+  const va = getVenueActivity({ includeDemo });
+  const vt = va.totals;
+  summary.push(
+    [],
+    ['대여방 · 대여점별 활동 현황 (서버 DB 미연결: 이 기기 기록 + 샘플 데이터 ' + (includeDemo ? '포함' : '제외') + ' 기준)'],
+    ['총 대여방 수', vt.rooms],
+    ['활성 대여점 수', vt.activeVenues],
+    ['총 활동(세션) 수', vt.sessions],
+    ['총 참여 인원', vt.participants],
+    [],
+    ['대여점 / 대여방', '참여 인원', '플레이 수', '활동(세션) 수', '평균 활동(분)', '총 활동(분)', '정답률(%)', '최근 활동'],
+    ...va.venues.map((v) => [v.name, v.participants, v.plays, v.sessions, Math.round(v.avgMs / 600) / 100, Math.round(v.activeMs / 600) / 100, v.acc ?? '-', v.lastTs ? new Date(v.lastTs).toLocaleString('ko-KR') : '-']),
+  );
   const wsSum = XLSX.utils.aoa_to_sheet(summary);
   wsSum['!cols'] = [{ wch: 30 }, { wch: 20 }, { wch: 10 }, { wch: 12 }];
   XLSX.utils.book_append_sheet(wb, wsSum, '요약');

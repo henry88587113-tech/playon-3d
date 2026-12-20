@@ -1,13 +1,13 @@
 // PLAY ON 3D — 공간 대여자 전용 관리자 페이지 (#/admin)
 // 실제 플레이 기록(이 기기 저장) + 데모 학생을 합쳐 핵심 지표 · 과목별 정답률 · 미션 상태 · 엑셀 다운로드를 제공
-import { buildAdminStats, studentTotals, missionStatus, GOAL, onStoreChange, resetRecords, getCustomQuestions, getRentalByCode, getDokdoStats, seedDemoSessions, clearDemoSessions, demoSummary } from '../core/store.js?v=20261220-mobfix1';
-import { DOKDO_COURSES, COURSE_MAP } from '../data/dokdo-global.js?v=20261220-mobfix1';
-import { GAME_MAP } from '../data/games.js?v=20261220-mobfix1';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261220-mobfix1';
-import { exportLearningReport } from '../core/excel.js?v=20261220-mobfix1';
-import { downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261220-mobfix1';
-import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261220-mobfix1';
-import { toast, esc, fmtTime, fmtDate } from '../core/ui.js?v=20261220-mobfix1';
+import { buildAdminStats, studentTotals, missionStatus, GOAL, onStoreChange, resetRecords, getCustomQuestions, getRentalByCode, getDokdoStats, seedDemoSessions, clearDemoSessions, demoSummary, getVenueActivity } from '../core/store.js?v=20261220-tourn1';
+import { DOKDO_COURSES, COURSE_MAP } from '../data/dokdo-global.js?v=20261220-tourn1';
+import { GAME_MAP } from '../data/games.js?v=20261220-tourn1';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261220-tourn1';
+import { exportLearningReport } from '../core/excel.js?v=20261220-tourn1';
+import { downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261220-tourn1';
+import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261220-tourn1';
+import { toast, esc, fmtTime, fmtDate } from '../core/ui.js?v=20261220-tourn1';
 
 const GAME_NAME = (id) => (GAME_MAP[id] ? `${GAME_MAP[id].emoji} ${GAME_MAP[id].name}` : id === 'dokdoQuiz' ? '🇰🇷 독도 골든벨' : id);
 
@@ -48,6 +48,9 @@ export function mountAdmin(root, app, params = {}) {
       </section>
 
       <section class="adm-demo-strip" id="adm-demo-strip"></section>
+
+      <!-- 🏢 대여방 · 대여점별 활동 현황 (대시보드 맨 위) -->
+      <section class="adm-venues" id="adm-venues"></section>
 
       <div class="adm-tabs">
         <button type="button" class="adm-tab" data-adm-tab="study">📚 일반 학습 현황</button>
@@ -179,10 +182,54 @@ export function mountAdmin(root, app, params = {}) {
     $('#dg-adm-players').innerHTML = head + `<tbody>${rows}</tbody>`;
   }
 
+  function renderVenues() {
+    const box = $('#adm-venues');
+    if (!box) return;
+    const va = getVenueActivity({ includeDemo });
+    const t = va.totals;
+    const rows = va.venues.slice().sort((a, b) => (b.sessions - a.sessions) || (b.plays - a.plays) || (b.participants - a.participants));
+    const maxS = Math.max(1, ...rows.map((r) => r.sessions));
+    const kpi = [
+      ['🏢', '총 대여방 수', `${t.rooms}곳`, `라이브 ${t.liveVenues}곳 + 새로 만든 방 ${t.userRooms}곳`],
+      ['🟢', '활성 대여점 수', `${t.activeVenues}곳`, '활동(세션)이 1건 이상인 대여점'],
+      ['🎯', '총 활동(세션) 수', `${t.sessions}건`, includeDemo ? `실제 ${va.sources.realSessions}건 + 샘플 ${va.sources.demoSessions}건` : `실제 기록 ${va.sources.realSessions}건만`],
+      ['🧑‍🤝‍🧑', '총 참여 인원', `${t.participants}명`, includeDemo ? '실제 + 샘플 참가자 합계' : '실제 참가자 기준'],
+    ].map(([icon, label, val, sub]) => `<div class="adm-vkpi"><span class="adm-vkpi-icon">${icon}</span><span class="adm-vkpi-label">${label}</span><b class="adm-vkpi-val">${val}</b><small class="adm-vkpi-sub">${sub}</small></div>`).join('');
+
+    const trs = rows.map((v) => {
+      const badge = v.live ? '<span class="mini-tag">라이브</span>' : v.created ? '<span class="mini-tag me">새로 만든 방</span>' : '<span class="mini-tag">기타 체험 방</span>';
+      const pct = Math.round((v.sessions / maxS) * 100);
+      const pctLabel = v.sessions ? `${Math.round((v.sessions / Math.max(1, t.sessions)) * 100)}%` : '-';
+      return `<tr data-venue="${esc(v.id)}">
+        <td class="stu-name"><b>${v.emoji} ${esc(v.name)}</b> ${badge}${v.demo ? ' <span class="mini-tag">샘플 포함</span>' : ''}<br><small class="adm-vsub">${esc(v.org || '')}</small></td>
+        <td><b>${v.participants}</b>명</td>
+        <td><b>${v.plays}</b>회</td>
+        <td>평균 <b>${fmtTime(v.avgMs)}</b> <small>/ 총 ${fmtTime(v.activeMs)}</small></td>
+        <td>${v.acc == null ? '-' : `<b>${v.acc}%</b> <small>(${v.correct}/${v.answers})</small>`}</td>
+        <td>${v.lastTs ? fmtDate(v.lastTs) : '활동 없음'}</td>
+        <td><div class="adm-vbar"><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><span class="bar-val">${v.sessions}건 <small>(${pctLabel})</small></span></div></td>
+      </tr>`;
+    }).join('');
+
+    box.innerHTML = `
+      <div class="adm-venues-head">
+        <div><h3>🏢 대여방 · 대여점별 활동 현황</h3><p>어느 대여점에서 활동이 얼마나 일어나는지 한눈에 비교해요.</p></div>
+        <span class="adm-venues-chip">${includeDemo ? '📊 실제 기록 + 샘플 데이터' : '📊 실제 기록만'}</span>
+      </div>
+      <div class="adm-vkpi-grid">${kpi}</div>
+      <div class="table-scroll"><table class="adm-table adm-venue-table">
+        <thead><tr><th>대여점 / 대여방</th><th>참여 인원</th><th>플레이 수</th><th>활동 시간 (평균 / 총)</th><th>정답률</th><th>최근 활동</th><th>활동 비교</th></tr></thead>
+        <tbody>${trs}</tbody>
+      </table></div>
+      <p class="adm-venues-note">ℹ️ 지금은 서버 DB가 연결되지 않은 1차 버전이라, <b>이 기기(localStorage)에 저장된 대여방·플레이 기록</b>과 <b>샘플(데모) 세션</b>을 기준으로 집계해요. 2차 Firebase RTDB 연결 후에는 모든 기기의 실제 활동이 자동으로 합쳐져요.</p>`;
+    root.dataset.venues = JSON.stringify({ totals: t, rows: rows.map((v) => ({ id: v.id, name: v.name, participants: v.participants, plays: v.plays, sessions: v.sessions, avgMs: v.avgMs, activeMs: v.activeMs, acc: v.acc, live: v.live, created: v.created })) });
+  }
+
   function render() {
     $('#adm-tab-study').hidden = tab !== 'study';
     $('#adm-tab-dokdo').hidden = tab !== 'dokdo';
     root.querySelectorAll('.adm-tab').forEach((b) => b.classList.toggle('on', b.dataset.admTab === tab));
+    renderVenues();
     if (tab === 'dokdo') renderDokdo();
     const stats = buildAdminStats({ includeDemo, code: rentalCode });
     const k = computeKpis(stats);
@@ -334,7 +381,7 @@ export function mountAdmin(root, app, params = {}) {
 
   render();
   offStore = onStoreChange(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(render); });
-  app.setDebug({ admin: () => ({ includeDemo, tab, kpi: JSON.parse(root.dataset.kpi || '{}') }) });
+  app.setDebug({ admin: () => ({ includeDemo, tab, kpi: JSON.parse(root.dataset.kpi || '{}'), venues: JSON.parse(root.dataset.venues || '{}') }) });
   // 샘플 데이터 요약(국가·코스·평균 플레이·정답률) + 초기화
   function renderDemoStrip() {
     const box = document.getElementById('adm-demo-strip');

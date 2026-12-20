@@ -1,11 +1,11 @@
 // PLAY ON 3D — 공통 교육 퀴즈 엔진 (5개 게임 모두 이 모달 하나를 재사용)
 // 객관식·OX·빈칸·단어배열을 지원하고, 문항별 정오와 유효 학습시간을 기록합니다.
-import { getActiveBank, TYPE_LABEL } from './question-bank.js?v=20261220-mobfix1';
-import { recordAnswer, normalizeText, uid } from './store.js?v=20261220-mobfix1';
-import { openModal, closeModal, esc, fmtTime } from './ui.js?v=20261220-mobfix1';
-import { sfx } from './sfx.js?v=20261220-mobfix1';
-import { isKo, t, tf, getLang } from './i18n.js?v=20261220-mobfix1';
-import { QEN } from '../data/questions-en.js?v=20261220-mobfix1';
+import { getActiveBank, TYPE_LABEL } from './question-bank.js?v=20261220-tourn1';
+import { recordAnswer, normalizeText, uid } from './store.js?v=20261220-tourn1';
+import { openModal, closeModal, esc, fmtTime } from './ui.js?v=20261220-tourn1';
+import { sfx } from './sfx.js?v=20261220-tourn1';
+import { isKo, t, tf, getLang } from './i18n.js?v=20261220-tourn1';
+import { QEN } from '../data/questions-en.js?v=20261220-tourn1';
 
 function shuffle(arr) {
   const a = arr.slice();
@@ -79,8 +79,14 @@ export function getQuizState() {
 export function openQuiz(opts = {}) {
   const {
     count = 3, gameId = 'quiz', roomCode = '', playerName = '나', pid = '',
-    title = '교육 문제', intro = '', bank = null, onDone = null, unique = false,
+    title = '교육 문제', intro = '', bank = null, onDone = null, unique = false, guard = null,
   } = opts;
+  // 화면을 이미 벗어났거나 취소된 호출이면 모달을 다시 열지 않는다 (라우트 이동 후 유령 퀴즈 방지)
+  if (typeof guard === 'function') {
+    let ok = false;
+    try { ok = !!guard(); } catch (_) { ok = false; }
+    if (!ok) return Promise.resolve(null);
+  }
   if (session) {
     // 모달 없이 남은 유령 세션이면 정리하고 새로 연다
     if (document.querySelector('.quiz-modal')) return Promise.resolve(null);
@@ -107,7 +113,7 @@ export function openQuiz(opts = {}) {
   session = {
     questions, index: 0, correct: 0, results: [],
     startedAt: performance.now(), qStartedAt: performance.now(),
-    gameId, roomCode, playerName, pid, title, intro, onDone, answered: false, picked: [],
+    gameId, roomCode, playerName, pid, title, intro, onDone, answered: false, picked: [], guard,
   };
   document.body.classList.add('quiz-open');
   return new Promise((resolve) => { session.resolve = resolve; render(); });
@@ -122,6 +128,13 @@ function progressDots() {
 
 function render() {
   const s = session;
+  if (!s) return;
+  // 취소된 화면(라우트 이동 등)의 퀴즈는 그리지 않고 즉시 정리
+  if (typeof s.guard === 'function') {
+    let ok = false;
+    try { ok = !!s.guard(); } catch (_) { ok = false; }
+    if (!ok) { cancelQuiz(); return; }
+  }
   const q = s.questions[s.index];
   const n = s.questions.length;
   s.answered = false;

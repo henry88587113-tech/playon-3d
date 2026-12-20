@@ -1,15 +1,15 @@
 // PLAY ON 3D — 간편 방 만들기 (3단계 마법사: 공간 → 게임 → 문제 → 방 코드·링크·QR 발급)
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-mobfix1';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-mobfix1';
-import { BUILTIN_QUESTIONS, SUBJECTS } from '../data/questions.js?v=20261220-mobfix1';
-import { spaceArt, gameArt } from '../core/art.js?v=20261220-mobfix1';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-tourn1';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-tourn1';
+import { BUILTIN_QUESTIONS, SUBJECTS } from '../data/questions.js?v=20261220-tourn1';
+import { spaceArt, gameArt } from '../core/art.js?v=20261220-tourn1';
 import {
   createRoom, inviteUrl, getCustomQuestions, addCustomQuestions, removeCustomQuestion,
   normalizeText, uid,
-} from '../core/store.js?v=20261220-mobfix1';
-import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, buildQuestionFromForm, TYPE_LABEL, triggerDownload } from '../core/question-bank.js?v=20261220-mobfix1';
-import { qrSvg } from '../core/qr.js?v=20261220-mobfix1';
-import { toast, esc, copyText } from '../core/ui.js?v=20261220-mobfix1';
+} from '../core/store.js?v=20261220-tourn1';
+import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, buildQuestionFromForm, TYPE_LABEL, triggerDownload } from '../core/question-bank.js?v=20261220-tourn1';
+import { qrSvg } from '../core/qr.js?v=20261220-tourn1';
+import { toast, esc, copyText } from '../core/ui.js?v=20261220-tourn1';
 
 function subjectCounts() {
   const m = {};
@@ -400,7 +400,7 @@ export function mountCreate(root, app) {
       <h3>${esc(room.name)}</h3>
       <div class="sum-row"><span>🏫 3D 공간</span><b>${room.spaces.map((id) => `${SPACE_MAP[id].emoji} ${SPACE_MAP[id].name}`).join(', ')}</b></div>
       <div class="sum-row"><span>🎮 미니게임</span><b>${room.games.map((id) => `${GAME_MAP[id].emoji} ${GAME_MAP[id].name}`).join(', ')}</b></div>
-      <div class="sum-row"><span>🎯 모드</span><b>${room.mode === 'event' ? '🎉 이벤트 · 행사 모드 (기본 한국 상식)' : '🏫 학교 · 학원 모드 (수업 문제)'}</b></div>
+      <div class="sum-row"><span>🎯 모드</span><b>${room.mode === 'event' ? '🎉 이벤트 · 행사 모드 (기본 한국 상식)' : room.mode === 'quiz' ? '📝 문제 풀이만 (미니게임 없이 문제만)' : '🏫 학교 · 학원 모드 (수업 문제)'}</b></div>
       <div class="sum-row"><span>🧠 문제</span><b>게임 성공 후 ${room.quizCount}문제씩 · 기본 ${BUILTIN_QUESTIONS.length}문항${customN ? ` + 내 문제 ${customN}문항` : ''}</b></div>
       <div class="sum-row"><span>🔗 입장 방법</span><b>링크 클릭 또는 QR 촬영</b></div>`;
     setStep(4);

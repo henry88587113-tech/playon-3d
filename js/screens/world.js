@@ -1,33 +1,33 @@
 // PLAY ON 3D — 3D 게임 월드 화면 (공간 이동 · 아바타 이동 · 자동 설치 게임 부스 · 아바타/랭킹 · 독도 골든벨)
-import { THREE, createStage } from '../three/engine.js?v=20261220-mobfix1';
-import { buildWorld } from '../three/worlds.js?v=20261220-mobfix1';
-import { createAvatar, AVATAR_COLORS, HAIR_STYLES, OUTFIT_STYLES } from '../three/avatar.js?v=20261220-mobfix1';
-import { SPACE_MAP } from '../data/spaces.js?v=20261220-mobfix1';
-import { GAME_MAP } from '../data/games.js?v=20261220-mobfix1';
+import { THREE, createStage } from '../three/engine.js?v=20261220-tourn1';
+import { buildWorld } from '../three/worlds.js?v=20261220-tourn1';
+import { createAvatar, AVATAR_COLORS, HAIR_STYLES, OUTFIT_STYLES } from '../three/avatar.js?v=20261220-tourn1';
+import { SPACE_MAP } from '../data/spaces.js?v=20261220-tourn1';
+import { GAME_MAP } from '../data/games.js?v=20261220-tourn1';
 import {
   roomFromInvite, getRoom, saveRoom, DOKDO_PRESET, getProfile, saveProfile,
   recordVisit, recordGame, recordSession, getRecords, getRentalBySlug,
-} from '../core/store.js?v=20261220-mobfix1';
-import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261220-mobfix1';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261220-mobfix1';
-import { t } from '../core/i18n.js?v=20261220-mobfix1';
-import { soundBtnHtml, bindSoundBtn, unlockAudio } from '../core/sfx.js?v=20261220-mobfix1';
-import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261220-mobfix1';
-import { toast, esc, openModal, closeModal, isModalOpen, fmtTime, copyText } from '../core/ui.js?v=20261220-mobfix1';
-import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261220-mobfix1';
-import { inviteUrl, roomLinkPayload } from '../core/store.js?v=20261220-mobfix1';
-import { qrSvg } from '../core/qr.js?v=20261220-mobfix1';
-import { createRun100 } from '../games/run100.js?v=20261220-mobfix1';
-import { createHurdle } from '../games/hurdle.js?v=20261220-mobfix1';
-import { createRelay } from '../games/relay.js?v=20261220-mobfix1';
-import { createGourd } from '../games/gourd.js?v=20261220-mobfix1';
-import { createEscape } from '../games/escape.js?v=20261220-mobfix1';
-import { createCooking } from '../games/cooking.js?v=20261220-mobfix1';
-import { createConvenience } from '../games/convenience.js?v=20261220-mobfix1';
-import { createBasketball } from '../games/basketball.js?v=20261220-mobfix1';
-import { createSoccer } from '../games/soccer.js?v=20261220-mobfix1';
-import { createSwimming } from '../games/swimming.js?v=20261220-mobfix1';
-import { createBowling } from '../games/bowling.js?v=20261220-mobfix1';
+} from '../core/store.js?v=20261220-tourn1';
+import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261220-tourn1';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261220-tourn1';
+import { t } from '../core/i18n.js?v=20261220-tourn1';
+import { soundBtnHtml, bindSoundBtn, unlockAudio } from '../core/sfx.js?v=20261220-tourn1';
+import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261220-tourn1';
+import { toast, esc, openModal, closeModal, isModalOpen, fmtTime, copyText } from '../core/ui.js?v=20261220-tourn1';
+import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261220-tourn1';
+import { inviteUrl, roomLinkPayload } from '../core/store.js?v=20261220-tourn1';
+import { qrSvg } from '../core/qr.js?v=20261220-tourn1';
+import { createRun100 } from '../games/run100.js?v=20261220-tourn1';
+import { createHurdle } from '../games/hurdle.js?v=20261220-tourn1';
+import { createRelay } from '../games/relay.js?v=20261220-tourn1';
+import { createGourd } from '../games/gourd.js?v=20261220-tourn1';
+import { createEscape } from '../games/escape.js?v=20261220-tourn1';
+import { createCooking } from '../games/cooking.js?v=20261220-tourn1';
+import { createConvenience } from '../games/convenience.js?v=20261220-tourn1';
+import { createBasketball } from '../games/basketball.js?v=20261220-tourn1';
+import { createSoccer } from '../games/soccer.js?v=20261220-tourn1';
+import { createSwimming } from '../games/swimming.js?v=20261220-tourn1';
+import { createBowling } from '../games/bowling.js?v=20261220-tourn1';
 
 const GAME_FACTORY = { run100: createRun100, hurdle: createHurdle, relay: createRelay, gourd: createGourd, escape: createEscape, cooking: createCooking, convenience: createConvenience, basketball: createBasketball, soccer: createSoccer, swimming: createSwimming, bowling: createBowling };
 
@@ -127,6 +127,20 @@ export function mountWorld(root, app, params = {}) {
   let paused = false;
   let stamps = 0;
   let disposed = false;
+  let quizOnlyTimer = null;
+  let quizOnlySeq = 0;
+
+  // 📝 문제 풀이만: 화면을 옮길 때 대기 중인 자동 재열기 타이머를 반드시 취소 (새 화면 위로 퀴즈 모달이 새는 버그 방지)
+  function clearQuizOnlyTimer() { if (quizOnlyTimer) { clearTimeout(quizOnlyTimer); quizOnlyTimer = null; } }
+  function scheduleQuizOnly(ms) {
+    clearQuizOnlyTimer();
+    const seq = ++quizOnlySeq;
+    quizOnlyTimer = setTimeout(() => {
+      quizOnlyTimer = null;
+      if (disposed || seq !== quizOnlySeq) return;
+      if (!isQuizOpen() && !activeGame) startQuizOnly();
+    }, ms);
+  }
 
   // ---------------- 입력 ----------------
   const keys = new Set();
@@ -243,16 +257,21 @@ export function mountWorld(root, app, params = {}) {
   // ---------------- 게임 시작/종료 ----------------
   // 📝 문제 풀이만 모드: 미니게임 없이 바로 문제 풀이 (중복 없이 10문제)
   async function startQuizOnly() {
-    if (isQuizOpen()) return;
+    if (disposed || isQuizOpen()) return;
+    clearQuizOnlyTimer();
+    const seq = ++quizOnlySeq;
     unlockAudio();
     const res = await openQuiz({
       count: 10, gameId: 'quizOnly', roomCode: room.code, playerName: getProfile().name, pid: getProfile().pid,
       title: t('문제 풀이'), intro: t('미니게임 없이 문제만 풀어요!'), unique: true,
+      guard: () => !disposed && seq === quizOnlySeq,
     });
+    // 화면 이동(해시 변경) 등으로 취소된 퀴즈면 다시 예약하지 않고 즉시 종료
+    if (disposed || seq !== quizOnlySeq) return;
     if (res) {
       toast(`📝 ${res.correct} / ${res.asked} ${t('정답')} · ${t('수고했어요!')}`, 'ok');
     }
-    if (room.mode === 'quiz') setTimeout(() => { if (!isQuizOpen() && !activeGame) startQuizOnly(); }, 600);
+    if (room.mode === 'quiz') scheduleQuizOnly(600);
   }
   function startGame(gameId) {
     if (room.mode === 'quiz') { startQuizOnly(); return; }
@@ -468,12 +487,12 @@ export function mountWorld(root, app, params = {}) {
       toast(room.mode === 'event' ? '🎉 이벤트 · 행사 모드로 바꿨어요' : room.mode === 'quiz' ? '📝 문제 풀이만 모드로 바꿨어요' : '🏫 학교 · 학원 모드로 바꿨어요', 'ok');
       const chip2 = document.querySelector('#w-mode-chip');
       if (chip2) chip2.textContent = room.mode === 'event' ? `🎉 ${t('이벤트·행사')}` : room.mode === 'quiz' ? `📝 ${t('문제 풀이만')}` : `🏫 ${t('학교·학원')}`;
-      if (room.mode === 'quiz') setTimeout(() => { if (!isQuizOpen()) startQuizOnly(); }, 400);
+      if (room.mode === 'quiz') scheduleQuizOnly(400);
     }));
     document.querySelector('#mode-close')?.addEventListener('click', closeModal);
   }
   $('#w-mode-chip').addEventListener('click', openModeModal);
-  if (room.mode === 'quiz') setTimeout(() => { if (!isQuizOpen() && !activeGame) startQuizOnly(); }, 900);
+  if (room.mode === 'quiz') scheduleQuizOnly(900);
   $('#w-invite-btn').addEventListener('click', openInviteModal);
 
   function openInviteModal() {
@@ -687,6 +706,8 @@ export function mountWorld(root, app, params = {}) {
 
   return () => {
     disposed = true;
+    quizOnlySeq += 1;
+    clearQuizOnlyTimer();
     try { cancelQuiz(); } catch (_) {}
     window.removeEventListener('keydown', onKeyDown);
     window.removeEventListener('keyup', onKeyUp);

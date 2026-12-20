@@ -2,7 +2,7 @@
 // 실제 플레이 기록·문제·방 설정을 브라우저 localStorage에 저장합니다.
 // 2차에서 서버(Firebase/Colyseus)로 옮길 수 있도록 데이터 접근을 이 파일 하나로 모았습니다.
 
-import { DOKDO_COURSES, COURSE_MAP, COUNTRIES } from '../data/dokdo-global.js?v=20261220-mobfix1';
+import { DOKDO_COURSES, COURSE_MAP, COUNTRIES } from '../data/dokdo-global.js?v=20261220-tourn1';
 
 const K = {
   profile: 'p3d.profile.v1',
@@ -578,4 +578,94 @@ export function missionStatus(s) {
   if (s.visits === 0 || t.solved === 0) return 'red';
   if (t.solved >= GOAL.solved && (t.accuracy ?? 0) >= GOAL.accuracy) return 'green';
   return 'yellow';
+}
+
+// ---------------- 대여방 · 대여점별 활동 현황 (관리자 상단 대시보드) ----------------
+// 라이브 5곳(독도·말문클릭·영고·한겨레중·의왕수련관) + localStorage로 새로 만든 대여방을 합쳐
+// 이 기기에 저장된 실제 기록과 샘플(데모) 세션을 대여점별로 비교합니다. (서버 DB 미연결 1차 버전)
+export const LIVE_VENUES = [
+  { id: 'dokdo-global', emoji: '🇰🇷', name: '독도 글로벌 체험관', org: '의왕시 × 의왕시 독도사랑회', codes: ['DOKDOG', 'DOKDO'] },
+  { id: 'malmun', emoji: '☕', name: '말문클릭 3D 카페', org: '코리언클릭 국제교육원', codes: ['MALMUN'] },
+  { id: 'younggo', emoji: '🎓', name: '영고학원 3D', org: '영고학원', codes: ['YOUNGGO'] },
+  { id: 'hangyeore', emoji: '🏫', name: '한겨레중학교 3D', org: '한겨레중학교', codes: ['HANGYEORE'] },
+  { id: 'uiwang', emoji: '🏛️', name: '의왕시청소년수련관 3D', org: '의왕시청소년수련관', codes: ['UIWANG'] },
+];
+
+export function getVenueActivity({ includeDemo = true } = {}) {
+  const rec = getRecords();
+  const rentals = getRentals();
+  const userRooms = rentals.filter((r) => r.special !== true && r.sample === false);
+  const venues = LIVE_VENUES.map((v) => ({ ...v, live: true, created: false }));
+  userRooms.forEach((r) => venues.push({
+    id: r.id, emoji: r.emoji || '🏫', name: r.name, org: r.org || '내가 만든 대여방',
+    codes: [String(r.code || '').toUpperCase()], live: false, created: true, theme: r.theme || '#4f7cff',
+  }));
+  const codeToId = {};
+  venues.forEach((v) => v.codes.forEach((c) => { if (c) codeToId[c] = v.id; }));
+
+  const newBucket = () => ({ names: new Set(), sessions: 0, plays: 0, answers: 0, correct: 0, activeMs: 0, lastTs: 0, demo: false });
+  const buckets = {};
+  venues.forEach((v) => { buckets[v.id] = newBucket(); });
+  const other = Object.assign(newBucket(), { id: 'other', emoji: '🎮', name: '기타 체험 방', org: '직접 만든 게임방 · 샘플 대여 공간', live: false, created: false, codes: [] });
+  let hasOther = false;
+
+  const bucketFor = (code) => {
+    const id = codeToId[String(code || '').toUpperCase()];
+    if (id && buckets[id]) return buckets[id];
+    if (code === 'DEMO') return null;
+    hasOther = true; return other;
+  };
+  const touch = (b, name, ts) => { if (name) b.names.add(name); if (ts && ts > b.lastTs) b.lastTs = ts; };
+  const isReal = (x) => !x.demo && x.code !== 'DEMO';
+
+  rec.visits.filter(isReal).forEach((v) => { const b = bucketFor(v.code); if (b) touch(b, v.name, v.ts); });
+  rec.games.filter(isReal).forEach((g) => { const b = bucketFor(g.code); if (b) { b.plays += 1; touch(b, g.name, g.ts); } });
+  rec.answers.filter(isReal).forEach((a) => { const b = bucketFor(a.code); if (b) { b.answers += 1; if (a.correct) b.correct += 1; touch(b, a.name, a.ts); } });
+  const realSessions = rec.sessions.filter(isReal);
+  realSessions.forEach((x) => {
+    const b = bucketFor(x.code); if (!b) return;
+    b.sessions += 1; b.activeMs += Math.max(0, x.activeMs || 0);
+    // 실제 세션의 quizCount/correctCount는 recordAnswer 기록과 같은 내용이라 중복 집계하지 않음 (정답률은 answers 기준)
+    if (x.gameId === 'quizOnly') b.plays += 1;
+    touch(b, x.name, x.ts);
+  });
+
+  // 샘플(데모) 세션은 5개 라이브 대여점에 순서대로 나누어 배정 (샘플 데이터 배지와 함께 투명하게 표시)
+  const demoAll = rec.sessions.filter((x) => x.demo);
+  let demoSessions = 0;
+  if (includeDemo) {
+    demoAll.forEach((x, i) => {
+      const v = venues[i % LIVE_VENUES.length];
+      const b = buckets[v.id]; if (!b) return;
+      b.demo = true; b.sessions += 1; b.plays += 1; b.activeMs += Math.max(0, x.activeMs || 0);
+      b.answers += x.quizCount || 0; b.correct += x.correctCount || 0; touch(b, x.name, x.ts); demoSessions += 1;
+    });
+  }
+
+  const allNames = new Set();
+  const finalize = (meta, b) => {
+    b.names.forEach((n) => allNames.add(n));
+    return {
+      ...meta, participants: b.names.size, sessions: b.sessions, plays: b.plays, answers: b.answers, correct: b.correct,
+      activeMs: b.activeMs, avgMs: b.sessions ? Math.round(b.activeMs / b.sessions) : 0,
+      acc: b.answers ? Math.round((b.correct / b.answers) * 100) : null, lastTs: b.lastTs, demo: b.demo,
+    };
+  };
+  const list = venues.map((v) => finalize(v, buckets[v.id]));
+  if (hasOther) list.push(finalize(other, other));
+  const statsVenues = list.filter((v) => v.id !== 'other');
+  return {
+    venues: list,
+    totals: {
+      rooms: LIVE_VENUES.length + userRooms.length,
+      liveVenues: LIVE_VENUES.length,
+      userRooms: userRooms.length,
+      activeVenues: statsVenues.filter((v) => v.sessions > 0 || v.plays > 0).length,
+      sessions: list.reduce((a, v) => a + v.sessions, 0),
+      plays: list.reduce((a, v) => a + v.plays, 0),
+      participants: allNames.size,
+      activeMs: list.reduce((a, v) => a + v.activeMs, 0),
+    },
+    sources: { realSessions: realSessions.length, demoSessions, demoAvailable: demoAll.length },
+  };
 }

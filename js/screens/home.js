@@ -1,8 +1,10 @@
 // PLAY ON 3D — 메인 랜딩(로비): ZEP 스타일 밝고 직관적인 3D 교육 게임 플랫폼 첫 화면
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-mobfix1';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-mobfix1';
-import { spaceArt, gameArt } from '../core/art.js?v=20261220-mobfix1';
-import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261220-mobfix1';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-tourn1';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-tourn1';
+import { spaceArt, gameArt } from '../core/art.js?v=20261220-tourn1';
+import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261220-tourn1';
+import { openModal, closeModal, toast, copyText } from '../core/ui.js?v=20261220-tourn1';
+import { unlockAudio } from '../core/sfx.js?v=20261220-tourn1';
 
 // 실제 3D 캡처 썸네일 (없으면 기존 SVG 아트로 자동 폴백)
 const SPACE_IMG = {
@@ -17,12 +19,55 @@ const GAME_IMG = {
 };
 const HUB_IMG = {
   dokdo: './assets/hub/dokdo.jpg', malmun: './assets/hub/malmun.jpg', younggo: './assets/hub/younggo.jpg',
-  hangyeore: './assets/hub/hangyeore.jpg', uiwang: './assets/hub/uiwang.jpg',
+  hangyeore: './assets/hub/hangyeore.jpg?v=20261220-hy2', uiwang: './assets/hub/uiwang.jpg?v=20261220-uiwang2',
 };
+
+// 🎬 수업 가이드 모달 (한겨레중 기준 3D 수업 5단계 — 27MB 영상은 앱에 넣지 않고 바로가기 링크로 가볍게 연결)
+function openClassGuideModal() {
+  const html = `
+    <div class="guide-modal notranslate" translate="no">
+      <button type="button" class="guide-close" id="guide-close" aria-label="닫기">✕</button>
+      <div class="guide-head">
+        <span class="guide-kicker">🎬 수업 가이드 · 한겨레중 기준</span>
+        <h3>3D 수업, 5단계면 끝나요</h3>
+        <p>선생님 혼자서도 1교시 수업을 준비할 수 있어요. 아래 5단계를 그대로 따라 해 보세요.</p>
+      </div>
+      <ol class="guide-steps">
+        <li><span class="gs-no">1</span><div><b>반 · 문제 준비</b><p>반 이름을 정하고, 기본 60문항 또는 CSV·엑셀 업로드·직접 추가로 수업 문제를 준비해요.</p></div></li>
+        <li><span class="gs-no">2</span><div><b>3D 교실 탐험</b><p>한겨레중 1~3층 3D 교실을 반별로 탐험하고 미니게임 부스에 도전해요.</p></div></li>
+        <li><span class="gs-no">3</span><div><b>큰 화면 16:9 중계</b><p>교실 TV·프로젝터에 16:9 골드 중계 화면을 띄워 순위와 AI 캐스터 멘트를 함께 봐요.</p></div></li>
+        <li><span class="gs-no">4</span><div><b>관리자 · 엑셀 8시트</b><p>관리자 페이지에서 참여·정답률·학습시간을 보고, 엑셀(.xlsx) 8시트로 한 번에 받아요.</p></div></li>
+        <li><span class="gs-no">5</span><div><b>QR로 시작</b><p>초대 링크·QR을 찍으면 설치 없이 학생 폰에서 바로 시작해요!</p></div></li>
+      </ol>
+      <div class="guide-actions">
+        <a class="btn btn-hero" href="https://henry88587113-tech.github.io/hangyeore-3d-school/" target="_blank" rel="noopener noreferrer" id="guide-hangyeore">🏫 한겨레중 3D 체험관 바로가기 →</a>
+        <a class="btn btn-gold" href="#/tournaments" id="guide-tourn">🏆 3D 대회 · 반 대항전 보기</a>
+        <button type="button" class="btn btn-white" id="guide-cancel">닫기</button>
+      </div>
+      <p class="guide-note">※ 안내 영상(27MB)은 앱 용량을 가볍게 유지하기 위해 앱에 넣지 않고, 한겨레중 바로가기 링크로 연결해요.</p>
+    </div>`;
+  const modal = openModal(html, { cls: 'modal-guide' });
+  modal.querySelector('#guide-close').addEventListener('click', () => closeModal());
+  modal.querySelector('#guide-cancel').addEventListener('click', () => closeModal());
+  modal.querySelector('#guide-tourn').addEventListener('click', () => closeModal());
+}
+
+// 🔗 공유하기 (Web Share API 우선 → 없으면 링크 복사 + 토스트)
+async function sharePlayOnPage() {
+  const url = `${location.origin}${location.pathname}`;
+  const payload = { title: 'PLAY ON 3D', text: 'PLAY ON 3D — 1분 만에 만드는 우리 반 3D 게임 월드', url };
+  try {
+    if (navigator.share) { await navigator.share(payload); return; }
+  } catch (e) {
+    if (e && e.name === 'AbortError') return;
+  }
+  await copyText(url);
+  toast('링크가 복사됐어요!', 'ok');
+}
 function thumb(img, art, alt) { return img ? `<img class="card-img" src="${img}" alt="${alt}" loading="lazy">` : art; }
-import { createStage, THREE } from '../three/engine.js?v=20261220-mobfix1';
-import { buildWorld } from '../three/worlds.js?v=20261220-mobfix1';
-import { createAvatar } from '../three/avatar.js?v=20261220-mobfix1';
+import { createStage, THREE } from '../three/engine.js?v=20261220-tourn1';
+import { buildWorld } from '../three/worlds.js?v=20261220-tourn1';
+import { createAvatar } from '../three/avatar.js?v=20261220-tourn1';
 
 export function mountHome(root, app) {
   const cleanups = [];
@@ -36,6 +81,7 @@ export function mountHome(root, app) {
         <button type="button" class="nav-link" data-scroll="research">학습 효과</button>
         <a class="nav-link" href="#/create">방 만들기</a>
         <a class="nav-link" href="#/rentals">대여 공간</a>
+        <a class="nav-link tn-top-link" href="#/tournaments">🏆 대회</a>
         <button type="button" class="nav-link" data-scroll="reviews">리뷰</button>
         <a class="nav-link" href="#/admin">관리자</a>
       </nav>
@@ -88,13 +134,44 @@ export function mountHome(root, app) {
       </div>
     </section>
 
+    <section class="section tourn-banner" id="tournaments-banner">
+      <div class="tb-head">
+        <div>
+          <span class="tb-kicker">🏆 NEW · 3D 대회</span>
+          <h2>🏆 3D 대회 · 반 대항전</h2>
+          <p>배틀링고 정식 토너먼트와 PLAY ON 3D 가벼운 반 대항전을 한 곳에서 열어요.</p>
+        </div>
+        <span class="soft-badge">🧪 단독·시연 모드 · 다기기 실시간 동기화 연결 준비됨</span>
+      </div>
+      <div class="tb-grid">
+        <a class="tb-card tb-official" href="#/tournaments?tab=official" id="home-tourn-official">
+          <span class="tb-tag">배틀링고 정식 대회</span>
+          <h3>🏆 정식 토너먼트</h3>
+          <p class="tb-desc">1:1 · 2:2 · 3:3 · 30명 단체전 — 16:9 골드 중계·랭킹·인증서</p>
+          <p class="tb-points">1:1 개인전 · 2:2 팀전 · 3:3 팀전 · 최대 30명</p>
+          <span class="tb-go">배틀링고 × PLAY ON 3D 대회 센터 →</span>
+        </a>
+        <a class="tb-card tb-class" href="#/tournaments?tab=class" id="home-tourn-class">
+          <span class="tb-tag">PLAY ON 3D 단독</span>
+          <h3>⚡ 가벼운 반 대항전</h3>
+          <p class="tb-desc">3클릭으로 방 만들기 → QR 초대 → 시연 경기 → 16:9 중계</p>
+          <p class="tb-points">3클릭 개설 · QR 초대 · 시연 경기 · 중계·시상식</p>
+          <span class="tb-go">3클릭으로 반 대항전 열기 →</span>
+        </a>
+      </div>
+    </section>
+
     <section class="section live-venues" id="live-venues">
       <div class="section-head">
         <div>
           <h2>🌐 PLAY ON 3D 통합 허브 — 모든 3D 체험관 한 곳에서</h2>
           <p>이 페이지 하나만 열면 <b>독도 · 말문클릭 · 영고 · 한겨레중 · 의왕수련관</b> 3D 체험관으로 바로 들어갈 수 있어요. 각 체험관에는 <b>← PLAY ON 3D 허브로 돌아가기</b> 동선을 연결합니다.</p>
         </div>
-        <span class="soft-badge">🟢 LIVE 5 · 전체 체험관 오픈!</span>
+        <div class="hub-head-actions">
+          <span class="soft-badge">🟢 LIVE 5 · 전체 체험관 오픈!</span>
+          <button type="button" class="hub-tool-btn" id="home-guide-btn">🎬 수업 가이드</button>
+          <button type="button" class="hub-tool-btn hub-share-btn" id="home-share-btn">🔗 공유하기</button>
+        </div>
       </div>
       <div class="hub-grid">
         <a class="hub-card" href="#/dokdo-global">
@@ -135,7 +212,7 @@ export function mountHome(root, app) {
         </a>
         <a class="hub-card" href="https://henry88587113-tech.github.io/hangyeore-3d-school/" target="_blank" rel="noopener noreferrer">
           <div class="hub-thumb" data-hub="hangyeore" style="--c1:#0f7a4f;--c2:#8fe3b0">
-            <img class="hub-img" src="./assets/hub/hangyeore.jpg" alt="한겨레중학교 1~3층 3D" loading="lazy">
+            <img class="hub-img" src="./assets/hub/hangyeore.jpg?v=20261220-hy2" alt="한겨레중학교 1~3층 3D" loading="lazy">
             <span class="hub-state live">🟢 LIVE</span>
             <div class="hub-thumb-title">한겨레중 1~3층 반탈출</div>
           </div>
@@ -147,7 +224,7 @@ export function mountHome(root, app) {
         </a>
         <a class="hub-card" href="https://henry88587113-tech.github.io/uyf-3d-center/" target="_blank" rel="noopener noreferrer">
           <div class="hub-thumb" data-hub="uiwang" style="--c1:#8f2340;--c2:#ffb3c4">
-            <img class="hub-img" src="./assets/hub/uiwang.jpg" alt="의왕시청소년수련관 3D 체험관" loading="lazy">
+            <img class="hub-img" src="./assets/hub/uiwang.jpg?v=20261220-uiwang2" alt="의왕시청소년수련관 3D 체험관" loading="lazy">
             <span class="hub-state live">🟢 LIVE</span>
             <div class="hub-thumb-title">의왕시청소년수련관 3D</div>
           </div>
@@ -158,7 +235,7 @@ export function mountHome(root, app) {
           </div>
         </a>
       </div>
-      <p class="hub-credit">사진 출처 · 독도·말문클릭·의왕수련관 = 실제 3D 캡처 / 영고·한겨레중 = Wikimedia Commons CC0 (제작자: Wikideas1 · TheCatalyst31)</p>
+      <p class="hub-credit">사진 출처 · 독도·말문클릭 = 실제 3D 캡처 / 영고 = Wikimedia Commons CC0 (제작자: Wikideas1 · TheCatalyst31) / 의왕시청소년수련관: 제공 사진 / 한겨레중학교: 제공 사진</p>
       <p class="hub-note">🔁 각 3D 체험관 오른쪽 위에는 <b>← PLAY ON 3D 허브</b> 버튼이 들어가도록 맞추고 있어요. (독도·말문클릭·영고학원·한겨레중·의왕수련관 5곳 모두 적용)</p>
     </section>
 
@@ -309,6 +386,12 @@ export function mountHome(root, app) {
 
   // ---- 키워드 리뷰 (탭 필터 · 막대그래프 · 3초 리뷰 남기기) ----
   cleanups.push(mountReviews(root));
+
+  // ---- 🎬 수업 가이드 모달 · 🔗 공유하기 ----
+  const guideBtn = root.querySelector('#home-guide-btn');
+  if (guideBtn) guideBtn.addEventListener('click', () => { try { unlockAudio(); } catch (_) {} openClassGuideModal(); });
+  const shareBtn = root.querySelector('#home-share-btn');
+  if (shareBtn) shareBtn.addEventListener('click', sharePlayOnPage);
 
   // ---- 히어로 실시간 3D 미리보기 ----
   let stage = null; let ro = null; let waveTimer = null;

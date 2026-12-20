@@ -7288,6 +7288,1022 @@ export const DICT = {
 "🔁 Mỗi nhà 3D đều có nút <b>← Hub PLAY ON 3D</b> ở góc phải (đã áp dụng cho cả 5 nơi: Dokdo, Malmun Click, Younggo, THCS Hangyeore và Trung tâm Uiwang).",
 "🔁 Setiap paviliun 3D punya tombol <b>← Hub PLAY ON 3D</b> di kanan atas (sudah diterapkan di 5 tempat: Dokdo, Malmun Click, Younggo, SMP Hangyeore dan Pusat Uiwang).",
 "🔁 Cada pabellón 3D tiene un botón <b>← Hub PLAY ON 3D</b> arriba a la derecha (aplicado en los 5: Dokdo, Malmun Click, Younggo, Instituto Hangyeore y Centro de Uiwang)."
+],
+"🏆 대회": [
+"🏆 Tournaments",
+"🏆 大会",
+"🏆 比赛",
+"🏆 Giải đấu",
+"🏆 Turnamen",
+"🏆 Torneos"
+],
+"🏆 NEW · 3D 대회": [
+"🏆 NEW · 3D Tournament",
+"🏆 NEW・3D大会",
+"🏆 NEW · 3D比赛",
+"🏆 NEW · Giải đấu 3D",
+"🏆 NEW · Turnamen 3D",
+"🏆 NEW · Torneo 3D"
+],
+"🏆 3D 대회 · 반 대항전": [
+"🏆 3D Tournament · Class Battle",
+"🏆 3D大会・クラス対抗戦",
+"🏆 3D比赛 · 班级对抗赛",
+"🏆 Giải đấu 3D · Lớp đấu lớp",
+"🏆 Turnamen 3D · Klas vs Klas",
+"🏆 Torneo 3D · Clases vs clases"
+],
+"배틀링고 정식 토너먼트와 PLAY ON 3D 가벼운 반 대항전을 한 곳에서 열어요.": [
+"Run official BattleLingo tournaments and casual PLAY ON 3D class battles in one place.",
+"バトルリンゴ公式トーナメントとPLAY ON 3Dの気軽なクラス対抗戦を一か所で開催。",
+"在一个地方举办 BattleLingo 官方锦标赛与 PLAY ON 3D 轻松的班级对抗赛。",
+"Tổ chức giải chính thức BattleLingo và các trận lớp đấu lớp nhẹ nhàng của PLAY ON 3D tại một nơi.",
+"Selenggarakan turnamen resmi BattleLingo dan pertandingan antarkelas santai PLAY ON 3D di satu tempat.",
+"Organiza torneos oficiales de BattleLingo y duelos de clases de PLAY ON 3D en un solo lugar."
+],
+"🧪 단독·시연 모드 · 다기기 실시간 동기화 연결 준비됨": [
+"🧪 Standalone demo mode · Multi-device real-time sync ready to connect",
+"🧪 単独・デモモード · 複数端末のリアルタイム同期は接続準備済み",
+"🧪 单机·演示模式 · 多设备实时同步已准备好连接",
+"🧪 Chế độ đơn lẻ · trình diễn · Đồng bộ thời gian thực nhiều thiết bị đã sẵn sàng kết nối",
+"🧪 Mode mandiri · demo · Sinkronisasi real-time multi-perangkat siap dihubungkan",
+"🧪 Modo individual · demo · Sincronización en tiempo real multidispositivo lista para conectar"
+],
+"배틀링고 정식 대회": [
+"Official BattleLingo Tournament",
+"バトルリンゴ公式大会",
+"BattleLingo 官方比赛",
+"Giải đấu chính thức BattleLingo",
+"Turnamen Resmi BattleLingo",
+"Torneo oficial de BattleLingo"
+],
+"🏆 정식 토너먼트": [
+"🏆 Official Tournament",
+"🏆 公式トーナメント",
+"🏆 正式锦标赛",
+"🏆 Giải đấu chính thức",
+"🏆 Turnamen Resmi",
+"🏆 Torneo oficial"
+],
+"1:1 · 2:2 · 3:3 · 30명 단체전 — 16:9 골드 중계·랭킹·인증서": [
+"1:1 · 2:2 · 3:3 · 30-player showdown — 16:9 gold broadcast, rankings, certificates",
+"1:1・2:2・3:3・30人団体戦 — 16:9ゴールド中継・ランキング・認定証",
+"1:1 · 2:2 · 3:3 · 30人团体赛 — 16:9 金色直播·排行榜·证书",
+"1:1 · 2:2 · 3:3 · đồng đội 30 người — phát sóng vàng 16:9 · bảng xếp hạng · chứng nhận",
+"1:1 · 2:2 · 3:3 · pertandingan 30 pemain — siaran emas 16:9 · peringkat · sertifikat",
+"1:1 · 2:2 · 3:3 · competencia de 30 — emisión dorada 16:9, ranking y certificados"
+],
+"1:1 개인전 · 2:2 팀전 · 3:3 팀전 · 최대 30명": [
+"1:1 Solo · 2:2 Team · 3:3 Team · Up to 30 players",
+"1:1 個人戦・2:2 チーム戦・3:3 チーム戦・最大30人",
+"1:1 个人赛 · 2:2 团队赛 · 3:3 团队赛 · 最多30人",
+"1:1 cá nhân · 2:2 đồng đội · 3:3 đồng đội · tối đa 30 người",
+"1:1 individu · 2:2 tim · 3:3 tim · maksimal 30 pemain",
+"1:1 individual · 2:2 equipos · 3:3 equipos · hasta 30 jugadores"
+],
+"배틀링고 × PLAY ON 3D 대회 센터 →": [
+"BattleLingo × PLAY ON 3D Tournament Center →",
+"バトルリンゴ × PLAY ON 3D 大会センター →",
+"BattleLingo × PLAY ON 3D 比赛中心 →",
+"Trung tâm giải đấu BattleLingo × PLAY ON 3D →",
+"Pusat Turnamen BattleLingo × PLAY ON 3D →",
+"Centro de torneos BattleLingo × PLAY ON 3D →"
+],
+"PLAY ON 3D 단독": [
+"PLAY ON 3D Standalone",
+"PLAY ON 3D 単独",
+"PLAY ON 3D 独立运行",
+"PLAY ON 3D độc lập",
+"PLAY ON 3D mandiri",
+"PLAY ON 3D independiente"
+],
+"⚡ 가벼운 반 대항전": [
+"⚡ Casual Class Battle",
+"⚡ 気軽なクラス対抗戦",
+"⚡ 轻松的班级对抗赛",
+"⚡ Trận lớp đấu lớp nhẹ nhàng",
+"⚡ Pertandingan antarkelas santai",
+"⚡ Duelo de clases ligero"
+],
+"3클릭으로 방 만들기 → QR 초대 → 시연 경기 → 16:9 중계": [
+"Create a room in 3 clicks → QR invite → demo match → 16:9 broadcast",
+"3クリックで部屋作成 → QR招待 → デモ試合 → 16:9中継",
+"3次点击创建房间 → 二维码邀请 → 演示赛 → 16:9直播",
+"Tạo phòng 3 cú nhấp → mời bằng QR → trận demo → phát sóng 16:9",
+"Buat ruangan 3 klik → undang QR → pertandingan demo → siaran 16:9",
+"Crear sala en 3 clics → invitación QR → partida demo → emisión 16:9"
+],
+"3클릭 개설 · QR 초대 · 시연 경기 · 중계·시상식": [
+"3-click setup · QR invite · demo match · broadcast & ceremony",
+"3クリック開設・QR招待・デモ試合・中継・表彰式",
+"3次点击开设 · 二维码邀请 · 演示赛 · 直播·颁奖礼",
+"Mở 3 cú nhấp · mời QR · trận demo · phát sóng·trao giải",
+"Buka 3 klik · undang QR · pertandingan demo · siaran·penghargaan",
+"Apertura en 3 clics · invitación QR · partida demo · emisión y ceremonia"
+],
+"3클릭으로 반 대항전 열기 →": [
+"Open a class battle in 3 clicks →",
+"3クリックでクラス対抗戦を開く →",
+"3次点击开启班级对抗赛 →",
+"Mở trận lớp đấu lớp trong 3 cú nhấp →",
+"Buka pertandingan antarkelas dalam 3 klik →",
+"Abrir un duelo de clases en 3 clics →"
+],
+"← 메인으로": [
+"← Home",
+"← ホームへ",
+"← 返回主页",
+"← Về trang chính",
+"← Ke beranda",
+"← Inicio"
+],
+"🏆 PLAY ON 3D × 배틀링고": [
+"🏆 PLAY ON 3D × BattleLingo",
+"🏆 PLAY ON 3D × バトルリンゴ",
+"🏆 PLAY ON 3D × BattleLingo",
+"🏆 PLAY ON 3D × BattleLingo",
+"🏆 PLAY ON 3D × BattleLingo",
+"🏆 PLAY ON 3D × BattleLingo"
+],
+"3D 대회 · 반 대항전": [
+"3D Tournament · Class Battle",
+"3D大会・クラス対抗戦",
+"3D比赛 · 班级对抗赛",
+"Giải đấu 3D · Lớp đấu lớp",
+"Turnamen 3D · Klas vs Klas",
+"Torneo 3D · Clases vs clases"
+],
+"정식 토너먼트는 배틀링고 총괄 본부와 함께, 가벼운 반 대항전은 PLAY ON 3D에서 3클릭으로 바로 열어요.": [
+"Official tournaments run with the BattleLingo HQ, while casual class battles open right here on PLAY ON 3D in 3 clicks.",
+"公式トーナメントはバトルリンゴ統括本部と、気軽なクラス対抗戦はPLAY ON 3Dで3クリックですぐ開けます。",
+"正式锦标赛由 BattleLingo 总指挥部举办，轻松的班级对抗赛在 PLAY ON 3D 三次点击即可开启。",
+"Giải chính thức do trụ sở BattleLingo điều hành, còn trận lớp đấu lớp nhẹ nhàng mở ngay trên PLAY ON 3D chỉ với 3 cú nhấp.",
+"Turnamen resmi dijalankan bersama markas BattleLingo, sedangkan pertandingan antarkelas santai dibuka langsung di PLAY ON 3D dalam 3 klik.",
+"Los torneos oficiales se celebran con la sede de BattleLingo y los duelos de clases se abren en PLAY ON 3D con 3 clics."
+],
+"🧪 단독·시연 모드 (한 기기 기준 · 다기기 실시간 동기화 연결 준비됨)": [
+"🧪 Standalone demo mode (single device · multi-device real-time sync ready to connect)",
+"🧪 単独・デモモード（1台基準・複数端末のリアルタイム同期は接続準備済み）",
+"🧪 单机·演示模式（单设备 · 多设备实时同步已准备好连接）",
+"🧪 Chế độ đơn lẻ · trình diễn (một thiết bị · đồng bộ thời gian thực nhiều thiết bị đã sẵn sàng)",
+"🧪 Mode mandiri · demo (satu perangkat · sinkronisasi real-time multi-perangkat siap dihubungkan)",
+"🧪 Modo individual · demo (un dispositivo · sincronización multidispositivo lista para conectar)"
+],
+"3D 대회 탭": [
+"3D Tournament tabs",
+"3D大会タブ",
+"3D比赛标签页",
+"Thẻ giải đấu 3D",
+"Tab turnamen 3D",
+"Pestañas del torneo 3D"
+],
+"① 정식 토너먼트 (배틀링고 × PLAY ON 3D)": [
+"① Official Tournament (BattleLingo × PLAY ON 3D)",
+"① 公式トーナメント（バトルリンゴ × PLAY ON 3D）",
+"① 正式锦标赛（BattleLingo × PLAY ON 3D）",
+"① Giải đấu chính thức (BattleLingo × PLAY ON 3D)",
+"① Turnamen Resmi (BattleLingo × PLAY ON 3D)",
+"① Torneo oficial (BattleLingo × PLAY ON 3D)"
+],
+"② 가벼운 반 대항전 (PLAY ON 3D 단독)": [
+"② Casual Class Battle (PLAY ON 3D Standalone)",
+"② 気軽なクラス対抗戦（PLAY ON 3D 単独）",
+"② 轻松班级对抗赛（PLAY ON 3D 独立）",
+"② Trận lớp đấu lớp nhẹ nhàng (PLAY ON 3D độc lập)",
+"② Pertandingan Antarkelas Santai (PLAY ON 3D mandiri)",
+"② Duelo de clases ligero (PLAY ON 3D independiente)"
+],
+"🏆 정식 토너먼트 4종": [
+"🏆 4 Official Tournament Events",
+"🏆 公式トーナメント4種",
+"🏆 4种正式锦标赛",
+"🏆 4 nội dung giải chính thức",
+"🏆 4 jenis turnamen resmi",
+"🏆 4 modalidades oficiales"
+],
+"1:1 개인전부터 30명 단체전까지 — 16:9 골드 중계·랭킹·인증서로 운영해요.": [
+"From 1:1 duels to a 30-player showdown — run with 16:9 gold broadcasts, rankings and certificates.",
+"1:1個人戦から30人団体戦まで — 16:9ゴールド中継・ランキング・認定証で運営します。",
+"从1:1个人赛到30人团体赛 — 以16:9金色直播·排行榜·证书运营。",
+"Từ đấu 1:1 đến đồng đội 30 người — vận hành với phát sóng vàng 16:9, bảng xếp hạng, chứng nhận.",
+"Dari duel 1:1 hingga pertandingan 30 pemain — dikelola dengan siaran emas 16:9, peringkat, dan sertifikat.",
+"Desde duelos 1:1 hasta una competencia de 30 jugadores: emisión dorada 16:9, ranking y certificados."
+],
+"🥊 1:1 개인전": [
+"🥊 1:1 Solo Duel",
+"🥊 1:1 個人戦",
+"🥊 1:1 个人赛",
+"🥊 1:1 cá nhân",
+"🥊 1:1 individu",
+"🥊 1:1 individual"
+],
+"1명 대 1명 정면 승부": [
+"Head-to-head, one on one",
+"1対1の真っ向勝負",
+"1人对1人正面较量",
+"Đấu tay đôi 1 người với 1 người",
+"Satu lawan satu langsung",
+"Cara a cara, uno contra uno"
+],
+"2명 참가": [
+"2 players",
+"2人参加",
+"2人参加",
+"2 người tham gia",
+"2 pemain",
+"2 jugadores"
+],
+"🤝 2:2 팀전": [
+"🤝 2:2 Team Battle",
+"🤝 2:2 チーム戦",
+"🤝 2:2 团队赛",
+"🤝 2:2 đồng đội",
+"🤝 2:2 tim",
+"🤝 2:2 equipos"
+],
+"2명이 한 팀으로 협동": [
+"2 players team up together",
+"2人で1チームとして協力",
+"2人组成一队协作",
+"2 người cùng một đội hợp tác",
+"2 pemain bekerja sama dalam satu tim",
+"2 jugadores forman un equipo"
+],
+"4명 참가": [
+"4 players",
+"4人参加",
+"4人参加",
+"4 người tham gia",
+"4 pemain",
+"4 jugadores"
+],
+"🛡️ 3:3 팀전": [
+"🛡️ 3:3 Team Battle",
+"🛡️ 3:3 チーム戦",
+"🛡️ 3:3 团队赛",
+"🛡️ 3:3 đồng đội",
+"🛡️ 3:3 tim",
+"🛡️ 3:3 equipos"
+],
+"3명이 한 팀 · 6명 대결": [
+"3 per team · 6 players clash",
+"3人1チーム・6人で対決",
+"3人一队 · 6人对决",
+"3 người một đội · 6 người tranh tài",
+"3 orang per tim · 6 pemain bertanding",
+"3 por equipo · 6 jugadores en duelo"
+],
+"6명 참가": [
+"6 players",
+"6人参加",
+"6人参加",
+"6 người tham gia",
+"6 pemain",
+"6 jugadores"
+],
+"🏟️ 다수 단체전 (최대 30명)": [
+"🏟️ Mass Showdown (up to 30 players)",
+"🏟️ 多人数団体戦（最大30人）",
+"🏟️ 多人团体赛（最多30人）",
+"🏟️ Đồng đội đông người (tối đa 30 người)",
+"🏟️ Pertandingan massal (hingga 30 pemain)",
+"🏟️ Competencia masiva (hasta 30 jugadores)"
+],
+"최대 30명이 한 무대에서 순위 경쟁": [
+"Up to 30 players compete for rank on one stage",
+"最大30人が一つの舞台で順位を競う",
+"最多30人在同一舞台争夺排名",
+"Tối đa 30 người tranh thứ hạng trên cùng một sân khấu",
+"Hingga 30 pemain bersaing peringkat di satu panggung",
+"Hasta 30 jugadores compiten por el ranking en un escenario"
+],
+"30명 참가": [
+"30 players",
+"30人参加",
+"30人参加",
+"30 người tham gia",
+"30 pemain",
+"30 jugadores"
+],
+"🗺️ 경기장 선택": [
+"🗺️ Choose Arena",
+"🗺️ 会場選択",
+"🗺️ 选择赛场",
+"🗺️ Chọn sân đấu",
+"🗺️ Pilih Arena",
+"🗺️ Elegir arena"
+],
+"5개 3D 경기장 중에서 이번 대회 무대를 골라요.": [
+"Pick the stage for this tournament from 5 3D arenas.",
+"5つの3D会場から今回の大会の舞台を選びます。",
+"从5个3D赛场中选择本次比赛的舞台。",
+"Chọn sân khấu cho giải lần này trong 5 sân 3D.",
+"Pilih panggung turnamen ini dari 5 arena 3D.",
+"Elige el escenario de este torneo entre 5 arenas 3D."
+],
+"독도": [
+"Dokdo",
+"独島",
+"独岛",
+"Dokdo",
+"Dokdo",
+"Dokdo"
+],
+"🇰🇷 독도": [
+"🇰🇷 Dokdo",
+"🇰🇷 独島",
+"🇰🇷 独岛",
+"🇰🇷 Dokdo",
+"🇰🇷 Dokdo",
+"🇰🇷 Dokdo"
+],
+"☕ 말문클릭": [
+"☕ Malmun Click",
+"☕ マルムンクリック",
+"☕ Malmun Click",
+"☕ Malmun Click",
+"☕ Malmun Click",
+"☕ Malmun Click"
+],
+"🎓 영고": [
+"🎓 Younggo",
+"🎓 ヨンゴ",
+"🎓 永高",
+"🎓 Younggo",
+"🎓 Younggo",
+"🎓 Younggo"
+],
+"🏫 한겨레중": [
+"🏫 Hangyeore Middle",
+"🏫 ハンギョレ中",
+"🏫 韩民族中",
+"🏫 THCS Hangyeore",
+"🏫 SMP Hangyeore",
+"🏫 Instituto Hangyeore"
+],
+"🏛️ 의왕수련관": [
+"🏛️ Uiwang Youth Center",
+"🏛️ 義王修練館",
+"🏛️ 议旺修炼馆",
+"🏛️ Trung tâm Uiwang",
+"🏛️ Pusat Uiwang",
+"🏛️ Centro de Uiwang"
+],
+"독도 글로벌 체험관": [
+"Dokdo Global Pavilion",
+"独島グローバル体験館",
+"独岛全球体验馆",
+"Nhà trải nghiệm toàn cầu Dokdo",
+"Paviliun Global Dokdo",
+"Pabellón Global de Dokdo"
+],
+"카페 탈출": [
+"Cafe Escape",
+"カフェ脱出",
+"咖啡馆逃脱",
+"Thoát khỏi quán cà phê",
+"Kabur dari Kafe",
+"Escape de la cafetería"
+],
+"영어 3D 방탈출": [
+"English 3D Escape Room",
+"英語3D脱出ゲーム",
+"英语3D密室逃脱",
+"Giải cứu 3D tiếng Anh",
+"Escape Room 3D Bahasa Inggris",
+"Escape room 3D de inglés"
+],
+"1~3층 반탈출": [
+"Floors 1–3 Class Escape",
+"1〜3階クラス脱出",
+"1~3层班级逃脱",
+"Thoát lớp tầng 1~3",
+"Kabur kelas lantai 1–3",
+"Escape de clase pisos 1–3"
+],
+"청소년수련관": [
+"Youth Center",
+"青少年修練館",
+"青少年修炼馆",
+"Trung tâm thanh thiếu niên",
+"Pusat Remaja",
+"Centro Juvenil"
+],
+"🏆 배틀링고 대회 본부 열기 →": [
+"🏆 Open BattleLingo Tournament HQ →",
+"🏆 バトルリンゴ大会本部を開く →",
+"🏆 打开 BattleLingo 比赛总部 →",
+"🏆 Mở trụ sở giải đấu BattleLingo →",
+"🏆 Buka Markas Turnamen BattleLingo →",
+"🏆 Abrir la sede de torneos BattleLingo →"
+],
+"📺 16:9 중계화면 미리보기 →": [
+"📺 Preview 16:9 Broadcast →",
+"📺 16:9中継画面をプレビュー →",
+"📺 预览16:9直播画面 →",
+"📺 Xem trước màn hình phát sóng 16:9 →",
+"📺 Pratinjau siaran 16:9 →",
+"📺 Vista previa de la emisión 16:9 →"
+],
+"2D · 3D 통합 대회 플랫폼": [
+"2D · 3D Integrated Tournament Platform",
+"2D・3D統合大会プラットフォーム",
+"2D · 3D 一体化比赛平台",
+"Nền tảng giải đấu tích hợp 2D · 3D",
+"Platform Turnamen Terpadu 2D · 3D",
+"Plataforma integral de torneos 2D · 3D"
+],
+"배틀링고(총괄 본부) × PLAY ON 3D(3D 경기장)": [
+"BattleLingo (HQ) × PLAY ON 3D (3D Arena)",
+"バトルリンゴ（統括本部）× PLAY ON 3D（3D会場）",
+"BattleLingo（总指挥部）× PLAY ON 3D（3D赛场）",
+"BattleLingo (trụ sở) × PLAY ON 3D (sân 3D)",
+"BattleLingo (markas) × PLAY ON 3D (arena 3D)",
+"BattleLingo (sede) × PLAY ON 3D (arena 3D)"
+],
+"🏢 배틀링고 총괄 본부": [
+"🏢 BattleLingo HQ",
+"🏢 バトルリンゴ統括本部",
+"🏢 BattleLingo 总指挥部",
+"🏢 Trụ sở BattleLingo",
+"🏢 Markas BattleLingo",
+"🏢 Sede de BattleLingo"
+],
+"대회 기획·참가 신청·2D 게임·랭킹·인증서 운영": [
+"Tournament planning, sign-ups, 2D games, rankings and certificates",
+"大会企画・参加申込・2Dゲーム・ランキング・認定証の運営",
+"比赛策划·报名·2D游戏·排行榜·证书运营",
+"Lên kế hoạch giải, đăng ký, game 2D, bảng xếp hạng, chứng nhận",
+"Perencanaan turnamen, pendaftaran, game 2D, peringkat, sertifikat",
+"Planificación de torneos, inscripciones, juegos 2D, ranking y certificados"
+],
+"🎮 PLAY ON 3D 경기장": [
+"🎮 PLAY ON 3D Arena",
+"🎮 PLAY ON 3D 会場",
+"🎮 PLAY ON 3D 赛场",
+"🎮 Sân đấu PLAY ON 3D",
+"🎮 Arena PLAY ON 3D",
+"🎮 Arena PLAY ON 3D"
+],
+"5개 3D 공간·미니게임·16:9 골드 중계 화면": [
+"5 3D spaces, mini games and 16:9 gold broadcast screen",
+"5つの3D空間・ミニゲーム・16:9ゴールド中継画面",
+"5个3D空间·小游戏·16:9金色直播画面",
+"5 không gian 3D, trò chơi nhỏ, màn hình phát sóng vàng 16:9",
+"5 ruang 3D, mini game, layar siaran emas 16:9",
+"5 espacios 3D, minijuegos y emisión dorada 16:9"
+],
+"📈 한눈에 보는 확장성": [
+"📈 Scalability at a Glance",
+"📈 一目でわかる拡張性",
+"📈 一目了然的扩展性",
+"📈 Khả năng mở rộng trong nháy mắt",
+"📈 Skalabilitas Sekilas",
+"📈 Escalabilidad de un vistazo"
+],
+"1:1 · 2:2 · 3:3 · 최대 30명 단체전까지 한 플랫폼에서": [
+"1:1 · 2:2 · 3:3 · up to 30-player showdowns on one platform",
+"1:1・2:2・3:3・最大30人団体戦まで1つのプラットフォームで",
+"1:1 · 2:2 · 3:3 · 最多30人团体赛，尽在一个平台",
+"1:1 · 2:2 · 3:3 · đồng đội tối đa 30 người trên một nền tảng",
+"1:1 · 2:2 · 3:3 · pertandingan hingga 30 pemain di satu platform",
+"1:1 · 2:2 · 3:3 · competencias de hasta 30 en una plataforma"
+],
+"⚡ 3클릭으로 반 대항전 열기": [
+"⚡ Open a Class Battle in 3 Clicks",
+"⚡ 3クリックでクラス対抗戦を開く",
+"⚡ 3次点击开启班级对抗赛",
+"⚡ Mở trận lớp đấu lớp trong 3 cú nhấp",
+"⚡ Buka Pertandingan Antarkelas dalam 3 Klik",
+"⚡ Abrir un duelo de clases en 3 clics"
+],
+"① 모드 → ② 경기장 → ③ 반/팀 이름 순서로 누르면 끝! 바로 방 코드와 QR이 만들어져요.": [
+"① Mode → ② Arena → ③ Class/team name and you're done! A room code and QR are created instantly.",
+"①モード → ②会場 → ③クラス／チーム名の順に押せば完了！すぐに部屋コードとQRが作られます。",
+"① 模式 → ② 赛场 → ③ 班级/队名，按顺序点完即可！立即生成房间代码和二维码。",
+"① Chế độ → ② Sân đấu → ③ Tên lớp/đội là xong! Mã phòng và QR được tạo ngay.",
+"① Mode → ② Arena → ③ Nama kelas/tim selesai! Kode ruangan dan QR langsung dibuat.",
+"① Modo → ② Arena → ③ Nombre de clase/equipo: ¡listo! Se crean al instante el código de sala y el QR."
+],
+"모드": [
+"Mode",
+"モード",
+"模式",
+"Chế độ",
+"Mode",
+"Modo"
+],
+"🏟️ 30명": [
+"🏟️ 30 players",
+"🏟️ 30人",
+"🏟️ 30人",
+"🏟️ 30 người",
+"🏟️ 30 pemain",
+"🏟️ 30 jugadores"
+],
+"경기장": [
+"Arena",
+"会場",
+"赛场",
+"Sân đấu",
+"Arena",
+"Arena"
+],
+"반/팀 이름": [
+"Class/Team Name",
+"クラス／チーム名",
+"班级/队名",
+"Tên lớp/đội",
+"Nama Kelas/Tim",
+"Nombre de clase/equipo"
+],
+"예: 3학년 2반": [
+"e.g. Class 2, Grade 3",
+"例：3年2組",
+"例：3年级2班",
+"VD: Lớp 2, Khối 3",
+"Contoh: Kelas 2, Tingkat 3",
+"Ej.: 2.º B, 3.er grado"
+],
+"🚀 반 대항전 방 만들기": [
+"🚀 Create Class Battle Room",
+"🚀 クラス対抗戦の部屋を作る",
+"🚀 创建班级对抗赛房间",
+"🚀 Tạo phòng trận lớp đấu lớp",
+"🚀 Buat Ruangan Pertandingan Antarkelas",
+"🚀 Crear sala del duelo de clases"
+],
+"🏆 반 대항전 방": [
+"🏆 Class Battle Room",
+"🏆 クラス対抗戦の部屋",
+"🏆 班级对抗赛房间",
+"🏆 Phòng trận lớp đấu lớp",
+"🏆 Ruangan Pertandingan Antarkelas",
+"🏆 Sala del duelo de clases"
+],
+"🧪 단독·시연 모드": [
+"🧪 Standalone Demo",
+"🧪 単独・デモ",
+"🧪 单机·演示",
+"🧪 Đơn lẻ · Demo",
+"🧪 Mandiri · Demo",
+"🧪 Individual · Demo"
+],
+"방 코드": [
+"Room Code",
+"部屋コード",
+"房间代码",
+"Mã phòng",
+"Kode Ruangan",
+"Código de sala"
+],
+"📱 폰 카메라로 QR을 찍으면 초대 링크가 열려요": [
+"📱 Scan the QR with a phone camera to open the invite link",
+"📱 スマホのカメラでQRを読み取ると招待リンクが開きます",
+"📱 用手机相机扫描二维码即可打开邀请链接",
+"📱 Quét QR bằng camera điện thoại để mở liên kết mời",
+"📱 Pindai QR dengan kamera ponsel untuk membuka tautan undangan",
+"📱 Escanea el QR con la cámara del teléfono para abrir el enlace de invitación"
+],
+"초대 링크": [
+"Invite Link",
+"招待リンク",
+"邀请链接",
+"Liên kết mời",
+"Tautan Undangan",
+"Enlace de invitación"
+],
+"📺 16:9 중계 열기 →": [
+"📺 Open 16:9 Broadcast →",
+"📺 16:9中継を開く →",
+"📺 打开16:9直播 →",
+"📺 Mở phát sóng 16:9 →",
+"📺 Buka Siaran 16:9 →",
+"📺 Abrir emisión 16:9 →"
+],
+"▶ 시연 경기 시작": [
+"▶ Start Demo Match",
+"▶ デモ試合開始",
+"▶ 开始演示赛",
+"▶ Bắt đầu trận demo",
+"▶ Mulai Pertandingan Demo",
+"▶ Iniciar partida demo"
+],
+"지금은 한 기기에서 시연 경기로 16:9 중계를 체험해요. 학생 30명 다기기 실시간 동기화는 Firebase RTDB 연결(2단계) 후 켜져요.": [
+"For now, experience the 16:9 broadcast with a demo match on one device. Real-time sync for 30 students across devices turns on after connecting Firebase RTDB (phase 2).",
+"今は1台の端末でデモ試合として16:9中継を体験できます。生徒30人の複数端末リアルタイム同期はFirebase RTDB接続（第2段階）後に有効になります。",
+"目前在一台设备上通过演示赛体验16:9直播。30名学生多设备实时同步将在连接 Firebase RTDB（第2阶段）后开启。",
+"Hiện tại bạn trải nghiệm phát sóng 16:9 bằng trận demo trên một thiết bị. Đồng bộ thời gian thực cho 30 học sinh trên nhiều thiết bị sẽ bật sau khi kết nối Firebase RTDB (giai đoạn 2).",
+"Saat ini Anda dapat mencoba siaran 16:9 lewat pertandingan demo di satu perangkat. Sinkronisasi real-time 30 siswa di banyak perangkat aktif setelah menghubungkan Firebase RTDB (tahap 2).",
+"Por ahora disfrutas de la emisión 16:9 con una partida demo en un dispositivo. La sincronización en tiempo real para 30 estudiantes en varios dispositivos se activa al conectar Firebase RTDB (fase 2)."
+],
+"🕘 최근 만든 방": [
+"🕘 Recent Rooms",
+"🕘 最近作った部屋",
+"🕘 最近创建的房间",
+"🕘 Phòng tạo gần đây",
+"🕘 Ruangan Terbaru",
+"🕘 Salas recientes"
+],
+"🕘 대기": [
+"🕘 Waiting",
+"🕘 待機",
+"🕘 等待中",
+"🕘 Đang chờ",
+"🕘 Menunggu",
+"🕘 En espera"
+],
+"🟢 진행 중": [
+"🟢 In progress",
+"🟢 進行中",
+"🟢 进行中",
+"🟢 Đang diễn ra",
+"🟢 Sedang berlangsung",
+"🟢 En curso"
+],
+"🏁 종료": [
+"🏁 Finished",
+"🏁 終了",
+"🏁 已结束",
+"🏁 Kết thúc",
+"🏁 Selesai",
+"🏁 Finalizado"
+],
+"열기": [
+"Open",
+"開く",
+"打开",
+"Mở",
+"Buka",
+"Abrir"
+],
+"30명": [
+"30 players",
+"30人",
+"30人",
+"30 người",
+"30 pemain",
+"30 jugadores"
+],
+"🧪 시연 미리보기 · 단독 모드": [
+"🧪 Demo Preview",
+"🧪 デモプレビュー",
+"🧪 演示预览",
+"🧪 Xem trước demo",
+"🧪 Pratinjau demo",
+"🧪 Vista previa demo"
+],
+"⛶ 전체 화면": [
+"⛶ Fullscreen",
+"⛶ 全画面",
+"⛶ 全屏",
+"⛶ Toàn màn hình",
+"⛶ Layar penuh",
+"⛶ Pantalla completa"
+],
+"⤢ 전체 화면 닫기": [
+"⤢ Exit Fullscreen",
+"⤢ 全画面を閉じる",
+"⤢ 退出全屏",
+"⤢ Thoát toàn màn hình",
+"⤢ Keluar layar penuh",
+"⤢ Salir de pantalla completa"
+],
+"← 대회 센터": [
+"← Tournament Center",
+"← 大会センター",
+"← 比赛中心",
+"← Trung tâm giải đấu",
+"← Pusat Turnamen",
+"← Centro de torneos"
+],
+"말문클릭 카페 탈출": [
+"Malmun Click Cafe Escape",
+"マルムンクリック カフェ脱出",
+"Malmun Click 咖啡馆逃脱",
+"Thoát quán cà phê Malmun Click",
+"Kabur dari Kafe Malmun Click",
+"Escape de la cafetería Malmun Click"
+],
+"영고학원 3D 방탈출": [
+"Younggo Academy 3D Escape",
+"ヨンゴ学院 3D脱出",
+"永高学院 3D密室逃脱",
+"Giải cứu 3D Học viện Younggo",
+"Escape 3D Akademi Younggo",
+"Escape 3D de la Academia Younggo"
+],
+"한겨레중 1~3층 반탈출": [
+"Hangyeore Middle Floors 1–3 Class Escape",
+"ハンギョレ中 1〜3階クラス脱出",
+"韩民族中 1~3层班级逃脱",
+"THCS Hangyeore thoát lớp tầng 1–3",
+"SMP Hangyeore kabur kelas lantai 1–3",
+"Instituto Hangyeore escape de clase pisos 1–3"
+],
+"의왕시청소년수련관 3D": [
+"Uiwang Youth Center 3D",
+"義王市青少年修練館 3D",
+"议旺市青少年修炼馆 3D",
+"Trung tâm Thanh thiếu niên Uiwang 3D",
+"Pusat Remaja Uiwang 3D",
+"Centro Juvenil de Uiwang 3D"
+],
+"남은 시간": [
+"Time Left",
+"残り時間",
+"剩余时间",
+"Thời gian còn lại",
+"Waktu Tersisa",
+"Tiempo restante"
+],
+"🥇 현재 1위": [
+"🥇 Current 1st",
+"🥇 現在1位",
+"🥇 当前第1名",
+"🥇 Hiện đứng 1",
+"🥇 Peringkat 1 Saat Ini",
+"🥇 1.º actual"
+],
+"단체전": [
+"Team Showdown",
+"団体戦",
+"团体赛",
+"Đồng đội",
+"Pertandingan Tim",
+"Competencia por equipos"
+],
+"팀 점수 · 실시간 순위": [
+"Team Scores · Live Ranking",
+"チーム得点・リアルタイム順位",
+"团队得分 · 实时排名",
+"Điểm đội · Xếp hạng trực tiếp",
+"Skor Tim · Peringkat Langsung",
+"Puntos de equipos · Ranking en vivo"
+],
+"실시간 순위표 TOP 10": [
+"Live Leaderboard TOP 10",
+"リアルタイム順位表 TOP 10",
+"实时排行榜 TOP 10",
+"Bảng xếp hạng trực tiếp TOP 10",
+"Papan Peringkat Langsung TOP 10",
+"Tabla en vivo TOP 10"
+],
+"명": [
+"players",
+"人",
+"人",
+"người",
+"pemain",
+"jugadores"
+],
+"🎙️ AI 캐스터": [
+"🎙️ AI Caster",
+"🎙️ AIキャスター",
+"🎙️ AI 解说",
+"🎙️ Bình luận viên AI",
+"🎙️ Komentator AI",
+"🎙️ Narrador IA"
+],
+"이 방은 아직 시연 경기를 시작하지 않았어요. 준비됐으면 아래 버튼을 눌러 주세요!": [
+"This room hasn't started the demo match yet. When ready, press the button below!",
+"この部屋はまだデモ試合を開始していません。準備ができたら下のボタンを押してください！",
+"这个房间还没有开始演示赛。准备好后请按下方按钮！",
+"Phòng này chưa bắt đầu trận demo. Khi sẵn sàng, hãy nhấn nút bên dưới!",
+"Ruangan ini belum memulai pertandingan demo. Jika sudah siap, tekan tombol di bawah!",
+"Esta sala aún no ha iniciado la partida demo. ¡Cuando estés listo, pulsa el botón de abajo!"
+],
+"🏆 우승 시상식": [
+"🏆 Victory Ceremony",
+"🏆 優勝表彰式",
+"🏆 冠军颁奖礼",
+"🏆 Lễ trao giải vô địch",
+"🏆 Upacara Juara",
+"🏆 Ceremonia de campeones"
+],
+"우승을 축하합니다!": [
+"Congratulations to the champion!",
+"優勝おめでとうございます！",
+"恭喜获得冠军！",
+"Chúc mừng nhà vô địch!",
+"Selamat kepada sang juara!",
+"¡Felicidades al campeón!"
+],
+"🔁 다시 시작": [
+"🔁 Restart",
+"🔁 もう一度",
+"🔁 重新开始",
+"🔁 Bắt đầu lại",
+"🔁 Mulai ulang",
+"🔁 Reiniciar"
+],
+"A팀": [
+"Team A",
+"Aチーム",
+"A队",
+"Đội A",
+"Tim A",
+"Equipo A"
+],
+"B팀": [
+"Team B",
+"Bチーム",
+"B队",
+"Đội B",
+"Tim B",
+"Equipo B"
+],
+"1위": [
+"1st place",
+"1位",
+"第1名",
+"Hạng 1",
+"Peringkat 1",
+"1.er puesto"
+],
+"2위": [
+"2nd place",
+"2位",
+"第2名",
+"Hạng 2",
+"Peringkat 2",
+"2.º puesto"
+],
+"3위": [
+"3rd place",
+"3位",
+"第3名",
+"Hạng 3",
+"Peringkat 3",
+"3.er puesto"
+],
+"개인 3위": [
+"3rd individual",
+"個人3位",
+"个人第3名",
+"Hạng 3 cá nhân",
+"Peringkat 3 individu",
+"3.er individual"
+],
+"🔗 공유하기": [
+"🔗 Share",
+"🔗 共有",
+"🔗 分享",
+"🔗 Chia sẻ",
+"🔗 Bagikan",
+"🔗 Compartir"
+],
+"링크가 복사됐어요!": [
+"Link copied!",
+"リンクをコピーしました！",
+"链接已复制！",
+"Đã sao chép liên kết!",
+"Tautan disalin!",
+"¡Enlace copiado!"
+],
+"🎬 수업 가이드": [
+"🎬 Class Guide",
+"🎬 授業ガイド",
+"🎬 课堂指南",
+"🎬 Hướng dẫn giảng dạy",
+"🎬 Panduan Kelas",
+"🎬 Guía de clase"
+],
+"🎬 수업 가이드 · 한겨레중 기준": [
+"🎬 Class Guide · Based on Hangyeore Middle School",
+"🎬 授業ガイド・ハンギョレ中基準",
+"🎬 课堂指南 · 以韩民族中学为例",
+"🎬 Hướng dẫn giảng dạy · theo THCS Hangyeore",
+"🎬 Panduan Kelas · Berdasarkan SMP Hangyeore",
+"🎬 Guía de clase · basada en el Instituto Hangyeore"
+],
+"3D 수업, 5단계면 끝나요": [
+"A 3D class in just 5 steps",
+"3D授業は5ステップで完了",
+"3D课堂，5个步骤就搞定",
+"Lớp học 3D chỉ với 5 bước",
+"Kelas 3D selesai dalam 5 langkah",
+"Una clase 3D en solo 5 pasos"
+],
+"선생님 혼자서도 1교시 수업을 준비할 수 있어요. 아래 5단계를 그대로 따라 해 보세요.": [
+"Even one teacher can prepare a full lesson. Just follow the 5 steps below.",
+"先生お一人でも1時間の授業を準備できます。下の5ステップをそのまま試してみてください。",
+"老师一个人也能准备好一节课。照着下面5个步骤做就好。",
+"Chỉ một mình giáo viên cũng chuẩn bị được tiết học. Hãy làm theo 5 bước bên dưới.",
+"Satu guru pun bisa menyiapkan satu sesi pelajaran. Ikuti 5 langkah di bawah ini.",
+"Incluso un solo docente puede preparar una clase completa. Sigue estos 5 pasos."
+],
+"반 · 문제 준비": [
+"Class & questions",
+"クラス・問題の準備",
+"班级·题目准备",
+"Chuẩn bị lớp · câu hỏi",
+"Siapkan kelas · soal",
+"Preparar clase y preguntas"
+],
+"반 이름을 정하고, 기본 60문항 또는 CSV·엑셀 업로드·직접 추가로 수업 문제를 준비해요.": [
+"Name the class and prepare questions from the 60 built-in items, a CSV/Excel upload, or add your own.",
+"クラス名を決め、基本60問またはCSV・Excelアップロード・直接追加で授業の問題を用意します。",
+"确定班级名称，用内置60题或CSV·Excel上传·直接添加来准备课堂题目。",
+"Đặt tên lớp và chuẩn bị câu hỏi từ 60 câu có sẵn, tải lên CSV/Excel hoặc tự thêm.",
+"Beri nama kelas dan siapkan soal dari 60 soal bawaan, unggah CSV/Excel, atau tambah sendiri.",
+"Pon nombre a la clase y prepara preguntas con las 60 incluidas, carga CSV/Excel o añade las tuyas."
+],
+"3D 교실 탐험": [
+"Explore the 3D classroom",
+"3D教室を探検",
+"3D教室探索",
+"Khám phá lớp học 3D",
+"Jelajahi kelas 3D",
+"Explorar el aula 3D"
+],
+"한겨레중 1~3층 3D 교실을 반별로 탐험하고 미니게임 부스에 도전해요.": [
+"Explore the Hangyeore Middle School 3D floors 1–3 by class and take on the mini-game booths.",
+"ハンギョレ中の1〜3階3D教室をクラスごとに探検し、ミニゲームブースに挑戦します。",
+"按班级探索韩民族中学1~3层的3D教室，挑战小游戏展位。",
+"Khám phá lớp học 3D tầng 1–3 của THCS Hangyeore theo lớp và thử thách các trò chơi nhỏ.",
+"Jelajahi kelas 3D lantai 1–3 SMP Hangyeore per kelas dan tantang stan mini game.",
+"Explora las aulas 3D de los pisos 1–3 del Instituto Hangyeore por clase y supera los minijuegos."
+],
+"큰 화면 16:9 중계": [
+"Big-screen 16:9 broadcast",
+"大画面16:9中継",
+"大屏16:9直播",
+"Phát sóng 16:9 màn hình lớn",
+"Siaran layar besar 16:9",
+"Emisión 16:9 en pantalla grande"
+],
+"교실 TV·프로젝터에 16:9 골드 중계 화면을 띄워 순위와 AI 캐스터 멘트를 함께 봐요.": [
+"Show the 16:9 gold broadcast on the classroom TV or projector to watch the ranking and AI caster together.",
+"教室のTV・プロジェクターに16:9ゴールド中継を映し、順位とAIキャスターの実況を一緒に楽しみます。",
+"在教室电视·投影仪上打开16:9金色直播画面，一起看排名和AI解说。",
+"Chiếu màn hình phát sóng vàng 16:9 lên TV·máy chiếu để cùng xem xếp hạng và bình luận viên AI.",
+"Tampilkan siaran emas 16:9 di TV·proyektor kelas untuk melihat peringkat dan komentator AI bersama.",
+"Muestra la emisión dorada 16:9 en la TV o proyector para ver juntos el ranking y al narrador IA."
+],
+"관리자 · 엑셀 8시트": [
+"Admin · 8-sheet Excel",
+"管理者・Excel 8シート",
+"管理后台·Excel 8张表",
+"Quản trị · Excel 8 trang tính",
+"Admin · Excel 8 lembar",
+"Administrador · Excel de 8 hojas"
+],
+"관리자 페이지에서 참여·정답률·학습시간을 보고, 엑셀(.xlsx) 8시트로 한 번에 받아요.": [
+"Check participation, accuracy and learning time on the admin page and export an 8-sheet Excel (.xlsx) file at once.",
+"管理者ページで参加・正答率・学習時間を確認し、Excel（.xlsx）8シートでまとめてダウンロードします。",
+"在管理页面查看参与·正确率·学习时间，一次导出Excel（.xlsx）8张表。",
+"Xem tham gia·tỉ lệ đúng·thời gian học ở trang quản trị và xuất một lần tệp Excel (.xlsx) 8 trang tính.",
+"Lihat partisipasi, akurasi, dan waktu belajar di halaman admin lalu unduh file Excel (.xlsx) 8 lembar sekaligus.",
+"Consulta participación, aciertos y tiempo de aprendizaje en el panel de administración y descarga un Excel (.xlsx) de 8 hojas."
+],
+"QR로 시작": [
+"Start with a QR code",
+"QRでスタート",
+"扫码开始",
+"Bắt đầu bằng QR",
+"Mulai dengan QR",
+"Empezar con un QR"
+],
+"초대 링크·QR을 찍으면 설치 없이 학생 폰에서 바로 시작해요!": [
+"Scan the invite link or QR to start right away on student phones — no install needed!",
+"招待リンク・QRを読み取れば、インストールなしで生徒のスマホからすぐに始められます！",
+"扫一下邀请链接或二维码，学生手机上免安装即可开始！",
+"Quét liên kết mời·QR là học sinh bắt đầu ngay trên điện thoại, không cần cài đặt!",
+"Pindai tautan undangan atau QR untuk langsung mulai di ponsel siswa — tanpa instal!",
+"¡Escanea el enlace de invitación o el QR y empieza al instante en el móvil del alumno, sin instalar nada!"
+],
+"🏫 한겨레중 3D 체험관 바로가기 →": [
+"🏫 Open Hangyeore Middle School 3D Pavilion →",
+"🏫 ハンギョレ中3D体験館へ →",
+"🏫 前往韩民族中学3D体验馆 →",
+"🏫 Mở nhà 3D THCS Hangyeore →",
+"🏫 Buka Paviliun 3D SMP Hangyeore →",
+"🏫 Abrir el pabellón 3D del Instituto Hangyeore →"
+],
+"🏆 3D 대회 · 반 대항전 보기": [
+"🏆 View 3D Tournament · Class Battle",
+"🏆 3D大会・クラス対抗戦を見る",
+"🏆 查看3D比赛·班级对抗赛",
+"🏆 Xem giải đấu 3D · lớp đấu lớp",
+"🏆 Lihat Turnamen 3D · Klas vs Klas",
+"🏆 Ver Torneo 3D · Clases vs clases"
+],
+"※ 안내 영상(27MB)은 앱 용량을 가볍게 유지하기 위해 앱에 넣지 않고, 한겨레중 바로가기 링크로 연결해요.": [
+"※ The 27MB guide video is not bundled to keep the app light — use the Hangyeore Middle School link instead.",
+"※ 案内動画（27MB）はアプリを軽く保つため同梱せず、ハンギョレ中へのリンクで案内します。",
+"※ 说明视频（27MB）为了保持应用轻量不直接放入，改由韩民族中学快捷链接查看。",
+"※ Video hướng dẫn (27MB) không đưa vào ứng dụng để giữ nhẹ, mà liên kết tới trang THCS Hangyeore.",
+"※ Video panduan (27MB) tidak dimasukkan agar aplikasi tetap ringan — gunakan tautan SMP Hangyeore.",
+"※ El vídeo guía (27MB) no se incluye para mantener la app ligera: usa el enlace del Instituto Hangyeore."
+],
+"사진 출처 · 독도·말문클릭 = 실제 3D 캡처 / 영고 = Wikimedia Commons CC0 (제작자: Wikideas1 · TheCatalyst31) / 의왕시청소년수련관: 제공 사진 / 한겨레중학교: 제공 사진": [
+"Photo credits · Dokdo, Malmun Click = real 3D captures / Younggo = Wikimedia Commons CC0 (authors: Wikideas1 · TheCatalyst31) / Uiwang Youth Center: photo provided / Hangyeore Middle School: photo provided",
+"写真出典 · 独島・マルムンクリック = 実際の3Dキャプチャ / ヨンゴ = Wikimedia Commons CC0（作者: Wikideas1 · TheCatalyst31）/ 義王修練館: 提供写真 / ハンギョレ中: 提供写真",
+"照片来源 · 独岛·Malmun Click = 实际3D截图 / 永高 = Wikimedia Commons CC0（作者：Wikideas1 · TheCatalyst31）/ 议旺修炼馆：提供照片 / 韩民族中学：提供照片",
+"Nguồn ảnh · Dokdo, Malmun Click = ảnh chụp 3D thực tế / Younggo = Wikimedia Commons CC0 (tác giả: Wikideas1 · TheCatalyst31) / Trung tâm Uiwang: ảnh được cung cấp / THCS Hangyeore: ảnh được cung cấp",
+"Sumber foto · Dokdo, Malmun Click = tangkapan 3D asli / Younggo = Wikimedia Commons CC0 (pembuat: Wikideas1 · TheCatalyst31) / Pusat Uiwang: foto disediakan / SMP Hangyeore: foto disediakan",
+"Créditos de fotos · Dokdo, Malmun Click = capturas 3D reales / Younggo = Wikimedia Commons CC0 (autor: Wikideas1 · TheCatalyst31) / Centro de Uiwang: foto proporcionada / Instituto Hangyeore: foto proporcionada"
 ]
 };
 
