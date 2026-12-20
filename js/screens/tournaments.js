@@ -7,18 +7,18 @@ import {
   TOURN_MODES, TOURN_SPACES, TOURN_MODE_MAP, TOURN_SPACE_MAP,
   createTournament, getTournament, listTournaments, getLastTournCode, setLastTournCode,
   startTournamentDemo, joinUrl, spaceName, teamName,
-} from '../core/tournament.js?v=20261221-excl1';
-import { qrSvg } from '../core/qr.js?v=20261221-excl1';
-import { toast, esc, copyText } from '../core/ui.js?v=20261221-excl1';
-import { applyI18n } from '../core/i18n.js?v=20261221-excl1';
+} from '../core/tournament.js?v=20261221-excl2';
+import { qrSvg } from '../core/qr.js?v=20261221-excl2';
+import { toast, esc, copyText } from '../core/ui.js?v=20261221-excl2';
+import { applyI18n } from '../core/i18n.js?v=20261221-excl2';
 import {
   initAuth, getAuthUser, subscribeAuth, signInEmail, signUpEmail, signInGoogle, signOutAuth, authErrorMessage, preloadGoogleSdk,
-} from '../core/auth.js?v=20261221-excl1';
+} from '../core/auth.js?v=20261221-excl2';
 import {
   createRoom, joinRoom, leaveRoom, closeRoom, startRoom, restartRoom, finishRoom, getRoom,
   createProgressWriter, subscribeRoom, computeRoomState, pickQuestions, roomInviteUrl,
   normalizeCode, QUIZ_COUNT, POLL_MS,
-} from '../core/live-room.js?v=20261221-excl1';
+} from '../core/live-room.js?v=20261221-excl2';
 
 const SPACE_LABEL = { dokdo: '독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };
 const SPACE_CHIP_LABEL = { dokdo: '🇰🇷 독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };

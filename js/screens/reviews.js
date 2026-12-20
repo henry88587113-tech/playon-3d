@@ -1,9 +1,9 @@
 // PLAY ON 3D — 네이버 플레이스 스타일 '키워드 막대그래프 리뷰' 섹션
 // · [전체] [독도 체험관] [말문클릭 카페] [영고학원] [한겨레중] [의왕수련관] 탭으로 리뷰·막대 숫자를 즉시 필터링
 // · 5대 키워드 가로 막대그래프(건수 표시) + 예시(샘플) 후기 + 3초 리뷰 남기기 모달(localStorage 저장)
-import { REVIEW_VENUES, REVIEW_KEYWORDS } from '../data/reviews.js?v=20261221-excl1';
-import { getAllReviews, addUserReview } from '../core/reviews.js?v=20261221-excl1';
-import { openModal, closeModal, toast, esc } from '../core/ui.js?v=20261221-excl1';
+import { REVIEW_VENUES, REVIEW_KEYWORDS } from '../data/reviews.js?v=20261221-excl2';
+import { getAllReviews, addUserReview } from '../core/reviews.js?v=20261221-excl2';
+import { openModal, closeModal, toast, esc } from '../core/ui.js?v=20261221-excl2';
 
 const AVATAR_TONES = ['#dff3ff', '#ffe8f0', '#e8f7e4', '#fff3d6', '#efe8ff', '#e2f7f1'];
 

@@ -1,5 +1,5 @@
 // PLAY ON 3D — 🎬 3D 수업 5단계 글로 보기 모달 (한겨레중 기준 · 영상·가이드 페이지에서 함께 사용)
-import { openModal, closeModal } from '../core/ui.js?v=20261221-excl1';
+import { openModal, closeModal } from '../core/ui.js?v=20261221-excl2';
 
 export function openClassGuideModal() {
   const html = `

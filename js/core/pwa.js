@@ -1,5 +1,5 @@
 // PLAY ON 3D — PWA 앱 설치 (📲 앱 설치 버튼 · beforeinstallprompt · iOS/미지원 브라우저 3단계 안내 모달)
-import { openModal, closeModal } from './ui.js?v=20261221-excl1';
+import { openModal, closeModal } from './ui.js?v=20261221-excl2';
 
 let deferredPrompt = null;
 let installed = false;

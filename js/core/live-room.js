@@ -12,9 +12,9 @@
  *    - 만료된 방은 새 방을 만들 때 조용히 정리합니다.
  * · Firebase SDK 없이 REST 로만 동작(추가 용량 0KB) · 모든 실패는 Error(code) 로만 던집니다.
  */
-import { TOURN_MODE_MAP } from './tournament.js?v=20261221-excl1';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261221-excl1';
-import { ensureFreshToken } from './auth.js?v=20261221-excl1';
+import { TOURN_MODE_MAP } from './tournament.js?v=20261221-excl2';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261221-excl2';
+import { ensureFreshToken } from './auth.js?v=20261221-excl2';
 
 const FB = { projectId: 'playon-academy', apiKey: 'AIzaSyC9HzfiqS21HlJfK31lkr7YpIV4HLUTMqQ' };
 const DOCS = `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents`;
@@ -70,6 +70,8 @@ function decFields(fields) {
 function docName(code) { return `projects/${FB.projectId}/databases/(default)/documents/${ROOMS_COLLECTION}/${code}`; }
 
 function num(v) { const n = Number(v); return Number.isFinite(n) ? n : 0; }
+// 동시에 여러 명이 입장·답 제출할 때 충돌(409/FAILED_PRECONDITION)을 부드럽게 풀기 위한 짧은 무작위 대기
+function jitter(ms = 70) { return new Promise((r) => setTimeout(r, 20 + Math.random() * ms)); }
 function clampPct(v) { return Math.max(0, Math.min(100, Math.round(num(v) * 10) / 10)); }
 
 export function normalizeCode(v) {
@@ -288,7 +290,7 @@ export async function joinRoom(code, user, nickname = '') {
   if (!/^\d{4}$/.test(c)) return { ok: false, error: 'not-found' };
   const token = await tokenOrThrow();
   const mode = TOURN_MODE_MAP;
-  for (let attempt = 0; attempt < 5; attempt++) {
+  for (let attempt = 0; attempt < 14; attempt++) {
     const raw = await fetchRaw(c);
     if (!raw || !raw.room) return { ok: false, error: 'not-found' };
     const room = raw.room;
@@ -309,7 +311,7 @@ export async function joinRoom(code, user, nickname = '') {
         }], token);
         return { ok: true, room, rejoined: true };
       } catch (e) {
-        if (e.code === 'conflict') continue;
+        if (e.code === 'conflict') { await jitter(); continue; }
         throw e;
       }
     }
@@ -335,10 +337,18 @@ export async function joinRoom(code, user, nickname = '') {
       room._updateTime = (out && out.writeResults && out.writeResults[0] && out.writeResults[0].updateTime) || '';
       return { ok: true, room };
     } catch (e) {
-      if (e.code === 'conflict') continue; // 동시에 입장 → 다시 읽고 정원·팀 재계산
+      if (e.code === 'conflict') { await jitter(); continue; } // 동시에 입장 → 다시 읽고 정원·팀 재계산
       throw e;
     }
   }
+  // 재시도가 모두 겹쳤다면 마지막으로 실제 상태를 확인해 정원 마감/이미 시작 같은 정확한 안내를 돌려 줍니다.
+  const lastRaw = await fetchRaw(c);
+  if (!lastRaw || !lastRaw.room) return { ok: false, error: 'not-found' };
+  const lastRoom = lastRaw.room;
+  if (lastRoom.participants.some((p) => p.uid === user.uid)) return { ok: true, room: lastRoom, rejoined: true };
+  const lm = mode[lastRoom.mode] || mode['1v1'];
+  if (lastRoom.status !== 'ready') return { ok: false, error: lastRoom.status === 'finished' ? 'finished' : 'started', room: lastRoom };
+  if (lastRoom.participants.length >= lm.players) return { ok: false, error: 'full', room: lastRoom };
   throw new RoomError('conflict');
 }
 
@@ -346,7 +356,7 @@ export async function joinRoom(code, user, nickname = '') {
 export async function leaveRoom(code, uid) {
   const c = normalizeCode(code);
   const token = await tokenOrThrow();
-  for (let attempt = 0; attempt < 4; attempt++) {
+  for (let attempt = 0; attempt < 8; attempt++) {
     const raw = await fetchRaw(c);
     if (!raw || !raw.room) return { ok: true };
     const room = raw.room;
@@ -367,7 +377,7 @@ export async function leaveRoom(code, uid) {
       }], token);
       return { ok: true };
     } catch (e) {
-      if (e.code === 'conflict') continue;
+      if (e.code === 'conflict') { await jitter(); continue; }
       if (e.code === 'not-found') return { ok: true };
       throw e;
     }
@@ -378,7 +388,7 @@ export async function leaveRoom(code, uid) {
 export async function closeRoom(code, uid) {
   const c = normalizeCode(code);
   const token = await tokenOrThrow();
-  for (let attempt = 0; attempt < 4; attempt++) {
+  for (let attempt = 0; attempt < 8; attempt++) {
     const raw = await fetchRaw(c);
     if (!raw || !raw.room) return { ok: true, closed: true };
     if (raw.room.hostUid !== uid) throw new RoomError('not-host');
@@ -386,7 +396,7 @@ export async function closeRoom(code, uid) {
       await commit([{ delete: docName(c), currentDocument: { updateTime: raw.doc.updateTime } }], token);
       return { ok: true, closed: true };
     } catch (e) {
-      if (e.code === 'conflict') continue;
+      if (e.code === 'conflict') { await jitter(); continue; }
       if (e.code === 'not-found') return { ok: true, closed: true };
       throw e;
     }
@@ -402,14 +412,14 @@ function resetParticipants(list) {
 export async function startRoom(code, uid) {
   const c = normalizeCode(code);
   const token = await tokenOrThrow();
-  for (let attempt = 0; attempt < 4; attempt++) {
+  for (let attempt = 0; attempt < 8; attempt++) {
     const raw = await fetchRaw(c);
     if (!raw || !raw.room) throw new RoomError('not-found');
     const room = raw.room;
     if (room.hostUid !== uid) throw new RoomError('not-host');
     if (room.status === 'live') return { ok: true, room };
     if (room.status === 'finished') return { ok: false, error: 'already-started', room };
-    if (!room.participants.length) return { ok: false, error: 'need-players', room };
+    if (room.participants.length < 2) return { ok: false, error: 'need-players', room };
     const now = Date.now();
     const patch = {
       status: 'live', startedAt: now, finishedAt: 0,
@@ -427,7 +437,7 @@ export async function startRoom(code, uid) {
       room._updateTime = (out && out.writeResults && out.writeResults[0] && out.writeResults[0].updateTime) || '';
       return { ok: true, room };
     } catch (e) {
-      if (e.code === 'conflict') continue;
+      if (e.code === 'conflict') { await jitter(); continue; }
       throw e;
     }
   }
@@ -437,7 +447,7 @@ export async function startRoom(code, uid) {
 export async function restartRoom(code, uid) {
   const c = normalizeCode(code);
   const token = await tokenOrThrow();
-  for (let attempt = 0; attempt < 4; attempt++) {
+  for (let attempt = 0; attempt < 8; attempt++) {
     const raw = await fetchRaw(c);
     if (!raw || !raw.room) throw new RoomError('not-found');
     const room = raw.room;
@@ -458,7 +468,7 @@ export async function restartRoom(code, uid) {
       room._updateTime = (out && out.writeResults && out.writeResults[0] && out.writeResults[0].updateTime) || '';
       return { ok: true, room };
     } catch (e) {
-      if (e.code === 'conflict') continue;
+      if (e.code === 'conflict') { await jitter(); continue; }
       throw e;
     }
   }
@@ -469,7 +479,7 @@ export async function restartRoom(code, uid) {
 export async function submitProgress(code, uid, patch) {
   const c = normalizeCode(code);
   const token = await tokenOrThrow();
-  for (let attempt = 0; attempt < 4; attempt++) {
+  for (let attempt = 0; attempt < 8; attempt++) {
     const raw = await fetchRaw(c);
     if (!raw || !raw.room) throw new RoomError('not-found');
     const room = raw.room;
@@ -494,7 +504,7 @@ export async function submitProgress(code, uid, patch) {
       }], token);
       return room;
     } catch (e) {
-      if (e.code === 'conflict') continue;
+      if (e.code === 'conflict') { await jitter(60); continue; }
       throw e;
     }
   }
@@ -505,7 +515,7 @@ export async function submitProgress(code, uid, patch) {
 export async function finishRoom(code) {
   const c = normalizeCode(code);
   const token = await tokenOrThrow();
-  for (let attempt = 0; attempt < 3; attempt++) {
+  for (let attempt = 0; attempt < 5; attempt++) {
     const raw = await fetchRaw(c);
     if (!raw || !raw.room) return null;
     const room = raw.room;
@@ -526,7 +536,7 @@ export async function finishRoom(code) {
       Object.assign(room, patch);
       return room;
     } catch (e) {
-      if (e.code === 'conflict') continue;
+      if (e.code === 'conflict') { await jitter(); continue; }
       if (e.code === 'auth-required') throw e;
       return null;
     }
