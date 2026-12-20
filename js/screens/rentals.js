@@ -53,7 +53,7 @@ export function mountRentals(root, app) {
 
     <section class="rent-section">
       <div class="section-head">
-        <div><h2>🌐 라이브 대여 공간 <span class="badge-count">5곳</span></h2><p>이미 운영 중인 <b>라이브 3D 대여 공간</b>이에요. <b>입장하기 →</b>를 누르면 실제 사이트로 이동합니다. (관리자 통계는 해당 사이트에서 확인)</p></div>
+        <div><h2>🌐 라이브 대여 공간 <span class="badge-count">6곳</span></h2><p>이미 운영 중인 <b>라이브 3D 대여 공간</b>이에요. <b>입장하기 →</b>를 누르면 실제 사이트로 이동합니다. (관리자 통계는 해당 사이트에서 확인)</p></div>
       </div>
       <div class="hub-grid">
         <a class="hub-card" href="#/dokdo-global">
@@ -75,6 +75,10 @@ export function mountRentals(root, app) {
         <a class="hub-card" href="https://henry88587113-tech.github.io/uyf-3d-center/" target="_blank" rel="noopener noreferrer">
           <div class="hub-thumb" style="--c1:#8f2340;--c2:#ffb3c4"><img class="hub-img" src="./assets/hub/uiwang.jpg?v=20261220-uiwang2" alt="의왕시청소년수련관 3D 체험관" loading="lazy"><span class="hub-state live">🟢 LIVE</span><div class="hub-thumb-title">의왕시청소년수련관 3D</div></div>
           <div class="hub-meta"><span class="hub-tag">청소년수련관</span><h3>의왕시청소년수련관</h3><div class="hub-foot"><span>외부 라이브 주소 · 통계는 해당 사이트</span><span class="hub-go">입장하기 →</span></div></div>
+        </a>
+        <a class="hub-card" href="https://henry88587113-tech.github.io/dokdo-uiwang-exhibit-3d/" target="_blank" rel="noopener noreferrer">
+          <div class="hub-thumb" style="--c1:#134a8e;--c2:#7fc4ff"><img class="hub-img" src="./assets/hub/dokdo-uiwang-exhibit.jpg?v=20261220-live6" alt="독도사랑회 의왕지회 3D 디지털 전시관" loading="lazy"><span class="hub-state live">🟢 LIVE</span><div class="hub-thumb-title">독도사랑회 의왕지회 3D 디지털 전시관</div></div>
+          <div class="hub-meta"><span class="hub-tag">독도 · 디지털 전시관</span><h3>(사)영토지킴이 독도사랑회 의왕지회</h3><div class="hub-foot"><span>외부 라이브 주소 · 통계는 해당 사이트</span><span class="hub-go">입장하기 →</span></div></div>
         </a>
       </div>
     </section>

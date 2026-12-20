@@ -8304,6 +8304,70 @@ export const DICT = {
 "Nguồn ảnh · Dokdo, Malmun Click = ảnh chụp 3D thực tế / Younggo = Wikimedia Commons CC0 (tác giả: Wikideas1 · TheCatalyst31) / Trung tâm Uiwang: ảnh được cung cấp / THCS Hangyeore: ảnh được cung cấp",
 "Sumber foto · Dokdo, Malmun Click = tangkapan 3D asli / Younggo = Wikimedia Commons CC0 (pembuat: Wikideas1 · TheCatalyst31) / Pusat Uiwang: foto disediakan / SMP Hangyeore: foto disediakan",
 "Créditos de fotos · Dokdo, Malmun Click = capturas 3D reales / Younggo = Wikimedia Commons CC0 (autor: Wikideas1 · TheCatalyst31) / Centro de Uiwang: foto proporcionada / Instituto Hangyeore: foto proporcionada"
+],
+"🟢 LIVE 6 · 전체 체험관 오픈!": [
+"🟢 LIVE 6 · All pavilions open!",
+"🟢 LIVE 6・全体験館オープン！",
+"🟢 LIVE 6 · 全部体验馆开放！",
+"🟢 LIVE 6 · Mở cửa toàn bộ nhà trải nghiệm!",
+"🟢 LIVE 6 · Semua paviliun dibuka!",
+"🟢 LIVE 6 · ¡Todos los pabellones abiertos!"
+],
+"이 페이지 하나만 열면 독도 · 말문클릭 · 영고 · 한겨레중 · 의왕수련관 · 독도사랑회 의왕지회 전시관 3D 체험관으로 바로 들어갈 수 있어요. 각 체험관에는 ← PLAY ON 3D 허브로 돌아가기 동선을 연결합니다.": [
+"Open just this page to enter the <b>Dokdo · Malmun Click · Younggo · Hangyeore Middle School · Uiwang Youth Center · Dokdo Love Association Uiwang Branch Exhibit</b> 3D pavilions. Each pavilion gets a <b>← Back to PLAY ON 3D Hub</b> path.",
+"このページ1つで<b>独島・マルムンクリック・ヨンゴ・ハンギョレ中・義王修練館・独島愛会義王支部展示館</b>の3D体験館へすぐ入れます。各体験館には<b>← PLAY ON 3Dハブに戻る</b>動線をつなぎます。",
+"打开这一页即可进入<b>独岛·말문클릭·永高·韩겨레中·议旺修炼馆·独岛爱会议旺支部展览馆</b>3D体验馆。每个体验馆都连上<b>← 返回 PLAY ON 3D 枢纽</b>的动线。",
+"Mở trang này để vào các nhà 3D <b>Dokdo · Malmun Click · Younggo · THCS Hangyeore · Trung tâm Uiwang · Phòng trưng bày Chi hội Uiwang Hội Yêu Dokdo</b>. Mỗi nơi có đường dẫn <b>← Về trung tâm PLAY ON 3D</b>.",
+"Buka halaman ini untuk masuk paviliun 3D <b>Dokdo · Malmun Click · Younggo · SMP Hangyeore · Pusat Uiwang · Galeri Cabang Uiwang Perkumpulan Cinta Dokdo</b>. Setiap paviliun punya jalur <b>← Kembali ke Hub PLAY ON 3D</b>.",
+"Abre esta página para entrar en los pabellones 3D <b>Dokdo · Malmun Click · Younggo · Instituto Hangyeore · Centro de Uiwang · Exposición de la Sucursal Uiwang de la Asociación Amor por Dokdo</b>. Cada uno tendrá <b>← Volver al Hub PLAY ON 3D</b>."
+],
+"독도사랑회 의왕지회 3D 디지털 전시관": [
+"Dokdo Love Association Uiwang Branch 3D Digital Exhibition Hall",
+"独島愛会 義王支部 3Dデジタル展示館",
+"独岛爱会 议旺支部 3D数字展览馆",
+"Phòng trưng bày số 3D Chi hội Uiwang Hội Yêu Dokdo",
+"Galeri Digital 3D Cabang Uiwang Perkumpulan Cinta Dokdo",
+"Sala de Exposición Digital 3D de la Sucursal Uiwang de la Asociación Amor por Dokdo"
+],
+"독도 · 디지털 전시관": [
+"Dokdo · Digital Exhibit",
+"独島・デジタル展示館",
+"独岛 · 数字展览馆",
+"Dokdo · Phòng trưng bày số",
+"Dokdo · Galeri Digital",
+"Dokdo · Exposición digital"
+],
+"(사)영토지킴이 독도사랑회 의왕지회": [
+"Territory Keepers Dokdo Love Association, Uiwang Branch",
+"（社）領土守り人 独島愛会 義王支部",
+"（社）领土守护者 独岛爱会 议旺支部",
+"Hội Yêu Dokdo Chi hội Uiwang (Người Giữ Lãnh Thổ)",
+"Perkumpulan Cinta Dokdo Cabang Uiwang (Penjaga Wilayah)",
+"Asociación Amor por Dokdo, Sucursal Uiwang (Guardianes del Territorio)"
+],
+"중앙 LED 스크린 · 4개 전시 구역 · 명예 관람 인증서": [
+"Central LED screen · 4 exhibit zones · Honor certificate",
+"中央LEDスクリーン・4つの展示ゾーン・名誉観覧証書",
+"中央LED屏幕 · 4个展览区 · 名誉参观证书",
+"Màn hình LED trung tâm · 4 khu trưng bày · Chứng nhận danh dự",
+"Layar LED tengah · 4 zona pameran · Sertifikat kehormatan",
+"Pantalla LED central · 4 zonas de exposición · Certificado de honor"
+],
+"사진 출처 · 독도·말문클릭·의왕수련관·독도사랑회 의왕지회 전시관 = 실제 3D 캡처 / 영고·한겨레중 = Wikimedia Commons CC0 (제작자: Wikideas1 · TheCatalyst31) / 의왕시청소년수련관: 제공 사진 / 한겨레중학교: 제공 사진": [
+"Photo credits · Dokdo, Malmun Click, Uiwang Youth Center, Dokdo Love Association Uiwang Branch Exhibit = real 3D captures / Younggo, Hangyeore Middle School = Wikimedia Commons CC0 (authors: Wikideas1 · TheCatalyst31) / Uiwang Youth Center: photo provided / Hangyeore Middle School: photo provided",
+"写真出典 · 独島・マルムンクリック・義王修練館・独島愛会義王支部展示館 = 実際の3Dキャプチャ / ヨンゴ・ハンギョレ中 = Wikimedia Commons CC0（作者: Wikideas1 · TheCatalyst31）/ 義王修練館: 提供写真 / ハンギョレ中: 提供写真",
+"照片来源 · 独岛·말문클릭·议旺修炼馆·独岛爱会议旺支部展览馆 = 实际3D截图 / 永高·韩겨레中 = Wikimedia Commons CC0（作者：Wikideas1 · TheCatalyst31）/ 议旺修炼馆：提供照片 / 韩民族中学：提供照片",
+"Nguồn ảnh · Dokdo, Malmun Click, Trung tâm Uiwang, Phòng trưng bày Chi hội Uiwang Hội Yêu Dokdo = ảnh chụp 3D thực tế / Younggo, THCS Hangyeore = Wikimedia Commons CC0 (tác giả: Wikideas1 · TheCatalyst31) / Trung tâm Uiwang: ảnh được cung cấp / THCS Hangyeore: ảnh được cung cấp",
+"Sumber foto · Dokdo, Malmun Click, Pusat Uiwang, Galeri Cabang Uiwang Perkumpulan Cinta Dokdo = tangkapan 3D asli / Younggo, SMP Hangyeore = Wikimedia Commons CC0 (pembuat: Wikideas1 · TheCatalyst31) / Pusat Uiwang: foto disediakan / SMP Hangyeore: foto disediakan",
+"Créditos de fotos · Dokdo, Malmun Click, Centro de Uiwang, Exposición de la Sucursal Uiwang de la Asociación Amor por Dokdo = capturas 3D reales / Younggo, Instituto Hangyeore = Wikimedia Commons CC0 (autores: Wikideas1 · TheCatalyst31) / Centro de Uiwang: foto proporcionada / Instituto Hangyeore: foto proporcionada"
+],
+"🔁 각 3D 체험관 오른쪽 위에는 ← PLAY ON 3D 허브 버튼이 들어가도록 맞추고 있어요. (독도·말문클릭·영고학원·한겨레중·의왕수련관·독도사랑회 의왕지회 전시관 6곳 모두 적용)": [
+"🔁 Every 3D pavilion has a <b>← PLAY ON 3D Hub</b> button in the top corner (applied to all 6: Dokdo, Malmun Click, Younggo, Hangyeore Middle School, Uiwang Youth Center and Dokdo Love Association Uiwang Branch Exhibit).",
+"🔁 各3D体験館の右上に<b>← PLAY ON 3Dハブ</b>ボタンを設置しています（独島・マルムンクリック・ヨンゴ学院・ハンギョレ中・義王修練館・独島愛会義王支部展示館の6か所すべて適用済み）。",
+"🔁 每个3D体验馆右上角都有 <b>← PLAY ON 3D 枢纽</b>按钮（独岛、말문클릭、永高学院、韩겨레中、议旺修炼馆、独岛爱会议旺支部展览馆6处均已应用）。",
+"🔁 Mỗi nhà 3D đều có nút <b>← Hub PLAY ON 3D</b> ở góc phải (đã áp dụng cho cả 6 nơi: Dokdo, Malmun Click, Younggo, THCS Hangyeore, Trung tâm Uiwang và Phòng trưng bày Chi hội Uiwang Hội Yêu Dokdo).",
+"🔁 Setiap paviliun 3D punya tombol <b>← Hub PLAY ON 3D</b> di kanan atas (sudah diterapkan di 6 tempat: Dokdo, Malmun Click, Younggo, SMP Hangyeore, Pusat Uiwang dan Galeri Cabang Uiwang Perkumpulan Cinta Dokdo).",
+"🔁 Cada pabellón 3D tiene un botón <b>← Hub PLAY ON 3D</b> arriba a la derecha (aplicado en los 6: Dokdo, Malmun Click, Younggo, Instituto Hangyeore, Centro de Uiwang y Exposición de la Sucursal Uiwang de la Asociación Amor por Dokdo)."
 ]
 };
 

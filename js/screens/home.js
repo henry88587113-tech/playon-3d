@@ -20,6 +20,7 @@ const GAME_IMG = {
 const HUB_IMG = {
   dokdo: './assets/hub/dokdo.jpg', malmun: './assets/hub/malmun.jpg', younggo: './assets/hub/younggo.jpg',
   hangyeore: './assets/hub/hangyeore.jpg?v=20261220-hy2', uiwang: './assets/hub/uiwang.jpg?v=20261220-uiwang2',
+  dokdoExhibit: './assets/hub/dokdo-uiwang-exhibit.jpg?v=20261220-live6',
 };
 
 // 🎬 수업 가이드 모달 (한겨레중 기준 3D 수업 5단계 — 27MB 영상은 앱에 넣지 않고 바로가기 링크로 가볍게 연결)
@@ -165,10 +166,10 @@ export function mountHome(root, app) {
       <div class="section-head">
         <div>
           <h2>🌐 PLAY ON 3D 통합 허브 — 모든 3D 체험관 한 곳에서</h2>
-          <p>이 페이지 하나만 열면 <b>독도 · 말문클릭 · 영고 · 한겨레중 · 의왕수련관</b> 3D 체험관으로 바로 들어갈 수 있어요. 각 체험관에는 <b>← PLAY ON 3D 허브로 돌아가기</b> 동선을 연결합니다.</p>
+          <p>이 페이지 하나만 열면 <b>독도 · 말문클릭 · 영고 · 한겨레중 · 의왕수련관 · 독도사랑회 의왕지회 전시관</b> 3D 체험관으로 바로 들어갈 수 있어요. 각 체험관에는 <b>← PLAY ON 3D 허브로 돌아가기</b> 동선을 연결합니다.</p>
         </div>
         <div class="hub-head-actions">
-          <span class="soft-badge">🟢 LIVE 5 · 전체 체험관 오픈!</span>
+          <span class="soft-badge">🟢 LIVE 6 · 전체 체험관 오픈!</span>
           <button type="button" class="hub-tool-btn" id="home-guide-btn">🎬 수업 가이드</button>
           <button type="button" class="hub-tool-btn hub-share-btn" id="home-share-btn">🔗 공유하기</button>
         </div>
@@ -234,9 +235,21 @@ export function mountHome(root, app) {
             <div class="hub-foot"><span>4개 체험 존 · 스탬프 10개 EXIT 탈출</span><span class="hub-go">입장하기 →</span></div>
           </div>
         </a>
+        <a class="hub-card" href="https://henry88587113-tech.github.io/dokdo-uiwang-exhibit-3d/" target="_blank" rel="noopener noreferrer">
+          <div class="hub-thumb" data-hub="dokdoExhibit" style="--c1:#134a8e;--c2:#7fc4ff">
+            <img class="hub-img" src="./assets/hub/dokdo-uiwang-exhibit.jpg?v=20261220-live6" alt="독도사랑회 의왕지회 3D 디지털 전시관" loading="lazy">
+            <span class="hub-state live">🟢 LIVE</span>
+            <div class="hub-thumb-title">독도사랑회 의왕지회 3D 디지털 전시관</div>
+          </div>
+          <div class="hub-meta">
+            <span class="hub-tag">독도 · 디지털 전시관</span>
+            <h3>(사)영토지킴이 독도사랑회 의왕지회</h3>
+            <div class="hub-foot"><span>중앙 LED 스크린 · 4개 전시 구역 · 명예 관람 인증서</span><span class="hub-go">입장하기 →</span></div>
+          </div>
+        </a>
       </div>
-      <p class="hub-credit">사진 출처 · 독도·말문클릭 = 실제 3D 캡처 / 영고 = Wikimedia Commons CC0 (제작자: Wikideas1 · TheCatalyst31) / 의왕시청소년수련관: 제공 사진 / 한겨레중학교: 제공 사진</p>
-      <p class="hub-note">🔁 각 3D 체험관 오른쪽 위에는 <b>← PLAY ON 3D 허브</b> 버튼이 들어가도록 맞추고 있어요. (독도·말문클릭·영고학원·한겨레중·의왕수련관 5곳 모두 적용)</p>
+      <p class="hub-credit">사진 출처 · 독도·말문클릭·의왕수련관·독도사랑회 의왕지회 전시관 = 실제 3D 캡처 / 영고·한겨레중 = Wikimedia Commons CC0 (제작자: Wikideas1 · TheCatalyst31) / 의왕시청소년수련관: 제공 사진 / 한겨레중학교: 제공 사진</p>
+      <p class="hub-note">🔁 각 3D 체험관 오른쪽 위에는 <b>← PLAY ON 3D 허브</b> 버튼이 들어가도록 맞추고 있어요. (독도·말문클릭·영고학원·한겨레중·의왕수련관·독도사랑회 의왕지회 전시관 6곳 모두 적용)</p>
     </section>
 
     <section class="dokdo-banner" id="dokdo">

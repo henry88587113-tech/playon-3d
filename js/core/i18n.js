@@ -157,8 +157,9 @@ function processAttrs(el) {
     if (!el.hasAttribute || !el.hasAttribute(a)) continue;
     const cur = el.getAttribute(a);
     if (!cur) continue;
-    if (cur && noHangul(cur)) continue;
     const prev = store && store[a];
+    // 이미 번역해 둔 속성(alt 등)은 원문(한국어)으로 되돌리거나 다른 언어로 다시 번역해야 합니다.
+    if (cur && noHangul(cur) && !(prev && prev.out === cur)) continue;
     // 외부 코드가 값을 새로 쓴 경우
     let src = cur;
     if (prev && prev.out === cur) src = prev.src;
