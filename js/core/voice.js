@@ -1,7 +1,7 @@
 // PLAY ON 3D — 음성 명령(SpeechRecognition) + 연속 명령 문장 파서 (한국어 · English 기본)
 // · "일어나서 무대로 가" 처럼 여러 동작을 한 문장으로 말하면 action-queue.js 로 순서대로 정확히 실행합니다.
 // · 등록 지점(벤치/의자 · 무대/비석/랜드마크 · 미니게임 포탈 · 출구)의 실제 좌표를 ctx 로 받아 해석합니다.
-import { splitChain, createActionQueue } from './action-queue.js?v=20261220-hub6';
+import { splitChain, createActionQueue } from './action-queue.js?v=20261220-morebtn';
 
 export { splitChain, createActionQueue };
 

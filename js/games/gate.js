@@ -2,9 +2,9 @@
 // [게임 시작] 클릭(또는 스페이스/엔터) → 카운트다운 → 오버레이 완전 제거(display:none) → 즉시 플레이 시작
 // · 난이도 칩(🟢 쉬움 / 🟡 보통 / 🔴 어려움)을 게임 시작 전에 고를 수 있고, 고른 난이도는 게임별로 기억합니다.
 // · 게임별 최고 별 기록(localStorage)을 게이트에 보여 주고, onStart(difficulty)로 선택한 난이도를 넘겨줍니다.
-import { sfx, unlockAudio } from '../core/sfx.js?v=20261220-hub6';
-import { t as tr, tf } from '../core/i18n.js?v=20261220-hub6';
-import { DIFFS, DIFF_KO, DIFF_EMOJI, getDifficulty, setDifficulty, diffLabel, getBest } from '../core/stars.js?v=20261220-hub6';
+import { sfx, unlockAudio } from '../core/sfx.js?v=20261220-morebtn';
+import { t as tr, tf } from '../core/i18n.js?v=20261220-morebtn';
+import { DIFFS, DIFF_KO, DIFF_EMOJI, getDifficulty, setDifficulty, diffLabel, getBest } from '../core/stars.js?v=20261220-morebtn';
 
 export function gateHtml({ emoji = '🎮', title = '', hint = '', button = '▶ 게임 시작', accent = '', gameId = '' } = {}) {
   const cur = getDifficulty(gameId);

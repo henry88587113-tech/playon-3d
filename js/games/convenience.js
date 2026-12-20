@@ -1,11 +1,11 @@
 // GAME 08. 🏪 편의점 계산 — 손님 바구니 물건을 담고, 거스름돈까지 계산! (터치 한 번 · 완성 후 자동 문제)
-import { THREE, toon, makeLabelSprite, sceneBase, bigButton, lerpCamera, progressHtml, setProgress } from './mini.js?v=20261220-hub6';
-import { makeAvatar, makeConfetti } from './common.js?v=20261220-hub6';
-import { gateHtml, createGate } from './gate.js?v=20261220-hub6';
-import { sfx, unlockAudio } from '../core/sfx.js?v=20261220-hub6';
-import { DIFF3, diffIdx, getDifficulty } from '../core/stars.js?v=20261220-hub6';
-import { screenShake } from '../core/fx.js?v=20261220-hub6';
-import { t } from '../core/i18n.js?v=20261220-hub6';
+import { THREE, toon, makeLabelSprite, sceneBase, bigButton, lerpCamera, progressHtml, setProgress } from './mini.js?v=20261220-morebtn';
+import { makeAvatar, makeConfetti } from './common.js?v=20261220-morebtn';
+import { gateHtml, createGate } from './gate.js?v=20261220-morebtn';
+import { sfx, unlockAudio } from '../core/sfx.js?v=20261220-morebtn';
+import { DIFF3, diffIdx, getDifficulty } from '../core/stars.js?v=20261220-morebtn';
+import { screenShake } from '../core/fx.js?v=20261220-morebtn';
+import { t } from '../core/i18n.js?v=20261220-morebtn';
 
 const ITEMS = [
   { emoji: '🍙', label: '삼각김밥', price: 1500 },

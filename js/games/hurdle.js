@@ -1,12 +1,12 @@
 // GAME 02. 장애물 달리기 — 달리며 허들 점프 + 허들마다 공통 퀴즈 통과 (정답이면 허들 사라짐)
-import { THREE, toon, makeAvatar, randomAvatarConfig, buildTrack, makeConfetti } from './common.js?v=20261220-hub6';
-import { makeSky } from '../three/engine.js?v=20261220-hub6';
-import { enhanceOlle } from '../three/landmarks.js?v=20261220-hub6';
-import { t as tr, tf } from '../core/i18n.js?v=20261220-hub6';
-import { gateHtml, createGate, setDiffHud } from './gate.js?v=20261220-hub6';
-import { sfx, unlockAudio } from '../core/sfx.js?v=20261220-hub6';
-import { DIFF3, diffIdx, diffBadge, getDifficulty } from '../core/stars.js?v=20261220-hub6';
-import { screenShake } from '../core/fx.js?v=20261220-hub6';
+import { THREE, toon, makeAvatar, randomAvatarConfig, buildTrack, makeConfetti } from './common.js?v=20261220-morebtn';
+import { makeSky } from '../three/engine.js?v=20261220-morebtn';
+import { enhanceOlle } from '../three/landmarks.js?v=20261220-morebtn';
+import { t as tr, tf } from '../core/i18n.js?v=20261220-morebtn';
+import { gateHtml, createGate, setDiffHud } from './gate.js?v=20261220-morebtn';
+import { sfx, unlockAudio } from '../core/sfx.js?v=20261220-morebtn';
+import { DIFF3, diffIdx, diffBadge, getDifficulty } from '../core/stars.js?v=20261220-morebtn';
+import { screenShake } from '../core/fx.js?v=20261220-morebtn';
 
 export function createHurdle(ctx) {
   const { scene, camera, quizCount = 3 } = ctx;

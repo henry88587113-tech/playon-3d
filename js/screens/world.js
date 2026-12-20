@@ -1,37 +1,37 @@
 // PLAY ON 3D — 3D 게임 월드 화면 (공간 이동 · 아바타 이동 · 자동 설치 게임 부스 · 아바타/랭킹 · 독도 골든벨)
-import { THREE, createStage } from '../three/engine.js?v=20261220-hub6';
-import { buildWorld } from '../three/worlds.js?v=20261220-hub6';
-import { createAvatar, AVATAR_COLORS, HAIR_STYLES, OUTFIT_STYLES } from '../three/avatar.js?v=20261220-hub6';
-import { SPACE_MAP } from '../data/spaces.js?v=20261220-hub6';
-import { GAME_MAP } from '../data/games.js?v=20261220-hub6';
+import { THREE, createStage } from '../three/engine.js?v=20261220-morebtn';
+import { buildWorld } from '../three/worlds.js?v=20261220-morebtn';
+import { createAvatar, AVATAR_COLORS, HAIR_STYLES, OUTFIT_STYLES } from '../three/avatar.js?v=20261220-morebtn';
+import { SPACE_MAP } from '../data/spaces.js?v=20261220-morebtn';
+import { GAME_MAP } from '../data/games.js?v=20261220-morebtn';
 import {
   roomFromInvite, getRoom, saveRoom, DOKDO_PRESET, getProfile, saveProfile,
   recordVisit, recordGame, recordSession, getRecords, getRentalBySlug,
-} from '../core/store.js?v=20261220-hub6';
-import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261220-hub6';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261220-hub6';
-import { t, applyI18n, getLang } from '../core/i18n.js?v=20261220-hub6';
-import { mountModeToggle, getControlMode } from '../core/control-mode.js?v=20261220-hub6';
-import { createActionQueue } from '../core/action-queue.js?v=20261220-hub6';
-import { speechSupported, createRecognizer, parseCommandChain, SPEECH_LANG } from '../core/voice.js?v=20261220-hub6';
-import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261220-hub6';
-import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261220-hub6';
-import { toast, esc, openModal, closeModal, isModalOpen, fmtTime, copyText } from '../core/ui.js?v=20261220-hub6';
-import { isWebGLError, reportWebGLError, showWebGLFallback } from '../core/webgl-fallback.js?v=20261220-hub6';
-import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261220-hub6';
-import { inviteUrl, roomLinkPayload } from '../core/store.js?v=20261220-hub6';
-import { qrSvg } from '../core/qr.js?v=20261220-hub6';
-import { createRun100 } from '../games/run100.js?v=20261220-hub6';
-import { createHurdle } from '../games/hurdle.js?v=20261220-hub6';
-import { createRelay } from '../games/relay.js?v=20261220-hub6';
-import { createGourd } from '../games/gourd.js?v=20261220-hub6';
-import { createEscape } from '../games/escape.js?v=20261220-hub6';
-import { createCooking } from '../games/cooking.js?v=20261220-hub6';
-import { createConvenience } from '../games/convenience.js?v=20261220-hub6';
-import { createBasketball } from '../games/basketball.js?v=20261220-hub6';
-import { createSoccer } from '../games/soccer.js?v=20261220-hub6';
-import { createSwimming } from '../games/swimming.js?v=20261220-hub6';
-import { createBowling } from '../games/bowling.js?v=20261220-hub6';
+} from '../core/store.js?v=20261220-morebtn';
+import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261220-morebtn';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261220-morebtn';
+import { t, applyI18n, getLang } from '../core/i18n.js?v=20261220-morebtn';
+import { mountModeToggle, getControlMode } from '../core/control-mode.js?v=20261220-morebtn';
+import { createActionQueue } from '../core/action-queue.js?v=20261220-morebtn';
+import { speechSupported, createRecognizer, parseCommandChain, SPEECH_LANG } from '../core/voice.js?v=20261220-morebtn';
+import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261220-morebtn';
+import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261220-morebtn';
+import { toast, esc, openModal, closeModal, isModalOpen, fmtTime, copyText } from '../core/ui.js?v=20261220-morebtn';
+import { isWebGLError, reportWebGLError, showWebGLFallback } from '../core/webgl-fallback.js?v=20261220-morebtn';
+import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261220-morebtn';
+import { inviteUrl, roomLinkPayload } from '../core/store.js?v=20261220-morebtn';
+import { qrSvg } from '../core/qr.js?v=20261220-morebtn';
+import { createRun100 } from '../games/run100.js?v=20261220-morebtn';
+import { createHurdle } from '../games/hurdle.js?v=20261220-morebtn';
+import { createRelay } from '../games/relay.js?v=20261220-morebtn';
+import { createGourd } from '../games/gourd.js?v=20261220-morebtn';
+import { createEscape } from '../games/escape.js?v=20261220-morebtn';
+import { createCooking } from '../games/cooking.js?v=20261220-morebtn';
+import { createConvenience } from '../games/convenience.js?v=20261220-morebtn';
+import { createBasketball } from '../games/basketball.js?v=20261220-morebtn';
+import { createSoccer } from '../games/soccer.js?v=20261220-morebtn';
+import { createSwimming } from '../games/swimming.js?v=20261220-morebtn';
+import { createBowling } from '../games/bowling.js?v=20261220-morebtn';
 
 const GAME_FACTORY = { run100: createRun100, hurdle: createHurdle, relay: createRelay, gourd: createGourd, escape: createEscape, cooking: createCooking, convenience: createConvenience, basketball: createBasketball, soccer: createSoccer, swimming: createSwimming, bowling: createBowling };
 

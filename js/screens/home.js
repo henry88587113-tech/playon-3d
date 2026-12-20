@@ -1,12 +1,12 @@
 // PLAY ON 3D — 메인 랜딩(로비): ZEP 스타일 밝고 직관적인 3D 교육 게임 플랫폼 첫 화면
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-hub6';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-hub6';
-import { spaceArt, gameArt } from '../core/art.js?v=20261220-hub6';
-import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261220-hub6';
-import { toast, copyText } from '../core/ui.js?v=20261220-hub6';
-import { getLogos } from '../core/store.js?v=20261220-hub6';
-import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261220-hub6';
-import { VIDEO_GUIDES } from '../data/videos.js?v=20261220-hub6';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-morebtn';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-morebtn';
+import { spaceArt, gameArt } from '../core/art.js?v=20261220-morebtn';
+import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261220-morebtn';
+import { toast, copyText } from '../core/ui.js?v=20261220-morebtn';
+import { getLogos } from '../core/store.js?v=20261220-morebtn';
+import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261220-morebtn';
+import { VIDEO_GUIDES } from '../data/videos.js?v=20261220-morebtn';
 
 // 실제 3D 캡처 썸네일 (없으면 기존 SVG 아트로 자동 폴백)
 const SPACE_IMG = {
@@ -38,9 +38,9 @@ async function sharePlayOnPage() {
   toast('링크가 복사됐어요!', 'ok');
 }
 function thumb(img, art, alt) { return img ? `<img class="card-img" src="${img}" alt="${alt}" loading="lazy">` : art; }
-import { createStage, THREE } from '../three/engine.js?v=20261220-hub6';
-import { buildWorld } from '../three/worlds.js?v=20261220-hub6';
-import { createAvatar } from '../three/avatar.js?v=20261220-hub6';
+import { createStage, THREE } from '../three/engine.js?v=20261220-morebtn';
+import { buildWorld } from '../three/worlds.js?v=20261220-morebtn';
+import { createAvatar } from '../three/avatar.js?v=20261220-morebtn';
 
 export function mountHome(root, app) {
   const cleanups = [];
@@ -98,7 +98,7 @@ root.innerHTML = `
     <section class="section home-video-banner" id="home-videos">
       <div class="hvb-card">
         <a class="hvb-thumb" href="#/videos" id="home-videos-thumb" aria-label="영상 · 가이드 모음 보기">
-          <img src="./assets/videos/video-world-intro.jpg?v=20261220-hub6" alt="PLAY ON 3D 영상 · 가이드 모음 대표 썸네일" loading="lazy">
+          <img src="./assets/videos/video-world-intro.jpg?v=20261220-morebtn" alt="PLAY ON 3D 영상 · 가이드 모음 대표 썸네일" loading="lazy">
           <span class="hvb-play" aria-hidden="true">▶</span>
           <span class="hvb-tag">🎬 ${VIDEO_GUIDES.length}편</span>
         </a>
@@ -182,32 +182,36 @@ root.innerHTML = `
             <div class="hub-foot"><span>공항·제주·부산 → 울릉도 → 독도</span><span class="hub-go">입장하기 →</span></div>
           </div>
         </a>
-        <a class="hub-card" href="https://henry88587113-tech.github.io/malmun-3d-town/" target="_blank" rel="noopener noreferrer" data-cats="malmun">
-          <div class="hub-thumb" data-hub="malmun" style="--c1:#8a4b1f;--c2:#f3b06a">
-            <img class="hub-img" src="./assets/hub/malmun.jpg" alt="말문클릭 3D 카페 탈출" loading="lazy">
-            <span class="hub-state live">🟢 LIVE</span>
-            <div class="hub-thumb-title">말문클릭 3D · 카페 탈출</div>
-          </div>
-          <div class="hub-meta">
-            <span class="hub-tag">한국어 · 카페</span>
-            <h3>코리언클릭 국제교육원</h3>
-            <p class="hub-extra">🏙️ 리얼 라이프 마을 · 🐾 동물 헌터 포함</p>
-            <div class="hub-foot"><span>장소별 3D 방탈출 · 한국어</span><span class="hub-go">입장하기 →</span></div>
-          </div>
-        </a>
-        <a class="hub-card" href="https://henry88587113-tech.github.io/younggo-3d-escape/" target="_blank" rel="noopener noreferrer" data-cats="younggo">
-          <div class="hub-thumb" data-hub="younggo" style="--c1:#20408f;--c2:#7fb4ff">
-            <img class="hub-img" src="./assets/hub/younggo.jpg" alt="영고학원 3D 영어 방탈출" loading="lazy">
-            <span class="hub-state live">🟢 LIVE</span>
-            <div class="hub-thumb-title">영고학원 3D 영어 방탈출</div>
-          </div>
-          <div class="hub-meta">
-            <span class="hub-tag">영어학원</span>
-            <h3>영고 · 영어 3D 방탈출</h3>
-            <p class="hub-extra">🏙️ 리얼 라이프 마을 · 🐾 동물 헌터 포함</p>
-            <div class="hub-foot"><span>학원 상담 · 영업용</span><span class="hub-go">입장하기 →</span></div>
-          </div>
-        </a>
+        <article class="hub-card hub-card-more" data-cats="malmun">
+          <a class="hub-card-link" href="https://henry88587113-tech.github.io/malmun-3d-town/" target="_blank" rel="noopener noreferrer">
+            <div class="hub-thumb" data-hub="malmun" style="--c1:#8a4b1f;--c2:#f3b06a">
+              <img class="hub-img" src="./assets/hub/malmun.jpg" alt="말문클릭 3D 카페 탈출" loading="lazy">
+              <span class="hub-state live">🟢 LIVE</span>
+              <div class="hub-thumb-title">말문클릭 3D · 카페 탈출</div>
+            </div>
+            <div class="hub-meta">
+              <span class="hub-tag">한국어 · 카페</span>
+              <h3>코리언클릭 국제교육원</h3>
+              <div class="hub-foot"><span>장소별 3D 방탈출 · 한국어</span><span class="hub-go">입장하기 →</span></div>
+            </div>
+          </a>
+          <a class="hub-more-btn" href="https://henry88587113-tech.github.io/malmun-3d-town/#/more" target="_blank" rel="noopener noreferrer" data-more="malmun">🎮 일상·동물·우리집 3종 →</a>
+        </article>
+        <article class="hub-card hub-card-more" data-cats="younggo">
+          <a class="hub-card-link" href="https://henry88587113-tech.github.io/younggo-3d-escape/" target="_blank" rel="noopener noreferrer">
+            <div class="hub-thumb" data-hub="younggo" style="--c1:#20408f;--c2:#7fb4ff">
+              <img class="hub-img" src="./assets/hub/younggo.jpg" alt="영고학원 3D 영어 방탈출" loading="lazy">
+              <span class="hub-state live">🟢 LIVE</span>
+              <div class="hub-thumb-title">영고학원 3D 영어 방탈출</div>
+            </div>
+            <div class="hub-meta">
+              <span class="hub-tag">영어학원</span>
+              <h3>영고 · 영어 3D 방탈출</h3>
+              <div class="hub-foot"><span>학원 상담 · 영업용</span><span class="hub-go">입장하기 →</span></div>
+            </div>
+          </a>
+          <a class="hub-more-btn" href="https://henry88587113-tech.github.io/younggo-3d-escape/#/more" target="_blank" rel="noopener noreferrer" data-more="younggo">🎮 일상·동물·우리집 3종 →</a>
+        </article>
         <a class="hub-card" href="https://henry88587113-tech.github.io/hangyeore-3d-school/" target="_blank" rel="noopener noreferrer" data-cats="school">
           <div class="hub-thumb" data-hub="hangyeore" style="--c1:#0f7a4f;--c2:#8fe3b0">
             <img class="hub-img" src="./assets/hub/hangyeore.jpg?v=20261220-hy2" alt="한겨레중학교 1~3층 3D" loading="lazy">
