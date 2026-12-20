@@ -12,9 +12,9 @@
  *    - 만료된 방은 새 방을 만들 때 조용히 정리합니다.
  * · Firebase SDK 없이 REST 로만 동작(추가 용량 0KB) · 모든 실패는 Error(code) 로만 던집니다.
  */
-import { TOURN_MODE_MAP } from './tournament.js?v=20261221-quick1';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261221-quick1';
-import { ensureFreshToken } from './auth.js?v=20261221-quick1';
+import { TOURN_MODE_MAP } from './tournament.js?v=20261221-excl1';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261221-excl1';
+import { ensureFreshToken } from './auth.js?v=20261221-excl1';
 
 const FB = { projectId: 'playon-academy', apiKey: 'AIzaSyC9HzfiqS21HlJfK31lkr7YpIV4HLUTMqQ' };
 const DOCS = `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents`;

@@ -17,6 +17,8 @@
  *
  * 안전장치
  *  · localhost·127.0.0.1 에서는 보내지 않는다(개발 중 소음 방지).
+ *  · QA 로봇·헤드리스 브라우저·자동화(Playwright 등, navigator.webdriver)는 세지 않는다.
+ *  · 주소에 qa=1·e2e=1·robot=1·exclude=1 이 있으면 세지 않는다. me=1·exclude=1 이면 이 기기를 계속 제외(localStorage bmn_exclude_visit=1).
  *  · 첫 화면을 그리는 것을 막지 않는다 — 부팅 뒤 잠깐 뒤에 조용히 보낸다.
  *  · 실패해도 앱 동작에는 아무 영향이 없다(콘솔 에러 없음).
  *
@@ -34,6 +36,10 @@ const STATS = 'app_stats';
 const DEVICE_KEY = 'bmn_device_id_v1';
 const TOKEN_KEY = 'bmn_install_token_v1';
 const COUNTED_PREFIX = 'bmn_install_counted_v1_';
+const EXCLUDE_KEY = 'bmn_exclude_visit';
+const EXCLUDE_UA_RE = /HeadlessChrome|Playwright|Puppeteer|bot|crawler|spider/i;
+const EXCLUDE_URL_RE = /(?:^|[?&#])(?:qa|e2e|robot|exclude|me)=1(?:&|$)/i;
+const OPT_OUT_URL_RE = /(?:^|[?&#])(?:exclude|me)=1(?:&|$)/i;
 
 const SITE_LABELS = {
   younggo: '영고',
@@ -51,6 +57,54 @@ let inFlight = null; // 같은 페이지에서 두 번 불려도 한 번만 보�
 function isLocal() {
   const h = typeof location !== 'undefined' ? location.hostname : '';
   return h === 'localhost' || h === '127.0.0.1' || h === '' || h.endsWith('.local');
+}
+
+/**
+ * QA 로봇·헤드리스 브라우저·자동화 실행이면 true — 앱 설치 카운터에서 제외한다.
+ *  · navigator.webdriver === true (Playwright·Puppeteer 등)
+ *  · UA 에 HeadlessChrome·Playwright·Puppeteer·bot·crawler·spider
+ *  · 주소(query/hash)에 qa=1·e2e=1·robot=1·exclude=1 (me=1 은 이 기기 옵트아웃 겸용)
+ *  · localStorage bmn_exclude_visit === '1'
+ *  · localhost · 127.0.0.1
+ * 주소에 me=1 또는 exclude=1 이 있으면 이 기기 localStorage 에 bmn_exclude_visit=1 을 저장해
+ * 다음부터는 링크 없이 열어도 세지 않는다. (해제: localStorage.removeItem('bmn_exclude_visit'))
+ */
+export function isAutomatedOrExcluded() {
+  if (typeof location !== 'undefined') {
+    const h = location.hostname || '';
+    if (h === 'localhost' || h === '127.0.0.1') return true;
+  }
+  if (typeof navigator !== 'undefined') {
+    try {
+      if (navigator.webdriver === true) return true;
+      if (EXCLUDE_UA_RE.test(navigator.userAgent || '')) return true;
+    } catch (e) {
+      /* 무시 */
+    }
+  }
+  if (typeof location !== 'undefined') {
+    try {
+      const url = `${location.search || ''}&${location.hash || ''}`;
+      if (EXCLUDE_URL_RE.test(url)) {
+        if (OPT_OUT_URL_RE.test(url)) {
+          try {
+            localStorage.setItem(EXCLUDE_KEY, '1');
+          } catch (e) {
+            /* 무시 */
+          }
+        }
+        return true;
+      }
+    } catch (e) {
+      /* 무시 */
+    }
+  }
+  try {
+    if (typeof localStorage !== 'undefined' && localStorage.getItem(EXCLUDE_KEY) === '1') return true;
+  } catch (e) {
+    /* 저장소가 막힌 브라우저는 무시 — 기존처럼 센다 */
+  }
+  return false;
 }
 
 /** android / ios / desktop */
@@ -175,6 +229,7 @@ async function getIdToken() {
 export async function countAppInstall({ site, method = 'standalone', site_label = '' } = {}) {
   const label = site_label || SITE_LABELS[site] || site;
   if (typeof window === 'undefined' || !site || isLocal()) return { ok: false, skipped: 'local' };
+  if (isAutomatedOrExcluded()) return { ok: false, skipped: 'automated' };
   if (alreadyCounted(site)) return { ok: false, skipped: 'already' };
   if (inFlight) return inFlight;
 
@@ -264,25 +319,29 @@ async function send(site, label, deviceId, docId, method) {
  */
 export function installAppInstallCounter({ site, site_label = '', delayMs = 1200 } = {}) {
   if (typeof window === 'undefined' || !site || window.__bmnInstallCounter) return;
-  window.__bmnInstallCounter = { site, site_label: site_label || SITE_LABELS[site] || site };
+  const excluded = isAutomatedOrExcluded(); // QA 로봇·헤드리스·자동화(+ ?me=1/?exclude=1 옵트아웃)
+  window.__bmnInstallCounter = { site, site_label: site_label || SITE_LABELS[site] || site, excluded };
 
   const record = (method) => {
     countAppInstall({ site, method, site_label }).catch(() => ({ ok: false }));
   };
 
-  if (isStandalone()) {
-    // 첫 화면을 그리는 것을 막지 않도록 살짝 뒤에 보낸다.
-    window.setTimeout(() => record('standalone'), delayMs);
+  if (!excluded) {
+    if (isStandalone()) {
+      // 첫 화면을 그리는 것을 막지 않도록 살짝 뒤에 보낸다.
+      window.setTimeout(() => record('standalone'), delayMs);
+    }
+
+    window.addEventListener('appinstalled', () => record('appinstalled'));
   }
 
-  window.addEventListener('appinstalled', () => record('appinstalled'));
-
-  // 검수용: 콘솔에서 window.bmnAppInstall.probe('qa') 로 1건 보낼 수 있게 한다. (localhost에서는 전송하지 않음)
+  // 검수용: 콘솔에서 window.bmnAppInstall.probe('qa') 로 1건 보낼 수 있게 한다. (자동화 브라우저에서는 제외)
   window.bmnAppInstall = {
     site,
     site_label: site_label || SITE_LABELS[site] || site,
     platform: platformOf(),
     isStandalone: isStandalone(),
+    excluded,
     probe: (method) => countAppInstall({ site, method: method || 'qa', site_label }),
   };
 }
