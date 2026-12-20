@@ -1,6 +1,7 @@
 // PLAY ON 3D — 🎬 영상 · 가이드 모음 데이터 (별도 페이지 #/videos)
-// · 새 영상은 이 배열에 1줄만 추가하면 #/videos 2×2 카드 그리드·재생 모달·메인 대표 썸네일이 자동 반영됩니다.
+// · 새 영상은 이 배열에 1줄만 추가하면 #/videos 카드 그리드·재생 모달·메인 대표 썸네일이 자동 반영됩니다.
 // · kind: 'youtube' → youtube.com/embed/{yt} 임베드 · 'mp4' → <video src> 직접 재생
+// · 2026-12-20 rl8: 일반 사이트(영고·말문클릭) 전용 가이드 2편은 제거 → 월드 영상 2편만 유지
 export const VIDEO_GUIDES = [
   {
     id: 'world-intro',
@@ -22,28 +23,6 @@ export const VIDEO_GUIDES = [
     poster: './assets/videos/video-hangyeore-school.jpg',
     source: 'YouTube',
     hasTextGuide: true,
-  },
-  {
-    id: 'younggo-guide',
-    kind: 'mp4',
-    lang: 'KO',
-    src: 'https://henry88587113-tech.github.io/speak-young-go/videos/younggo-game-guide-ko.mp4',
-    title: '🎓 영고 게임 사용 가이드',
-    dur: '1분 15초',
-    desc: '영고(YoungGo) 게임 사용 가이드 (한국어) — 게임 고르기부터 오답노트, AI 아바타, QR 시작까지 5단계를 그대로 따라 해요.',
-    poster: './assets/videos/video-younggo-guide-ko.jpg',
-    source: 'KO · MP4',
-  },
-  {
-    id: 'malmun-guide',
-    kind: 'mp4',
-    lang: 'EN',
-    src: 'https://henry88587113-tech.github.io/korean-click-flow/videos/malmun-game-guide-en.mp4',
-    title: '💬 말문클릭 게임 사용 가이드',
-    dur: '1분 07초',
-    desc: '말문클릭(MalmunClick) 게임 사용 가이드 (영어) — 언어 선택부터 미로 방탈출, 오답노트, AI 선생님, 3D 카페까지 초등학생도 그대로 따라 해요.',
-    poster: './assets/videos/video-malmun-guide-en.jpg',
-    source: 'EN · MP4',
   },
 ];
 

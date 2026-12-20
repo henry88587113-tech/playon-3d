@@ -1,12 +1,12 @@
 // PLAY ON 3D — 🎬 영상 · 가이드 전용 페이지 (#/videos)
-// · VIDEO_GUIDES 배열(js/data/videos.js)만 고치면 2×2 카드 그리드·재생 모달이 자동 반영됩니다.
-// · YouTube 2편은 iframe 임베드, 영고·말문클릭 가이드(MP4)는 <video> 로 바로 재생해요.
-import { VIDEO_GUIDES, VIDEO_BY_ID, videoOpenUrl, videoEmbedUrl } from '../data/videos.js?v=20261220-vid1';
-import { openModal, closeModal, esc } from '../core/ui.js?v=20261220-vid1';
-import { applyI18n } from '../core/i18n.js?v=20261220-vid1';
-import { openClassGuideModal } from './class-guide.js?v=20261220-vid1';
+// · VIDEO_GUIDES 배열(js/data/videos.js)만 고치면 카드 그리드·재생 모달이 자동 반영됩니다.
+// · 월드 영상 2편(YouTube 임베드)만 노출합니다. (영고·말문클릭 전용 가이드 2편은 2026-12-20 rl8에 제거)
+import { VIDEO_GUIDES, VIDEO_BY_ID, videoOpenUrl, videoEmbedUrl } from '../data/videos.js?v=20261220-rl8';
+import { openModal, closeModal, esc } from '../core/ui.js?v=20261220-rl8';
+import { applyI18n } from '../core/i18n.js?v=20261220-rl8';
+import { openClassGuideModal } from './class-guide.js?v=20261220-rl8';
 
-const VQ = '?v=20261220-vid1';
+const VQ = '?v=20261220-rl8';
 
 function sourceLabel(v) {
   return v.kind === 'youtube' ? '▶ YouTube' : `▶ MP4 · ${v.lang || ''}`.trim();
@@ -99,7 +99,7 @@ export function mountVideos(root, app) {
         ${VIDEO_GUIDES.map(cardHtml).join('')}
       </section>
 
-      <p class="vid-note">※ 영상은 실제 PLAY ON 3D · 영고 · 말문클릭 화면으로 만든 공식 안내 영상이에요.</p>
+      <p class="vid-note">※ 영상은 실제 PLAY ON 3D 화면으로 만든 공식 안내 영상이에요.</p>
 
       <div class="vid-cta-row">
         <a class="btn btn-hero" href="#/create">3D 방 만들기 (1분) →</a>

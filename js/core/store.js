@@ -2,8 +2,8 @@
 // 실제 플레이 기록·문제·방 설정을 브라우저 localStorage에 저장합니다.
 // 2차에서 서버(Firebase/Colyseus)로 옮길 수 있도록 데이터 접근을 이 파일 하나로 모았습니다.
 
-import { DOKDO_COURSES, COURSE_MAP, COUNTRIES } from '../data/dokdo-global.js?v=20261220-vid1';
-import { recordUnifiedSession, getStudentKey } from './unified-history.js?v=20261220-vid1';
+import { DOKDO_COURSES, COURSE_MAP, COUNTRIES } from '../data/dokdo-global.js?v=20261220-rl8';
+import { recordUnifiedSession, getStudentKey } from './unified-history.js?v=20261220-rl8';
 
 const K = {
   profile: 'p3d.profile.v1',
@@ -604,7 +604,7 @@ export function missionStatus(s) {
 }
 
 // ---------------- 대여방 · 대여점별 활동 현황 (관리자 상단 대시보드) ----------------
-// 라이브 7곳(독도·말문클릭·영고·한겨레중·의왕수련관·독도사랑회 의왕지회 전시관·AI 동물 헌터 3D) + localStorage로 새로 만든 대여방을 합쳐
+// 라이브 8곳(독도·말문클릭·영고·한겨레중·의왕수련관·독도사랑회 의왕지회 전시관·AI 동물 헌터 3D·리얼 라이프 3D 마을) + localStorage로 새로 만든 대여방을 합쳐
 // 이 기기에 저장된 실제 기록과 샘플(데모) 세션을 대여점별로 비교합니다. (서버 DB 미연결 1차 버전)
 export const LIVE_VENUES = [
   { id: 'dokdo-global', emoji: '🇰🇷', name: '독도 글로벌 체험관', org: '의왕시 × 의왕시 독도사랑회', codes: ['DOKDOG', 'DOKDO'] },
@@ -614,6 +614,7 @@ export const LIVE_VENUES = [
   { id: 'uiwang', emoji: '🏛️', name: '의왕시청소년수련관 3D', org: '의왕시청소년수련관', codes: ['UIWANG'] },
   { id: 'dokdo-exhibit', emoji: '🖼️', name: '독도사랑회 의왕지회 3D 디지털 전시관', org: '(사)영토지킴이 독도사랑회 의왕지회', codes: ['DOKDOEXHIBIT'] },
   { id: 'animal-hunter', emoji: '🐾', name: 'AI 동물 헌터 3D', org: 'PLAY ON 3D 체험관', codes: ['ANIMALHUNTER'] },
+  { id: 'real-life-town', emoji: '🏙️', name: '리얼 라이프 3D 마을', org: 'PLAY ON 3D 체험관', codes: ['REALLIFE'] },
 ];
 
 export function getVenueActivity({ includeDemo = true } = {}) {
