@@ -1,15 +1,16 @@
 // PLAY ON 3D — 대여 공간 (플레이온 가맹점 스타일: 기관 전용 상설 3D 공간 생성·입장·초대·통계)
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-uh1';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-uh1';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261220-uh1';
-import { spaceArt } from '../core/art.js?v=20261220-uh1';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-vid1';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-vid1';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261220-vid1';
+import { spaceArt } from '../core/art.js?v=20261220-vid1';
 import {
   getRentals, createRental, deleteRental, rentalInviteUrl, rentalSummary, suggestSlug, slugifyRental,
   RENTAL_EMOJIS, RENTAL_THEMES, getCustomQuestions, addCustomQuestions, getLogos, saveLogo, clearLogo,
-} from '../core/store.js?v=20261220-uh1';
-import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261220-uh1';
-import { qrSvg } from '../core/qr.js?v=20261220-uh1';
-import { toast, esc, openModal, closeModal, copyText } from '../core/ui.js?v=20261220-uh1';
+} from '../core/store.js?v=20261220-vid1';
+import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261220-vid1';
+import { qrSvg } from '../core/qr.js?v=20261220-vid1';
+import { toast, esc, openModal, closeModal, copyText } from '../core/ui.js?v=20261220-vid1';
+import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261220-vid1';
 
 export function mountRentals(root, app) {
   let wiz = null; // 새 대여 공간 만들기 상태
@@ -23,6 +24,7 @@ export function mountRentals(root, app) {
         <a class="nav-link" href="#/">미니게임</a>
         <a class="nav-link" href="#/create">방 만들기</a>
         <a class="nav-link active" href="#/rentals">대여 공간</a>
+        <a class="nav-link" href="#/videos">🎬 영상·가이드</a>
         <a class="nav-link" href="#/admin">관리자</a>
       </nav>
       <span class="install-slot" data-install-slot></span>
@@ -55,33 +57,34 @@ export function mountRentals(root, app) {
       <div class="section-head">
         <div><h2><span>🌐 라이브 대여 공간</span> <span class="badge-count">7곳</span></h2><p>이미 운영 중인 <b>라이브 3D 대여 공간</b>이에요. <b>입장하기 →</b>를 누르면 실제 사이트로 이동합니다. (관리자 통계는 해당 사이트에서 확인)</p></div>
       </div>
+      ${hubCatsHtml()}
       <div class="hub-grid">
-        <a class="hub-card" href="#/dokdo-global">
+        <a class="hub-card" href="#/dokdo-global" data-cats="school">
           <div class="hub-thumb" style="--c1:#0e8f7a;--c2:#6fe0c8"><img class="hub-img" src="./assets/hub/dokdo.jpg" alt="독도 글로벌 체험관 3D" loading="lazy"><span class="hub-state live">🟢 LIVE</span><div class="hub-thumb-title">독도 글로벌 체험관</div></div>
           <div class="hub-meta"><span class="hub-tag">지자체 · 행사</span><h3>의왕시 × 의왕시 독도사랑회</h3><div class="hub-foot"><span>이 사이트 안에서 운영 · #/admin 통계</span><span class="hub-go">입장하기 →</span></div></div>
         </a>
-        <a class="hub-card" href="https://henry88587113-tech.github.io/malmun-3d-town/" target="_blank" rel="noopener noreferrer">
+        <a class="hub-card" href="https://henry88587113-tech.github.io/malmun-3d-town/" target="_blank" rel="noopener noreferrer" data-cats="malmun">
           <div class="hub-thumb" style="--c1:#8a4b1f;--c2:#f3b06a"><img class="hub-img" src="./assets/hub/malmun.jpg" alt="말문클릭 3D 카페 탈출" loading="lazy"><span class="hub-state live">🟢 LIVE</span><div class="hub-thumb-title">말문클릭 3D · 카페 탈출</div></div>
           <div class="hub-meta"><span class="hub-tag">한국어 · 카페</span><h3>코리언클릭 국제교육원</h3><div class="hub-foot"><span>외부 라이브 주소 · 통계는 해당 사이트</span><span class="hub-go">입장하기 →</span></div></div>
         </a>
-        <a class="hub-card" href="https://henry88587113-tech.github.io/younggo-3d-escape/" target="_blank" rel="noopener noreferrer">
+        <a class="hub-card" href="https://henry88587113-tech.github.io/younggo-3d-escape/" target="_blank" rel="noopener noreferrer" data-cats="younggo">
           <div class="hub-thumb" style="--c1:#20408f;--c2:#7fb4ff"><img class="hub-img" src="./assets/hub/younggo.jpg" alt="영고학원 3D" loading="lazy"><span class="hub-state live">🟢 LIVE</span><div class="hub-thumb-title">영고학원 3D 영어 방탈출</div></div>
           <div class="hub-meta"><span class="hub-tag">영어학원</span><h3>영고 · 영어 3D 방탈출</h3><div class="hub-foot"><span>외부 라이브 주소 · 통계는 해당 사이트</span><span class="hub-go">입장하기 →</span></div></div>
         </a>
-        <a class="hub-card" href="https://henry88587113-tech.github.io/hangyeore-3d-school/" target="_blank" rel="noopener noreferrer">
+        <a class="hub-card" href="https://henry88587113-tech.github.io/hangyeore-3d-school/" target="_blank" rel="noopener noreferrer" data-cats="school">
           <div class="hub-thumb" style="--c1:#0f7a4f;--c2:#8fe3b0"><img class="hub-img" src="./assets/hub/hangyeore.jpg?v=20261220-hy2" alt="한겨레중 3D" loading="lazy"><span class="hub-state live">🟢 LIVE</span><div class="hub-thumb-title">한겨레중 1~3층 반탈출</div></div>
           <div class="hub-meta"><span class="hub-tag">중학교 · 1~3층</span><h3>한겨레중학교</h3><div class="hub-foot"><span>외부 라이브 주소 · 통계는 해당 사이트</span><span class="hub-go">입장하기 →</span></div></div>
         </a>
-        <a class="hub-card" href="https://henry88587113-tech.github.io/uyf-3d-center/" target="_blank" rel="noopener noreferrer">
+        <a class="hub-card" href="https://henry88587113-tech.github.io/uyf-3d-center/" target="_blank" rel="noopener noreferrer" data-cats="school">
           <div class="hub-thumb" style="--c1:#8f2340;--c2:#ffb3c4"><img class="hub-img" src="./assets/hub/uiwang.jpg?v=20261220-uiwang2" alt="의왕시청소년수련관 3D 체험관" loading="lazy"><span class="hub-state live">🟢 LIVE</span><div class="hub-thumb-title">의왕시청소년수련관 3D</div></div>
           <div class="hub-meta"><span class="hub-tag">청소년수련관</span><h3>의왕시청소년수련관</h3><div class="hub-foot"><span>외부 라이브 주소 · 통계는 해당 사이트</span><span class="hub-go">입장하기 →</span></div></div>
         </a>
-        <a class="hub-card" href="https://henry88587113-tech.github.io/dokdo-uiwang-exhibit-3d/" target="_blank" rel="noopener noreferrer">
+        <a class="hub-card" href="https://henry88587113-tech.github.io/dokdo-uiwang-exhibit-3d/" target="_blank" rel="noopener noreferrer" data-cats="school">
           <div class="hub-thumb" style="--c1:#134a8e;--c2:#7fc4ff"><img class="hub-img" src="./assets/hub/dokdo-uiwang-exhibit.jpg?v=20261220-live6" alt="독도사랑회 의왕지회 3D 디지털 전시관" loading="lazy"><span class="hub-state live">🟢 LIVE</span><div class="hub-thumb-title">독도사랑회 의왕지회 3D 디지털 전시관</div></div>
           <div class="hub-meta"><span class="hub-tag">독도 · 디지털 전시관</span><h3>(사)영토지킴이 독도사랑회 의왕지회</h3><div class="hub-foot"><span>외부 라이브 주소 · 통계는 해당 사이트</span><span class="hub-go">입장하기 →</span></div></div>
         </a>
-        <a class="hub-card" href="https://henry88587113-tech.github.io/animal-hunter-3d/" target="_blank" rel="noopener noreferrer" id="rent-animal-hunter">
-          <div class="hub-thumb" style="--c1:#0f766e;--c2:#7ee8c6"><img class="hub-img" src="./assets/hub/animal-hunter.jpg?v=20261220-uh1" alt="AI 동물 헌터 3D" loading="lazy"><span class="hub-state live">🟢 LIVE</span><div class="hub-thumb-title">🐾 AI 동물 헌터 3D</div></div>
+        <a class="hub-card" href="https://henry88587113-tech.github.io/animal-hunter-3d/" target="_blank" rel="noopener noreferrer" id="rent-animal-hunter" data-cats="malmun younggo">
+          <div class="hub-thumb" style="--c1:#0f766e;--c2:#7ee8c6"><img class="hub-img" src="./assets/hub/animal-hunter.jpg?v=20261220-vid1" alt="AI 동물 헌터 3D" loading="lazy"><span class="hub-state live">🟢 LIVE</span><div class="hub-thumb-title">🐾 AI 동물 헌터 3D</div></div>
           <div class="hub-meta"><span class="hub-tag">동물 · 3D 도감</span><h3>메아리와 말로 찾는 3D 도감</h3><div class="hub-foot"><span>외부 라이브 주소 · 통계는 해당 사이트</span><span class="hub-go">입장하기 →</span></div></div>
         </a>
       </div>
@@ -104,6 +107,7 @@ export function mountRentals(root, app) {
   const $ = (s) => root.querySelector(s);
   const $$ = (s) => Array.from(root.querySelectorAll(s));
   let logoTarget = null;
+  try { bindHubCats(root); } catch (e) { console.warn('[hub-cats]', e && e.message); }
 
   function logoSlotHtml(key, title) {
     const logos = getLogos();

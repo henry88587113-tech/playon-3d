@@ -25,7 +25,8 @@ ZEP처럼 누구나 쉽게 공간을 고르고, 로블록스처럼 3D 카툰 월
 | 관리자 `#/admin` | 전체 학생·접속/미접속·방문·게임 참여/성공·문제 풀이·정답률·유효 학습시간·미션 상태(초록/노랑/빨강), 과목별 정답률, 학생별 상세 이력, **🏢 대여방 · 대여점별 활동 현황**(KPI 4칸 + 대여점별 비교 표·막대 — 라이브 7곳 + 새로 만든 방, 서버 DB 미연결 한계 명시), **독도 체험관 탭**(실시간 방문자·국가별 참여·코스별 진행·독도 도착·행사장 집결·인증서), **학습 결과 엑셀(.xlsx) 8시트 다운로드** |
 | 🏆 3D 대회 · 반 대항전 `#/tournaments` | **탭 ① 정식 토너먼트 (배틀링고 × PLAY ON 3D)**: 1:1 · 2:2 · 3:3 · 30명 단체전 4종 카드, 경기장 5곳 선택, 배틀링고 대회 본부 열기, 16:9 중계 미리보기, 2D·3D 통합 대회 플랫폼 한눈 카드 · **탭 ② 가벼운 반 대항전 (PLAY ON 3D 단독)**: 3클릭 개설(모드→경기장→반/팀 이름) → 방 코드 · QR · 복사 링크 · 16:9 중계 열기 · `▶ 시연 경기 시작` (현재는 단독·시연 모드, 다기기 실시간 동기화는 Firebase RTDB 연결 준비됨) |
 | 📺 16:9 골드 중계 `#/broadcast` | 배틀링고 스타일 골드/다크 아레나 중계화면 — 좌측 실제 3D 경기장 썸네일·진행 현황, 우측 실시간 순위표/팀 점수 + AI 캐스터 한 줄 멘트(7개국어), LIVE/END 배지, `⛶ 전체 화면`, 종료 시 **우승 시상식(1·2·3위 + 팡파레·컨페티)**. `?code=CODE`(저장된 방 · 새로고침 시 이어서 진행) 또는 `?mode=3v3&space=dokdo&official=1`(시연 미리보기) |
-| 메인 편의 | 상단 `🏆 대회` 메뉴 · `🏆 3D 대회 · 반 대항전` 배너 · 허브 상단 `🎬 수업 가이드` 모달(한겨레중 기준 5단계) · `🔗 공유하기`(Web Share API/클립보드) · 의왕시청소년수련관·한겨레중 실제 건물 사진 썸네일 |
+| 메인 편의 | 상단 `🏆 대회` · `🎬 영상·가이드` 메뉴 · `🏆 3D 대회 · 반 대항전` 배너 · 메인 대표 16:9 썸네일 1장 + `▶ 영상 · 가이드 모음 보러가기 →`(#/videos) · `🔗 공유하기`(Web Share API/클립보드) · 의왕시청소년수련관·한겨레중 실제 건물 사진 썸네일 · 허브 7개 LIVE 체험관 카테고리 필터 탭(`전체` · `💬 말문클릭 (한국어)` · `🎓 영고 (영어)` · `🏫 학교 · 기관 · 전시`) |
+| 🎬 영상·가이드 `#/videos` | 4편 2×2 카드 그리드 + 재생 모달(YouTube 임베드 2편 · MP4 2편) — 🌐 PLAY ON 3D 월드 전체 소개(1:09 `ALmJpYo7YxU`) · 🏫 한겨레중 3D 수업 가이드(1:11 `Y2szCbABntk`) · 🎓 영고 게임 사용 가이드(KO, 1:15 MP4) · 💬 말문클릭 게임 사용 가이드(EN, 1:07 MP4) — `js/data/videos.js`의 `VIDEO_GUIDES` 배열에 1줄만 추가하면 자동 반영 · 7개국어 |
 
 ---
 
@@ -44,6 +45,7 @@ ZEP처럼 누구나 쉽게 공간을 고르고, 로블록스처럼 3D 카툰 월
 | `#/broadcast?code=<방코드>` · `#/broadcast?mode=3v3&space=dokdo&official=1` | 📺 16:9 골드 중계화면 (저장된 방 / 시연 미리보기) |
 | `#/admin`, `#/admin?tab=dokdo`, `#/admin?rental=<코드>` | 관리자 페이지 (일반 학습 / 독도 체험관 탭 / 대여 공간별 통계) |
 | `#/my` | 📊 내 학습 기록 · 통합 학습 관리 (배틀링고 · 영고 · 말문클릭 · PLAY ON 3D 공용 — 랭킹 · 요일별 시간 · 향상 그래프 · 게임별 이력 · 오답노트) |
+| `#/videos` | 🎬 영상 · 가이드 모음 (4편 2×2 카드 그리드 · 재생 모달 — `js/data/videos.js` `VIDEO_GUIDES`) |
 
 ---
 
@@ -71,7 +73,9 @@ js/
                          # tournament.js(3D 대회·반 대항전 저장·시연 시뮬레이션·AI 캐스터) · app-install-counter.js(앱 설치 카운터 bmn-monitor)
   three/                 # engine.js(렌더러/조명/스카이) · avatar.js · worlds.js(공간 6종 + 독도 행사장)
   games/                 # run100 · hurdle · relay · gourd · escape · climb(계단·산 오르기) + gate.js(시작 게이트·카운트다운) + common.js
-  screens/               # home · create · world · rentals · dokdo-global · admin · tournaments · broadcast
+  screens/               # home · create · world · rentals · dokdo-global · admin · tournaments · broadcast · my · videos · class-guide
+  data/                  # videos.js(🎬 VIDEO_GUIDES — 새 영상 1줄 추가) · spaces · games · questions · i18n-dict(7개국어)
+  core/                  # hub-cats.js(허브 카테고리 필터 탭) · site-visit-counter.js · app-install-counter.js · unified-history.js
 ```
 
 ### 2차 확장 포인트

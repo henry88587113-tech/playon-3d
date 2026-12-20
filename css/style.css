@@ -1509,12 +1509,12 @@ img { max-width: 100%; }
 
 /* ---- 상단 헤더: 🏆 대회 메뉴 + 🌐 언어 드롭다운 후에도 1280px 모든 언어 한 줄 정렬 유지 ---- */
 @media (min-width: 1280px) and (max-width: 1439px) {
-  .nav { gap: 5px; padding-left: 16px; padding-right: 16px; }
+  .nav { gap: 4px; padding-left: 14px; padding-right: 14px; }
   .nav .brand { gap: 7px; }
   .nav .brand-mark { width: 34px; height: 34px; font-size: 18px; border-radius: 10px; }
   .nav .brand-name { font-size: 18px; }
   .nav-links { gap: 0; }
-  .nav-link { font-size: 12px; padding: 7px 4px; }
+  .nav-link { font-size: 12px; padding: 7px 3px; }
   .nav-cta { font-size: 12.5px; padding: 9px 12px; }
   .nav .pwa-install-btn { font-size: 11.5px; padding: 7px 8px; }
   .nav .lang-pick { min-height: 38px; font-size: 12.5px; padding: 0 26px 0 10px; gap: 4px; }
@@ -2121,7 +2121,7 @@ body.vmode-voice #toast-wrap { bottom: 120px; }
 }
 
 
-/* ================= 20261220-uh1 — 📊 내 학습 기록(통합 학습 관리) + 허브 7번째 카드 ================= */
+/* ================= 20261220-vid1 — 📊 내 학습 기록(통합 학습 관리) + 허브 7번째 카드 ================= */
 .my-page { min-height: 100vh; background: linear-gradient(180deg, #f2f6ff 0%, #ffffff 340px); color: #17223b; }
 .my-main { max-width: 1080px; margin: 0 auto; padding: 26px 20px 70px; }
 .my-hero { background: #fff; border: 1px solid #e2e8f4; border-radius: 22px; padding: 24px 26px; margin-bottom: 18px; box-shadow: 0 10px 28px rgba(35, 60, 120, .07); }
@@ -2134,3 +2134,76 @@ body.vmode-voice #toast-wrap { bottom: 120px; }
   .my-hero { padding: 18px 16px; border-radius: 18px; }
   .my-hero h1 { font-size: 21px; }
 }
+
+/* ================= 20261220-vid1 — 🎬 영상·가이드 전용 탭(#/videos) + 메인 대표 썸네일 + 허브 카테고리 탭 ================= */
+
+/* ---- 메인 대표 16:9 썸네일 1장 + 버튼 1개 ---- */
+.home-video-banner { padding-top: 8px; }
+.hvb-card { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 26px; align-items: center; background: #fff; border: 3px solid #fff; border-radius: 30px; padding: 18px; box-shadow: 0 18px 40px rgba(38,72,160,.14); }
+.hvb-thumb { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: #0b1430; box-shadow: 0 12px 26px rgba(11,20,48,.28); }
+.hvb-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
+.hvb-thumb:hover img { transform: scale(1.04); }
+.hvb-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 74px; height: 74px; border-radius: 50%; background: rgba(255,255,255,.94); color: #2f5be0; display: grid; place-items: center; font-size: 30px; padding-left: 4px; box-shadow: 0 10px 26px rgba(0,0,0,.35); transition: transform .15s; }
+.hvb-thumb:hover .hvb-play { transform: translate(-50%, -50%) scale(1.08); }
+.hvb-tag { position: absolute; left: 12px; top: 12px; background: rgba(255,255,255,.95); color: #1f2f5c; font-weight: 900; font-size: 12.5px; padding: 5px 11px; border-radius: 999px; box-shadow: 0 4px 12px rgba(0,0,0,.22); }
+.hvb-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding-right: 6px; }
+.hvb-kicker { display: inline-block; background: #fff5d9; color: #7a5600; border: 1.5px solid #ffd970; border-radius: 999px; padding: 5px 12px; font-weight: 900; font-size: 12.5px; }
+.hvb-copy h2 { margin: 0; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.22; letter-spacing: -.03em; text-wrap: balance; }
+.hvb-desc { margin: 0; color: #56658a; font-weight: 600; font-size: 14.5px; line-height: 1.6; }
+.hvb-copy .btn { margin-top: 6px; }
+@media (max-width: 860px) {
+  .hvb-card { grid-template-columns: 1fr; gap: 16px; padding: 12px 12px 16px; border-radius: 24px; }
+  .hvb-thumb { border-radius: 18px; }
+  .hvb-play { width: 58px; height: 58px; font-size: 24px; }
+  .hvb-copy { padding: 0 4px; }
+  .hvb-copy .btn { width: 100%; white-space: normal; font-size: 16px; padding: 14px 16px; }
+}
+
+/* ---- 허브 카테고리 필터 탭 (홈 + 대여 공간) ---- */
+.hub-cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.cat-tab { appearance: none; display: inline-flex; align-items: center; gap: 5px; max-width: 100%; border: 2px solid #d5e2ff; background: #fff; color: #2a3d6b; font-weight: 900; font-size: 13.5px; line-height: 1.2; padding: 9px 15px; border-radius: 999px; box-shadow: 0 4px 12px rgba(35,60,120,.08); cursor: pointer; transition: background .15s, color .15s, border-color .15s, transform .12s; }
+.cat-tab:hover { background: #eef4ff; border-color: #a9c2ff; transform: translateY(-1px); }
+.cat-tab.on { background: linear-gradient(135deg, #4f7cff, #2f8be6); border-color: transparent; color: #fff; box-shadow: 0 8px 18px rgba(79,124,255,.32); }
+.cat-tab .cat-n { font-weight: 900; font-size: 12px; opacity: .78; }
+@media (max-width: 560px) {
+  .hub-cats { gap: 6px; margin-bottom: 12px; }
+  .cat-tab { font-size: 12.5px; padding: 8px 12px; }
+}
+
+/* ---- 🎬 영상·가이드 전용 페이지 (#/videos) ---- */
+.videos-page { min-height: 100vh; display: flex; flex-direction: column; background: radial-gradient(1100px 520px at 88% -8%, #d9ecff 0%, rgba(217,236,255,0) 60%), radial-gradient(800px 460px at -5% 18%, #fff2cc 0%, rgba(255,242,204,0) 60%), var(--bg); }
+.videos-main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 34px 5vw 46px; }
+.videos-hero { text-align: center; max-width: 820px; margin: 0 auto 26px; }
+.videos-hero h1 { font-size: clamp(26px, 3.4vw, 42px); line-height: 1.18; letter-spacing: -.03em; margin: 14px 0 10px; font-weight: 900; text-wrap: balance; }
+.videos-hero p { margin: 0; color: #4a5878; font-size: 16px; font-weight: 600; line-height: 1.6; }
+.vid-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.vid-card { display: flex; flex-direction: column; background: #fff; border: 3px solid #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 12px 30px rgba(35,60,120,.12); transition: transform .15s, box-shadow .18s; }
+.vid-card:hover { transform: translateY(-4px); box-shadow: 0 22px 40px rgba(47,91,224,.18); }
+.vid-thumb { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; background: #0b1430; overflow: hidden; cursor: pointer; }
+.vid-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.vid-thumb:hover .vid-img { transform: scale(1.04); }
+.vid-badge { position: absolute; left: 12px; top: 12px; z-index: 2; background: rgba(255,255,255,.95); color: #1f2f5c; font-weight: 900; font-size: 12px; padding: 5px 10px; border-radius: 999px; box-shadow: 0 4px 12px rgba(0,0,0,.22); }
+.vid-dur { position: absolute; right: 12px; bottom: 12px; z-index: 2; display: inline-flex; gap: 4px; background: rgba(8,16,38,.82); color: #fff; font-weight: 800; font-size: 12px; padding: 5px 10px; border-radius: 999px; }
+.vid-play { position: absolute; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, -50%); width: 66px; height: 66px; border-radius: 50%; background: rgba(255,255,255,.94); color: #2f5be0; display: grid; place-items: center; font-size: 26px; padding-left: 4px; box-shadow: 0 10px 24px rgba(0,0,0,.35); transition: transform .15s; }
+.vid-thumb:hover .vid-play { transform: translate(-50%, -50%) scale(1.1); }
+.vid-body { display: flex; flex-direction: column; gap: 7px; padding: 15px 17px 16px; flex: 1; }
+.vid-title { margin: 0; font-size: 17.5px; line-height: 1.35; color: #1f2f5c; letter-spacing: -.02em; }
+.vid-desc { margin: 0; font-size: 13.5px; line-height: 1.58; color: #56658a; font-weight: 600; }
+.vid-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 10px; border-top: 1px dashed #e0eaff; }
+.vid-kind { font-size: 12px; font-weight: 900; color: #7a88a8; letter-spacing: .02em; }
+.vid-watch { appearance: none; border: 0; background: linear-gradient(135deg, #4f7cff, #3aa2ff); color: #fff; font-weight: 900; font-size: 13.5px; padding: 9px 16px; border-radius: 999px; box-shadow: 0 6px 14px rgba(79,124,255,.32); cursor: pointer; transition: transform .12s; }
+.vid-watch:hover { transform: translateY(-1px); }
+.vid-note { margin: 16px 2px 0; font-size: 12.5px; color: #7b89a8; text-align: center; line-height: 1.55; }
+.vid-cta-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+@media (max-width: 760px) {
+  .videos-main { padding: 20px 14px 34px; }
+  .vid-grid { grid-template-columns: 1fr; gap: 16px; }
+  .vid-card { border-radius: 20px; }
+  .vid-title { font-size: 16px; }
+  .vid-cta-row .btn { flex: 1 1 100%; white-space: normal; text-align: center; }
+}
+
+/* ---- 재생 모달: MP4 <video> + 머리 칩 ---- */
+.vg-head-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.vg-src-chip { display: inline-flex; align-items: center; gap: 4px; background: #eef4ff; border: 1px solid #d3e0ff; color: #2d55c8; border-radius: 999px; padding: 4px 10px; font-weight: 800; font-size: 11.5px; }
+.vg-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }

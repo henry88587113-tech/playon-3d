@@ -6,10 +6,10 @@ import {
   TOURN_MODES, TOURN_SPACES, TOURN_MODE_MAP, TOURN_SPACE_MAP,
   createTournament, getTournament, listTournaments, getLastTournCode, setLastTournCode,
   startTournamentDemo, joinUrl, broadcastUrl,
-} from '../core/tournament.js?v=20261220-uh1';
-import { qrSvg } from '../core/qr.js?v=20261220-uh1';
-import { toast, esc, copyText } from '../core/ui.js?v=20261220-uh1';
-import { applyI18n, t } from '../core/i18n.js?v=20261220-uh1';
+} from '../core/tournament.js?v=20261220-vid1';
+import { qrSvg } from '../core/qr.js?v=20261220-vid1';
+import { toast, esc, copyText } from '../core/ui.js?v=20261220-vid1';
+import { applyI18n, t } from '../core/i18n.js?v=20261220-vid1';
 
 const SPACE_LABEL = { dokdo: '독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };
 const SPACE_CHIP_LABEL = { dokdo: '🇰🇷 독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };

@@ -9441,9 +9441,9 @@ export const DICT = {
 "스툴": ["Stool", "スツール", "高脚凳", "Ghế đẩu", "Bangku tinggi", "Taburete"],
 "🇰🇷 독도 골든벨": ["🇰🇷 Dokdo Golden Bell", "🇰🇷 独島ゴールデンベル", "🇰🇷 独岛金钟", "🇰🇷 Chuông Vàng Dokdo", "🇰🇷 Lonceng Emas Dokdo", "🇰🇷 Campana de Oro Dokdo"],
 
-  // ---------- 20261220-uh1: 메인 2탭 영상 가이드 + 방향 명령 ----------
+  // ---------- 20261220-vid1: 메인 2탭 영상 가이드 + 방향 명령 ----------
   "🎬 영상으로 보기 · 사용 가이드": ["🎬 Watch the videos · User guide", "🎬 動画で見る・使い方ガイド", "🎬 看视频 · 使用指南", "🎬 Xem video · Hướng dẫn sử dụng", "🎬 Tonton video · Panduan", "🎬 Ver videos · Guía de uso"],
-  "1분이면 충분해요 — 영상으로 먼저 만나 보세요": ["One minute is enough — meet PLAY ON 3D in video first", "1分で十分 — まず動画で会いましょう", "一分钟就够 — 先用视频认识一下吧", "一分钟就够 — 先用视频认识一下吧", "Một phút là đủ — hãy gặp PLAY ON 3D qua video trước", "Satu menit cukup — kenali PLAY ON 3D lewat video dulu", "Un minuto basta — conoce PLAY ON 3D primero en video"],
+  "1분이면 충분해요 — 영상으로 먼저 만나 보세요": ["One minute is enough — meet PLAY ON 3D in video first", "1分で十分 — まず動画で会いましょう", "一分钟就够 — 先用视频认识一下吧", "Một phút là đủ — hãy gặp PLAY ON 3D qua video trước", "Satu menit cukup — kenali PLAY ON 3D lewat video dulu", "Un minuto basta — conoce PLAY ON 3D primero en video"],
   "두 편 모두 실제 PLAY ON 3D 화면으로 만든 공식 안내 영상이에요.": ["Both are official guide videos made from real PLAY ON 3D screens.", "どちらも実際のPLAY ON 3D画面で作った公式案内動画です。", "两篇都是用真实 PLAY ON 3D 画面制作的官方介绍视频。", "Cả hai đều là video hướng dẫn chính thức quay từ màn hình PLAY ON 3D thật.", "Keduanya video panduan resmi dari layar PLAY ON 3D asli.", "Ambos son videos guía oficiales hechos con pantallas reales de PLAY ON 3D."],
   "🌐 월드 전체 소개 (1분 09초)": ["🌐 World overview (1:09)", "🌐 ワールド全体紹介（1分09秒）", "🌐 世界整体介绍（1分09秒）", "🌐 Giới thiệu toàn bộ thế giới (1 phút 09 giây)", "🌐 Pengenalan seluruh dunia (1 mnt 09 dtk)", "🌐 Presentación del mundo (1 min 09 s)"],
   "🏫 학교 수업 가이드 (1분 11초)": ["🏫 School class guide (1:11)", "🏫 学校授業ガイド（1分11秒）", "🏫 学校课堂指南（1分11秒）", "🏫 Hướng dẫn lớp học ở trường (1 phút 11 giây)", "🏫 Panduan kelas sekolah (1 mnt 11 dtk)", "🏫 Guía para la clase escolar (1 min 11 s)"],
@@ -9455,7 +9455,7 @@ export const DICT = {
   "⬆️ 앞으로 가요": ["⬆️ Going forward", "⬆️ 前に進みます", "⬆️ 向前走", "⬆️ Đi tới trước", "⬆️ Jalan ke depan", "⬆️ Voy hacia adelante"],
   "⬇️ 뒤로 가요": ["⬇️ Going back", "⬇️ 後ろへ下がります", "⬇️ 向后退", "⬇️ Đi lùi lại", "⬇️ Jalan ke belakang", "⬇️ Voy hacia atrás"],
 
-  // ---------- 20261220-uh1: 통합 학습 관리 탭 + AI 동물 헌터 3D 허브 7번째 ----------
+  // ---------- 20261220-vid1: 통합 학습 관리 탭 + AI 동물 헌터 3D 허브 7번째 ----------
 "🟢 LIVE 7 · 전체 체험관 오픈!": ["🟢 LIVE 7 · All pavilions open!", "🟢 LIVE 7・全体験館オープン！", "🟢 LIVE 7 · 全部体验馆开放！", "🟢 LIVE 7 · Mở cửa toàn bộ nhà trải nghiệm!", "🟢 LIVE 7 · Semua paviliun dibuka!", "🟢 LIVE 7 · ¡Todos los pabellones abiertos!"],
 "이 페이지 하나만 열면 독도 · 말문클릭 · 영고 · 한겨레중 · 의왕수련관 · 독도사랑회 의왕지회 전시관 · AI 동물 헌터 3D — 7개 3D 체험관으로 바로 들어갈 수 있어요. 각 체험관에는 ← PLAY ON 3D 허브로 돌아가기 동선을 연결합니다.": ["Open just this page to enter the <b>Dokdo · Malmun Click · Younggo · Hangyeore Middle School · Uiwang Youth Center · Dokdo Love Association Uiwang Branch Exhibit · AI Animal Hunter 3D</b> — 7 3D pavilions. Each pavilion gets a <b>← Back to PLAY ON 3D Hub</b> path.", "このページ1つで<b>独島・マルムンクリック・ヨンゴ・ハンギョレ中・義王修練館・独島愛会義王支部展示館・AIアニマルハンター3D</b> — 7つの3D体験館へすぐ入れます。各体験館には<b>← PLAY ON 3Dハブに戻る</b>動線をつなぎます。", "打开这一页即可进入<b>独岛·Malmun Click·永高·韩民族中·义王修炼馆·独岛爱会义王支部展览馆·AI动物猎人3D</b> — 7个3D体验馆。每个体验馆都连上<b>← 返回 PLAY ON 3D 枢纽</b>的动线。", "Mở trang này để vào các nhà 3D <b>Dokdo · Malmun Click · Younggo · THCS Hangyeore · Trung tâm Uiwang · Phòng trưng bày Chi hội Uiwang Hội Yêu Dokdo · AI Thợ Săn Động Vật 3D</b> — 7 nhà 3D. Mỗi nơi có đường dẫn <b>← Về trung tâm PLAY ON 3D</b>.", "Buka halaman ini untuk masuk paviliun 3D <b>Dokdo · Malmun Click · Younggo · SMP Hangyeore · Pusat Uiwang · Galeri Cabang Uiwang Perkumpulan Cinta Dokdo · AI Pemburu Hewan 3D</b> — 7 paviliun 3D. Setiap paviliun punya jalur <b>← Kembali ke Hub PLAY ON 3D</b>.", "Abre esta página para entrar en los pabellones 3D <b>Dokdo · Malmun Click · Younggo · Instituto Hangyeore · Centro de Uiwang · Exposición de la Sucursal Uiwang de la Asociación Amor por Dokdo · Cazador de Animales IA 3D</b> — 7 pabellones 3D. Cada uno tendrá <b>← Volver al Hub PLAY ON 3D</b>."],
 "🐾 AI 동물 헌터 3D": ["🐾 AI Animal Hunter 3D", "🐾 AIアニマルハンター3D", "🐾 AI动物猎人3D", "🐾 AI Thợ Săn Động Vật 3D", "🐾 AI Pemburu Hewan 3D", "🐾 Cazador de Animales IA 3D"],
@@ -9468,6 +9468,36 @@ export const DICT = {
 "📊 4개 사이트 공용": ["📊 Shared across 4 sites", "📊 4サイト共通", "📊 4个网站通用", "📊 Dùng chung cho 4 trang", "📊 Dipakai bersama di 4 situs", "📊 Compartido en 4 sitios"],
 "내 학습 기록 · 통합 학습 관리": ["My learning record · Unified learning", "学習記録・統合学習管理", "我的学习记录 · 综合学习管理", "Lịch sử học tập · Quản lý học tập hợp nhất", "Riwayat belajar · Manajemen belajar terpadu", "Mi registro · Gestión unificada del aprendizaje"],
 "배틀링고 · 영고 · 말문클릭 · PLAY ON 3D — 어디서 플레이해도 한곳에 모여요. 요일별 시간, 향상 그래프, 게임별 이력, 오답노트를 한눈에 봐요.": ["BattleLingo · YoungGo · Malmun Click · PLAY ON 3D — everywhere you play, it gathers in one place. See weekday time, progress graphs, game history and wrong answers at a glance.", "バトルリンゴ・ヨンゴ・マルムンクリック・PLAY ON 3D — どこで遊んでも1か所に集まります。曜日別の時間、上達グラフ、ゲーム別の履歴、間違いノートをひと目で。", "BattleLingo · YoungGo · Malmun Click · PLAY ON 3D — 无论在哪玩都会汇到一处。一眼看清按星期的时间、进步曲线、各游戏记录和错题本。", "BattleLingo · YoungGo · Malmun Click · PLAY ON 3D — chơi ở đâu cũng gom về một nơi. Xem nhanh thời gian theo thứ, biểu đồ tiến bộ, lịch sử theo game và sổ lỗi.", "BattleLingo · YoungGo · Malmun Click · PLAY ON 3D — bermain di mana pun, semuanya terkumpul di satu tempat. Lihat waktu per hari, grafik kemajuan, riwayat game, dan catatan kesalahan sekilas.", "BattleLingo · YoungGo · Malmun Click · PLAY ON 3D — juegue donde juegue, todo se reúne en un lugar. Ve de un vistazo tiempo por día, gráfico de progreso, historial por juego y cuaderno de errores."],
+
+  // ---------- 20261220-vid1: 🎬 영상·가이드 전용 탭(#/videos) + 허브 카테고리 탭 ----------
+"🎬 영상·가이드": ["🎬 Videos", "🎬 動画ガイド", "🎬 视频指南", "🎬 Video", "🎬 Video", "🎬 Videos"],
+"🎬 영상 · 가이드 모음": ["🎬 Videos · Guides", "🎬 動画・ガイド集", "🎬 视频 · 指南合集", "🎬 Tổng hợp video · hướng dẫn", "🎬 Kumpulan video · panduan", "🎬 Videos · Guías"],
+"▶ 영상 · 가이드 모음 보러가기 →": ["▶ Watch all videos · guides →", "▶ 動画・ガイド集を見る →", "▶ 看视频 · 指南合集 →", "▶ Xem tất cả video · hướng dẫn →", "▶ Lihat semua video · panduan →", "▶ Ver todos los videos · guías →"],
+"월드 전체 소개 · 한겨레중 수업 가이드 · 영고 게임 가이드 · 말문클릭 게임 가이드 — 4편을 한 곳에서 영상으로 확인해 보세요.": ["World overview · Hangyeore class guide · Younggo game guide · MalmunClick game guide — see all 4 videos in one place.", "ワールド全体紹介・ハンギョレ中授業ガイド・ヨンゴゲームガイド・マルムンクリックゲームガイド — 4本を一か所で動画で確認しましょう。", "世界整体介绍 · 汉江中课堂指南 · YoungGo游戏指南 · MalmunClick游戏指南 — 4个视频集中在一处观看。", "Giới thiệu thế giới · Hướng dẫn lớp học Hangyeore · Hướng dẫn game Younggo · Hướng dẫn game MalmunClick — xem cả 4 video tại một nơi.", "Pengenalan dunia · Panduan kelas Hangyeore · Panduan game Younggo · Panduan game MalmunClick — lihat 4 video di satu tempat.", "Presentación del mundo · Guía de clase Hangyeore · Guía de juego Younggo · Guía de juego MalmunClick — mira los 4 videos en un solo lugar."],
+"영상 · 가이드 모음 보기": ["Watch the video guide collection", "動画・ガイド集を見る", "观看视频 · 指南合集", "Xem tổng hợp video · hướng dẫn", "Lihat kumpulan video · panduan", "Ver videos · guías"],
+"PLAY ON 3D 영상 · 가이드 모음 대표 썸네일": ["PLAY ON 3D videos · guides representative thumbnail", "PLAY ON 3D 動画・ガイド集の代表サムネイル", "PLAY ON 3D 视频 · 指南合集代表封面", "Ảnh đại diện tổng hợp video · hướng dẫn PLAY ON 3D", "Gambar utama kumpulan video · panduan PLAY ON 3D", "Miniatura representativa de videos · guías de PLAY ON 3D"],
+"실제 PLAY ON 3D 화면으로 만든 공식 안내 영상들을 한 곳에 모았어요. 카드를 누르면 바로 재생돼요.": ["All official guide videos made from real PLAY ON 3D screens, gathered in one place. Tap a card to play right away.", "実際のPLAY ON 3D画面で作った公式案内動画を一か所に集めました。カードを押すとすぐ再生されます。", "用真实 PLAY ON 3D 画面制作的官方介绍视频集中在一处。点击卡片即可播放。", "Các video hướng dẫn chính thức quay từ màn hình PLAY ON 3D thật được gom tại một nơi. Nhấn vào thẻ để phát ngay.", "Semua video panduan resmi dari layar asli PLAY ON 3D dikumpulkan di satu tempat. Ketuk kartu untuk langsung memutar.", "Todos los videos guía oficiales hechos con pantallas reales de PLAY ON 3D reunidos en un solo lugar. Toca una tarjeta para reproducir."],
+"🌐 PLAY ON 3D 월드 전체 소개": ["🌐 PLAY ON 3D World Overview", "🌐 PLAY ON 3D ワールド全体紹介", "🌐 PLAY ON 3D 世界整体介绍", "🌐 Giới thiệu toàn bộ thế giới PLAY ON 3D", "🌐 Pengenalan Seluruh Dunia PLAY ON 3D", "🌐 Presentación del Mundo PLAY ON 3D"],
+"🏫 한겨레중 3D 수업 가이드": ["🏫 Hangyeore Middle School 3D Class Guide", "🏫 ハンギョレ中 3D授業ガイド", "🏫 汉江中学 3D课堂指南", "🏫 Hướng dẫn lớp học 3D trường Hangyeore", "🏫 Panduan Kelas 3D Hangyeore", "🏫 Guía de Clase 3D Hangyeore"],
+"🎓 영고 게임 사용 가이드": ["🎓 YoungGo Game User Guide", "🎓 ヨンゴゲーム使用ガイド", "🎓 YoungGo游戏使用指南", "🎓 Hướng dẫn sử dụng game YoungGo", "🎓 Panduan Penggunaan Game YoungGo", "🎓 Guía de Uso del Juego YoungGo"],
+"💬 말문클릭 게임 사용 가이드": ["💬 MalmunClick Game User Guide", "💬 マルムンクリックゲーム使用ガイド", "💬 MalmunClick游戏使用指南", "💬 Hướng dẫn sử dụng game MalmunClick", "💬 Panduan Penggunaan Game MalmunClick", "💬 Guía de Uso del Juego MalmunClick"],
+"1분 09초": ["1 min 09 sec", "1分09秒", "1分09秒", "1 phút 09 giây", "1 mnt 09 dtk", "1 min 09 s"],
+"1분 11초": ["1 min 11 sec", "1分11秒", "1分11秒", "1 phút 11 giây", "1 mnt 11 dtk", "1 min 11 s"],
+"1분 15초": ["1 min 15 sec", "1分15秒", "1分15秒", "1 phút 15 giây", "1 mnt 15 dtk", "1 min 15 s"],
+"1분 07초": ["1 min 07 sec", "1分07秒", "1分07秒", "1 phút 07 giây", "1 mnt 07 dtk", "1 min 07 s"],
+"PLAY ON 3D가 무엇인지 1분 만에 — 3D 공간, 미니게임, 자동 퀴즈를 실제 화면으로 보여 줘요.": ["What PLAY ON 3D is in one minute — 3D spaces, mini games and automatic quizzes, shown on the real screen.", "PLAY ON 3Dとは何かを1分で — 3D空間・ミニゲーム・自動クイズを実際の画面で紹介します。", "一分钟了解 PLAY ON 3D — 用真实画面展示3D空间、小游戏和自动测验。", "PLAY ON 3D là gì trong 1 phút — không gian 3D, trò chơi nhỏ và câu đố tự động trên màn hình thật.", "Apa itu PLAY ON 3D dalam satu menit — ruang 3D, mini game, dan kuis otomatis di layar asli.", "Qué es PLAY ON 3D en un minuto — espacios 3D, minijuegos y cuestionarios automáticos en pantalla real."],
+"한겨레중학교 기준 3D 수업 5단계 — 반·문제 준비부터 3D 교실 탐험, 16:9 중계, 관리자 리포트, QR 시작까지.": ["The 5 steps of a Hangyeore Middle School 3D class — from class & questions to 3D classroom exploration, 16:9 broadcast, admin report and QR start.", "ハンギョレ中の3D授業5ステップ — クラス・問題準備から3D教室探索、16:9中継、管理者レポート、QR開始まで。", "以汉江中学为标准的3D课堂5步 — 从班级·题目准备到3D教室探索、16:9直播、管理报告、QR开始。", "5 bước lớp học 3D theo trường Hangyeore — từ chuẩn bị lớp · câu hỏi đến khám phá lớp 3D, phát sóng 16:9, báo cáo quản trị, bắt đầu bằng QR.", "5 langkah kelas 3D ala Hangyeore — dari persiapan kelas & soal hingga jelajah kelas 3D, siaran 16:9, laporan admin, mulai via QR.", "Los 5 pasos de una clase 3D estilo Hangyeore — desde clase y preguntas hasta explorar el aula 3D, emisión 16:9, informe de admin e inicio con QR."],
+"영고(YoungGo) 게임 사용 가이드 (한국어) — 게임 고르기부터 오답노트, AI 아바타, QR 시작까지 5단계를 그대로 따라 해요.": ["YoungGo game user guide (Korean) — follow the 5 steps: pick a game, play, wrong-answer notes, AI avatar and QR start.", "ヨンゴ（YoungGo）ゲーム使用ガイド（韓国語）— ゲーム選びから復習ノート、AIアバター、QR開始までの5ステップをそのまま真似しましょう。", "YoungGo游戏使用指南（韩语）— 从选择游戏到错题本、AI角色、QR开始，跟着5步做即可。", "Hướng dẫn sử dụng game YoungGo (tiếng Hàn) — làm theo 5 bước: chọn game, chơi, sổ lỗi sai, nhân vật AI và bắt đầu bằng QR.", "Panduan penggunaan game YoungGo (bahasa Korea) — ikuti 5 langkah: pilih game, main, catatan salah, avatar AI, dan mulai via QR.", "Guía de uso del juego YoungGo (coreano) — sigue los 5 pasos: elegir juego, jugar, cuaderno de errores, avatar IA e inicio con QR."],
+"말문클릭(MalmunClick) 게임 사용 가이드 (영어) — 언어 선택부터 미로 방탈출, 오답노트, AI 선생님, 3D 카페까지 초등학생도 그대로 따라 해요.": ["MalmunClick game user guide (English) — from choosing a language to the maze escape, wrong-answer notes, AI teacher and 3D cafe, easy enough for elementary students.", "マルムンクリック（MalmunClick）ゲーム使用ガイド（英語）— 言語選択から迷路脱出、復習ノート、AI先生、3Dカフェまで小学生でもそのまま真似できます。", "MalmunClick游戏使用指南（英语）— 从选择语言到迷宫逃脱、错题本、AI老师、3D咖啡厅，小学生也能照着做。", "Hướng dẫn sử dụng game MalmunClick (tiếng Anh) — từ chọn ngôn ngữ đến thoát mê cung, sổ lỗi sai, giáo viên AI, quán cà phê 3D, học sinh tiểu học cũng làm theo được.", "Panduan penggunaan game MalmunClick (bahasa Inggris) — dari memilih bahasa hingga labirin, catatan salah, guru AI, kafe 3D; mudah diikuti siswa SD.", "Guía de uso del juego MalmunClick (inglés) — desde elegir idioma hasta el laberinto, cuaderno de errores, profe IA y café 3D; fácil de seguir para primaria."],
+"▶ 재생하기": ["▶ Play", "▶ 再生", "▶ 播放", "▶ Phát", "▶ Putar", "▶ Reproducir"],
+"🎬 영상 재생": ["🎬 Now playing", "🎬 動画再生", "🎬 正在播放", "🎬 Đang phát video", "🎬 Sedang memutar video", "🎬 Reproduciendo video"],
+"⬇ 원본 영상 새 창에서 열기 ↗": ["⬇ Open original video in a new window ↗", "⬇ 元の動画を新しいウィンドウで開く ↗", "⬇ 在新窗口打开原视频 ↗", "⬇ Mở video gốc trong cửa sổ mới ↗", "⬇ Buka video asli di jendela baru ↗", "⬇ Abrir video original en una ventana nueva ↗"],
+"※ 영상은 실제 PLAY ON 3D · 영고 · 말문클릭 화면으로 만든 공식 안내 영상이에요.": ["※ These are official guide videos made from real PLAY ON 3D · YoungGo · MalmunClick screens.", "※ 動画は実際のPLAY ON 3D・ヨンゴ・マルムンクリック画面で作った公式案内動画です。", "※ 这些是用真实 PLAY ON 3D · YoungGo · MalmunClick 画面制作的官方介绍视频。", "※ Đây là video hướng dẫn chính thức quay từ màn hình PLAY ON 3D · YoungGo · MalmunClick thật.", "※ Ini video panduan resmi dari layar asli PLAY ON 3D · YoungGo · MalmunClick.", "※ Son videos guía oficiales hechos con pantallas reales de PLAY ON 3D · YoungGo · MalmunClick."],
+"← PLAY ON 3D 메인": ["← PLAY ON 3D Home", "← PLAY ON 3D メイン", "← PLAY ON 3D 主页", "← Trang chính PLAY ON 3D", "← Beranda PLAY ON 3D", "← Inicio de PLAY ON 3D"],
+"💬 말문클릭 (한국어)": ["💬 MalmunClick (Korean)", "💬 マルムンクリック（韓国語）", "💬 MalmunClick（韩语）", "💬 MalmunClick (tiếng Hàn)", "💬 MalmunClick (Korea)", "💬 MalmunClick (coreano)"],
+"🎓 영고 (영어)": ["🎓 YoungGo (English)", "🎓 ヨンゴ（英語）", "🎓 YoungGo（英语）", "🎓 YoungGo (tiếng Anh)", "🎓 YoungGo (Inggris)", "🎓 YoungGo (inglés)"],
+"🏫 학교 · 기관 · 전시": ["🏫 School · Institution · Exhibit", "🏫 学校・機関・展示", "🏫 学校 · 机构 · 展览", "🏫 Trường · Viện · Triển lãm", "🏫 Sekolah · Instansi · Pameran", "🏫 Escuela · Institución · Exposición"],
+"카테고리": ["Category", "カテゴリ", "分类", "Danh mục", "Kategori", "Categoría"],
 };
 
 // 숫자·날짜가 섞인 동적 문구 규칙 [정규식, [EN,JA,ZH,VI,ID,ES]] ($1·$2 = 캡처 그룹)
@@ -10009,6 +10039,18 @@ export const DYN_RULES = [
 "$1 không gian · $2 trò chơi · 🎉 Chế độ sự kiện",
 "$1 ruang · $2 game · 🎉 Mode acara",
 "$1 espacios · $2 juegos · 🎉 Modo evento"
+]
+]
+,
+[
+"^🎬 (\\d+)편$",
+[
+"🎬 $1 videos",
+"🎬 動画$1本",
+"🎬 $1个视频",
+"🎬 $1 video",
+"🎬 $1 video",
+"🎬 $1 videos"
 ]
 ]
 ];
