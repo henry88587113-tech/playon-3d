@@ -1,12 +1,12 @@
 // GAME 01. 100m 달리기 — 4명 경쟁, 버튼 연타/꾹누르기/스페이스/↑/→ 로 전력 질주 → 골인 후 공통 퀴즈
-import { THREE, makeAvatar, randomAvatarConfig, buildTrack, easeOutBack, makeConfetti } from './common.js?v=20261220-rl8';
-import { makeSky } from '../three/engine.js?v=20261220-rl8';
-import { enhanceHaeundae } from '../three/landmarks.js?v=20261220-rl8';
-import { t as tr, tf } from '../core/i18n.js?v=20261220-rl8';
-import { gateHtml, createGate, setDiffHud } from './gate.js?v=20261220-rl8';
-import { sfx, unlockAudio } from '../core/sfx.js?v=20261220-rl8';
-import { DIFF3, diffIdx, diffBadge, getDifficulty } from '../core/stars.js?v=20261220-rl8';
-import { screenShake } from '../core/fx.js?v=20261220-rl8';
+import { THREE, makeAvatar, randomAvatarConfig, buildTrack, easeOutBack, makeConfetti } from './common.js?v=20261220-hub6';
+import { makeSky } from '../three/engine.js?v=20261220-hub6';
+import { enhanceHaeundae } from '../three/landmarks.js?v=20261220-hub6';
+import { t as tr, tf } from '../core/i18n.js?v=20261220-hub6';
+import { gateHtml, createGate, setDiffHud } from './gate.js?v=20261220-hub6';
+import { sfx, unlockAudio } from '../core/sfx.js?v=20261220-hub6';
+import { DIFF3, diffIdx, diffBadge, getDifficulty } from '../core/stars.js?v=20261220-hub6';
+import { screenShake } from '../core/fx.js?v=20261220-hub6';
 
 export function createRun100(ctx) {
   const { scene, camera, quizCount = 3 } = ctx;

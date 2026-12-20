@@ -5,10 +5,10 @@
 // · 종료 시 우승 시상식(1·2·3위 + 팡파레·컨페티)
 import {
   TOURN_MODE_MAP, TOURN_SPACE_MAP, getTournament, finishTournament, startTournamentDemo, simulate, casterLine, fmtRemain, makePreviewRoom, teamName,
-} from '../core/tournament.js?v=20261220-rl8';
-import { toast } from '../core/ui.js?v=20261220-rl8';
-import { applyI18n, getLang, onLangChange } from '../core/i18n.js?v=20261220-rl8';
-import { sfx, unlockAudio } from '../core/sfx.js?v=20261220-rl8';
+} from '../core/tournament.js?v=20261220-hub6';
+import { toast } from '../core/ui.js?v=20261220-hub6';
+import { applyI18n, getLang, onLangChange } from '../core/i18n.js?v=20261220-hub6';
+import { sfx, unlockAudio } from '../core/sfx.js?v=20261220-hub6';
 
 const SPACE_LABEL = { dokdo: '독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };
 const SPACE_TAG = { dokdo: '독도 글로벌 체험관', malmun: '말문클릭 카페 탈출', younggo: '영고학원 3D 방탈출', hangyeore: '한겨레중 1~3층 반탈출', uiwang: '의왕시청소년수련관 3D' };

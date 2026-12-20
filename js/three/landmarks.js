@@ -1,8 +1,8 @@
 // PLAY ON 3D — 관광지 상징물 '실제 느낌 + 생동감' 고퀄리티 3D 랜드마크 모음
 // · 무료·저작권 안전 자료만 사용: 직접 만든 절차적 모델/텍스처 + CC0/공공도메인 사진(assets/*, 출처는 라이선스 모달에 표기)
 // · 실시간 바다 파도 셰이더 · 바위 질감 · 벚꽃/꽃잎 · 유채꽃 · 풍력발전기 · 케이블카 · 비행기 · 공항철도 · 광안대교 · 감천마을 · 독도 등대/태극기
-import { THREE, toon, basicMat, canvasTex, makeCloud, makeSky } from './engine.js?v=20261220-rl8';
-import { drawTaegeukgi } from '../core/flags.js?v=20261220-rl8';
+import { THREE, toon, basicMat, canvasTex, makeCloud, makeSky } from './engine.js?v=20261220-hub6';
+import { drawTaegeukgi } from '../core/flags.js?v=20261220-hub6';
 
 const UP = new THREE.Vector3(0, 1, 0);
 

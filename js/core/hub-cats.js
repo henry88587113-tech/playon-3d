@@ -1,6 +1,6 @@
 // PLAY ON 3D — 🌐 통합 허브 · 대여 공간 카테고리 필터 탭
 // · .hub-cats 안의 .cat-tab[data-cat] 을 누르면 같은 부모 영역의 .hub-card[data-cats] 중 해당 카테고리만 보여 줍니다.
-// · 카드에 data-cats="malmun younggo" 처럼 공백으로 구분해 여러 카테고리를 지정할 수 있어요. (예: AI 동물 헌터 3D)
+// · 카드에 data-cats="malmun younggo" 처럼 공백으로 구분해 여러 카테고리를 지정할 수 있어요.
 export const HUB_CATS = [
   { id: 'all', name: '전체' },
   { id: 'malmun', name: '💬 말문클릭 (한국어)' },

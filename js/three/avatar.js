@@ -1,5 +1,5 @@
 // PLAY ON 3D — 카툰 로우폴리 아바타 (캐릭터 컬러 · 헤어 스타일 · 의상 스타일)
-import { THREE, toon, makeLabelSprite } from './engine.js?v=20261220-rl8';
+import { THREE, toon, makeLabelSprite } from './engine.js?v=20261220-hub6';
 
 export const AVATAR_COLORS = [
   { id: 'coral', hex: '#ff8a5b', name: '코랄' },

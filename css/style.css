@@ -1279,6 +1279,7 @@ a.live-card:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(47
 .hub-meta { padding: 13px 15px 15px; display: flex; flex-direction: column; gap: 7px; }
 .hub-tag { align-self: flex-start; font-size: 11px; font-weight: 800; color: #2d55c8; background: #eef4ff; border: 1px solid #d3e0ff; border-radius: 999px; padding: 3px 9px; }
 .hub-meta h3 { margin: 0; font-size: 15px; color: #1f2f5c; line-height: 1.35; }
+.hub-extra { margin: 0; align-self: flex-start; font-size: 12px; font-weight: 800; color: #12795a; background: #e8fbf2; border: 1px solid #b9ebd6; border-radius: 10px; padding: 5px 9px; line-height: 1.35; }
 .hub-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: #7a88a8; border-top: 1px dashed #e3ecff; padding-top: 10px; }
 .hub-go { font-weight: 900; color: #2d55c8; white-space: nowrap; }
 .hub-go.soon { color: #b58a00; }
@@ -1495,6 +1496,7 @@ img { max-width: 100%; }
   .hub-meta { padding: 12px 14px 14px; gap: 6px; }
   .hub-meta h3 { font-size: 14.5px; overflow-wrap: anywhere; }
   .hub-tag { font-size: 10.5px; padding: 3px 8px; }
+  .hub-extra { font-size: 11.5px; padding: 4px 8px; }
   .hub-foot { flex-wrap: wrap; row-gap: 4px; font-size: 11.5px; line-height: 1.4; }
   .hub-foot > span:first-child { min-width: 0; flex: 1 1 auto; }
   .hub-go { margin-left: auto; }
