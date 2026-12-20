@@ -1,6 +1,6 @@
 // PLAY ON 3D — 신규 3D 미니게임 6종 공통 도우미 (터치·클릭 한 번으로 조작 · 효과음 · 다국어)
-import { THREE, toon, basicMat, canvasTex, makeLabelSprite } from '../three/engine.js?v=20261220-err1';
-import { makeSky } from '../three/engine.js?v=20261220-err1';
+import { THREE, toon, basicMat, canvasTex, makeLabelSprite } from '../three/engine.js?v=20261220-desk1';
+import { makeSky } from '../three/engine.js?v=20261220-desk1';
 
 export { THREE, toon, basicMat, canvasTex, makeLabelSprite, makeSky };
 

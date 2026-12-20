@@ -1,10 +1,11 @@
 // PLAY ON 3D — 메인 랜딩(로비): ZEP 스타일 밝고 직관적인 3D 교육 게임 플랫폼 첫 화면
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-err1';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-err1';
-import { spaceArt, gameArt } from '../core/art.js?v=20261220-err1';
-import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261220-err1';
-import { openModal, closeModal, toast, copyText } from '../core/ui.js?v=20261220-err1';
-import { unlockAudio } from '../core/sfx.js?v=20261220-err1';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-desk1';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-desk1';
+import { spaceArt, gameArt } from '../core/art.js?v=20261220-desk1';
+import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261220-desk1';
+import { openModal, closeModal, toast, copyText } from '../core/ui.js?v=20261220-desk1';
+import { unlockAudio } from '../core/sfx.js?v=20261220-desk1';
+import { getLogos } from '../core/store.js?v=20261220-desk1';
 
 // 실제 3D 캡처 썸네일 (없으면 기존 SVG 아트로 자동 폴백)
 const SPACE_IMG = {
@@ -66,13 +67,18 @@ async function sharePlayOnPage() {
   toast('링크가 복사됐어요!', 'ok');
 }
 function thumb(img, art, alt) { return img ? `<img class="card-img" src="${img}" alt="${alt}" loading="lazy">` : art; }
-import { createStage, THREE } from '../three/engine.js?v=20261220-err1';
-import { buildWorld } from '../three/worlds.js?v=20261220-err1';
-import { createAvatar } from '../three/avatar.js?v=20261220-err1';
+import { createStage, THREE } from '../three/engine.js?v=20261220-desk1';
+import { buildWorld } from '../three/worlds.js?v=20261220-desk1';
+import { createAvatar } from '../three/avatar.js?v=20261220-desk1';
 
 export function mountHome(root, app) {
   const cleanups = [];
-  root.innerHTML = `
+    // 독도 글로벌 카드 로고: 로고가 올라와 있을 때만 공개 배너에 표시
+  const _logos = getLogos();
+  const gbLogosHtml = [['uiwang', '의왕시'], ['dokdoLove', '독도사랑회']]
+    .filter(([k]) => _logos[k] && _logos[k].dataUrl)
+    .map(([k, t]) => `<img class="gb-logo-img" src="${_logos[k].dataUrl}" alt="${t} 로고">`).join('');
+root.innerHTML = `
   <div class="landing notranslate" translate="no">
     <header class="nav">
       <a class="brand" href="#/"><span class="brand-mark">🎮</span><span class="brand-name">PLAY ON <b>3D</b></span></a>
@@ -98,7 +104,7 @@ export function mountHome(root, app) {
         <p class="hero-sub">설치 없이 웹에서 바로! 공간과 게임을 고르고 문제만 올리면 수업·행사가 3D 게임으로 변해요.</p>
         <div class="hero-cta">
           <a class="btn btn-hero" href="#/create" id="hero-create">3D 방 만들기 (1분) <span>→</span></a>
-          <a class="btn btn-hero-ghost" href="#/room/DOKDO" id="hero-dokdo">🇰🇷 독도 행사 맵 바로 체험</a>
+          <a class="btn btn-hero-ghost" href="#/room/DOKDO" id="hero-dokdo"><span class="hero-dokdo-flag">🇰🇷</span> <span>독도 행사 맵 바로 체험</span></a>
           <button type="button" class="btn btn-hero-ghost pwa-hero-btn" data-pwa-install id="hero-install">📲 <span class="pwa-label">앱 설치</span></button>
         </div>
         <ul class="hero-points">
@@ -126,7 +132,7 @@ export function mountHome(root, app) {
           <a class="btn btn-teal" href="#/dokdo-global" id="home-global-enter">🌏 독도 글로벌 체험관 입장 →</a>
           <a class="btn btn-white" href="#/rentals">🏢 대여 공간 전체 보기</a>
         </div>
-        <div class="gb-logos"><span class="logo-ph sm"><b>의왕시 로고 자리</b><small>[승인본 교체]</small></span><span class="logo-ph sm"><b>독도사랑회 로고 자리</b><small>[승인본 교체]</small></span></div>
+        ${gbLogosHtml ? `<div class="gb-logos">${gbLogosHtml}</div>` : ''}
       </div>
       <div class="gb-art">
         <div class="gb-course-row"><span class="gb-course-tag" style="--c:#4f7cff">✈️ A 인천공항</span><span class="gb-arrow">→</span><span class="gb-course-tag" style="--c:#ff8a3c">🏝️ B 제주</span><span class="gb-arrow">→</span><span class="gb-course-tag" style="--c:#1fb573">🌊 C 부산</span></div>
@@ -248,14 +254,13 @@ export function mountHome(root, app) {
           </div>
         </a>
       </div>
-      <p class="hub-credit">사진 출처 · 독도·말문클릭·의왕수련관·독도사랑회 의왕지회 전시관 = 실제 3D 캡처 / 영고·한겨레중 = Wikimedia Commons CC0 (제작자: Wikideas1 · TheCatalyst31) / 의왕시청소년수련관: 제공 사진 / 한겨레중학교: 제공 사진</p>
-      <p class="hub-note">🔁 각 3D 체험관 오른쪽 위에는 <b>← PLAY ON 3D 허브</b> 버튼이 들어가도록 맞추고 있어요. (독도·말문클릭·영고학원·한겨레중·의왕수련관·독도사랑회 의왕지회 전시관 6곳 모두 적용)</p>
+      <p class="hub-credit">사진 출처 · 독도·말문클릭·독도사랑회 의왕지회 전시관 = 실제 3D 캡처 / 영고 = Wikimedia Commons CC0 (제작자: Wikideas1 · TheCatalyst31) / 의왕시청소년수련관·한겨레중학교 = 제공 사진</p>
     </section>
 
     <section class="dokdo-banner" id="dokdo">
       <div class="dokdo-text">
         <div class="tag-row"><span class="tag tag-red">추천 샘플</span><span class="tag tag-yellow">클릭 한 번으로 바로 체험</span></div>
-        <h2>🇰🇷 독도 행사 맵 <small>바로 체험</small></h2>
+        <h2><span class="dokdo-flag">🇰🇷</span> <span>독도 행사 맵</span> <small>바로 체험</small></h2>
         <p>동해 바다 위 독도에서 펼쳐지는 행사! <b>독도 골든벨</b> 문제를 풀고, 달리기·박 터뜨리기 게임까지 한 번에 즐겨요.</p>
         <div class="dokdo-cta">
           <a class="btn btn-red" href="#/room/DOKDO" id="dokdo-enter">🚀 지금 바로 입장 →</a>
@@ -343,7 +348,7 @@ export function mountHome(root, app) {
       </div>
 
       <div class="research-chart-wrap">
-        <div class="research-legend"><span class="lg lg-a"></span>기존 수업<span class="lg lg-b"></span>게임 기반 수업</div>
+        <div class="research-legend"><span class="lg lg-a"></span><span>기존 수업</span><span class="lg lg-b"></span><span>게임 기반 수업</span></div>
         <div class="research-chart" role="img" aria-label="기존 수업과 게임 기반 수업의 점수 비교 막대그래프">
           <div class="rc-row">
             <div class="rc-label">대만 영어 수업<br><small>Hung, 2017</small></div>
@@ -364,7 +369,7 @@ export function mountHome(root, app) {
       </div>
 
       <p class="research-note">※ 위 수치는 게임 기반 학습 플랫폼(Kahoot!)에 대한 국제 학술 연구 결과이며, 본 서비스의 자체 측정 결과가 아닙니다.</p>
-      <p class="research-src">출처 · Wang, A. I., &amp; Tahir, R. (2020). Computers &amp; Education, Vol. 149. <a href="https://doi.org/10.1016/j.compedu.2020.103818" target="_blank" rel="noopener noreferrer">doi.org/10.1016/j.compedu.2020.103818</a></p>
+      <p class="research-src"><span>출처 · Wang, A. I., &amp; Tahir, R. (2020). Computers &amp; Education, Vol. 149.</span> <a href="https://doi.org/10.1016/j.compedu.2020.103818" target="_blank" rel="noopener noreferrer">doi.org/10.1016/j.compedu.2020.103818</a></p>
     </section>
 
     ${reviewsSectionHtml()}

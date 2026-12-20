@@ -1,6 +1,38 @@
 // PLAY ON 3D — 7개국어 자체 사전 (0원 · 외부 번역 API 없음 · 자동 생성 파일)
 // 키: 화면의 한국어 원문 그대로 / 값: [EN, JA, ZH, VI, ID, ES]
 export const DICT = {
+"0": [
+"0",
+"0",
+"0",
+"0",
+"0",
+"0"
+],
+"25": [
+"25",
+"25",
+"25",
+"25",
+"25",
+"25"
+],
+"50": [
+"50",
+"50",
+"50",
+"50",
+"50",
+"50"
+],
+"75": [
+"75",
+"75",
+"75",
+"75",
+"75",
+"75"
+],
 "공간 템플릿": [
 "Space Templates",
 "空間テンプレート",
@@ -188,7 +220,7 @@ export const DICT = {
 "의왕시 × 의왕시 독도사랑회": [
 "Uiwang City × Uiwang Dokdo Love Association",
 "義王市 × 義王市独島愛会",
-"议旺市 × 议旺市独岛之爱会",
+"义王市 × 义王市独岛之爱会",
 "TP Uiwang × Hội Yêu Dokdo Uiwang",
 "Kota Uiwang × Asosiasi Cinta Dokdo Uiwang",
 "Ciudad de Uiwang × Asociación Amor a Dokdo de Uiwang"
@@ -196,7 +228,7 @@ export const DICT = {
 "의왕시 독도사랑회": [
 "Uiwang Dokdo Love Association",
 "義王市独島愛会",
-"议旺市独岛之爱会",
+"义王市独岛之爱会",
 "Hội Yêu Dokdo Uiwang",
 "Asosiasi Cinta Dokdo Uiwang",
 "Asociación Amor a Dokdo de Uiwang"
@@ -204,7 +236,7 @@ export const DICT = {
 "의왕시 · 독도사랑회": [
 "Uiwang City · Dokdo Love Association",
 "義王市・独島愛会",
-"议旺市 · 独岛之爱会",
+"义王市 · 独岛之爱会",
 "TP Uiwang · Hội Yêu Dokdo",
 "Kota Uiwang · Asosiasi Cinta Dokdo",
 "Ciudad de Uiwang · Asociación Amor a Dokdo"
@@ -212,7 +244,7 @@ export const DICT = {
 "의왕시 로고 자리": [
 "Uiwang City logo slot",
 "義王市ロゴ枠",
-"议旺市标志位",
+"义王市标志位",
 "Ô logo TP Uiwang",
 "Slot logo Kota Uiwang",
 "Espacio para logo de Uiwang"
@@ -224,22 +256,6 @@ export const DICT = {
 "Ô logo Hội Yêu Dokdo",
 "Slot logo Asosiasi Cinta Dokdo",
 "Espacio para logo Asoc. Amor a Dokdo"
-],
-"[승인본 교체]": [
-"[Replace with approved logo]",
-"[承認版に差し替え]",
-"[替换为批准版]",
-"[Thay bằng bản được duyệt]",
-"[Ganti dengan versi resmi]",
-"[Sustituir por versión aprobada]"
-],
-"📤 승인본 업로드": [
-"📤 Upload approved logo",
-"📤 承認版をアップロード",
-"📤 上传批准版",
-"📤 Tải lên bản được duyệt",
-"📤 Unggah logo resmi",
-"📤 Subir logo aprobado"
 ],
 "📤 교체": [
 "📤 Replace",
@@ -2076,7 +2092,7 @@ export const DICT = {
 "🏢 의왕시 · 독도사랑회 로고 자리": [
 "🏢 Uiwang City · Dokdo Love Assoc. logo slot",
 "🏢 義王市・独島愛会ロゴ枠",
-"🏢 议旺市 · 独岛之爱会标志位",
+"🏢 义王市 · 独岛之爱会标志位",
 "🏢 Ô logo TP Uiwang · Hội Yêu Dokdo",
 "🏢 Slot logo Kota Uiwang · Asosiasi Cinta Dokdo",
 "🏢 Espacio para logo de Uiwang · Asoc. Amor a Dokdo"
@@ -2084,7 +2100,7 @@ export const DICT = {
 "🏢 의왕시 · 의왕시 독도사랑회 로고 자리": [
 "🏢 Uiwang City · Dokdo Love Assoc. logo slot",
 "🏢 義王市・義王市独島愛会ロゴ枠",
-"🏢 议旺市 · 议旺市独岛之爱会标志位",
+"🏢 义王市 · 义王市独岛之爱会标志位",
 "🏢 Ô logo TP Uiwang · Hội Yêu Dokdo Uiwang",
 "🏢 Slot logo Kota Uiwang · Asosiasi Cinta Dokdo Uiwang",
 "🏢 Espacio para logo de Ciudad de Uiwang · Asoc. Amor a Dokdo"
@@ -2260,7 +2276,7 @@ export const DICT = {
 "의왕시와 독도사랑회가 함께 독도의 가치를 알리고 글로벌 체험관을 운영합니다.": [
 "Uiwang City and the Dokdo Love Association spread the value of Dokdo together and run the Global Pavilion.",
 "義王市と独島愛会がともに独島の価値を伝え、グローバル体験館を運営しています。",
-"议旺市与独岛之爱会共同宣传独岛的价值，运营全球体验馆。",
+"义王市与独岛之爱会共同宣传独岛的价值，运营全球体验馆。",
 "TP Uiwang và Hội Yêu Dokdo cùng lan tỏa giá trị Dokdo và vận hành Nhà trải nghiệm toàn cầu.",
 "Kota Uiwang dan Asosiasi Cinta Dokdo bersama menyebarkan nilai Dokdo dan mengelola Paviliun Global.",
 "La ciudad de Uiwang y la Asociación Amor a Dokdo difunden juntos el valor de Dokdo y gestionan el Pabellón Global."
@@ -2284,7 +2300,7 @@ export const DICT = {
 "메인 무대 LED 스크린에는 행사 문구와 홍보 안내가 흐르고, 무대 양옆에는 의왕시와 의왕시 독도사랑회 로고 자리가 마련되어 있어요.": [
 "The main stage LED screen displays event messages and promotions, and both sides of the stage have logo slots for Uiwang City and the Uiwang Dokdo Love Association.",
 "メインステージのLEDスクリーンにはイベントのメッセージや案内が流れ、ステージの両脇には義王市と義王市独島愛会のロゴ枠があります。",
-"主舞台LED大屏滚动播放活动信息和宣传内容，舞台两侧设有议旺市和议旺市独岛之爱会的标志位。",
+"主舞台LED大屏滚动播放活动信息和宣传内容，舞台两侧设有义王市和义王市独岛之爱会的标志位。",
 "Màn hình LED sân khấu chính chiếu thông điệp và quảng bá sự kiện, hai bên sân khấu có ô logo TP Uiwang và Hội Yêu Dokdo Uiwang.",
 "Layar LED panggung utama menampilkan pesan acara dan promosi, dan di kedua sisi panggung tersedia slot logo Kota Uiwang serta Asosiasi Cinta Dokdo Uiwang.",
 "La pantalla LED del escenario principal muestra mensajes y avisos del evento, y a ambos lados hay espacios para los logos de Ciudad de Uiwang y la Asociación Amor a Dokdo de Uiwang."
@@ -2500,7 +2516,7 @@ export const DICT = {
 "의왕시 · 의왕시 독도사랑회 로고": [
 "Uiwang City · Uiwang Dokdo Love Association logo",
 "義王市・義王市独島愛会ロゴ",
-"议旺市 · 议旺市独岛之爱会标志",
+"义王市 · 义王市独岛之爱会标志",
 "Logo TP Uiwang · Hội Yêu Dokdo Uiwang",
 "Logo Kota Uiwang · Asosiasi Cinta Dokdo Uiwang",
 "Logo Ciudad de Uiwang · Asociación Amor a Dokdo de Uiwang"
@@ -2524,7 +2540,7 @@ export const DICT = {
 "🏢 의왕시 · 의왕시 독도사랑회 로고는 승인된 원본을 받기 전까지 플레이스홀더로 표시하며, 승인본을 받으면 [📤 승인본 업로드] 슬롯으로 교체합니다. 무단 복제하지 않습니다.": [
 "🏢 The Uiwang City and Uiwang Dokdo Love Association logos show as placeholders until the approved originals arrive; once received, replace them via the [📤 Upload approved logo] slot. Nothing is copied without permission.",
 "🏢 義王市・義王市独島愛会のロゴは承認版を受領するまでプレースホルダーで表示し、受領後は[📤 承認版をアップロード]枠で差し替えます。無断複製はしません。",
-"🏢 议旺市和议旺市独岛之爱会的标志在收到批准原件前显示为占位符，收到后通过[📤 上传批准版]位置替换。绝不擅自复制。",
+"🏢 义王市和义王市独岛之爱会的标志在收到批准原件前显示为占位符，收到后通过[📤 上传批准版]位置替换。绝不擅自复制。",
 "🏢 Logo TP Uiwang và Hội Yêu Dokdo Uiwang hiển thị ô tạm đến khi nhận bản gốc được duyệt; khi có thể thay qua ô [📤 Tải lên bản được duyệt]. Không sao chép trái phép.",
 "🏢 Logo Kota Uiwang dan Asosiasi Cinta Dokdo Uiwang ditampilkan sebagai placeholder sampai versi resmi diterima; setelah itu ganti lewat slot [📤 Unggah logo resmi]. Tidak menyalin tanpa izin.",
 "🏢 Los logos de Ciudad de Uiwang y la Asociación Amor a Dokdo de Uiwang aparecen como marcadores hasta recibir los originales aprobados; luego se sustituyen en el espacio [📤 Subir logo aprobado]. No se copia nada sin permiso."
@@ -3289,14 +3305,6 @@ export const DICT = {
 "🎫 Tautan masuk · QR · statistik admin terbit otomatis",
 "🎫 Enlace de entrada · QR · estadísticas de admin generados automáticamente"
 ],
-"ℹ️ 1차 버전: 새로 만든 대여 공간과 플레이 기록은 이 브라우저(localStorage)에 즉시 저장되어 새로고침해도 유지돼요. 기관별 서버 분리·학생 30명 동시 접속은 2차에서 Firebase / Colyseus로 연결할 예정이며, 지금은 0원으로 운영돼요.": [
-"ℹ️ v1: New rental spaces and play records are saved right away in this browser (localStorage) and stay after refresh. Per-institution servers and 30 simultaneous students will connect via Firebase / Colyseus in v2; for now it runs at zero cost.",
-"ℹ️ 第1版：新しく作ったレンタルスペースとプレイ記録はこのブラウザ（localStorage）に即保存され、再読み込みしても残ります。機関別サーバー分離・生徒30名同時接続は第2版でFirebase／Colyseusにつなぐ予定で、今は0円で運営しています。",
-"ℹ️ 第1版：新建的租赁空间和游戏记录会立即保存在本浏览器（localStorage）中，刷新后仍会保留。按机构分离服务器、30名学生同时在线将在第2版通过 Firebase / Colyseus 连接，目前零成本运营。",
-"ℹ️ Bản 1: Không gian cho thuê mới và bản ghi chơi được lưu ngay trong trình duyệt này (localStorage), giữ nguyên khi tải lại. Máy chủ riêng theo tổ chức và 30 học sinh đồng thời sẽ nối qua Firebase / Colyseus ở bản 2; hiện vận hành 0 đồng.",
-"ℹ️ Versi 1: Ruang sewa baru dan catatan permainan langsung tersimpan di browser ini (localStorage) dan tetap ada setelah dimuat ulang. Server terpisah per institusi dan 30 siswa bersamaan akan dihubungkan via Firebase / Colyseus di versi 2; saat ini berjalan tanpa biaya.",
-"ℹ️ Versión 1: los nuevos espacios en alquiler y los registros de juego se guardan al instante en este navegador (localStorage) y siguen ahí al recargar. Los servidores por institución y 30 estudiantes simultáneos se conectarán con Firebase / Colyseus en la versión 2; por ahora funciona sin coste."
-],
 "카드에서 바로 입장하거나, 초대 링크·QR을 보내고, 관리자 통계를 확인하세요.": [
 "Enter right from a card, send the invite link/QR, or check admin statistics.",
 "カードからすぐ入場するか、招待リンク・QRを送って、管理者統計を確認しましょう。",
@@ -3459,8 +3467,8 @@ export const DICT = {
 ],
 "배움누리": [
 "Baeumnuri",
-"ペウムヌリ",
-"배움누리",
+"Baeumnuri",
+"Baeumnuri",
 "Baeumnuri",
 "Baeumnuri",
 "Baeumnuri"
@@ -3468,7 +3476,7 @@ export const DICT = {
 "배움누리 데모 학원": [
 "Baeumnuri Demo Academy",
 "ペウムヌリ デモ学院",
-"배움누리 示范学院",
+"Baeumnuri 示范学院",
 "Học viện demo Baeumnuri",
 "Akademi Demo Baeumnuri",
 "Academia demo Baeumnuri"
@@ -3476,7 +3484,7 @@ export const DICT = {
 "🏫 배움누리 데모 학원": [
 "🏫 Baeumnuri Demo Academy",
 "🏫 ペウムヌリ デモ学院",
-"🏫 배움누리 示范学院",
+"🏫 Baeumnuri 示范学院",
 "🏫 Học viện demo Baeumnuri",
 "🏫 Akademi Demo Baeumnuri",
 "🏫 Academia demo Baeumnuri"
@@ -3682,12 +3690,12 @@ export const DICT = {
 "Correctas ÷ total respondidas"
 ],
 "유효 학습시간": [
-"Effective study time",
+"Active learning time",
 "有効学習時間",
 "有效学习时间",
 "Thời gian học hiệu quả",
 "Waktu belajar efektif",
-"Tiempo efectivo de estudio"
+"Tiempo de aprendizaje efectivo"
 ],
 "게임·문제 풀이 활동 시간": [
 "Time in games and quizzes",
@@ -3932,7 +3940,7 @@ export const DICT = {
 "독도 글로벌 체험관 (의왕시 × 의왕시 독도사랑회)": [
 "Dokdo Global Pavilion (Uiwang City × Uiwang Dokdo Love Association)",
 "独島グローバル体験館（義王市×義王市独島愛会）",
-"独岛全球体验馆（议旺市 × 议旺市独岛之爱会）",
+"独岛全球体验馆（义王市 × 义王市独岛之爱会）",
 "Nhà trải nghiệm Dokdo toàn cầu (TP Uiwang × Hội Yêu Dokdo Uiwang)",
 "Paviliun Global Dokdo (Kota Uiwang × Asosiasi Cinta Dokdo Uiwang)",
 "Pabellón Global de Dokdo (Ciudad de Uiwang × Asociación Amor a Dokdo de Uiwang)"
@@ -4618,12 +4626,12 @@ export const DICT = {
 "Ej.: 3.º B Concurso de cultura de Corea"
 ],
 "대한민국 태극기": [
-"Taegeukgi (flag of Korea)",
-"大韓民国太極旗",
-"大韩民国太极旗",
-"Cờ Taegeukgi Hàn Quốc",
-"Bendera Taegeukgi Korea",
-"Bandera Taegeukgi de Corea"
+"Flag of South Korea",
+"大韓民国国旗",
+"大韩民国国旗",
+"Quốc kỳ Hàn Quốc",
+"Bendera Korea Selatan",
+"Bandera de Corea del Sur"
 ],
 "출발": [
 "Depart",
@@ -5993,38 +6001,6 @@ export const DICT = {
 "Universitas Purdue, AS",
 "Universidad Purdue, EE. UU."
 ],
-"0": [
-"0",
-"0",
-"0",
-"0",
-"0",
-"0"
-],
-"25": [
-"25",
-"25",
-"25",
-"25",
-"25",
-"25"
-],
-"50": [
-"50",
-"50",
-"50",
-"50",
-"50",
-"50"
-],
-"75": [
-"75",
-"75",
-"75",
-"75",
-"75",
-"75"
-],
 "100점": [
 "100",
 "100点",
@@ -6076,7 +6052,7 @@ export const DICT = {
 "☕ 말문클릭 3D · 카페 탈출": [
 "☕ Malmun Click 3D · Cafe Escape",
 "☕ マルムンクリック3D・カフェ脱出",
-"☕ 말문클릭 3D · 咖啡馆逃脱",
+"☕ Malmun Click 3D · 咖啡馆逃脱",
 "☕ Malmun Click 3D · Thoát quán cà phê",
 "☕ Malmun Click 3D · Kabur Kafe",
 "☕ Malmun Click 3D · Escape del café"
@@ -6122,12 +6098,12 @@ export const DICT = {
 "Espacio demo 3D en inglés para ventas y consultas de academias."
 ],
 "🏫 한겨레중학교 1~3층 반탈출": [
-"🏫 Han-gyeore Middle School · Floor 1–3 Class Escape",
+"🏫 Hangyeore Middle School · Floors 1–3 Class Escape",
 "🏫 ハンギョレ中学校1～3階クラス脱出",
-"🏫 韩겨레中学1~3层班级逃脱",
-"🏫 Trường THCS Han-gyeore · Thoát lớp tầng 1–3",
-"🏫 SMP Han-gyeore · Kabur Kelas Lantai 1–3",
-"🏫 Instituto Han-gyeore · Escape por clases, pisos 1–3"
+"🏫 韩民族中学1~3层班级逃脱",
+"🏫 Trường THCS Hangyeore · Thoát lớp tầng 1–3",
+"🏫 SMP Hangyeore · Kabur Kelas Lantai 1–3",
+"🏫 Instituto Hangyeore · Escape por clases, pisos 1–3"
 ],
 "교실·복도·계단을 누비는 학교 층별 반탈출.": [
 "A floor-by-floor class escape across classrooms, corridors and stairs.",
@@ -6140,7 +6116,7 @@ export const DICT = {
 "🏛️ 의왕시청소년수련관": [
 "🏛️ Uiwang Youth Center",
 "🏛️ 義王市青少年修練館",
-"🏛️ 议旺市青少年修炼馆",
+"🏛️ 义王市青少年修炼馆",
 "🏛️ Trung tâm Thanh thiếu niên Uiwang",
 "🏛️ Pusat Pemuda Uiwang",
 "🏛️ Centro Juvenil de Uiwang"
@@ -6162,12 +6138,12 @@ export const DICT = {
 "Próximamente"
 ],
 "🌐 라이브 대여 공간": [
-"🌐 Live rental spaces",
+"🌐 Live Rental Spaces",
 "🌐 ライブレンタルスペース",
-"🌐 实时租赁空间",
-"🌐 Không gian cho thuê trực tiếp",
-"🌐 Ruang sewa live",
-"🌐 Espacios en alquiler en vivo"
+"🌐 线上租赁空间",
+"🌐 Không gian cho thuê trực tuyến",
+"🌐 Ruang Sewa Langsung",
+"🌐 Espacios en alquiler en directo"
 ],
 "이미 운영 중인 <b>라이브 3D 대여 공간</b>이에요. <b>입장하기 →</b>를 누르면 실제 사이트로 이동합니다. (관리자 통계는 해당 사이트에서 확인)": [
 "These are <b>live 3D rental spaces</b> already running. <b>Enter →</b> takes you to the real site (admin stats are shown there).",
@@ -6204,7 +6180,7 @@ export const DICT = {
 "ℹ️ 관리자 안내: 이 공간의 방문·정답 통계는 말문클릭 3D 사이트의 관리 화면에서 확인하세요.": [
 "ℹ️ Admin note: visit and accuracy stats for this space are in the Malmun Click 3D admin screen.",
 "ℹ️ 管理者案内：この空間の訪問・正答統計はマルムンクリック3Dサイトの管理画面で確認してください。",
-"ℹ️ 管理员提示：该空间的访问·答题统计请在말문클릭 3D网站的管理界面查看。",
+"ℹ️ 管理员提示：该空间的访问·答题统计请在Malmun Click 3D网站的管理界面查看。",
 "ℹ️ Ghi chú quản trị: thống kê truy cập và trả lời đúng của không gian này xem ở trang quản trị Malmun Click 3D.",
 "ℹ️ Catatan admin: statistik kunjungan dan akurasi ruang ini ada di layar admin Malmun Click 3D.",
 "ℹ️ Nota de administración: las estadísticas de visitas y aciertos de este espacio están en el panel de Malmun Click 3D."
@@ -6252,7 +6228,7 @@ export const DICT = {
 "이 페이지 하나만 열면 <b>독도 · 말문클릭 · 영고 · 한겨레중 · 의왕수련관</b> 3D 체험관으로 바로 들어갈 수 있어요. 각 체험관에는 <b>← PLAY ON 3D 허브로 돌아가기</b> 동선을 연결합니다.": [
 "Open just this page to enter the <b>Dokdo · Malmun Click · Younggo · Han-gyeore · Uiwang</b> 3D pavilions. Each pavilion gets a <b>← Back to PLAY ON 3D Hub</b> path.",
 "このページ1つで<b>独島・マルムンクリック・ヨンゴ・ハンギョレ中・義王修練館</b>の3D体験館へすぐ入れます。各体験館には<b>← PLAY ON 3Dハブに戻る</b>動線をつなぎます。",
-"打开这一页即可进入<b>独岛·말문클릭·永高·韩겨레中·议旺修炼馆</b>3D体验馆。每个体验馆都连上<b>← 返回 PLAY ON 3D 枢纽</b>的动线。",
+"打开这一页即可进入<b>独岛·Malmun Click·永高·韩民族中·义王修炼馆</b>3D体验馆。每个体验馆都连上<b>← 返回 PLAY ON 3D 枢纽</b>的动线。",
 "Mở trang này để vào các nhà 3D <b>Dokdo · Malmun Click · Younggo · Han-gyeore · Uiwang</b>. Mỗi nơi có đường dẫn <b>← Về trung tâm PLAY ON 3D</b>.",
 "Buka halaman ini untuk masuk paviliun 3D <b>Dokdo · Malmun Click · Younggo · Han-gyeore · Uiwang</b>. Setiap paviliun punya jalur <b>← Kembali ke Hub PLAY ON 3D</b>.",
 "Abre esta página para entrar en los pabellones 3D <b>Dokdo · Malmun Click · Younggo · Han-gyeore · Uiwang</b>. Cada uno tendrá <b>← Volver al Hub PLAY ON 3D</b>."
@@ -6324,7 +6300,7 @@ export const DICT = {
 "🏫 한겨레중학교 1~3층 반별 3D 반탈출": [
 "🏫 Han-gyeore Middle School · Floors 1–3 Class Escape",
 "🏫 ハンギョレ中学校1～3階クラス脱出",
-"🏫 韩겨레中学1~3层班级逃脱",
+"🏫 韩民族中学1~3层班级逃脱",
 "🏫 Trường Han-gyeore · Thoát lớp tầng 1–3",
 "🏫 SMP Han-gyeore · Kabur Kelas Lantai 1–3",
 "🏫 Instituto Han-gyeore · Escape por clases 1–3"
@@ -6348,7 +6324,7 @@ export const DICT = {
 "🏛️ 의왕시청소년수련관 3D 체험관": [
 "🏛️ Uiwang Youth Center 3D Pavilion",
 "🏛️ 義王市青少年修練館3D体験館",
-"🏛️ 议旺市青少年修炼馆3D体验馆",
+"🏛️ 义王市青少年修炼馆3D体验馆",
 "🏛️ Nhà 3D Trung tâm Thanh thiếu niên Uiwang",
 "🏛️ Paviliun 3D Pusat Pemuda Uiwang",
 "🏛️ Pabellón 3D del Centro Juvenil de Uiwang"
@@ -6368,14 +6344,6 @@ export const DICT = {
 "Xem không gian cho thuê →",
 "Lihat ruang sewa →",
 "Ver espacios en alquiler →"
-],
-"🔁 각 3D 체험관 오른쪽 위에는 <b>← PLAY ON 3D 허브</b> 버튼이 들어가도록 맞추고 있어요. (독도·말문클릭은 적용, 신규 3곳은 오픈과 함께 적용)": [
-"🔁 Each 3D pavilion is being fitted with a <b>← PLAY ON 3D Hub</b> button in the top corner (Dokdo and Malmun Click applied; the three new ones at launch).",
-"🔁 各3D体験館の右上に<b>← PLAY ON 3Dハブ</b>ボタンを入れるよう調整中です（独島・マルムンクリックは適用済み、新規3つはオープン時に適用）。",
-"🔁 每个3D体验馆右上角都会加入<b>← PLAY ON 3D 枢纽</b>按钮（独岛·말문클릭已应用，新增3处随开放应用）。",
-"🔁 Mỗi nhà 3D sẽ có nút <b>← Hub PLAY ON 3D</b> ở góc phải (Dokdo và Malmun Click đã áp dụng; 3 nơi mới khi mở).",
-"🔁 Setiap paviliun 3D akan punya tombol <b>← Hub PLAY ON 3D</b> di kanan atas (Dokdo & Malmun Click sudah; 3 baru saat dibuka).",
-"🔁 Cada pabellón 3D tendrá un botón <b>← Hub PLAY ON 3D</b> arriba a la derecha (Dokdo y Malmun Click ya; los tres nuevos al abrir)."
 ],
 "← PLAY ON 3D 허브로 돌아가기": [
 "← Back to PLAY ON 3D Hub",
@@ -7241,14 +7209,6 @@ export const DICT = {
 "🟢 LIVE 4 · 🛠 Segera 1",
 "🟢 LIVE 4 · 🛠 Próximamente 1"
 ],
-"🔁 각 3D 체험관 오른쪽 위에는 ← PLAY ON 3D 허브 버튼이 들어가도록 맞추고 있어요. (독도·말문클릭·영고학원·한겨레중 적용, 의왕수련관은 오픈과 함께 적용)": [
-"🔁 Each 3D pavilion has a ← PLAY ON 3D Hub button in the top corner (Dokdo, Malmun Click, Younggo and Hangyeore Middle School applied; Uiwang Youth Center at launch).",
-"🔁 各3D体験館の右上に← PLAY ON 3Dハブボタンを設置しています（独島・マルムンクリック・ヨンゴ学院・ハンギョレ中は適用済み、義王修練館はオープン時に適用）。",
-"🔁 每个3D体验馆右上角都有 ← PLAY ON 3D 枢纽按钮（独岛、말문클릭、永高学院、韩겨레中已应用，议旺修炼馆随开放应用）。",
-"🔁 Mỗi nhà 3D đều có nút ← Hub PLAY ON 3D ở góc phải (Dokdo, Malmun Click, Younggo, THCS Hangyeore đã áp dụng; Trung tâm Uiwang khi mở).",
-"🔁 Setiap paviliun 3D punya tombol ← Hub PLAY ON 3D di kanan atas (Dokdo, Malmun Click, Younggo, SMP Hangyeore sudah; Pusat Uiwang saat dibuka).",
-"🔁 Cada pabellón 3D tiene un botón ← Hub PLAY ON 3D arriba a la derecha (Dokdo, Malmun Click, Younggo e Instituto Hangyeore ya; Centro de Uiwang al abrir)."
-],
 "게임을 고르면 고른 공간에 트랙·부스·비밀의 문이 자동으로 생겨요. 요리·편의점 계산·농구·축구·수영·볼링까지 11종, 게임을 성공하면 같은 문제가 나와요! 게임마다 🟢 쉬움 · 🟡 보통 · 🔴 어려움 난이도와 ⭐ 별 3개 평가, 최고 기록 저장까지!": [
 "Pick a game and a track, booth or secret door appears in your space automatically. Cooking, convenience store, basketball, soccer, swimming, bowling — 11 games in all — and winning a game brings up the same questions! Every game has Easy / Normal / Hard difficulty, a 3-star rating and best-record saving!",
 "ゲームを選ぶと、選んだ空間にトラック・ブース・秘密の扉が自動で現れます。料理・コンビニ計算・バスケ・サッカー・水泳・ボウリングまで11種、ゲームをクリアすると同じ問題が出ます！ゲームごとに🟢 かんたん・🟡 ふつう・🔴 むずかしいの難易度と、⭐ 星3つ評価、最高記録の保存まで！",
@@ -7276,18 +7236,10 @@ export const DICT = {
 "사진 출처 · 독도·말문클릭·의왕수련관 = 실제 3D 캡처 / 영고·한겨레중 = Wikimedia Commons CC0 (제작자: Wikideas1 · TheCatalyst31)": [
 "Photo credits · Dokdo, Malmun Click, Uiwang Youth Center = real 3D captures / Younggo, Hangyeore Middle School = Wikimedia Commons CC0 (authors: Wikideas1 · TheCatalyst31)",
 "写真出典 · 独島・マルムンクリック・義王修練館 = 実際の3Dキャプチャ / ヨンゴ・ハンギョレ中 = Wikimedia Commons CC0（作者: Wikideas1 · TheCatalyst31）",
-"照片来源 · 独岛·말문클릭·议旺修炼馆 = 实际3D截图 / 永高·韩겨레中 = Wikimedia Commons CC0（作者：Wikideas1 · TheCatalyst31）",
+"照片来源 · 独岛·Malmun Click·义王修炼馆 = 实际3D截图 / 永高·韩民族中 = Wikimedia Commons CC0（作者：Wikideas1 · TheCatalyst31）",
 "Nguồn ảnh · Dokdo, Malmun Click, Trung tâm Uiwang = ảnh chụp 3D thực tế / Younggo, THCS Hangyeore = Wikimedia Commons CC0 (tác giả: Wikideas1 · TheCatalyst31)",
 "Sumber foto · Dokdo, Malmun Click, Pusat Uiwang = tangkapan 3D asli / Younggo, SMP Hangyeore = Wikimedia Commons CC0 (pembuat: Wikideas1 · TheCatalyst31)",
 "Créditos de fotos · Dokdo, Malmun Click, Centro de Uiwang = capturas 3D reales / Younggo, Instituto Hangyeore = Wikimedia Commons CC0 (autores: Wikideas1 · TheCatalyst31)"
-],
-"🔁 각 3D 체험관 오른쪽 위에는 ← PLAY ON 3D 허브 버튼이 들어가도록 맞추고 있어요. (독도·말문클릭·영고학원·한겨레중·의왕수련관 5곳 모두 적용)": [
-"🔁 Every 3D pavilion has a <b>← PLAY ON 3D Hub</b> button in the top corner (applied to all 5: Dokdo, Malmun Click, Younggo, Hangyeore Middle School and Uiwang Youth Center).",
-"🔁 各3D体験館の右上に<b>← PLAY ON 3Dハブ</b>ボタンを設置しています（独島・マルムンクリック・ヨンゴ学院・ハンギョレ中・義王修練館の5か所すべて適用済み）。",
-"🔁 每个3D体验馆右上角都有 <b>← PLAY ON 3D 枢纽</b>按钮（独岛、말문클릭、永高学院、韩겨레中、议旺修炼馆5处均已应用）。",
-"🔁 Mỗi nhà 3D đều có nút <b>← Hub PLAY ON 3D</b> ở góc phải (đã áp dụng cho cả 5 nơi: Dokdo, Malmun Click, Younggo, THCS Hangyeore và Trung tâm Uiwang).",
-"🔁 Setiap paviliun 3D punya tombol <b>← Hub PLAY ON 3D</b> di kanan atas (sudah diterapkan di 5 tempat: Dokdo, Malmun Click, Younggo, SMP Hangyeore dan Pusat Uiwang).",
-"🔁 Cada pabellón 3D tiene un botón <b>← Hub PLAY ON 3D</b> arriba a la derecha (aplicado en los 5: Dokdo, Malmun Click, Younggo, Instituto Hangyeore y Centro de Uiwang)."
 ],
 "🏆 대회": [
 "🏆 Tournaments",
@@ -7644,7 +7596,7 @@ export const DICT = {
 "🏛️ 의왕수련관": [
 "🏛️ Uiwang Youth Center",
 "🏛️ 義王修練館",
-"🏛️ 议旺修炼馆",
+"🏛️ 义王修炼馆",
 "🏛️ Trung tâm Uiwang",
 "🏛️ Pusat Uiwang",
 "🏛️ Centro de Uiwang"
@@ -7889,14 +7841,6 @@ export const DICT = {
 "▶ Mulai Pertandingan Demo",
 "▶ Iniciar partida demo"
 ],
-"지금은 한 기기에서 시연 경기로 16:9 중계를 체험해요. 학생 30명 다기기 실시간 동기화는 Firebase RTDB 연결(2단계) 후 켜져요.": [
-"For now, experience the 16:9 broadcast with a demo match on one device. Real-time sync for 30 students across devices turns on after connecting Firebase RTDB (phase 2).",
-"今は1台の端末でデモ試合として16:9中継を体験できます。生徒30人の複数端末リアルタイム同期はFirebase RTDB接続（第2段階）後に有効になります。",
-"目前在一台设备上通过演示赛体验16:9直播。30名学生多设备实时同步将在连接 Firebase RTDB（第2阶段）后开启。",
-"Hiện tại bạn trải nghiệm phát sóng 16:9 bằng trận demo trên một thiết bị. Đồng bộ thời gian thực cho 30 học sinh trên nhiều thiết bị sẽ bật sau khi kết nối Firebase RTDB (giai đoạn 2).",
-"Saat ini Anda dapat mencoba siaran 16:9 lewat pertandingan demo di satu perangkat. Sinkronisasi real-time 30 siswa di banyak perangkat aktif setelah menghubungkan Firebase RTDB (tahap 2).",
-"Por ahora disfrutas de la emisión 16:9 con una partida demo en un dispositivo. La sincronización en tiempo real para 30 estudiantes en varios dispositivos se activa al conectar Firebase RTDB (fase 2)."
-],
 "🕘 최근 만든 방": [
 "🕘 Recent Rooms",
 "🕘 最近作った部屋",
@@ -8004,7 +7948,7 @@ export const DICT = {
 "의왕시청소년수련관 3D": [
 "Uiwang Youth Center 3D",
 "義王市青少年修練館 3D",
-"议旺市青少年修炼馆 3D",
+"义王市青少年修炼馆 3D",
 "Trung tâm Thanh thiếu niên Uiwang 3D",
 "Pusat Remaja Uiwang 3D",
 "Centro Juvenil de Uiwang 3D"
@@ -8050,12 +7994,12 @@ export const DICT = {
 "Tabla en vivo TOP 10"
 ],
 "명": [
-"players",
+" people",
 "人",
 "人",
-"người",
-"pemain",
-"jugadores"
+" người",
+" orang",
+" personas"
 ],
 "🎙️ AI 캐스터": [
 "🎙️ AI Caster",
@@ -8300,7 +8244,7 @@ export const DICT = {
 "사진 출처 · 독도·말문클릭 = 실제 3D 캡처 / 영고 = Wikimedia Commons CC0 (제작자: Wikideas1 · TheCatalyst31) / 의왕시청소년수련관: 제공 사진 / 한겨레중학교: 제공 사진": [
 "Photo credits · Dokdo, Malmun Click = real 3D captures / Younggo = Wikimedia Commons CC0 (authors: Wikideas1 · TheCatalyst31) / Uiwang Youth Center: photo provided / Hangyeore Middle School: photo provided",
 "写真出典 · 独島・マルムンクリック = 実際の3Dキャプチャ / ヨンゴ = Wikimedia Commons CC0（作者: Wikideas1 · TheCatalyst31）/ 義王修練館: 提供写真 / ハンギョレ中: 提供写真",
-"照片来源 · 独岛·Malmun Click = 实际3D截图 / 永高 = Wikimedia Commons CC0（作者：Wikideas1 · TheCatalyst31）/ 议旺修炼馆：提供照片 / 韩民族中学：提供照片",
+"照片来源 · 独岛·Malmun Click = 实际3D截图 / 永高 = Wikimedia Commons CC0（作者：Wikideas1 · TheCatalyst31）/ 义王修炼馆：提供照片 / 韩民族中学：提供照片",
 "Nguồn ảnh · Dokdo, Malmun Click = ảnh chụp 3D thực tế / Younggo = Wikimedia Commons CC0 (tác giả: Wikideas1 · TheCatalyst31) / Trung tâm Uiwang: ảnh được cung cấp / THCS Hangyeore: ảnh được cung cấp",
 "Sumber foto · Dokdo, Malmun Click = tangkapan 3D asli / Younggo = Wikimedia Commons CC0 (pembuat: Wikideas1 · TheCatalyst31) / Pusat Uiwang: foto disediakan / SMP Hangyeore: foto disediakan",
 "Créditos de fotos · Dokdo, Malmun Click = capturas 3D reales / Younggo = Wikimedia Commons CC0 (autor: Wikideas1 · TheCatalyst31) / Centro de Uiwang: foto proporcionada / Instituto Hangyeore: foto proporcionada"
@@ -8316,7 +8260,7 @@ export const DICT = {
 "이 페이지 하나만 열면 독도 · 말문클릭 · 영고 · 한겨레중 · 의왕수련관 · 독도사랑회 의왕지회 전시관 3D 체험관으로 바로 들어갈 수 있어요. 각 체험관에는 ← PLAY ON 3D 허브로 돌아가기 동선을 연결합니다.": [
 "Open just this page to enter the <b>Dokdo · Malmun Click · Younggo · Hangyeore Middle School · Uiwang Youth Center · Dokdo Love Association Uiwang Branch Exhibit</b> 3D pavilions. Each pavilion gets a <b>← Back to PLAY ON 3D Hub</b> path.",
 "このページ1つで<b>独島・マルムンクリック・ヨンゴ・ハンギョレ中・義王修練館・独島愛会義王支部展示館</b>の3D体験館へすぐ入れます。各体験館には<b>← PLAY ON 3Dハブに戻る</b>動線をつなぎます。",
-"打开这一页即可进入<b>独岛·말문클릭·永高·韩겨레中·议旺修炼馆·独岛爱会议旺支部展览馆</b>3D体验馆。每个体验馆都连上<b>← 返回 PLAY ON 3D 枢纽</b>的动线。",
+"打开这一页即可进入<b>独岛·Malmun Click·永高·韩民族中·义王修炼馆·独岛爱会义王支部展览馆</b>3D体验馆。每个体验馆都连上<b>← 返回 PLAY ON 3D 枢纽</b>的动线。",
 "Mở trang này để vào các nhà 3D <b>Dokdo · Malmun Click · Younggo · THCS Hangyeore · Trung tâm Uiwang · Phòng trưng bày Chi hội Uiwang Hội Yêu Dokdo</b>. Mỗi nơi có đường dẫn <b>← Về trung tâm PLAY ON 3D</b>.",
 "Buka halaman ini untuk masuk paviliun 3D <b>Dokdo · Malmun Click · Younggo · SMP Hangyeore · Pusat Uiwang · Galeri Cabang Uiwang Perkumpulan Cinta Dokdo</b>. Setiap paviliun punya jalur <b>← Kembali ke Hub PLAY ON 3D</b>.",
 "Abre esta página para entrar en los pabellones 3D <b>Dokdo · Malmun Click · Younggo · Instituto Hangyeore · Centro de Uiwang · Exposición de la Sucursal Uiwang de la Asociación Amor por Dokdo</b>. Cada uno tendrá <b>← Volver al Hub PLAY ON 3D</b>."
@@ -8324,7 +8268,7 @@ export const DICT = {
 "독도사랑회 의왕지회 3D 디지털 전시관": [
 "Dokdo Love Association Uiwang Branch 3D Digital Exhibition Hall",
 "独島愛会 義王支部 3Dデジタル展示館",
-"独岛爱会 议旺支部 3D数字展览馆",
+"独岛爱会 义王支部 3D数字展览馆",
 "Phòng trưng bày số 3D Chi hội Uiwang Hội Yêu Dokdo",
 "Galeri Digital 3D Cabang Uiwang Perkumpulan Cinta Dokdo",
 "Sala de Exposición Digital 3D de la Sucursal Uiwang de la Asociación Amor por Dokdo"
@@ -8340,7 +8284,7 @@ export const DICT = {
 "(사)영토지킴이 독도사랑회 의왕지회": [
 "Territory Keepers Dokdo Love Association, Uiwang Branch",
 "（社）領土守り人 独島愛会 義王支部",
-"（社）领土守护者 独岛爱会 议旺支部",
+"（社）领土守护者 独岛爱会 义王支部",
 "Hội Yêu Dokdo Chi hội Uiwang (Người Giữ Lãnh Thổ)",
 "Perkumpulan Cinta Dokdo Cabang Uiwang (Penjaga Wilayah)",
 "Asociación Amor por Dokdo, Sucursal Uiwang (Guardianes del Territorio)"
@@ -8356,18 +8300,10 @@ export const DICT = {
 "사진 출처 · 독도·말문클릭·의왕수련관·독도사랑회 의왕지회 전시관 = 실제 3D 캡처 / 영고·한겨레중 = Wikimedia Commons CC0 (제작자: Wikideas1 · TheCatalyst31) / 의왕시청소년수련관: 제공 사진 / 한겨레중학교: 제공 사진": [
 "Photo credits · Dokdo, Malmun Click, Uiwang Youth Center, Dokdo Love Association Uiwang Branch Exhibit = real 3D captures / Younggo, Hangyeore Middle School = Wikimedia Commons CC0 (authors: Wikideas1 · TheCatalyst31) / Uiwang Youth Center: photo provided / Hangyeore Middle School: photo provided",
 "写真出典 · 独島・マルムンクリック・義王修練館・独島愛会義王支部展示館 = 実際の3Dキャプチャ / ヨンゴ・ハンギョレ中 = Wikimedia Commons CC0（作者: Wikideas1 · TheCatalyst31）/ 義王修練館: 提供写真 / ハンギョレ中: 提供写真",
-"照片来源 · 独岛·말문클릭·议旺修炼馆·独岛爱会议旺支部展览馆 = 实际3D截图 / 永高·韩겨레中 = Wikimedia Commons CC0（作者：Wikideas1 · TheCatalyst31）/ 议旺修炼馆：提供照片 / 韩民族中学：提供照片",
+"照片来源 · 独岛·Malmun Click·义王修炼馆·独岛爱会义王支部展览馆 = 实际3D截图 / 永高·韩民族中 = Wikimedia Commons CC0（作者：Wikideas1 · TheCatalyst31）/ 义王修炼馆：提供照片 / 韩民族中学：提供照片",
 "Nguồn ảnh · Dokdo, Malmun Click, Trung tâm Uiwang, Phòng trưng bày Chi hội Uiwang Hội Yêu Dokdo = ảnh chụp 3D thực tế / Younggo, THCS Hangyeore = Wikimedia Commons CC0 (tác giả: Wikideas1 · TheCatalyst31) / Trung tâm Uiwang: ảnh được cung cấp / THCS Hangyeore: ảnh được cung cấp",
 "Sumber foto · Dokdo, Malmun Click, Pusat Uiwang, Galeri Cabang Uiwang Perkumpulan Cinta Dokdo = tangkapan 3D asli / Younggo, SMP Hangyeore = Wikimedia Commons CC0 (pembuat: Wikideas1 · TheCatalyst31) / Pusat Uiwang: foto disediakan / SMP Hangyeore: foto disediakan",
 "Créditos de fotos · Dokdo, Malmun Click, Centro de Uiwang, Exposición de la Sucursal Uiwang de la Asociación Amor por Dokdo = capturas 3D reales / Younggo, Instituto Hangyeore = Wikimedia Commons CC0 (autores: Wikideas1 · TheCatalyst31) / Centro de Uiwang: foto proporcionada / Instituto Hangyeore: foto proporcionada"
-],
-"🔁 각 3D 체험관 오른쪽 위에는 ← PLAY ON 3D 허브 버튼이 들어가도록 맞추고 있어요. (독도·말문클릭·영고학원·한겨레중·의왕수련관·독도사랑회 의왕지회 전시관 6곳 모두 적용)": [
-"🔁 Every 3D pavilion has a <b>← PLAY ON 3D Hub</b> button in the top corner (applied to all 6: Dokdo, Malmun Click, Younggo, Hangyeore Middle School, Uiwang Youth Center and Dokdo Love Association Uiwang Branch Exhibit).",
-"🔁 各3D体験館の右上に<b>← PLAY ON 3Dハブ</b>ボタンを設置しています（独島・マルムンクリック・ヨンゴ学院・ハンギョレ中・義王修練館・独島愛会義王支部展示館の6か所すべて適用済み）。",
-"🔁 每个3D体验馆右上角都有 <b>← PLAY ON 3D 枢纽</b>按钮（独岛、말문클릭、永高学院、韩겨레中、议旺修炼馆、独岛爱会议旺支部展览馆6处均已应用）。",
-"🔁 Mỗi nhà 3D đều có nút <b>← Hub PLAY ON 3D</b> ở góc phải (đã áp dụng cho cả 6 nơi: Dokdo, Malmun Click, Younggo, THCS Hangyeore, Trung tâm Uiwang và Phòng trưng bày Chi hội Uiwang Hội Yêu Dokdo).",
-"🔁 Setiap paviliun 3D punya tombol <b>← Hub PLAY ON 3D</b> di kanan atas (sudah diterapkan di 6 tempat: Dokdo, Malmun Click, Younggo, SMP Hangyeore, Pusat Uiwang dan Galeri Cabang Uiwang Perkumpulan Cinta Dokdo).",
-"🔁 Cada pabellón 3D tiene un botón <b>← Hub PLAY ON 3D</b> arriba a la derecha (aplicado en los 6: Dokdo, Malmun Click, Younggo, Instituto Hangyeore, Centro de Uiwang y Exposición de la Sucursal Uiwang de la Asociación Amor por Dokdo)."
 ],
 "3D 화면을 열 수 없어요": [
 "Can't open the 3D screen",
@@ -8416,6 +8352,1030 @@ export const DICT = {
 "🏠 Về trang chủ",
 "🏠 Kembali ke beranda",
 "🏠 Volver al inicio"
+],
+"✅ 문제만 올리면 11개 게임에서 자동 퀴즈": [
+"✅ Upload questions once, get auto quizzes in 11 games",
+"✅ 問題を上げるだけで11ゲームで自動クイズ",
+"✅ 只需上传题目，11款游戏自动出题",
+"✅ Chỉ cần tải câu hỏi lên, 11 trò chơi tự động ra đề",
+"✅ Cukup unggah soal, 11 game otomatis memberi kuis",
+"✅ Sube las preguntas una vez y 11 juegos generan preguntas automáticamente"
+],
+"독도 글로벌 체험관 3D": [
+"Dokdo Global Pavilion 3D",
+"独島グローバル体験館 3D",
+"独岛全球体验馆 3D",
+"Nhà trải nghiệm toàn cầu Dokdo 3D",
+"Paviliun Global Dokdo 3D",
+"Pabellón Global de Dokdo 3D"
+],
+"지자체 · 행사": [
+"Local gov't · Event",
+"自治体・イベント",
+"地方政府 · 活动",
+"Chính quyền địa phương · Sự kiện",
+"Pemerintah daerah · Acara",
+"Gobierno local · Evento"
+],
+"공항·제주·부산 → 울릉도 → 독도": [
+"Airport · Jeju · Busan → Ulleungdo → Dokdo",
+"空港・済州・釜山 → 鬱陵島 → 独島",
+"机场·济州·釜山 → 郁陵岛 → 独岛",
+"Sân bay · Jeju · Busan → Ulleungdo → Dokdo",
+"Bandara · Jeju · Busan → Ulleungdo → Dokdo",
+"Aeropuerto · Jeju · Busan → Ulleungdo → Dokdo"
+],
+"말문클릭 3D 카페 탈출": [
+"Malmun Click 3D Cafe Escape",
+"マルムンクリック 3Dカフェ脱出",
+"Malmun Click 3D 咖啡馆逃脱",
+"Malmun Click 3D Thoát khỏi quán cà phê",
+"Malmun Click 3D Kabur dari Kafe",
+"Malmun Click 3D Escape de la cafetería"
+],
+"말문클릭 3D · 카페 탈출": [
+"Malmun Click 3D · Cafe Escape",
+"マルムンクリック 3D・カフェ脱出",
+"Malmun Click 3D · 咖啡馆逃脱",
+"Malmun Click 3D · Thoát khỏi quán cà phê",
+"Malmun Click 3D · Kabur dari Kafe",
+"Malmun Click 3D · Escape de la cafetería"
+],
+"한국어 · 카페": [
+"Korean · Cafe",
+"韓国語・カフェ",
+"韩语 · 咖啡馆",
+"Tiếng Hàn · Cà phê",
+"Bahasa Korea · Kafe",
+"Coreano · Cafetería"
+],
+"장소별 3D 방탈출 · 한국어": [
+"Location-based 3D escape · Korean",
+"場所別3D脱出ゲーム・韓国語",
+"按地点3D密室逃脱 · 韩语",
+"Giải cứu 3D theo địa điểm · Tiếng Hàn",
+"Escape room 3D per lokasi · Bahasa Korea",
+"Escape room 3D por lugar · Coreano"
+],
+"영고학원 3D 영어 방탈출": [
+"Younggo Academy 3D English Escape",
+"ヨンゴ学院 3D英語脱出",
+"永高学院 3D英语密室逃脱",
+"Học viện Younggo 3D Giải cứu tiếng Anh",
+"Akademi Younggo 3D Escape Room Bahasa Inggris",
+"Academia Younggo 3D Escape room de inglés"
+],
+"영어학원": [
+"English Academy",
+"英語塾",
+"英语学院",
+"Trung tâm tiếng Anh",
+"Akademi Bahasa Inggris",
+"Academia de inglés"
+],
+"영고 · 영어 3D 방탈출": [
+"Younggo · English 3D Escape",
+"ヨンゴ・英語3D脱出",
+"永高 · 英语3D密室逃脱",
+"Younggo · Giải cứu 3D tiếng Anh",
+"Younggo · Escape Room 3D Bahasa Inggris",
+"Younggo · Escape room 3D de inglés"
+],
+"학원 상담 · 영업용": [
+"Academy consulting · Sales",
+"塾相談・営業用",
+"学院咨询 · 销售用",
+"Tư vấn trung tâm · Dùng cho bán hàng",
+"Konsultasi akademi · Untuk penjualan",
+"Asesoría de academia · Para ventas"
+],
+"한겨레중학교 1~3층 3D": [
+"Hangyeore Middle School Floors 1–3 3D",
+"ハンギョレ中学校 1〜3階 3D",
+"韩民族中学 1~3层 3D",
+"THCS Hangyeore tầng 1~3 3D",
+"SMP Hangyeore lantai 1–3 3D",
+"Instituto Hangyeore pisos 1–3 3D"
+],
+"중학교 · 1~3층": [
+"Middle School · Floors 1–3",
+"中学校・1〜3階",
+"初中 · 1~3层",
+"THCS · Tầng 1~3",
+"SMP · Lantai 1–3",
+"Secundaria · Pisos 1–3"
+],
+"한겨레중학교": [
+"Hangyeore Middle School",
+"ハンギョレ中学校",
+"韩民族中学",
+"Trường THCS Hangyeore",
+"SMP Hangyeore",
+"Instituto Hangyeore"
+],
+"교실 · 복도 · 계단 반별 탈출": [
+"Classrooms · Hallways · Stairs class escape",
+"教室・廊下・階段 クラス別脱出",
+"教室 · 走廊 · 楼梯 班级逃脱",
+"Lớp học · Hành lang · Cầu thang, thoát lớp",
+"Ruang kelas · Koridor · Tangga, kabur per kelas",
+"Aulas · Pasillos · Escaleras, escape por clase"
+],
+"의왕시청소년수련관 3D 체험관": [
+"Uiwang Youth Center 3D Pavilion",
+"義王市青少年修練館 3D体験館",
+"义王市青少年修炼馆 3D体验馆",
+"Trung tâm thanh thiếu niên Uiwang 3D",
+"Pusat Remaja Uiwang 3D",
+"Centro Juvenil de Uiwang 3D"
+],
+"의왕시청소년수련관": [
+"Uiwang Youth Center",
+"義王市青少年修練館",
+"义王市青少年修炼馆",
+"Trung tâm Thanh thiếu niên Uiwang",
+"Pusat Remaja Uiwang",
+"Centro Juvenil de Uiwang"
+],
+"영고학원 3D": [
+"Younggo Academy 3D",
+"ヨンゴ学院 3D",
+"永高学院 3D",
+"Học viện Younggo 3D",
+"Akademi Younggo 3D",
+"Academia Younggo 3D"
+],
+"한겨레중 3D": [
+"Hangyeore Middle School 3D",
+"ハンギョレ中 3D",
+"韩民族中学 3D",
+"THCS Hangyeore 3D",
+"SMP Hangyeore 3D",
+"Instituto Hangyeore 3D"
+],
+"의왕시 로고": [
+"Uiwang City logo",
+"義王市ロゴ",
+"义王市标志",
+"Logo thành phố Uiwang",
+"Logo Kota Uiwang",
+"Logo de Uiwang"
+],
+"독도사랑회 로고": [
+"Dokdo Love Association logo",
+"独島愛会ロゴ",
+"独岛之爱会标志",
+"Logo Hội Yêu Dokdo",
+"Logo Asosiasi Cinta Dokdo",
+"Logo Asociación Amor por Dokdo"
+],
+"자동 연결 미니게임 11종": [
+"11 Auto-connected Mini Games",
+"自動連携ミニゲーム11種",
+"自动关联迷你游戏11种",
+"11 trò chơi nhỏ tự động kết nối",
+"11 Mini Game terhubung otomatis",
+"11 minijuegos conectados automáticamente"
+],
+"재료를 순서대로 톡톡! K-요리 완성": [
+"Tap ingredients in order! Finish a K-dish",
+"材料を順番にトントン！K料理完成",
+"按顺序点击食材！完成K料理",
+"Nhấn nguyên liệu theo thứ tự! Hoàn thành món K",
+"Ketuk bahan berurutan! Selesaikan hidangan K",
+"¡Toca los ingredientes en orden! Completa la receta K"
+],
+"레시피 순서대로 재료를 눌러 떡볶이·비빔밥 같은 K-요리를 완성해요. 완성하면 문제가 나와요.": [
+"Tap ingredients in recipe order to make K-dishes like tteokbokki and bibimbap. Finish and a quiz appears!",
+"レシピの順に材料を押してトッポッキ・ビビンバなどのK料理を完成させます。完成すると問題が出ます。",
+"按食谱顺序点击食材，完成炒年糕、拌饭等K料理。完成后会出现题目。",
+"Nhấn nguyên liệu theo thứ tự công thức để hoàn thành món K như tteokbokki, bibimbap. Hoàn thành sẽ ra câu hỏi.",
+"Ketuk bahan sesuai urutan resep untuk membuat hidangan K seperti tteokbokki dan bibimbap. Setelah selesai, muncul soal.",
+"Toca los ingredientes en el orden de la receta para preparar platos K como tteokbokki y bibimbap. ¡Al terminar aparece una pregunta!"
+],
+"물건 담고 거스름돈까지 계산!": [
+"Pack items and count the change!",
+"商品を入れてお釣りまで計算！",
+"装好商品，连找零都算好！",
+"Cho đồ vào giỏ và tính cả tiền thừa!",
+"Masukkan barang dan hitung kembaliannya!",
+"¡Llena la cesta y calcula el cambio!"
+],
+"손님 바구니의 물건을 하나씩 계산하고, 10,000원을 냈을 때 거스름돈을 맞혀요.": [
+"Add up the items in the basket one by one, then work out the change from a 10,000-won payment.",
+"お客さんのカゴの商品を1つずつ計算し、10,000ウォンを出したときのお釣りを当てます。",
+"把顾客篮子里的商品一件件算好，再算出付10,000韩元时的找零。",
+"Tính từng món trong giỏ của khách rồi tính tiền thừa khi khách trả 10.000 won.",
+"Hitung barang di keranjang pelanggan satu per satu, lalu hitung kembalian saat membayar 10.000 won.",
+"Suma los artículos de la cesta uno a uno y calcula el cambio al pagar 10.000 wones."
+],
+"타이밍 맞춰 슛! 골인 팡파레": [
+"Time your shot! Swish fanfare",
+"タイミングに合わせてシュート！ゴールのファンファーレ",
+"把握时机投篮！进球欢呼",
+"Canh thời điểm để ném! Ăn mừng bàn thắng",
+"Tembak sesuai waktu! Sorak gol",
+"¡Tira con buen ritmo! Fanfarria de canasta"
+],
+"움직이는 타이밍 바가 초록 구간에 왔을 때 슛을 누르면 골인! 3번 중 2번 넣으면 성공이에요.": [
+"Press Shoot when the moving timing bar reaches the green zone — swish! Make 2 of 3 to clear.",
+"動くタイミングバーが緑のゾーンに来たときにシュートを押すとゴール！3回中2回入れれば成功です。",
+"当移动的时机条到达绿色区域时点击投篮就会进球！3次中投进2次即成功。",
+"Nhấn Ném khi thanh thời gian di chuyển vào vùng xanh là vào rổ! Vào 2/3 lần là thành công.",
+"Tekan Tembak saat bilah waktu bergerak di zona hijau — masuk! Masukkan 2 dari 3 untuk berhasil.",
+"¡Pulsa Tiro cuando la barra de tiempo pase por la zona verde y encesta! Acierta 2 de 3 para superarlo."
+],
+"골키퍼를 피해 골인!": [
+"Score past the goalkeeper!",
+"ゴールキーパーをかわしてゴール！",
+"避开守门员进球！",
+"Ghi bàn tránh thủ môn!",
+"Cetak gol melewati kiper!",
+"¡Marca esquivando al portero!"
+],
+"왼쪽 · 가운데 · 오른쪽 방향을 고르고 슛! 골키퍼가 없는 곳으로 차면 골인!": [
+"Pick left, center or right, then Shoot! Score where the goalkeeper isn't.",
+"左・中央・右の方向を選んでシュート！ゴールキーパーのいない所へ蹴ればゴール！",
+"选择左、中、右方向再射门！踢向守门员不在的位置就进球！",
+"Chọn hướng trái, giữa hoặc phải rồi Sút! Sút vào chỗ không có thủ môn là ghi bàn!",
+"Pilih kiri, tengah, atau kanan lalu Tembak! Cetak gol ke arah yang tidak dijaga kiper!",
+"Elige izquierda, centro o derecha y ¡Tira! Marca donde no está el portero."
+],
+"좌우 번갈아 터치로 25m 골인!": [
+"Alternate taps left and right to win the 25m race!",
+"左右交互タッチで25mゴール！",
+"左右交替点击，25米冲线！",
+"Chạm luân phiên trái phải để về đích 25m!",
+"Ketuk kiri-kanan bergantian untuk finis 25m!",
+"¡Toca izquierda y derecha alternando para llegar a los 25 m!"
+],
+"왼팔 · 오른팔 버튼을 번갈아 누르면 헤엄쳐요. 라이벌을 이기고 25m 결승선을 통과해요!": [
+"Alternate the left and right arm buttons to swim. Beat your rivals to the 25m finish line!",
+"左腕・右腕ボタンを交互に押して泳ぎます。ライバルに勝って25mのゴールラインを越えましょう！",
+"交替按左臂、右臂按钮向前游。战胜对手，冲过25米终点线！",
+"Nhấn luân phiên nút tay trái, tay phải để bơi. Thắng đối thủ và vượt vạch đích 25m!",
+"Tekan tombol lengan kiri dan kanan bergantian untuk berenang. Kalahkan lawan dan lewati garis finis 25m!",
+"Pulsa alternando los botones de brazo izquierdo y derecho para nadar. ¡Supera a tus rivales y cruza la meta de 25 m!"
+],
+"방향 + 파워로 스트라이크!": [
+"Aim + power for a strike!",
+"方向＋パワーでストライク！",
+"方向＋力度打出全中！",
+"Hướng + lực để Strike!",
+"Arah + tenaga untuk Strike!",
+"¡Dirección + fuerza para un strike!"
+],
+"방향을 고르고 파워를 맞춰 공을 굴려요. 핀을 7개 이상 넘어뜨리면 성공!": [
+"Choose a direction, match the power and roll the ball. Knock down 7 or more pins to clear!",
+"方向を選んでパワーを合わせてボールを転がします。ピンを7本以上倒せば成功！",
+"选好方向、调好力度滚出球。击倒7个以上球瓶即成功！",
+"Chọn hướng, canh lực và lăn bóng. Đổ từ 7 pin trở lên là thành công!",
+"Pilih arah, atur tenaga, lalu gulirkan bola. Jatuhkan 7 pin atau lebih untuk berhasil!",
+"Elige dirección, ajusta la fuerza y lanza la bola. ¡Derriba 7 bolos o más para superarlo!"
+],
+"달리기 · 방탈출에 요리 · 농구 · 축구 · 수영 · 볼링까지 11종 중 골라요.": [
+"Pick from 11 games — running, escape room, cooking, basketball, soccer, swimming, bowling and more.",
+"かけっこ・脱出ゲームから料理・バスケ・サッカー・水泳・ボウリングまで11種から選べます。",
+"从跑步、密室逃脱到料理、篮球、足球、游泳、保龄球，11款游戏任选。",
+"Chọn trong 11 trò: chạy, giải cứu, nấu ăn, bóng rổ, bóng đá, bơi, bowling và nhiều hơn.",
+"Pilih dari 11 game: lari, escape room, memasak, basket, sepak bola, renang, bowling, dan lainnya.",
+"Elige entre 11 juegos: carrera, escape room, cocina, baloncesto, fútbol, natación, bolos y más."
+],
+"게임 기반 학습은 재미만이 아니라 성적에도 좋다는 연구 결과가 있습니다. 아래는 국제 학술지에 발표된 실제 연구 수치예요.": [
+"Research shows game-based learning is good for <b>grades</b> as well as <b>fun</b>. Below are real figures from international academic journals.",
+"ゲームベース学習は<b>楽しさ</b>だけでなく<b>成績</b>にも良いという研究結果があります。以下は国際学術誌に発表された実際の研究数値です。",
+"研究表明，游戏化学习不仅带来<b>乐趣</b>，也能提升<b>成绩</b>。以下是发表在国际学术期刊上的真实研究数据。",
+"Nghiên cứu cho thấy học qua trò chơi không chỉ <b>vui</b> mà còn tốt cho <b>kết quả học tập</b>. Dưới đây là số liệu thực từ các tạp chí học thuật quốc tế.",
+"Penelitian menunjukkan belajar berbasis game tidak hanya <b>menyenangkan</b> tetapi juga baik untuk <b>nilai</b>. Berikut angka nyata dari jurnal akademik internasional.",
+"Los estudios muestran que aprender con juegos es bueno para las <b>notas</b> además de <b>divertido</b>. Estas son cifras reales publicadas en revistas académicas internacionales."
+],
+"시험 점수·최종 성적 유의미하게 향상": [
+"Test scores and final grades <b>improved significantly</b>",
+"テスト点数・最終成績が<b>有意に向上</b>",
+"考试分数·最终成绩<b>显著提升</b>",
+"Điểm thi · điểm cuối kỳ <b>tăng rõ rệt</b>",
+"Nilai ujian · nilai akhir <b>meningkat signifikan</b>",
+"Notas de examen y finales <b>mejoraron significativamente</b>"
+],
+"기존 수업 77.45점 → 게임 기반 수업 86.18점": [
+"Traditional class <b>77.45</b> → game-based class <b>86.18</b>",
+"従来授業<b>77.45点</b> → ゲームベース授業<b>86.18点</b>",
+"传统课堂<b>77.45分</b> → 游戏化课堂<b>86.18分</b>",
+"Lớp truyền thống <b>77,45</b> → lớp game <b>86,18</b>",
+"Kelas biasa <b>77,45</b> → kelas berbasis game <b>86,18</b>",
+"Clase tradicional <b>77,45</b> → clase con juegos <b>86,18</b>"
+],
+"기존 수업 56.83점 → 게임 기반 수업 79.56점": [
+"Traditional class <b>56.83</b> → game-based class <b>79.56</b>",
+"従来授業<b>56.83点</b> → ゲームベース授業<b>79.56点</b>",
+"传统课堂<b>56.83分</b> → 游戏化课堂<b>79.56分</b>",
+"Lớp truyền thống <b>56,83</b> → lớp game <b>79,56</b>",
+"Kelas biasa <b>56,83</b> → kelas berbasis game <b>79,56</b>",
+"Clase tradicional <b>56,83</b> → clase con juegos <b>79,56</b>"
+],
+"대만 영어 수업Hung, 2017": [
+"English class in Taiwan<br><small>Hung, 2017</small>",
+"台湾の英語授業<br><small>Hung, 2017</small>",
+"台湾英语课<br><small>Hung, 2017</small>",
+"Lớp tiếng Anh tại Đài Loan<br><small>Hung, 2017</small>",
+"Kelas bahasa Inggris di Taiwan<br><small>Hung, 2017</small>",
+"Clase de inglés en Taiwán<br><small>Hung, 2017</small>"
+],
+"미국 Purdue대Bawa, 2018": [
+"Purdue University, USA<br><small>Bawa, 2018</small>",
+"米国 Purdue大学<br><small>Bawa, 2018</small>",
+"美国普渡大学<br><small>Bawa, 2018</small>",
+"Đại học Purdue, Mỹ<br><small>Bawa, 2018</small>",
+"Universitas Purdue, AS<br><small>Bawa, 2018</small>",
+"Universidad Purdue, EE. UU.<br><small>Bawa, 2018</small>"
+],
+"기존 수업과 게임 기반 수업의 점수 비교 막대그래프": [
+"Bar chart comparing traditional and game-based class scores",
+"従来の授業とゲームベース授業の得点比較棒グラフ",
+"传统课堂与游戏化课堂分数对比柱状图",
+"Biểu đồ so sánh điểm lớp truyền thống và lớp học qua game",
+"Diagram batang perbandingan nilai kelas tradisional dan kelas berbasis game",
+"Gráfico de barras que compara notas de clase tradicional y clase con juegos"
+],
+"ℹ️ 현재 브라우저에 임시 저장됩니다 · 실시간 다인 접속 준비 중": [
+"ℹ️ Saved temporarily in this browser · Live multiplayer coming soon",
+"ℹ️ 現在このブラウザに一時保存されます・リアルタイム多人数接続は準備中",
+"ℹ️ 目前临时保存在此浏览器中 · 实时多人连接准备中",
+"ℹ️ Hiện được lưu tạm trong trình duyệt này · Kết nối nhiều người thời gian thực đang chuẩn bị",
+"ℹ️ Saat ini tersimpan sementara di browser ini · Koneksi multipemain real-time sedang disiapkan",
+"ℹ️ Guardado temporalmente en este navegador · Conexión multijugador en tiempo real próximamente"
+],
+"📤 로고 올리기": [
+"📤 Upload logo",
+"📤 ロゴをアップロード",
+"📤 上传标志",
+"📤 Tải logo lên",
+"📤 Unggah logo",
+"📤 Subir logo"
+],
+"이미 운영 중인 라이브 3D 대여 공간이에요. 입장하기 →를 누르면 실제 사이트로 이동합니다. (관리자 통계는 해당 사이트에서 확인)": [
+"These are <b>live 3D rental spaces</b> already in operation. Press <b>Enter →</b> to go to the actual site. (Admin stats are on that site.)",
+"すでに運営中の<b>ライブ3Dレンタルスペース</b>です。<b>入場する →</b>を押すと実際のサイトへ移動します。（管理統計はそのサイトで確認）",
+"这是正在运营的<b>线上3D租赁空间</b>。按<b>进入 →</b>会跳转到实际网站。（管理统计在该网站查看）",
+"Đây là các <b>không gian cho thuê 3D trực tuyến</b> đang hoạt động. Nhấn <b>Vào →</b> để đến trang thật. (Thống kê quản trị xem tại trang đó)",
+"Ini adalah <b>ruang sewa 3D langsung</b> yang sudah beroperasi. Tekan <b>Masuk →</b> untuk membuka situs aslinya. (Statistik admin ada di situs tersebut)",
+"Son <b>espacios en alquiler 3D en directo</b> ya en funcionamiento. Pulsa <b>Entrar →</b> para ir al sitio real. (Las estadísticas de administración están en ese sitio.)"
+],
+"이 사이트 안에서 운영 · #/admin 통계": [
+"Runs on this site · #/admin stats",
+"このサイト内で運営・#/admin 統計",
+"在本网站运营 · #/admin 统计",
+"Chạy trong trang này · Thống kê #/admin",
+"Berjalan di situs ini · Statistik #/admin",
+"Funciona en este sitio · Estadísticas en #/admin"
+],
+"외부 라이브 주소 · 통계는 해당 사이트": [
+"External live site · Stats on that site",
+"外部ライブサイト・統計はそのサイト",
+"外部线上网站 · 统计在该网站",
+"Trang trực tuyến bên ngoài · Thống kê ở trang đó",
+"Situs langsung eksternal · Statistik di situs itu",
+"Sitio externo en directo · Estadísticas en ese sitio"
+],
+"추천 게임: 🏃 100m 달리기 · 🚧 장애물 달리기 · 🏅 계주 달리기 · 🎈 박 터뜨리기 · 🗝️ 방탈출": [
+"Recommended games: 🏃 100m Sprint · 🚧 Hurdle Run · 🏅 Relay Race · 🎈 Gourd Popping · 🗝️ Escape Room",
+"おすすめゲーム：🏃 100m走・🚧 障害物走・🏅 リレー走・🎈 風船割り・🗝️ 脱出ゲーム",
+"推荐游戏：🏃 100米赛跑 · 🚧 障碍赛跑 · 🏅 接力赛跑 · 🎈 打葫芦 · 🗝️ 密室逃脱",
+"Trò chơi gợi ý: 🏃 Chạy 100m · 🚧 Chạy vượt chướng ngại · 🏅 Chạy tiếp sức · 🎈 Đập bầu · 🗝️ Giải cứu phòng",
+"Game rekomendasi: 🏃 Lari 100m · 🚧 Lari Rintangan · 🏅 Lari Estafet · 🎈 Pecahkan Labu · 🗝️ Ruang Pelarian",
+"Juegos recomendados: 🏃 Carrera de 100 m · 🚧 Carrera de vallas · 🏅 Carrera de relevos · 🎈 Romper globos · 🗝️ Escape room"
+],
+"추천 게임: 🏃 100m 달리기 · 🎈 박 터뜨리기 · 🗝️ 방탈출 · 🏅 계주 달리기": [
+"Recommended games: 🏃 100m Sprint · 🎈 Gourd Popping · 🗝️ Escape Room · 🏅 Relay Race",
+"おすすめゲーム：🏃 100m走・🎈 風船割り・🗝️ 脱出ゲーム・🏅 リレー走",
+"推荐游戏：🏃 100米赛跑 · 🎈 打葫芦 · 🗝️ 密室逃脱 · 🏅 接力赛跑",
+"Trò chơi gợi ý: 🏃 Chạy 100m · 🎈 Đập bầu · 🗝️ Giải cứu phòng · 🏅 Chạy tiếp sức",
+"Game rekomendasi: 🏃 Lari 100m · 🎈 Pecahkan Labu · 🗝️ Ruang Pelarian · 🏅 Lari Estafet",
+"Juegos recomendados: 🏃 Carrera de 100 m · 🎈 Romper globos · 🗝️ Escape room · 🏅 Carrera de relevos"
+],
+"추천 게임: 🎈 박 터뜨리기 · 🚧 장애물 달리기 · 🏃 100m 달리기": [
+"Recommended games: 🎈 Gourd Popping · 🚧 Hurdle Run · 🏃 100m Sprint",
+"おすすめゲーム：🎈 風船割り・🚧 障害物走・🏃 100m走",
+"推荐游戏：🎈 打葫芦 · 🚧 障碍赛跑 · 🏃 100米赛跑",
+"Trò chơi gợi ý: 🎈 Đập bầu · 🚧 Chạy vượt chướng ngại · 🏃 Chạy 100m",
+"Game rekomendasi: 🎈 Pecahkan Labu · 🚧 Lari Rintangan · 🏃 Lari 100m",
+"Juegos recomendados: 🎈 Romper globos · 🚧 Carrera de vallas · 🏃 Carrera de 100 m"
+],
+"추천 게임: 🗝️ 방탈출 · 🎈 박 터뜨리기": [
+"Recommended games: 🗝️ Escape Room · 🎈 Gourd Popping",
+"おすすめゲーム：🗝️ 脱出ゲーム・🎈 風船割り",
+"推荐游戏：🗝️ 密室逃脱 · 🎈 打葫芦",
+"Trò chơi gợi ý: 🗝️ Giải cứu phòng · 🎈 Đập bầu",
+"Game rekomendasi: 🗝️ Ruang Pelarian · 🎈 Pecahkan Labu",
+"Juegos recomendados: 🗝️ Escape room · 🎈 Romper globos"
+],
+"추천 게임: 🗝️ 방탈출 · 🏅 계주 달리기 · 🏃 100m 달리기": [
+"Recommended games: 🗝️ Escape Room · 🏅 Relay Race · 🏃 100m Sprint",
+"おすすめゲーム：🗝️ 脱出ゲーム・🏅 リレー走・🏃 100m走",
+"推荐游戏：🗝️ 密室逃脱 · 🏅 接力赛跑 · 🏃 100米赛跑",
+"Trò chơi gợi ý: 🗝️ Giải cứu phòng · 🏅 Chạy tiếp sức · 🏃 Chạy 100m",
+"Game rekomendasi: 🗝️ Ruang Pelarian · 🏅 Lari Estafet · 🏃 Lari 100m",
+"Juegos recomendados: 🗝️ Escape room · 🏅 Carrera de relevos · 🏃 Carrera de 100 m"
+],
+"추천 게임: 🏃 100m 달리기 · 🎈 박 터뜨리기": [
+"Recommended games: 🏃 100m Sprint · 🎈 Gourd Popping",
+"おすすめゲーム：🏃 100m走・🎈 風船割り",
+"推荐游戏：🏃 100米赛跑 · 🎈 打葫芦",
+"Trò chơi gợi ý: 🏃 Chạy 100m · 🎈 Đập bầu",
+"Game rekomendasi: 🏃 Lari 100m · 🎈 Pecahkan Labu",
+"Juegos recomendados: 🏃 Carrera de 100 m · 🎈 Romper globos"
+],
+"🕹 반짝이는 재료를 순서대로 한 번씩 누르면 냄비에 쏙! 완성되면 문제가 나와요.": [
+"🕹 Tap each sparkling ingredient once in order to drop it in the pot! Finish and a quiz appears.",
+"🕹 光る材料を順番に1回ずつ押すと鍋へ！完成すると問題が出ます。",
+"🕹 按顺序把发光的食材各点一次放进锅里！完成后出现题目。",
+"🕹 Nhấn từng nguyên liệu phát sáng theo thứ tự để cho vào nồi! Hoàn thành sẽ ra câu hỏi.",
+"🕹 Ketuk tiap bahan berkilau satu kali sesuai urutan ke dalam panci! Setelah selesai muncul soal.",
+"🕹 ¡Toca cada ingrediente brillante una vez en orden para echarlo a la olla! Al terminar aparece una pregunta."
+],
+"🕹 물건을 하나씩 눌러 계산한 뒤, 거스름돈 보기를 골라요. 맞히면 문제가 나와요.": [
+"🕹 Tap each item to total it up, then pick the change amount. Get it right and a quiz appears.",
+"🕹 商品を1つずつ押して計算し、お釣りの選択肢を選びます。当たると問題が出ます。",
+"🕹 逐个点击商品算出总价，再选找零选项。答对后出现题目。",
+"🕹 Nhấn từng món để tính tổng rồi chọn đáp án tiền thừa. Đúng thì ra câu hỏi.",
+"🕹 Ketuk tiap barang untuk menjumlah, lalu pilih kembalian. Jika benar muncul soal.",
+"🕹 Toca cada artículo para sumarlo y elige el cambio. Si aciertas, aparece una pregunta."
+],
+"🕹 초록 구간에 마커가 왔을 때 슛!을 눌러요. 2골을 넣으면 문제가 나와요.": [
+"🕹 Press Shoot! when the marker hits the green zone. Score 2 to get a quiz.",
+"🕹 マーカーが緑ゾーンに来たときシュート！を押します。2ゴールで問題が出ます。",
+"🕹 标记到达绿色区域时按投篮！。投进2球出现题目。",
+"🕹 Nhấn Ném! khi vạch vào vùng xanh. Ghi 2 bàn sẽ ra câu hỏi.",
+"🕹 Tekan Tembak! saat penanda di zona hijau. Cetak 2 gol untuk mendapat soal.",
+"🕹 ¡Pulsa Tiro! cuando el marcador pase por la zona verde. Con 2 goles aparece una pregunta."
+],
+"🕹 방향 버튼으로 골대를 고르고 슛!을 눌러요. 2골을 넣으면 문제가 나와요.": [
+"🕹 Pick the goal with the direction buttons and press Shoot!. Score 2 to get a quiz.",
+"🕹 方向ボタンでゴールを選び、シュート！を押します。2ゴールで問題が出ます。",
+"🕹 用方向按钮选择球门并按下射门！。进2球出现题目。",
+"🕹 Dùng nút hướng để chọn khung thành và nhấn Sút!. Ghi 2 bàn sẽ ra câu hỏi.",
+"🕹 Pilih gawang dengan tombol arah lalu tekan Tembak!. Cetak 2 gol untuk mendapat soal.",
+"🕹 Elige la portería con los botones de dirección y pulsa ¡Tiro!. Con 2 goles aparece una pregunta."
+],
+"🕹 왼쪽 · 오른쪽 버튼을 번갈아 톡톡 누르면 빨라져요. 결승선을 통과하면 문제가 나와요.": [
+"🕹 Alternate tapping the left and right buttons to speed up. Cross the finish line to get a quiz.",
+"🕹 左・右ボタンを交互にトントン押すと速くなります。ゴールラインを越えると問題が出ます。",
+"🕹 左右交替点击按钮会游得更快。冲过终点线后出现题目。",
+"🕹 Nhấn luân phiên trái và phải để bơi nhanh hơn. Qua vạch đích sẽ ra câu hỏi.",
+"🕹 Ketuk tombol kiri dan kanan bergantian agar makin cepat. Lewati garis finis untuk mendapat soal.",
+"🕹 Toca alternando los botones izquierdo y derecho para ir más rápido. Cruza la meta y aparece una pregunta."
+],
+"🕹 방향 버튼을 고르고, 파워 게이지가 가운데쯤일 때 굴리기를 눌러요. 7핀 이상이면 문제가 나와요.": [
+"🕹 Pick a direction and press Roll when the power gauge is near the middle. Knock down 7+ pins for a quiz.",
+"🕹 方向ボタンを選び、パワーゲージが真ん中あたりのときに投球を押します。7ピン以上で問題が出ます。",
+"🕹 选择方向，在力度条快到中间时按下投球。击倒7瓶以上出现题目。",
+"🕹 Chọn hướng và nhấn Lăn khi thanh lực gần giữa. Đổ 7 pin trở lên sẽ ra câu hỏi.",
+"🕹 Pilih arah dan tekan Gulir saat pengukur tenaga di tengah. Jatuhkan 7 pin+ untuk mendapat soal.",
+"🕹 Elige dirección y pulsa Lanzar cuando la barra de fuerza esté cerca del centro. Derriba 7+ bolos y aparece una pregunta."
+],
+"기본 문제로 바로 시작해도 되고, 내 문제를 올리거나 직접 추가하면 미니게임 모두에서 함께 출제돼요!": [
+"You can start right away with the built-in questions, or <b>upload or add your own</b> to use them in every mini game!",
+"基本問題ですぐに始められます。<b>自分の問題をアップしたり直接追加</b>すると、すべてのミニゲームで一緒に出題されます！",
+"可以直接用基本题目开始，<b>上传或直接添加自己的题目</b>后，所有迷你游戏都会一起出题！",
+"Có thể bắt đầu ngay với câu hỏi có sẵn, hoặc <b>tải lên / tự thêm câu hỏi của bạn</b> để dùng trong mọi trò chơi nhỏ!",
+"Bisa langsung mulai dengan soal bawaan, atau <b>unggah atau tambah soal sendiri</b> agar dipakai di semua mini game!",
+"Puedes empezar con las preguntas incluidas o <b>subir o añadir tus propias preguntas</b> para usarlas en todos los minijuegos."
+],
+"1:1 개인전": [
+"1:1 Solo Duel",
+"1:1 個人戦",
+"1:1 个人赛",
+"1:1 cá nhân",
+"1:1 individu",
+"1:1 individual"
+],
+"2:2 팀전": [
+"2:2 Team Battle",
+"2:2 チーム戦",
+"2:2 团队赛",
+"2:2 đồng đội",
+"2:2 tim",
+"2:2 equipos"
+],
+"3:3 팀전": [
+"3:3 Team Battle",
+"3:3 チーム戦",
+"3:3 团队赛",
+"3:3 đồng đội",
+"3:3 tim",
+"3:3 equipos"
+],
+"다수 단체전 (최대 30명)": [
+"Mass Showdown (up to 30 players)",
+"多人数団体戦（最大30人）",
+"多人团体赛（最多30人）",
+"Đồng đội đông người (tối đa 30 người)",
+"Pertandingan massal (hingga 30 pemain)",
+"Competencia masiva (hasta 30 jugadores)"
+],
+"지금은 한 기기에서 시연 경기로 16:9 중계를 체험해요. 학생 30명 다기기 실시간 동기화는 다음 단계에서 연결돼요.": [
+"For now, try the 16:9 broadcast with a demo match on one device. Real-time sync for 30 students across devices will connect in the next phase.",
+"今は1台の端末でデモ試合として16:9中継を体験できます。生徒30人の複数端末リアルタイム同期は次の段階で接続されます。",
+"目前可在一台设备上用演示赛体验16:9直播。30名学生多设备实时同步将在下一阶段连接。",
+"Hiện tại bạn trải nghiệm phát sóng 16:9 bằng trận demo trên một thiết bị. Đồng bộ thời gian thực cho 30 học sinh trên nhiều thiết bị sẽ được kết nối ở giai đoạn sau.",
+"Saat ini Anda dapat mencoba siaran 16:9 lewat pertandingan demo di satu perangkat. Sinkronisasi real-time 30 siswa di banyak perangkat akan tersambung pada tahap berikutnya.",
+"Por ahora disfruta de la emisión 16:9 con una partida demo en un dispositivo. La sincronización en tiempo real para 30 estudiantes en varios dispositivos se conectará en la próxima fase."
+],
+"진행 중": [
+"In progress",
+"進行中",
+"进行中",
+"Đang diễn ra",
+"Berlangsung",
+"En curso"
+],
+"효과음 켜기/끄기": [
+"Sound on/off",
+"効果音 オン/オフ",
+"音效 开/关",
+"Bật/tắt âm thanh",
+"Suara nyala/mati",
+"Sonido encender/apagar"
+],
+"실제 기록과 구분되는 샘플 데이터": [
+"Sample data shown separately from real records",
+"実際の記録と区別されるサンプルデータ",
+"与真实记录区分的示例数据",
+"Dữ liệu mẫu tách biệt với bản ghi thật",
+"Data contoh yang dipisahkan dari catatan asli",
+"Datos de ejemplo separados de los registros reales"
+],
+"샘플 데이터": [
+"Sample data",
+"サンプルデータ",
+"示例数据",
+"Dữ liệu mẫu",
+"Data contoh",
+"Datos de ejemplo"
+],
+"샘플 초기화": [
+"Reset sample",
+"サンプル初期化",
+"重置示例",
+"Đặt lại mẫu",
+"Reset sampel",
+"Restablecer ejemplo"
+],
+"평균 플레이": [
+"Avg. play time",
+"平均プレイ",
+"平均游玩",
+"Thời gian chơi TB",
+"Rata-rata main",
+"Juego promedio"
+],
+"세션": [
+"Sessions",
+"セッション",
+"会话",
+"Phiên",
+"Sesi",
+"Sesiones"
+],
+"🏢 대여방 · 대여점별 활동 현황": [
+"🏢 Activity by Rental Room & Venue",
+"🏢 レンタルルーム・拠点別の活動状況",
+"🏢 各租赁房间 · 租赁点活动情况",
+"🏢 Hoạt động theo phòng & điểm cho thuê",
+"🏢 Aktivitas per Ruang & Tempat Sewa",
+"🏢 Actividad por sala y punto de alquiler"
+],
+"어느 대여점에서 활동이 얼마나 일어나는지 한눈에 비교해요.": [
+"Compare at a glance how much activity happens at each rental venue.",
+"どのレンタル拠点でどれだけ活動があるか一目で比較します。",
+"一眼比较各租赁点的活动量。",
+"So sánh nhanh mức độ hoạt động ở từng điểm cho thuê.",
+"Bandingkan sekilas seberapa banyak aktivitas di tiap tempat sewa.",
+"Compara de un vistazo cuánta actividad ocurre en cada punto de alquiler."
+],
+"📊 실제 기록 + 샘플 데이터": [
+"📊 Real records + sample data",
+"📊 実際の記録＋サンプルデータ",
+"📊 真实记录 + 示例数据",
+"📊 Bản ghi thực + dữ liệu mẫu",
+"📊 Catatan nyata + data contoh",
+"📊 Registros reales + datos de ejemplo"
+],
+"📊 실제 기록만": [
+"📊 Real records only",
+"📊 実際の記録のみ",
+"📊 仅真实记录",
+"📊 Chỉ bản ghi thực",
+"📊 Hanya catatan nyata",
+"📊 Solo registros reales"
+],
+"총 대여방 수": [
+"Total rental rooms",
+"総レンタルルーム数",
+"租赁房间总数",
+"Tổng số phòng cho thuê",
+"Total ruang sewa",
+"Total de salas en alquiler"
+],
+"활성 대여점 수": [
+"Active rental venues",
+"活動中のレンタル拠点数",
+"活跃租赁点数",
+"Điểm cho thuê đang hoạt động",
+"Tempat sewa aktif",
+"Puntos de alquiler activos"
+],
+"활동(세션)이 1건 이상인 대여점": [
+"Venues with 1+ activity sessions",
+"活動（セッション）が1件以上の拠点",
+"活动（会话）1次以上的租赁点",
+"Điểm có từ 1 phiên hoạt động trở lên",
+"Tempat dengan 1+ sesi aktivitas",
+"Puntos con 1 o más sesiones de actividad"
+],
+"총 활동(세션) 수": [
+"Total activity (sessions)",
+"総活動（セッション）数",
+"总活动（会话）数",
+"Tổng hoạt động (phiên)",
+"Total aktivitas (sesi)",
+"Actividad total (sesiones)"
+],
+"총 참여 인원": [
+"Total participants",
+"総参加人数",
+"总参与人数",
+"Tổng người tham gia",
+"Total peserta",
+"Participantes totales"
+],
+"실제 + 샘플 참가자 합계": [
+"Real + sample participants combined",
+"実際＋サンプル参加者の合計",
+"真实 + 示例参与者合计",
+"Tổng người tham gia thực + mẫu",
+"Total peserta nyata + contoh",
+"Participantes reales + de ejemplo"
+],
+"대여점 / 대여방": [
+"Venue / Room",
+"レンタル拠点 / ルーム",
+"租赁点 / 房间",
+"Điểm thuê / Phòng",
+"Tempat / Ruang sewa",
+"Punto / Sala"
+],
+"참여 인원": [
+"Participants",
+"参加人数",
+"参与人数",
+"Người tham gia",
+"Peserta",
+"Participantes"
+],
+"플레이 수": [
+"Plays",
+"プレイ数",
+"游玩次数",
+"Lượt chơi",
+"Jumlah main",
+"Partidas"
+],
+"활동 시간 (평균 / 총)": [
+"Active time (avg / total)",
+"活動時間（平均 / 合計）",
+"活动时间（平均 / 总计）",
+"Thời gian hoạt động (TB / tổng)",
+"Waktu aktivitas (rata-rata / total)",
+"Tiempo activo (prom. / total)"
+],
+"활동 비교": [
+"Activity",
+"活動比較",
+"活动对比",
+"So sánh hoạt động",
+"Perbandingan aktivitas",
+"Comparación"
+],
+"라이브": [
+"Live",
+"ライブ",
+"线上",
+"Trực tuyến",
+"Langsung",
+"En directo"
+],
+"새로 만든 방": [
+"New room",
+"新規ルーム",
+"新建房间",
+"Phòng mới",
+"Ruang baru",
+"Sala nueva"
+],
+"기타 체험 방": [
+"Other experience room",
+"その他体験ルーム",
+"其他体验房间",
+"Phòng trải nghiệm khác",
+"Ruang pengalaman lain",
+"Otra sala de experiencia"
+],
+"샘플 포함": [
+"Includes sample",
+"サンプル含む",
+"包含示例",
+"Gồm mẫu",
+"Termasuk contoh",
+"Incluye ejemplo"
+],
+"평균": [
+"Avg",
+"平均",
+"平均",
+"TB",
+"Rata-rata",
+"Prom."
+],
+"총": [
+"Total",
+"合計",
+"总计",
+"Tổng",
+"Total",
+"Total"
+],
+"분": [
+" min",
+"分",
+"分",
+" phút",
+" mnt",
+" min"
+],
+"회": [
+" times",
+"回",
+"次",
+" lần",
+" kali",
+" veces"
+],
+"☕ 말문클릭 3D 카페": [
+"☕ Malmun Click 3D Cafe",
+"☕ マルムンクリック 3Dカフェ",
+"☕ Malmun Click 3D 咖啡馆",
+"☕ Malmun Click 3D Cà phê",
+"☕ Malmun Click 3D Kafe",
+"☕ Malmun Click 3D Cafetería"
+],
+"🎓 영고학원 3D": [
+"🎓 Younggo Academy 3D",
+"🎓 ヨンゴ学院 3D",
+"🎓 永高学院 3D",
+"🎓 Học viện Younggo 3D",
+"🎓 Akademi Younggo 3D",
+"🎓 Academia Younggo 3D"
+],
+"🏫 한겨레중학교 3D": [
+"🏫 Hangyeore Middle School 3D",
+"🏫 ハンギョレ中学校 3D",
+"🏫 韩民族中学 3D",
+"🏫 THCS Hangyeore 3D",
+"🏫 SMP Hangyeore 3D",
+"🏫 Instituto Hangyeore 3D"
+],
+"🏛️ 의왕시청소년수련관 3D": [
+"🏛️ Uiwang Youth Center 3D",
+"🏛️ 義王市青少年修練館 3D",
+"🏛️ 义王市青少年修炼馆 3D",
+"🏛️ Trung tâm Thanh thiếu niên Uiwang 3D",
+"🏛️ Pusat Remaja Uiwang 3D",
+"🏛️ Centro Juvenil de Uiwang 3D"
+],
+"🖼️ 독도사랑회 의왕지회 3D 디지털 전시관": [
+"🖼️ Dokdo Love Association Uiwang Branch 3D Digital Exhibit",
+"🖼️ 独島愛会 義王支部 3Dデジタル展示館",
+"🖼️ 独岛爱会 义王支部 3D数字展览馆",
+"🖼️ Phòng trưng bày số 3D Chi hội Uiwang Hội Yêu Dokdo",
+"🖼️ Galeri Digital 3D Cabang Uiwang Perkumpulan Cinta Dokdo",
+"🖼️ Exposición Digital 3D de la Sucursal Uiwang de la Asociación Amor por Dokdo"
+],
+"인천공항 코스": [
+"Incheon Airport course",
+"仁川空港コース",
+"仁川机场路线",
+"Lộ trình sân bay Incheon",
+"Rute Bandara Incheon",
+"Ruta Aeropuerto de Incheon"
+],
+"제주 코스": [
+"Jeju course",
+"済州コース",
+"济州路线",
+"Lộ trình Jeju",
+"Rute Jeju",
+"Ruta Jeju"
+],
+"부산 코스": [
+"Busan course",
+"釜山コース",
+"釜山路线",
+"Lộ trình Busan",
+"Rute Busan",
+"Ruta Busan"
+],
+"ℹ️ 지금은 1차 독립 버전이에요. 이 기기에 저장된 실제 플레이 기록과 예시 데모 학생이 함께 보여요. 30명 동시 접속·기관별 서버 저장은 다음 단계에서 연결할 예정이에요. 내가 방금 플레이한 기록도 바로 여기에 반영돼요!": [
+"ℹ️ <b>This is the v1 standalone release.</b> You can see <b>real play records</b> saved on this device together with <b>demo students</b>. Simultaneous access for 30 students and per-institution server storage will connect in the next phase. Anything you just played is reflected here right away!",
+"ℹ️ <b>現在は第1版のスタンドアロン版です。</b>この端末に保存された<b>実際のプレイ記録</b>と<b>デモの学生</b>が一緒に表示されます。30名同時接続・機関別サーバー保存は次の段階で接続予定です。今プレイした記録もすぐここに反映されます！",
+"ℹ️ <b>目前是第1版独立版本。</b>这里会同时显示保存在本设备上的<b>真实游玩记录</b>和示例<b>演示学生</b>。30人同时在线·按机构服务器存储将在下一阶段连接。刚刚游玩的记录也会立刻显示在这里！",
+"ℹ️ <b>Đây là bản độc lập v1.</b> Hiển thị cùng lúc <b>bản ghi chơi thực</b> lưu trên thiết bị này và <b>học sinh demo</b>. Truy cập đồng thời 30 người và lưu trữ máy chủ theo tổ chức sẽ kết nối ở giai đoạn sau. Những gì bạn vừa chơi cũng được phản ánh ngay tại đây!",
+"ℹ️ <b>Ini versi mandiri v1.</b> Menampilkan <b>catatan bermain asli</b> yang tersimpan di perangkat ini bersama <b>siswa demo</b>. Akses bersamaan 30 siswa dan penyimpanan server per institusi akan terhubung pada tahap berikutnya. Yang baru Anda mainkan langsung muncul di sini!",
+"ℹ️ <b>Esta es la versión independiente v1.</b> Aquí ves los <b>registros de juego reales</b> guardados en este dispositivo junto con <b>estudiantes de demostración</b>. El acceso simultáneo de 30 estudiantes y el almacenamiento por institución se conectarán en la próxima fase. ¡Lo que acabas de jugar aparece aquí al instante!"
+],
+"ℹ️ 지금은 서버 연결 전 단계라, 이 기기에 저장된 대여방·플레이 기록과 샘플(데모) 세션을 기준으로 집계해요. 모든 기기의 실제 활동이 자동으로 합쳐지는 실시간 연동은 다음 단계에서 켜져요.": [
+"ℹ️ We're not connected to a server yet, so these totals use the <b>rental rooms and play records saved on this device</b> plus <b>sample (demo) sessions</b>. Real-time merging of actual activity from every device turns on in the next phase.",
+"ℹ️ まだサーバー接続前の段階のため、<b>この端末に保存されたレンタルルーム・プレイ記録</b>と<b>サンプル（デモ）セッション</b>で集計しています。すべての端末の実際の活動が自動で合算されるリアルタイム連携は次の段階で有効になります。",
+"ℹ️ 目前尚未连接服务器，因此按<b>保存在本设备上的租赁房间·游玩记录</b>和<b>示例（演示）会话</b>统计。所有设备的真实活动自动汇总的实时联动将在下一阶段开启。",
+"ℹ️ Hiện chưa kết nối máy chủ nên số liệu dựa trên <b>phòng thuê và bản ghi chơi lưu trên thiết bị này</b> cùng <b>phiên mẫu (demo)</b>. Đồng bộ thời gian thực tự gộp hoạt động thật từ mọi thiết bị sẽ bật ở giai đoạn sau.",
+"ℹ️ Saat ini belum terhubung ke server, jadi angka dihitung dari <b>ruang sewa dan catatan bermain yang tersimpan di perangkat ini</b> serta <b>sesi sampel (demo)</b>. Integrasi real-time yang menggabungkan aktivitas asli dari semua perangkat akan aktif pada tahap berikutnya.",
+"ℹ️ Todavía no hay conexión al servidor, así que los totales usan los <b>registros de salas y partidas guardados en este dispositivo</b> y las <b>sesiones de ejemplo (demo)</b>. La integración en tiempo real que reúne la actividad real de todos los dispositivos se activará en la próxima fase."
+],
+"김민준": [
+"Kim Minjun",
+"キム・ミンジュン",
+"Kim Minjun",
+"Kim Minjun",
+"Kim Minjun",
+"Kim Minjun"
+],
+"이서연": [
+"Lee Seoyeon",
+"イ・ソヨン",
+"Lee Seoyeon",
+"Lee Seoyeon",
+"Lee Seoyeon",
+"Lee Seoyeon"
+],
+"박지우": [
+"Park Jiwoo",
+"パク・ジウ",
+"Park Jiwoo",
+"Park Jiwoo",
+"Park Jiwoo",
+"Park Jiwoo"
+],
+"최도윤": [
+"Choi Doyoon",
+"チェ・ドユン",
+"Choi Doyoon",
+"Choi Doyoon",
+"Choi Doyoon",
+"Choi Doyoon"
+],
+"정하은": [
+"Jung Haeun",
+"チョン・ハウン",
+"Jung Haeun",
+"Jung Haeun",
+"Jung Haeun",
+"Jung Haeun"
+],
+"강시우": [
+"Kang Siwoo",
+"カン・シウ",
+"Kang Siwoo",
+"Kang Siwoo",
+"Kang Siwoo",
+"Kang Siwoo"
+],
+"윤지호": [
+"Yoon Jiho",
+"ユン・ジホ",
+"Yoon Jiho",
+"Yoon Jiho",
+"Yoon Jiho",
+"Yoon Jiho"
+],
+"임하린": [
+"Im Harin",
+"イム・ハリン",
+"Im Harin",
+"Im Harin",
+"Im Harin",
+"Im Harin"
+],
+"한예준": [
+"Han Yejun",
+"ハン・イェジュン",
+"Han Yejun",
+"Han Yejun",
+"Han Yejun",
+"Han Yejun"
+],
+"오채원": [
+"Oh Chaewon",
+"オ・チェウォン",
+"Oh Chaewon",
+"Oh Chaewon",
+"Oh Chaewon",
+"Oh Chaewon"
+],
+"윤유나": [
+"Yoon Yuna",
+"ユン・ユナ",
+"Yoon Yuna",
+"Yoon Yuna",
+"Yoon Yuna",
+"Yoon Yuna"
+],
+"임예준": [
+"Im Yejun",
+"イム・イェジュン",
+"Im Yejun",
+"Im Yejun",
+"Im Yejun",
+"Im Yejun"
+],
+"한수아": [
+"Han Sua",
+"ハン・スア",
+"Han Sua",
+"Han Sua",
+"Han Sua",
+"Han Sua"
+],
+"사진 출처 · 독도·말문클릭·독도사랑회 의왕지회 전시관 = 실제 3D 캡처 / 영고 = Wikimedia Commons CC0 (제작자: Wikideas1 · TheCatalyst31) / 의왕시청소년수련관·한겨레중학교 = 제공 사진": [
+"Photo credits · Dokdo, Malmun Click, Dokdo Love Association Uiwang Branch Exhibit = real 3D captures / Younggo = Wikimedia Commons CC0 (authors: Wikideas1 · TheCatalyst31) / Uiwang Youth Center · Hangyeore Middle School = photos provided",
+"写真出典 · 独島・マルムンクリック・独島愛会義王支部展示館 = 実際の3Dキャプチャ / ヨンゴ = Wikimedia Commons CC0（作者: Wikideas1 · TheCatalyst31）/ 義王修練館・ハンギョレ中 = 提供写真",
+"照片来源 · 独岛·Malmun Click·独岛爱会义王支部展览馆 = 实际3D截图 / 永高 = Wikimedia Commons CC0（作者：Wikideas1 · TheCatalyst31）/ 义王修炼馆·韩民族中学 = 提供照片",
+"Nguồn ảnh · Dokdo, Malmun Click, Phòng trưng bày Chi hội Uiwang Hội Yêu Dokdo = ảnh chụp 3D thực tế / Younggo = Wikimedia Commons CC0 (tác giả: Wikideas1 · TheCatalyst31) / Trung tâm Uiwang · THCS Hangyeore = ảnh được cung cấp",
+"Sumber foto · Dokdo, Malmun Click, Galeri Cabang Uiwang Perkumpulan Cinta Dokdo = tangkapan 3D asli / Younggo = Wikimedia Commons CC0 (pembuat: Wikideas1 · TheCatalyst31) / Pusat Uiwang · SMP Hangyeore = foto disediakan",
+"Créditos de fotos · Dokdo, Malmun Click, Exposición de la Sucursal Uiwang de la Asociación Amor por Dokdo = capturas 3D reales / Younggo = Wikimedia Commons CC0 (autores: Wikideas1 · TheCatalyst31) / Centro de Uiwang · Instituto Hangyeore = fotos proporcionadas"
+],
+"독도 행사 맵 바로 체험": [
+"Try the Dokdo Event Map now",
+"独島イベントマップを今すぐ体験",
+"立即体验独岛活动地图",
+"Trải nghiệm ngay Bản đồ sự kiện Dokdo",
+"Coba Peta Acara Dokdo sekarang",
+"Probar ahora el Mapa del evento Dokdo"
+],
+"과목": [
+"Subject",
+"教科",
+"科目",
+"Môn học",
+"Mata pelajaran",
+"Asignatura"
+],
+"유형": [
+"Type",
+"種類",
+"类型",
+"Loại",
+"Jenis",
+"Tipo"
+],
+"해설 (선택)": [
+"Explanation (optional)",
+"解説（任意）",
+"解析（可选）",
+"Giải thích (tùy chọn)",
+"Penjelasan (opsional)",
+"Explicación (opcional)"
+],
+"🗂 내가 올린 문제": [
+"🗂 My uploaded questions",
+"🗂 自分がアップした問題",
+"🗂 我上传的题目",
+"🗂 Câu hỏi tôi đã tải lên",
+"🗂 Soal yang saya unggah",
+"🗂 Mis preguntas subidas"
+],
+"등록된 대여 공간": [
+"Registered rental spaces",
+"登録済みレンタルスペース",
+"已登记的租赁空间",
+"Không gian cho thuê đã đăng ký",
+"Ruang sewa terdaftar",
+"Espacios en alquiler registrados"
+],
+"🚢 울릉도 항구 → 독도 행사장": [
+"🚢 Ulleungdo Port → Dokdo Venue",
+"🚢 鬱陵島港 → 独島会場",
+"🚢 郁陵岛港口 → 独岛会场",
+"🚢 Cảng Ulleungdo → Hội trường Dokdo",
+"🚢 Pelabuhan Ulleungdo → Lokasi Dokdo",
+"🚢 Puerto de Ulleungdo → Sede de Dokdo"
+],
+"독도 글로벌 체험관 (의왕시 × 의왕시 독도사랑회) 전용 통계예요. 3개 출발 코스(인천공항 · 제주 · 부산) 진행, 국가별 참여, 독도 도착·행사장 집결·인증서 발급 기록이 실제 플레이와 동시에 반영되며, 엑셀(.xlsx)에도 함께 담겨요.": [
+"<b>Dokdo Global Pavilion (Uiwang City × Uiwang Dokdo Love Association)</b> dedicated stats. The 3 departure courses (Incheon Airport · Jeju · Busan), participation by country, and Dokdo arrival · venue gathering · certificate issuance are reflected live with real play and included in the Excel (.xlsx) export.",
+"<b>独島グローバル体験館（義王市×義王市独島愛会）</b>専用の統計です。3つの出発コース（仁川空港・済州・釜山）の進行、国別参加、独島到着・会場集合・証書発行の記録が実際のプレイと同時に反映され、Excel（.xlsx）にも含まれます。",
+"<b>独岛全球体验馆（义王市 × 义王市独岛之爱会）</b>专用统计。3条出发路线（仁川机场 · 济州 · 釜山）进度、各国参与、独岛到达·会场集合·证书发放的记录与实际游玩同步反映，并包含在 Excel（.xlsx）中。",
+"<b>Thống kê riêng của Nhà trải nghiệm toàn cầu Dokdo (TP Uiwang × Hội Yêu Dokdo Uiwang)</b>. Tiến độ 3 lộ trình xuất phát (Sân bay Incheon · Jeju · Busan), tham gia theo quốc gia, đến Dokdo · tập trung hội trường · cấp chứng nhận được phản ánh đồng thời với lượt chơi thực và có trong tệp Excel (.xlsx).",
+"<b>Statistik khusus Paviliun Global Dokdo (Kota Uiwang × Asosiasi Cinta Dokdo Uiwang)</b>. Progres 3 rute keberangkatan (Bandara Incheon · Jeju · Busan), partisipasi per negara, tiba di Dokdo · berkumpul di lokasi · penerbitan sertifikat tercermin bersamaan dengan permainan nyata dan disertakan dalam Excel (.xlsx).",
+"<b>Estadísticas exclusivas del Pabellón Global de Dokdo (Ciudad de Uiwang × Asociación Amor a Dokdo de Uiwang)</b>. El avance de las 3 rutas de salida (Aeropuerto de Incheon · Jeju · Busan), la participación por país y los registros de llegada a Dokdo · encuentro en la sede · emisión de certificados se reflejan a la vez que el juego real y se incluyen en el Excel (.xlsx)."
 ]
 };
 
@@ -8837,6 +9797,127 @@ export const DYN_RULES = [
 "$1 / $2 lần",
 "$1 / $2 kali",
 "$1 / $2 veces"
+]
+],
+[
+"^(\\d+(?:\\.\\d+)?)점$",
+[
+"$1 pts",
+"$1点",
+"$1分",
+"$1 điểm",
+"$1 poin",
+"$1 pts"
+]
+],
+[
+"^(\\d+(?:\\.\\d+)?)분$",
+[
+"$1 min",
+"$1分",
+"$1分",
+"$1 phút",
+"$1 mnt",
+"$1 min"
+]
+],
+[
+"^실제 참가 기록과 섞이지 않는 데모예요 · (\\d+)명 · 세션 (\\d+)건$",
+[
+"Demo separate from real records · $1 people · $2 sessions",
+"実際の記録と混ざらないデモです・$1人・セッション$2件",
+"不与真实参与记录混合的示例 · $1人 · 会话$2次",
+"Bản demo tách biệt khỏi bản ghi thật · $1 người · $2 phiên",
+"Demo yang tidak tercampur catatan asli · $1 orang · $2 sesi",
+"Demo separada de los registros reales · $1 personas · $2 sesiones"
+]
+],
+[
+"^라이브 (\\d+)곳 \\+ 새로 만든 방 (\\d+)곳$",
+[
+"Live $1 + new rooms $2",
+"ライブ$1か所＋新規ルーム$2か所",
+"线上$1处 + 新建房间$2处",
+"Trực tuyến $1 + phòng mới $2",
+"Langsung $1 + ruang baru $2",
+"En directo $1 + salas nuevas $2"
+]
+],
+[
+"^실제 (\\d+)건 \\+ 샘플 (\\d+)건$",
+[
+"Real $1 + sample $2",
+"実際$1件＋サンプル$2件",
+"真实$1条 + 示例$2条",
+"Thực $1 + mẫu $2",
+"Nyata $1 + contoh $2",
+"Reales $1 + ejemplo $2"
+]
+],
+[
+"^실제 기록 (\\d+)건만$",
+[
+"Real records only ($1)",
+"実際の記録$1件のみ",
+"仅真实记录$1条",
+"Chỉ bản ghi thực $1",
+"Hanya catatan nyata $1",
+"Solo registros reales ($1)"
+]
+],
+[
+"^선택한 공간 (\\d+)개 · 다음: 미니게임 고르기$",
+[
+"$1 spaces selected · Next: pick mini games",
+"選択した空間$1個・次：ミニゲーム選択",
+"已选空间$1个 · 下一步：选择迷你游戏",
+"Đã chọn $1 không gian · Tiếp: chọn trò chơi nhỏ",
+"$1 ruang dipilih · Lanjut: pilih mini game",
+"$1 espacios seleccionados · Siguiente: elige minijuegos"
+]
+],
+[
+"^공간 (\\d+)개 · 게임 (\\d+)개 자동 연결 준비 완료!$",
+[
+"$1 spaces · $2 games ready to auto-connect!",
+"空間$1個・ゲーム$2個 自動連携準備完了！",
+"空间$1个 · 游戏$2个 自动关联准备完成！",
+"$1 không gian · $2 trò chơi sẵn sàng tự kết nối!",
+"$1 ruang · $2 game siap terhubung otomatis!",
+"$1 espacios · $2 juegos listos para conectar."
+]
+],
+[
+"^공간 (\\d+)개 · 게임 (\\d+)개 · 🏫 학교·학원 모드$",
+[
+"$1 spaces · $2 games · 🏫 School/Academy mode",
+"空間$1個・ゲーム$2個・🏫 学校・塾モード",
+"空间$1个 · 游戏$2个 · 🏫 学校·学院模式",
+"$1 không gian · $2 trò chơi · 🏫 Chế độ trường học/trung tâm",
+"$1 ruang · $2 game · 🏫 Mode sekolah/akademi",
+"$1 espacios · $2 juegos · 🏫 Modo escuela/academia"
+]
+],
+[
+"^공간 (\\d+)개 · 게임 (\\d+)개 · 📝 문제 풀이만 모드$",
+[
+"$1 spaces · $2 games · 📝 Quiz-only mode",
+"空間$1個・ゲーム$2個・📝 問題演習のみモード",
+"空间$1个 · 游戏$2个 · 📝 仅答题模式",
+"$1 không gian · $2 trò chơi · 📝 Chế độ chỉ làm câu hỏi",
+"$1 ruang · $2 game · 📝 Mode hanya soal",
+"$1 espacios · $2 juegos · 📝 Modo solo preguntas"
+]
+],
+[
+"^공간 (\\d+)개 · 게임 (\\d+)개 · 🎉 이벤트·행사 모드$",
+[
+"$1 spaces · $2 games · 🎉 Event mode",
+"空間$1個・ゲーム$2個・🎉 イベントモード",
+"空间$1个 · 游戏$2个 · 🎉 活动模式",
+"$1 không gian · $2 trò chơi · 🎉 Chế độ sự kiện",
+"$1 ruang · $2 game · 🎉 Mode acara",
+"$1 espacios · $2 juegos · 🎉 Modo evento"
 ]
 ]
 ];

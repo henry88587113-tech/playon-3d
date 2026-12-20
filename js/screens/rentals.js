@@ -1,15 +1,15 @@
 // PLAY ON 3D — 대여 공간 (플레이온 가맹점 스타일: 기관 전용 상설 3D 공간 생성·입장·초대·통계)
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-err1';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-err1';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261220-err1';
-import { spaceArt } from '../core/art.js?v=20261220-err1';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-desk1';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-desk1';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261220-desk1';
+import { spaceArt } from '../core/art.js?v=20261220-desk1';
 import {
   getRentals, createRental, deleteRental, rentalInviteUrl, rentalSummary, suggestSlug, slugifyRental,
   RENTAL_EMOJIS, RENTAL_THEMES, getCustomQuestions, addCustomQuestions, getLogos, saveLogo, clearLogo,
-} from '../core/store.js?v=20261220-err1';
-import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261220-err1';
-import { qrSvg } from '../core/qr.js?v=20261220-err1';
-import { toast, esc, openModal, closeModal, copyText } from '../core/ui.js?v=20261220-err1';
+} from '../core/store.js?v=20261220-desk1';
+import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261220-desk1';
+import { qrSvg } from '../core/qr.js?v=20261220-desk1';
+import { toast, esc, openModal, closeModal, copyText } from '../core/ui.js?v=20261220-desk1';
 
 export function mountRentals(root, app) {
   let wiz = null; // 새 대여 공간 만들기 상태
@@ -37,7 +37,7 @@ export function mountRentals(root, app) {
         <p>학교·학원·기관이 <b>우리만의 상설 3D 공간</b>을 만들고, 링크·QR로 학생을 초대하고, 학습 통계까지 한 곳에서 관리해요.</p>
         <div class="hero-cta">
           <button type="button" class="btn btn-hero" id="rent-new-btn">＋ 새 대여 공간 만들기</button>
-          <a class="btn btn-hero-ghost" href="#/room/DOKDO">🇰🇷 독도 행사 맵 바로 체험</a>
+          <a class="btn btn-hero-ghost" href="#/room/DOKDO"><span class="hero-dokdo-flag">🇰🇷</span> <span>독도 행사 맵 바로 체험</span></a>
         </div>
       </div>
       <div class="rent-hero-card">
@@ -49,11 +49,11 @@ export function mountRentals(root, app) {
       </div>
     </section>
 
-    <div class="rent-notice">ℹ️ <b>1차 버전</b>: 새로 만든 대여 공간과 플레이 기록은 <b>이 브라우저(localStorage)</b>에 즉시 저장되어 새로고침해도 유지돼요. 기관별 서버 분리·학생 30명 동시 접속은 2차에서 Firebase / Colyseus로 연결할 예정이며, 지금은 <b>0원</b>으로 운영돼요.</div>
+    <div class="rent-notice">ℹ️ 현재 브라우저에 임시 저장됩니다 · 실시간 다인 접속 준비 중</div>
 
     <section class="rent-section">
       <div class="section-head">
-        <div><h2>🌐 라이브 대여 공간 <span class="badge-count">6곳</span></h2><p>이미 운영 중인 <b>라이브 3D 대여 공간</b>이에요. <b>입장하기 →</b>를 누르면 실제 사이트로 이동합니다. (관리자 통계는 해당 사이트에서 확인)</p></div>
+        <div><h2><span>🌐 라이브 대여 공간</span> <span class="badge-count">6곳</span></h2><p>이미 운영 중인 <b>라이브 3D 대여 공간</b>이에요. <b>입장하기 →</b>를 누르면 실제 사이트로 이동합니다. (관리자 통계는 해당 사이트에서 확인)</p></div>
       </div>
       <div class="hub-grid">
         <a class="hub-card" href="#/dokdo-global">
@@ -85,7 +85,7 @@ export function mountRentals(root, app) {
 
     <section class="rent-section">
       <div class="section-head">
-        <div><h2>등록된 대여 공간 <span class="badge-count" id="rent-count">0곳</span></h2><p>카드에서 바로 입장하거나, 초대 링크·QR을 보내고, 관리자 통계를 확인하세요.</p></div>
+        <div><h2><span>등록된 대여 공간</span> <span class="badge-count" id="rent-count">0곳</span></h2><p>카드에서 바로 입장하거나, 초대 링크·QR을 보내고, 관리자 통계를 확인하세요.</p></div>
       </div>
       <div class="rent-grid" id="rent-grid"></div>
     </section>
@@ -106,7 +106,7 @@ export function mountRentals(root, app) {
     if (logos[key] && logos[key].dataUrl) {
       return `<div class="rent-logo-slot has-img"><img src="${logos[key].dataUrl}" alt="${title} 로고"><div class="rent-logo-btns"><button type="button" class="logo-btn" data-rent-logo-upload="${key}">📤 교체</button><button type="button" class="logo-btn" data-rent-logo-clear="${key}">✕</button></div></div>`;
     }
-    return `<div class="rent-logo-slot"><div class="logo-ph"><b>${title} 로고 자리</b><small>[승인본 교체]</small></div><button type="button" class="logo-btn" data-rent-logo-upload="${key}">📤 승인본 업로드</button></div>`;
+    return `<div class="rent-logo-slot"><div class="logo-ph"><b>${title} 로고 자리</b></div><button type="button" class="logo-btn" data-rent-logo-upload="${key}">📤 로고 올리기</button></div>`;
   }
 
   function renderList() {
@@ -180,7 +180,7 @@ export function mountRentals(root, app) {
     if (!file || !logoTarget) return;
     if (file.size > 2 * 1024 * 1024) { toast('이미지는 2MB 이하로 올려 주세요', 'err'); return; }
     const fr = new FileReader();
-    fr.onload = () => { saveLogo(logoTarget, fr.result, file.name); toast('로고(승인본)를 교체했어요! 🎉 — 독도 글로벌 체험관 3D 행사장에도 반영돼요', 'ok', 3200); renderList(); };
+    fr.onload = () => { saveLogo(logoTarget, fr.result, file.name); toast('로고를 교체했어요! 🎉 — 독도 글로벌 체험관 3D 행사장에도 반영돼요', 'ok', 3200); renderList(); };
     fr.readAsDataURL(file);
   });
 

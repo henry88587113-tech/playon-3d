@@ -1,15 +1,15 @@
 // PLAY ON 3D — 간편 방 만들기 (3단계 마법사: 공간 → 게임 → 문제 → 방 코드·링크·QR 발급)
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-err1';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-err1';
-import { BUILTIN_QUESTIONS, SUBJECTS } from '../data/questions.js?v=20261220-err1';
-import { spaceArt, gameArt } from '../core/art.js?v=20261220-err1';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-desk1';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-desk1';
+import { BUILTIN_QUESTIONS, SUBJECTS } from '../data/questions.js?v=20261220-desk1';
+import { spaceArt, gameArt } from '../core/art.js?v=20261220-desk1';
 import {
   createRoom, inviteUrl, getCustomQuestions, addCustomQuestions, removeCustomQuestion,
   normalizeText, uid,
-} from '../core/store.js?v=20261220-err1';
-import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, buildQuestionFromForm, TYPE_LABEL, triggerDownload } from '../core/question-bank.js?v=20261220-err1';
-import { qrSvg } from '../core/qr.js?v=20261220-err1';
-import { toast, esc, copyText } from '../core/ui.js?v=20261220-err1';
+} from '../core/store.js?v=20261220-desk1';
+import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, buildQuestionFromForm, TYPE_LABEL, triggerDownload } from '../core/question-bank.js?v=20261220-desk1';
+import { qrSvg } from '../core/qr.js?v=20261220-desk1';
+import { toast, esc, copyText } from '../core/ui.js?v=20261220-desk1';
 
 function subjectCounts() {
   const m = {};
@@ -124,7 +124,7 @@ export function mountCreate(root, app) {
           <div class="q-card">
             <h3 class="q-h">📚 기본 내장 한국 상식 문제은행 <span class="badge-count">${BUILTIN_QUESTIONS.length}문항</span></h3>
             <p class="q-p">객관식 · OX · 빈칸 · 단어배열이 골고루 들어 있어요. 따로 준비할 게 없어요!</p>
-            <div class="subj-chips">${SUBJECTS.map((s) => `<span class="subj-chip">${esc(s)} <b>${counts[s] || 0}</b></span>`).join('')}</div>
+            <div class="subj-chips">${SUBJECTS.map((s) => `<span class="subj-chip"><span>${esc(s)}</span> <b>${counts[s] || 0}</b></span>`).join('')}</div>
           </div>
 
           <div class="q-card">
@@ -143,23 +143,23 @@ export function mountCreate(root, app) {
             <h3 class="q-h">✏️ 직접 문제 추가</h3>
             <div class="qa-form">
               <div class="qa-row">
-                <label>과목 <select id="q-subject">${SUBJECTS.map((s) => `<option value="${s}">${s}</option>`).join('')}<option value="내 문제">내 문제</option></select></label>
-                <label>유형 <select id="q-type">
+                <label><span>과목</span> <select id="q-subject">${SUBJECTS.map((s) => `<option value="${s}">${s}</option>`).join('')}<option value="내 문제">내 문제</option></select></label>
+                <label><span>유형</span> <select id="q-type">
                   <option value="mcq">객관식 (4지선다)</option>
                   <option value="ox">OX 퀴즈</option>
                   <option value="blank">빈칸 채우기</option>
                   <option value="order">단어 배열</option>
                 </select></label>
               </div>
-              <label class="qa-full">문제 <textarea id="q-text" rows="2" placeholder="예: 대한민국의 수도는 어디일까요?"></textarea></label>
+              <label class="qa-full"><span>문제</span> <textarea id="q-text" rows="2" placeholder="예: 대한민국의 수도는 어디일까요?"></textarea></label>
               <div id="q-dynamic"></div>
-              <label class="qa-full">해설 (선택) <input type="text" id="q-explain" placeholder="예: 대한민국의 수도는 서울특별시입니다."></label>
+              <label class="qa-full"><span>해설 (선택)</span> <input type="text" id="q-explain" placeholder="예: 대한민국의 수도는 서울특별시입니다."></label>
               <button type="button" class="btn btn-add" id="q-add">＋ 문제 추가하기</button>
             </div>
           </div>
 
           <div class="q-card q-card-mine">
-            <h3 class="q-h">🗂 내가 올린 문제 <span class="badge-count" id="custom-count">0문항</span></h3>
+            <h3 class="q-h"><span>🗂 내가 올린 문제</span> <span class="badge-count" id="custom-count">0문항</span></h3>
             <div class="custom-list" id="custom-q-list"></div>
           </div>
         </div>
@@ -176,7 +176,7 @@ export function mountCreate(root, app) {
           <div class="done-emoji">🎉</div>
           <h2>방이 완성됐어요!</h2>
           <p class="done-sub">아래 <b>초대 링크</b>나 <b>QR코드</b>를 친구들에게 보여 주면 바로 입장할 수 있어요.</p>
-          <div class="done-code">방 코드 <b id="room-code">----</b></div>
+          <div class="done-code"><span>방 코드</span> <b id="room-code">----</b></div>
           <div class="done-grid">
             <div class="done-link-box">
               <label>초대 링크 (원클릭 복사)</label>
@@ -302,9 +302,9 @@ export function mountCreate(root, app) {
     } else if (type === 'ox') {
       el.innerHTML = `<div class="qa-ox"><label class="qa-radio"><input type="radio" name="q-ox" value="O" checked><span>⭕ O (맞다)</span></label><label class="qa-radio"><input type="radio" name="q-ox" value="X"><span>❌ X (틀리다)</span></label></div>`;
     } else if (type === 'blank') {
-      el.innerHTML = `<label class="qa-full">정답 <input type="text" id="q-answer" placeholder="정답 입력 (여러 표현은 | 로 구분)"></label>`;
+      el.innerHTML = `<label class="qa-full"><span>정답</span> <input type="text" id="q-answer" placeholder="정답 입력 (여러 표현은 | 로 구분)"></label>`;
     } else if (type === 'order') {
-      el.innerHTML = `<label class="qa-full">정답 문장 (단어를 띄어쓰기로 나누면 섞여서 출제돼요) <input type="text" id="q-answer" placeholder="예: 학교에 갑니다"></label>`;
+      el.innerHTML = `<label class="qa-full"><span>정답 문장 (단어를 띄어쓰기로 나누면 섞여서 출제돼요)</span> <input type="text" id="q-answer" placeholder="예: 학교에 갑니다"></label>`;
     }
   }
   $('#q-type').addEventListener('change', renderDynamic);

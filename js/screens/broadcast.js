@@ -5,10 +5,10 @@
 // · 종료 시 우승 시상식(1·2·3위 + 팡파레·컨페티)
 import {
   TOURN_MODE_MAP, TOURN_SPACE_MAP, getTournament, finishTournament, startTournamentDemo, simulate, casterLine, fmtRemain, makePreviewRoom, teamName,
-} from '../core/tournament.js?v=20261220-err1';
-import { toast } from '../core/ui.js?v=20261220-err1';
-import { applyI18n, getLang, onLangChange } from '../core/i18n.js?v=20261220-err1';
-import { sfx, unlockAudio } from '../core/sfx.js?v=20261220-err1';
+} from '../core/tournament.js?v=20261220-desk1';
+import { toast } from '../core/ui.js?v=20261220-desk1';
+import { applyI18n, getLang, onLangChange } from '../core/i18n.js?v=20261220-desk1';
+import { sfx, unlockAudio } from '../core/sfx.js?v=20261220-desk1';
 
 const SPACE_LABEL = { dokdo: '독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };
 const SPACE_TAG = { dokdo: '독도 글로벌 체험관', malmun: '말문클릭 카페 탈출', younggo: '영고학원 3D 방탈출', hangyeore: '한겨레중 1~3층 반탈출', uiwang: '의왕시청소년수련관 3D' };
@@ -70,7 +70,7 @@ export function mountBroadcast(root, app) {
   const space = TOURN_SPACE_MAP[room.space] || TOURN_SPACE_MAP.dokdo;
 
   root.innerHTML = `
-  <div class="bd notranslate" translate="no" id="bd" data-status="${room.status}" data-kind="${room.kind}" data-preview="${preview ? '1' : '0'}">
+  <div class="bd notranslate" translate="no" id="bd" data-status="${room.status}" data-kind="${room.kind}" data-mode="${room.mode}" data-preview="${preview ? '1' : '0'}">
     <div class="bd-frame" id="bd-frame">
       <header class="bd-head">
         <div class="bd-brand">
@@ -236,7 +236,8 @@ export function mountBroadcast(root, app) {
       stageTeamRefs = $$('#bd-stage-bottom .bd-tbar').map((el) => ({ el, bar: el.querySelector('[data-tbar2]'), pct: el.querySelector('[data-tpct2]') }));
       stageTop3 = [];
     } else {
-      bottom.innerHTML = [0, 1, 2].map((i) => `
+      const topSlots = Math.max(1, Math.min(3, room.participants.length));
+      bottom.innerHTML = Array.from({ length: topSlots }, (_, i) => i).map((i) => `
         <div class="bd-top3" data-slot="${i}">
           <span class="bd-top3-medal">${['🥇', '🥈', '🥉'][i]}</span>
           <span class="bd-top3-name" data-i18n-skip="1">-</span>

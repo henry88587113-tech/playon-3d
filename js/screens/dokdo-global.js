@@ -2,35 +2,35 @@
 // "당신은 어디서 출발하시겠습니까?" (인천공항 ✈️ · 제주도 🍊 · 부산 🌊)
 //   → 3개 구간: 이동 수단 → 관광지 → 미니게임(계단 오르기 · 방탈출 · 박 터뜨리기 · 장애물 · 달리기 · 계주) → 한국 상식 3문제 → [나가기 · 다음 관광지로] → …
 //   → 울릉도 → 독도 최종 행사장(3D: 메인 무대 + LED, 로고 자리, 집결 광장, 홍보관, 포토존, 인증서 발급소)
-import { THREE, createStage } from '../three/engine.js?v=20261220-err1';
-import { buildWorld } from '../three/worlds.js?v=20261220-err1';
-import { createAvatar } from '../three/avatar.js?v=20261220-err1';
-import { DOKDO_COURSES, COURSE_MAP, COUNTRIES, DOKDO_FACTS, LICENSE_INFO, DOKDO_ROOM_CODE } from '../data/dokdo-global.js?v=20261220-err1';
-import { BUILTIN_QUESTIONS, PLACE_LABEL } from '../data/questions.js?v=20261220-err1';
-import { GAME_MAP } from '../data/games.js?v=20261220-err1';
+import { THREE, createStage } from '../three/engine.js?v=20261220-desk1';
+import { buildWorld } from '../three/worlds.js?v=20261220-desk1';
+import { createAvatar } from '../three/avatar.js?v=20261220-desk1';
+import { DOKDO_COURSES, COURSE_MAP, COUNTRIES, DOKDO_FACTS, LICENSE_INFO, DOKDO_ROOM_CODE } from '../data/dokdo-global.js?v=20261220-desk1';
+import { BUILTIN_QUESTIONS, PLACE_LABEL } from '../data/questions.js?v=20261220-desk1';
+import { GAME_MAP } from '../data/games.js?v=20261220-desk1';
 import {
   getProfile, getLogos, saveLogo, clearLogo, getDokdoPlayer, startDokdoCourse, recordDokdoMission,
   courseComplete, recordDokdoArrival, issueDokdoCertificate, recordGame, recordSession, recordVisit, getDokdoStats, getCustomQuestions,
-} from '../core/store.js?v=20261220-err1';
-import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261220-err1';
-import { toast, esc, openModal, closeModal, isModalOpen, fmtDate } from '../core/ui.js?v=20261220-err1';
-import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261220-err1';
-import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261220-err1';
-import { drawTaegeukgi } from '../core/flags.js?v=20261220-err1';
-import { createRun100 } from '../games/run100.js?v=20261220-err1';
-import { createHurdle } from '../games/hurdle.js?v=20261220-err1';
-import { createRelay } from '../games/relay.js?v=20261220-err1';
-import { createGourd } from '../games/gourd.js?v=20261220-err1';
-import { createEscape } from '../games/escape.js?v=20261220-err1';
-import { createCooking } from '../games/cooking.js?v=20261220-err1';
-import { createConvenience } from '../games/convenience.js?v=20261220-err1';
-import { createBasketball } from '../games/basketball.js?v=20261220-err1';
-import { createSoccer } from '../games/soccer.js?v=20261220-err1';
-import { createSwimming } from '../games/swimming.js?v=20261220-err1';
-import { createBowling } from '../games/bowling.js?v=20261220-err1';
-import { createClimb } from '../games/climb.js?v=20261220-err1';
-import { buildTravelScene } from '../three/landmarks.js?v=20261220-err1';
-import { t, tf } from '../core/i18n.js?v=20261220-err1';
+} from '../core/store.js?v=20261220-desk1';
+import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261220-desk1';
+import { toast, esc, openModal, closeModal, isModalOpen, fmtDate } from '../core/ui.js?v=20261220-desk1';
+import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261220-desk1';
+import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261220-desk1';
+import { drawTaegeukgi } from '../core/flags.js?v=20261220-desk1';
+import { createRun100 } from '../games/run100.js?v=20261220-desk1';
+import { createHurdle } from '../games/hurdle.js?v=20261220-desk1';
+import { createRelay } from '../games/relay.js?v=20261220-desk1';
+import { createGourd } from '../games/gourd.js?v=20261220-desk1';
+import { createEscape } from '../games/escape.js?v=20261220-desk1';
+import { createCooking } from '../games/cooking.js?v=20261220-desk1';
+import { createConvenience } from '../games/convenience.js?v=20261220-desk1';
+import { createBasketball } from '../games/basketball.js?v=20261220-desk1';
+import { createSoccer } from '../games/soccer.js?v=20261220-desk1';
+import { createSwimming } from '../games/swimming.js?v=20261220-desk1';
+import { createBowling } from '../games/bowling.js?v=20261220-desk1';
+import { createClimb } from '../games/climb.js?v=20261220-desk1';
+import { buildTravelScene } from '../three/landmarks.js?v=20261220-desk1';
+import { t, tf } from '../core/i18n.js?v=20261220-desk1';
 
 const GAME_FACTORY = { run100: createRun100, hurdle: createHurdle, relay: createRelay, gourd: createGourd, escape: createEscape, climb: createClimb, cooking: createCooking, convenience: createConvenience, basketball: createBasketball, soccer: createSoccer, swimming: createSwimming, bowling: createBowling };
 const countryOf = (code) => COUNTRIES.find((c) => c.code === code) || COUNTRIES[0];
@@ -56,7 +56,7 @@ function logoSuffix(key, title) {
   if (logos[key] && logos[key].dataUrl) {
     return `<div class="logo-slot has-img"><img class="logo-img" src="${logos[key].dataUrl}" alt="${title} 로고"><div class="logo-slot-btns"><button type="button" class="logo-btn" data-logo-upload="${key}">📤 교체</button><button type="button" class="logo-btn" data-logo-clear="${key}">✕</button></div></div>`;
   }
-  return `<div class="logo-slot"><div class="logo-ph"><b>${title} 로고 자리</b><small>[승인본 교체]</small></div><button type="button" class="logo-btn" data-logo-upload="${key}">📤 승인본 업로드</button></div>`;
+  return `<div class="logo-slot"><div class="logo-ph"><b>${title} 로고 자리</b></div><button type="button" class="logo-btn" data-logo-upload="${key}">📤 로고 올리기</button></div>`;
 }
 
 // 캔버스에 태극기 + 글자를 나란히 그리기 (인증서 · 기념사진)
@@ -103,7 +103,7 @@ export function mountDokdoGlobal(root, app) {
     <div class="dg-scroll" id="dg-scroll">
       <header class="nav dg-nav">
         <a class="brand" href="#/"><span class="brand-mark">🎮</span><span class="brand-name">PLAY ON <b>3D</b></span></a>
-        <div class="dg-nav-title">🇰🇷 독도 글로벌 체험관 <small>의왕시 × 의왕시 독도사랑회</small></div>
+        <div class="dg-nav-title"><span class="dg-nav-flag">🇰🇷</span> <span>독도 글로벌 체험관</span> <small>의왕시 × 의왕시 독도사랑회</small></div>
         <div class="dg-nav-links">
           <button type="button" class="nav-link" id="dg-license-btn">📜 라이선스 · 출처</button>
           <a class="nav-link" href="#/rentals">🏢 대여 공간</a>
@@ -132,8 +132,8 @@ export function mountDokdoGlobal(root, app) {
 
         <div class="dg-enter-card" id="dg-enter-card">
           <div class="dg-enter-fields">
-            <label>🙋 참가자 이름 <input type="text" id="dg-name" maxlength="16" value="${esc(name)}" placeholder="이름을 적어 주세요"></label>
-            <label>🌍 나라 선택 <select id="dg-country">${COUNTRIES.map((c) => `<option value="${c.code}" ${c.code === 'KR' ? 'selected' : ''}>${esc(c.name)} (${c.code})</option>`).join('')}</select></label>
+            <label><span>🙋 참가자 이름</span> <input type="text" id="dg-name" maxlength="16" value="${esc(name)}" placeholder="이름을 적어 주세요"></label>
+            <label><span>🌍 나라 선택</span> <select id="dg-country">${COUNTRIES.map((c) => `<option value="${c.code}" ${c.code === 'KR' ? 'selected' : ''}>${esc(c.name)} (${c.code})</option>`).join('')}</select></label>
           </div>
           <button type="button" class="btn btn-hero dg-join-btn" id="dg-join-btn">🎉 참여하기</button>
         </div>
@@ -256,7 +256,7 @@ export function mountDokdoGlobal(root, app) {
     const fr = new FileReader();
     fr.onload = () => {
       saveLogo(logoTarget, fr.result, file.name);
-      toast(`${logoTarget === 'uiwang' ? '의왕시' : '독도사랑회'} 로고(승인본)를 교체했어요! 🎉`, 'ok');
+      toast(`${logoTarget === 'uiwang' ? '의왕시' : '독도사랑회'} 로고를 교체했어요! 🎉`, 'ok');
       renderLogoSlots();
     };
     fr.readAsDataURL(file);
@@ -839,7 +839,7 @@ export function mountDokdoGlobal(root, app) {
     const logos = getLogos();
     const one = (key, title) => logos[key] && logos[key].dataUrl
       ? `<div class="mini-logo has-img"><img src="${logos[key].dataUrl}" alt="${title}"></div>`
-      : `<div class="mini-logo"><b>${title}</b><small>[승인본 교체]</small></div>`;
+      : `<div class="mini-logo"><b>${title}</b></div>`;
     return one('uiwang', '의왕시 로고 자리') + one('dokdoLove', '독도사랑회 로고 자리');
   }
 

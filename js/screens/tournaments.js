@@ -6,15 +6,16 @@ import {
   TOURN_MODES, TOURN_SPACES, TOURN_MODE_MAP, TOURN_SPACE_MAP,
   createTournament, getTournament, listTournaments, getLastTournCode, setLastTournCode,
   startTournamentDemo, joinUrl, broadcastUrl,
-} from '../core/tournament.js?v=20261220-err1';
-import { qrSvg } from '../core/qr.js?v=20261220-err1';
-import { toast, esc, copyText } from '../core/ui.js?v=20261220-err1';
-import { applyI18n, t } from '../core/i18n.js?v=20261220-err1';
+} from '../core/tournament.js?v=20261220-desk1';
+import { qrSvg } from '../core/qr.js?v=20261220-desk1';
+import { toast, esc, copyText } from '../core/ui.js?v=20261220-desk1';
+import { applyI18n, t } from '../core/i18n.js?v=20261220-desk1';
 
 const SPACE_LABEL = { dokdo: '독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };
+const SPACE_CHIP_LABEL = { dokdo: '🇰🇷 독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };
 const SPACE_SUB = { dokdo: '독도 글로벌 체험관', malmun: '카페 탈출', younggo: '영어 3D 방탈출', hangyeore: '1~3층 반탈출', uiwang: '청소년수련관' };
 const MODE_SHORT = { '1v1': '1:1', '2v2': '2:2', '3v3': '3:3', '30': '30명' };
-const MODE_LABEL = { '1v1': '🥊 1:1 개인전', '2v2': '🤝 2:2 팀전', '3v3': '🛡️ 3:3 팀전', '30': '🏟️ 다수 단체전 (최대 30명)' };
+const MODE_LABEL = { '1v1': '1:1 개인전', '2v2': '2:2 팀전', '3v3': '3:3 팀전', '30': '다수 단체전 (최대 30명)' };
 const MODE_DESC = { '1v1': '1명 대 1명 정면 승부', '2v2': '2명이 한 팀으로 협동', '3v3': '3명이 한 팀 · 6명 대결', '30': '최대 30명이 한 무대에서 순위 경쟁' };
 
 export function mountTournaments(root, app) {
@@ -46,7 +47,7 @@ export function mountTournaments(root, app) {
       <span class="tn-check">✓</span>
     </button>`).join('');
 
-  const chipSpaces = TOURN_SPACES.map((s) => `<button type="button" class="tn-chip${s.id === 'dokdo' ? ' on' : ''}" data-c-space="${s.id}" aria-pressed="${s.id === 'dokdo' ? 'true' : 'false'}">${SPACE_LABEL[s.id]}</button>`).join('');
+  const chipSpaces = TOURN_SPACES.map((s) => `<button type="button" class="tn-chip${s.id === 'dokdo' ? ' on' : ''}" data-c-space="${s.id}" aria-pressed="${s.id === 'dokdo' ? 'true' : 'false'}">${SPACE_CHIP_LABEL[s.id]}</button>`).join('');
   const chipModes = TOURN_MODES.map((m) => `<button type="button" class="tn-chip${m.id === '3v3' ? ' on' : ''}" data-c-mode="${m.id}" aria-pressed="${m.id === '3v3' ? 'true' : 'false'}">${m.emoji} ${MODE_SHORT[m.id]}</button>`).join('');
 
   root.innerHTML = `
@@ -168,7 +169,7 @@ export function mountTournaments(root, app) {
                 <a class="btn btn-gold" id="tn-open-broadcast" href="#/broadcast">📺 16:9 중계 열기 →</a>
                 <button type="button" class="btn btn-hero" id="tn-start-demo">▶ 시연 경기 시작</button>
               </div>
-              <p class="tn-room-note">지금은 한 기기에서 시연 경기로 16:9 중계를 체험해요. 학생 30명 다기기 실시간 동기화는 Firebase RTDB 연결(2단계) 후 켜져요.</p>
+              <p class="tn-room-note">지금은 한 기기에서 시연 경기로 16:9 중계를 체험해요. 학생 30명 다기기 실시간 동기화는 다음 단계에서 연결돼요.</p>
             </div>
           </div>
         </div>

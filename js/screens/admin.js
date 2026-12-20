@@ -1,13 +1,13 @@
 // PLAY ON 3D — 공간 대여자 전용 관리자 페이지 (#/admin)
 // 실제 플레이 기록(이 기기 저장) + 데모 학생을 합쳐 핵심 지표 · 과목별 정답률 · 미션 상태 · 엑셀 다운로드를 제공
-import { buildAdminStats, studentTotals, missionStatus, GOAL, onStoreChange, resetRecords, getCustomQuestions, getRentalByCode, getDokdoStats, seedDemoSessions, clearDemoSessions, demoSummary, getVenueActivity } from '../core/store.js?v=20261220-err1';
-import { DOKDO_COURSES, COURSE_MAP } from '../data/dokdo-global.js?v=20261220-err1';
-import { GAME_MAP } from '../data/games.js?v=20261220-err1';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261220-err1';
-import { exportLearningReport } from '../core/excel.js?v=20261220-err1';
-import { downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261220-err1';
-import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261220-err1';
-import { toast, esc, fmtTime, fmtDate } from '../core/ui.js?v=20261220-err1';
+import { buildAdminStats, studentTotals, missionStatus, GOAL, onStoreChange, resetRecords, getCustomQuestions, getRentalByCode, getDokdoStats, seedDemoSessions, clearDemoSessions, demoSummary, getVenueActivity } from '../core/store.js?v=20261220-desk1';
+import { DOKDO_COURSES, COURSE_MAP } from '../data/dokdo-global.js?v=20261220-desk1';
+import { GAME_MAP } from '../data/games.js?v=20261220-desk1';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261220-desk1';
+import { exportLearningReport } from '../core/excel.js?v=20261220-desk1';
+import { downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261220-desk1';
+import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261220-desk1';
+import { toast, esc, fmtTime, fmtDate } from '../core/ui.js?v=20261220-desk1';
 
 const GAME_NAME = (id) => (GAME_MAP[id] ? `${GAME_MAP[id].emoji} ${GAME_MAP[id].name}` : id === 'dokdoQuiz' ? '🇰🇷 독도 골든벨' : id);
 
@@ -60,7 +60,7 @@ export function mountAdmin(root, app, params = {}) {
       <div id="adm-tab-study">
       <div class="adm-rental-banner" id="adm-rental-banner" hidden></div>
       <div class="adm-notice">
-        ℹ️ <b>지금은 1차 독립 버전이에요.</b> 이 기기 브라우저에 저장된 <b>실제 플레이 기록</b>과 예시 <b>데모 학생 ${'{DEMO_N}'}명</b>이 함께 보여요. 30명 동시 접속·기관별 서버 저장은 2차에서 Firebase / Colyseus 어댑터로 연결할 예정이며, 지금은 <b>서버 비용 0원</b>으로 운영돼요. 내가 방금 플레이한 기록도 바로 여기에 반영돼요!
+        ℹ️ <b>지금은 1차 독립 버전이에요.</b> 이 기기에 저장된 <b>실제 플레이 기록</b>과 예시 <b>데모 학생</b>이 함께 보여요. 30명 동시 접속·기관별 서버 저장은 다음 단계에서 연결할 예정이에요. 내가 방금 플레이한 기록도 바로 여기에 반영돼요!
       </div>
 
       <section class="kpi-grid" id="adm-kpis"></section>
@@ -202,12 +202,12 @@ export function mountAdmin(root, app, params = {}) {
       const pctLabel = v.sessions ? `${Math.round((v.sessions / Math.max(1, t.sessions)) * 100)}%` : '-';
       return `<tr data-venue="${esc(v.id)}">
         <td class="stu-name"><b>${v.emoji} ${esc(v.name)}</b> ${badge}${v.demo ? ' <span class="mini-tag">샘플 포함</span>' : ''}<br><small class="adm-vsub">${esc(v.org || '')}</small></td>
-        <td><b>${v.participants}</b>명</td>
-        <td><b>${v.plays}</b>회</td>
-        <td>평균 <b>${fmtTime(v.avgMs)}</b> <small>/ 총 ${fmtTime(v.activeMs)}</small></td>
+        <td><b>${v.participants}</b><span>명</span></td>
+        <td><b>${v.plays}</b><span>회</span></td>
+        <td><span>평균</span> <b>${fmtTime(v.avgMs)}</b> <small>/ <span>총</span> <span>${fmtTime(v.activeMs)}</span></small></td>
         <td>${v.acc == null ? '-' : `<b>${v.acc}%</b> <small>(${v.correct}/${v.answers})</small>`}</td>
         <td>${v.lastTs ? fmtDate(v.lastTs) : '활동 없음'}</td>
-        <td><div class="adm-vbar"><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><span class="bar-val">${v.sessions}건 <small>(${pctLabel})</small></span></div></td>
+        <td><div class="adm-vbar"><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><span class="bar-val"><span>${v.sessions}건</span> <small>(${pctLabel})</small></span></div></td>
       </tr>`;
     }).join('');
 
@@ -221,7 +221,7 @@ export function mountAdmin(root, app, params = {}) {
         <thead><tr><th>대여점 / 대여방</th><th>참여 인원</th><th>플레이 수</th><th>활동 시간 (평균 / 총)</th><th>정답률</th><th>최근 활동</th><th>활동 비교</th></tr></thead>
         <tbody>${trs}</tbody>
       </table></div>
-      <p class="adm-venues-note">ℹ️ 지금은 서버 DB가 연결되지 않은 1차 버전이라, <b>이 기기(localStorage)에 저장된 대여방·플레이 기록</b>과 <b>샘플(데모) 세션</b>을 기준으로 집계해요. 2차 Firebase RTDB 연결 후에는 모든 기기의 실제 활동이 자동으로 합쳐져요.</p>`;
+      <p class="adm-venues-note">ℹ️ 지금은 서버 연결 전 단계라, <b>이 기기에 저장된 대여방·플레이 기록</b>과 <b>샘플(데모) 세션</b>을 기준으로 집계해요. 모든 기기의 실제 활동이 자동으로 합쳐지는 실시간 연동은 다음 단계에서 켜져요.</p>`;
     root.dataset.venues = JSON.stringify({ totals: t, rows: rows.map((v) => ({ id: v.id, name: v.name, participants: v.participants, plays: v.plays, sessions: v.sessions, avgMs: v.avgMs, activeMs: v.activeMs, acc: v.acc, live: v.live, created: v.created })) });
   }
 
@@ -301,7 +301,7 @@ export function mountAdmin(root, app, params = {}) {
         <td><b>${t.solved}</b></td>
         <td>${t.accuracy == null ? '-' : `<b>${t.accuracy}%</b>`}</td>
         <td>${fmtTime(t.learningMs)}</td>
-        <td><span class="status-badge status-${st}"><span class="dot dot-${st}"></span>${stLabel}</span></td>
+        <td><span class="status-badge status-${st}"><span class="dot dot-${st}"></span><span>${stLabel}</span></span></td>
       </tr>`;
     }).join('');
     $('#adm-students').innerHTML = head + `<tbody>${rows}</tbody>`;
@@ -351,7 +351,7 @@ export function mountAdmin(root, app, params = {}) {
     rec.visits.forEach((v) => ev.push({ ts: v.ts, html: `🚪 <b>${esc(v.name)}</b>님이 방 <span class="mono">#${esc(v.code)}</span>에 입장했어요` }));
     rec.games.forEach((g) => ev.push({ ts: g.ts, html: `🎮 <b>${esc(g.name)}</b> · ${GAME_NAME(g.gameId)} ${g.success ? '✅ 성공' : '💪 도전'} <b>${g.gameScore || 0}점</b>${g.rank ? ` · ${g.rank}위` : ''} · ${((g.timeMs || 0) / 1000).toFixed(1)}초` }));
     rec.answers.forEach((a) => ev.push({ ts: a.ts, html: `${a.correct ? '✅' : '❌'} <b>${esc(a.name)}</b> · [${esc(a.subject)}] ${esc(a.q.slice(0, 38))}${a.q.length > 38 ? '…' : ''} — <small>${esc(a.given)}</small>` }));
-    rec.sessions.forEach((x) => ev.push({ ts: x.ts, html: `⏱ <b>${esc(x.name)}</b> · ${GAME_NAME(x.gameId)} 유효 학습시간 <b>${fmtTime(x.activeMs)}</b> · 문제 ${x.correctCount}/${x.quizCount}` }));
+    rec.sessions.forEach((x) => ev.push({ ts: x.ts, html: `⏱ <b>${esc(x.name)}</b> · <span>${GAME_NAME(x.gameId)}</span> <span>유효 학습시간</span> <b>${fmtTime(x.activeMs)}</b> · <span>문제</span> ${x.correctCount}/${x.quizCount}` }));
     ev.sort((a, b) => b.ts - a.ts);
     $('#adm-recent').innerHTML = ev.length ? `<ul class="recent-list">${ev.slice(0, 18).map((x) => `<li><span class="recent-time">${fmtDate(x.ts)}</span><span>${x.html}</span></li>`).join('')}</ul>` : '<div class="empty-note">아직 실제 플레이 기록이 없어요. 방에 들어가 게임을 한 판 해 보세요 — 여기에 바로 나타나요!</div>';
 
@@ -391,7 +391,7 @@ export function mountAdmin(root, app, params = {}) {
     const flag = { KR: '🇰🇷', US: '🇺🇸', JP: '🇯🇵', CN: '🇨🇳', VN: '🇻🇳', ID: '🇮🇩', ES: '🇪🇸' };
     const courseName = { A: '인천공항 코스', B: '제주 코스', C: '부산 코스' };
     const chips = Object.entries(d.byCountry).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span class="adm-demo-chip">${flag[k] || k} ${k} <b>${v}</b></span>`).join('');
-    const courses = Object.entries(d.byCourse).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span class="adm-demo-chip">${courseName[k] || k} <b>${v}</b></span>`).join('');
+    const courses = Object.entries(d.byCourse).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span class="adm-demo-chip"><span>${courseName[k] || k}</span> <b>${v}</b></span>`).join('');
     box.innerHTML = `<div class="adm-demo-head"><b>샘플 데이터</b><span>실제 참가 기록과 섞이지 않는 데모예요 · ${d.people}명 · 세션 ${d.count}건</span></div>
       <div class="adm-demo-kpis"><div><b>${d.people}명</b><span>참가자</span></div><div><b>${d.avgMin}분</b><span>평균 플레이</span></div><div><b>${d.accuracy}%</b><span>정답률</span></div><div><b>${d.count}건</b><span>세션</span></div></div>
       <div class="adm-demo-chips"><span class="adm-demo-label">국가</span>${chips}</div>
