@@ -1,37 +1,37 @@
 // PLAY ON 3D — 3D 게임 월드 화면 (공간 이동 · 아바타 이동 · 자동 설치 게임 부스 · 아바타/랭킹 · 독도 골든벨)
-import { THREE, createStage } from '../three/engine.js?v=20261220-vmove1';
-import { buildWorld } from '../three/worlds.js?v=20261220-vmove1';
-import { createAvatar, AVATAR_COLORS, HAIR_STYLES, OUTFIT_STYLES } from '../three/avatar.js?v=20261220-vmove1';
-import { SPACE_MAP } from '../data/spaces.js?v=20261220-vmove1';
-import { GAME_MAP } from '../data/games.js?v=20261220-vmove1';
+import { THREE, createStage } from '../three/engine.js?v=20261220-uxfix1';
+import { buildWorld } from '../three/worlds.js?v=20261220-uxfix1';
+import { createAvatar, AVATAR_COLORS, HAIR_STYLES, OUTFIT_STYLES } from '../three/avatar.js?v=20261220-uxfix1';
+import { SPACE_MAP } from '../data/spaces.js?v=20261220-uxfix1';
+import { GAME_MAP } from '../data/games.js?v=20261220-uxfix1';
 import {
   roomFromInvite, getRoom, saveRoom, DOKDO_PRESET, getProfile, saveProfile,
   recordVisit, recordGame, recordSession, getRecords, getRentalBySlug,
-} from '../core/store.js?v=20261220-vmove1';
-import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261220-vmove1';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261220-vmove1';
-import { t, applyI18n, getLang } from '../core/i18n.js?v=20261220-vmove1';
-import { mountModeToggle, getControlMode } from '../core/control-mode.js?v=20261220-vmove1';
-import { createActionQueue } from '../core/action-queue.js?v=20261220-vmove1';
-import { speechSupported, createRecognizer, parseCommandChain, SPEECH_LANG } from '../core/voice.js?v=20261220-vmove1';
-import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261220-vmove1';
-import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261220-vmove1';
-import { toast, esc, openModal, closeModal, isModalOpen, fmtTime, copyText } from '../core/ui.js?v=20261220-vmove1';
-import { isWebGLError, reportWebGLError, showWebGLFallback } from '../core/webgl-fallback.js?v=20261220-vmove1';
-import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261220-vmove1';
-import { inviteUrl, roomLinkPayload } from '../core/store.js?v=20261220-vmove1';
-import { qrSvg } from '../core/qr.js?v=20261220-vmove1';
-import { createRun100 } from '../games/run100.js?v=20261220-vmove1';
-import { createHurdle } from '../games/hurdle.js?v=20261220-vmove1';
-import { createRelay } from '../games/relay.js?v=20261220-vmove1';
-import { createGourd } from '../games/gourd.js?v=20261220-vmove1';
-import { createEscape } from '../games/escape.js?v=20261220-vmove1';
-import { createCooking } from '../games/cooking.js?v=20261220-vmove1';
-import { createConvenience } from '../games/convenience.js?v=20261220-vmove1';
-import { createBasketball } from '../games/basketball.js?v=20261220-vmove1';
-import { createSoccer } from '../games/soccer.js?v=20261220-vmove1';
-import { createSwimming } from '../games/swimming.js?v=20261220-vmove1';
-import { createBowling } from '../games/bowling.js?v=20261220-vmove1';
+} from '../core/store.js?v=20261220-uxfix1';
+import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261220-uxfix1';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261220-uxfix1';
+import { t, applyI18n, getLang } from '../core/i18n.js?v=20261220-uxfix1';
+import { mountModeToggle, getControlMode } from '../core/control-mode.js?v=20261220-uxfix1';
+import { createActionQueue } from '../core/action-queue.js?v=20261220-uxfix1';
+import { speechSupported, createRecognizer, parseCommandChain, SPEECH_LANG } from '../core/voice.js?v=20261220-uxfix1';
+import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261220-uxfix1';
+import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261220-uxfix1';
+import { toast, esc, openModal, closeModal, isModalOpen, fmtTime, copyText } from '../core/ui.js?v=20261220-uxfix1';
+import { isWebGLError, reportWebGLError, showWebGLFallback } from '../core/webgl-fallback.js?v=20261220-uxfix1';
+import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261220-uxfix1';
+import { inviteUrl, roomLinkPayload } from '../core/store.js?v=20261220-uxfix1';
+import { qrSvg } from '../core/qr.js?v=20261220-uxfix1';
+import { createRun100 } from '../games/run100.js?v=20261220-uxfix1';
+import { createHurdle } from '../games/hurdle.js?v=20261220-uxfix1';
+import { createRelay } from '../games/relay.js?v=20261220-uxfix1';
+import { createGourd } from '../games/gourd.js?v=20261220-uxfix1';
+import { createEscape } from '../games/escape.js?v=20261220-uxfix1';
+import { createCooking } from '../games/cooking.js?v=20261220-uxfix1';
+import { createConvenience } from '../games/convenience.js?v=20261220-uxfix1';
+import { createBasketball } from '../games/basketball.js?v=20261220-uxfix1';
+import { createSoccer } from '../games/soccer.js?v=20261220-uxfix1';
+import { createSwimming } from '../games/swimming.js?v=20261220-uxfix1';
+import { createBowling } from '../games/bowling.js?v=20261220-uxfix1';
 
 const GAME_FACTORY = { run100: createRun100, hurdle: createHurdle, relay: createRelay, gourd: createGourd, escape: createEscape, cooking: createCooking, convenience: createConvenience, basketball: createBasketball, soccer: createSoccer, swimming: createSwimming, bowling: createBowling };
 
@@ -383,6 +383,26 @@ export function mountWorld(root, app, params = {}) {
       playerAvatar.play('bow'); toast(`🙇 ${t('인사해요!')}`, 'ok'); await ctx.sleep(620);
       return;
     }
+    if (cmd.type === 'stop') {
+      cancelMotion();
+      toast(`⏹️ ${t('멈췄어요')}`, 'ok');
+      await ctx.sleep(80);
+      return;
+    }
+    if (cmd.type === 'dir') {
+      if (player.sitting) { startStandUp(); await waitFor(() => !player.rising, ctx); if (ctx.cancelled()) return; }
+      const yaw = camOrbit.yaw;
+      const fx = -Math.sin(yaw), fz = -Math.cos(yaw);
+      const rx = Math.cos(yaw), rz = -Math.sin(yaw);
+      const v = cmd.dir === 'left' ? { x: -rx, z: -rz }
+        : cmd.dir === 'right' ? { x: rx, z: rz }
+        : cmd.dir === 'back' ? { x: -fx, z: -fz } : { x: fx, z: fz };
+      const dist = 2.4;
+      const ok = await walkToPoint(player.x + v.x * dist, player.z + v.z * dist, { speed: 4.6 });
+      if (ctx.cancelled() || !ok) return;
+      await ctx.sleep(90);
+      return;
+    }
     if (cmd.type === 'go' && cmd.target) {
       const tg = cmd.target;
       if (player.sitting) { startStandUp(); await waitFor(() => !player.rising, ctx); if (ctx.cancelled()) return; }
@@ -411,6 +431,7 @@ export function mountWorld(root, app, params = {}) {
     const txt = String(text || '').trim();
     if (!txt) { try { vcmdInput.focus(); } catch (_) {} return; }
     try { sfx.tap(); } catch (_) {}
+    try { vcmdInput.blur(); } catch (_) {} // 입력 후 바로 자판 이동이 되도록 포커스 해제
     handleCommand(txt);
   }
 

@@ -9439,8 +9439,21 @@ export const DICT = {
 "벤치": ["Bench", "ベンチ", "长椅", "Ghế băng", "Bangku", "Banco"],
 "의자": ["Chair", "椅子", "椅子", "Ghế", "Kursi", "Silla"],
 "스툴": ["Stool", "スツール", "高脚凳", "Ghế đẩu", "Bangku tinggi", "Taburete"],
-"🇰🇷 독도 골든벨": ["🇰🇷 Dokdo Golden Bell", "🇰🇷 独島ゴールデンベル", "🇰🇷 独岛金钟", "🇰🇷 Chuông Vàng Dokdo", "🇰🇷 Lonceng Emas Dokdo", "🇰🇷 Campana de Oro Dokdo"]
+"🇰🇷 독도 골든벨": ["🇰🇷 Dokdo Golden Bell", "🇰🇷 独島ゴールデンベル", "🇰🇷 独岛金钟", "🇰🇷 Chuông Vàng Dokdo", "🇰🇷 Lonceng Emas Dokdo", "🇰🇷 Campana de Oro Dokdo"],
 
+  // ---------- 20261220-uxfix1: 메인 2탭 영상 가이드 + 방향 명령 ----------
+  "🎬 영상으로 보기 · 사용 가이드": ["🎬 Watch the videos · User guide", "🎬 動画で見る・使い方ガイド", "🎬 看视频 · 使用指南", "🎬 Xem video · Hướng dẫn sử dụng", "🎬 Tonton video · Panduan", "🎬 Ver videos · Guía de uso"],
+  "1분이면 충분해요 — 영상으로 먼저 만나 보세요": ["One minute is enough — meet PLAY ON 3D in video first", "1分で十分 — まず動画で会いましょう", "一分钟就够 — 先用视频认识一下吧", "一分钟就够 — 先用视频认识一下吧", "Một phút là đủ — hãy gặp PLAY ON 3D qua video trước", "Satu menit cukup — kenali PLAY ON 3D lewat video dulu", "Un minuto basta — conoce PLAY ON 3D primero en video"],
+  "두 편 모두 실제 PLAY ON 3D 화면으로 만든 공식 안내 영상이에요.": ["Both are official guide videos made from real PLAY ON 3D screens.", "どちらも実際のPLAY ON 3D画面で作った公式案内動画です。", "两篇都是用真实 PLAY ON 3D 画面制作的官方介绍视频。", "Cả hai đều là video hướng dẫn chính thức quay từ màn hình PLAY ON 3D thật.", "Keduanya video panduan resmi dari layar PLAY ON 3D asli.", "Ambos son videos guía oficiales hechos con pantallas reales de PLAY ON 3D."],
+  "🌐 월드 전체 소개 (1분 09초)": ["🌐 World overview (1:09)", "🌐 ワールド全体紹介（1分09秒）", "🌐 世界整体介绍（1分09秒）", "🌐 Giới thiệu toàn bộ thế giới (1 phút 09 giây)", "🌐 Pengenalan seluruh dunia (1 mnt 09 dtk)", "🌐 Presentación del mundo (1 min 09 s)"],
+  "🏫 학교 수업 가이드 (1분 11초)": ["🏫 School class guide (1:11)", "🏫 学校授業ガイド（1分11秒）", "🏫 学校课堂指南（1分11秒）", "🏫 Hướng dẫn lớp học ở trường (1 phút 11 giây)", "🏫 Panduan kelas sekolah (1 mnt 11 dtk)", "🏫 Guía para la clase escolar (1 min 11 s)"],
+  "▶ YouTube에서 크게 보기 ↗": ["▶ Watch larger on YouTube ↗", "▶ YouTubeで大きく見る ↗", "▶ 在 YouTube 上大屏观看 ↗", "▶ Xem lớn trên YouTube ↗", "▶ Tonton layar besar di YouTube ↗", "▶ Ver en grande en YouTube ↗"],
+  "📖 5단계 글로 보기": ["📖 Read the 5 steps as text", "📖 5ステップを文章で読む", "📖 用文字看5个步骤", "📖 Xem 5 bước bằng chữ", "📖 Baca 5 langkah dalam teks", "📖 Ver los 5 pasos en texto"],
+  "멈췄어요": ["Stopped", "止まりました", "已停下", "Đã dừng", "Berhenti", "Detenido"],
+  "⬅️ 왼쪽으로 가요": ["⬅️ Going left", "⬅️ 左へ行きます", "⬅️ 向左走", "⬅️ Đi sang trái", "⬅️ Jalan ke kiri", "⬅️ Voy a la izquierda"],
+  "➡️ 오른쪽으로 가요": ["➡️ Going right", "➡️ 右へ行きます", "➡️ 向右走", "➡️ Đi sang phải", "➡️ Jalan ke kanan", "➡️ Voy a la derecha"],
+  "⬆️ 앞으로 가요": ["⬆️ Going forward", "⬆️ 前に進みます", "⬆️ 向前走", "⬆️ Đi tới trước", "⬆️ Jalan ke depan", "⬆️ Voy hacia adelante"],
+  "⬇️ 뒤로 가요": ["⬇️ Going back", "⬇️ 後ろへ下がります", "⬇️ 向后退", "⬇️ Đi lùi lại", "⬇️ Jalan ke belakang", "⬇️ Voy hacia atrás"],
 };
 
 // 숫자·날짜가 섞인 동적 문구 규칙 [정규식, [EN,JA,ZH,VI,ID,ES]] ($1·$2 = 캡처 그룹)

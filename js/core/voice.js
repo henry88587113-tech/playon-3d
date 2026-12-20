@@ -1,7 +1,7 @@
 // PLAY ON 3D — 음성 명령(SpeechRecognition) + 연속 명령 문장 파서 (한국어 · English 기본)
 // · "일어나서 무대로 가" 처럼 여러 동작을 한 문장으로 말하면 action-queue.js 로 순서대로 정확히 실행합니다.
 // · 등록 지점(벤치/의자 · 무대/비석/랜드마크 · 미니게임 포탈 · 출구)의 실제 좌표를 ctx 로 받아 해석합니다.
-import { splitChain, createActionQueue } from './action-queue.js?v=20261220-vmove1';
+import { splitChain, createActionQueue } from './action-queue.js?v=20261220-uxfix1';
 
 export { splitChain, createActionQueue };
 
@@ -101,6 +101,20 @@ export function resolveTarget(lowText, ctx = {}) {
   return { kind: win.kind, ...win.item };
 }
 
+// 자연스러운 방향 명령 감지 — 띄어쓰기 없어도("왼쪽으로가", "앞으로가") · 한글/영어
+export function detectDir(raw) {
+  const low = String(raw || '').toLowerCase();
+  const rules = [
+    ['left', /왼쪽|왼편|좌회전|좌측|\bgo\s*left\b|\bturn\s*left\b|\bwalk\s*left\b|\bleft\b/],
+    ['right', /오른쪽|오른편|우회전|우측|\bgo\s*right\b|\bturn\s*right\b|\bwalk\s*right\b|\bright\b/],
+    ['forward', /앞으로|앞쪽|직진|전진|\bgo\s*forward\b|\bgo\s*straight\b|\bforward\b|\bstraight\b/],
+    ['back', /뒤로|뒤쪽|뒷쪽|후진|돌아가|\bgo\s*back\b|\bgo\s*backward\b|\bbackward\b|\bback\b/],
+  ];
+  for (const [dir, re] of rules) if (re.test(low)) return dir;
+  return null;
+}
+const STOP_RE = /멈춰|멈춰줘|멈춰요|정지|스톱|그만|\bstop\b|freeze|halt/;
+
 // 음성/입력 명령 문장 하나 → 동작 객체
 // 반환: { type:'jump'|'wave'|'greet'|'stand'|'sit'|'go', text, target? } | null
 export function parseCommand(raw, ctx = {}) {
@@ -122,6 +136,11 @@ export function parseCommand(raw, ctx = {}) {
 
   // 4) 목표물로 이동
   if (target) return { type: 'go', text, target };
+
+  // 5) 멈춰 · 방향 이동 (띄어쓰기 없어도 · 한글/영어) — 목표물이 없을 때
+  if (STOP_RE.test(low)) return { type: 'stop', text };
+  const dir = detectDir(low);
+  if (dir) return { type: 'dir', dir, text };
 
   return null;
 }

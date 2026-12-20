@@ -1,11 +1,12 @@
 // PLAY ON 3D — 메인 랜딩(로비): ZEP 스타일 밝고 직관적인 3D 교육 게임 플랫폼 첫 화면
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-vmove1';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-vmove1';
-import { spaceArt, gameArt } from '../core/art.js?v=20261220-vmove1';
-import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261220-vmove1';
-import { openModal, closeModal, toast, copyText } from '../core/ui.js?v=20261220-vmove1';
-import { unlockAudio } from '../core/sfx.js?v=20261220-vmove1';
-import { getLogos } from '../core/store.js?v=20261220-vmove1';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261220-uxfix1';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261220-uxfix1';
+import { spaceArt, gameArt } from '../core/art.js?v=20261220-uxfix1';
+import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261220-uxfix1';
+import { openModal, closeModal, toast, copyText } from '../core/ui.js?v=20261220-uxfix1';
+import { unlockAudio } from '../core/sfx.js?v=20261220-uxfix1';
+import { getLogos } from '../core/store.js?v=20261220-uxfix1';
+import { applyI18n } from '../core/i18n.js?v=20261220-uxfix1';
 
 // 실제 3D 캡처 썸네일 (없으면 기존 SVG 아트로 자동 폴백)
 const SPACE_IMG = {
@@ -54,6 +55,46 @@ function openClassGuideModal() {
   modal.querySelector('#guide-tourn').addEventListener('click', () => closeModal());
 }
 
+// 🎬 2탭 영상 가이드 모달 — 🌐 월드 전체 소개(1:09) · 🏫 학교 수업 가이드(1:11) (YouTube @KoreanClick 공식 업로드)
+const GUIDE_VIDEOS = [
+  { id: 'intro', yt: 'ALmJpYo7YxU', tab: '🌐 월드 전체 소개 (1분 09초)', title: 'PLAY ON 3D 월드 전체 소개' },
+  { id: 'school', yt: 'Y2szCbABntk', tab: '🏫 학교 수업 가이드 (1분 11초)', title: '한겨레중학교 3D 수업 사용 가이드' },
+];
+function openVideoGuideModal(initial = 'intro') {
+  let cur = GUIDE_VIDEOS.some((v) => v.id === initial) ? initial : 'intro';
+  const html = `
+    <div class="guide-modal vg-modal notranslate" translate="no">
+      <button type="button" class="guide-close" id="guide-close" aria-label="닫기">✕</button>
+      <div class="guide-head">
+        <span class="guide-kicker">🎬 영상으로 보기 · 사용 가이드</span>
+        <h3>1분이면 충분해요 — 영상으로 먼저 만나 보세요</h3>
+        <p>두 편 모두 실제 PLAY ON 3D 화면으로 만든 공식 안내 영상이에요.</p>
+      </div>
+      <div class="vg-tabs" role="tablist">
+        ${GUIDE_VIDEOS.map((v) => `<button type="button" class="vg-tab${v.id === cur ? ' on' : ''}" data-vg-tab="${v.id}" role="tab" aria-selected="${v.id === cur ? 'true' : 'false'}">${v.tab}</button>`).join('')}
+      </div>
+      <div class="vg-stage" id="vg-stage"></div>
+      <div class="guide-actions">
+        <a class="btn btn-hero" id="vg-open-yt" href="https://youtu.be/ALmJpYo7YxU" target="_blank" rel="noopener noreferrer">▶ YouTube에서 크게 보기 ↗</a>
+        <button type="button" class="btn btn-white" id="vg-text-guide">📖 5단계 글로 보기</button>
+      </div>
+    </div>`;
+  const modal = openModal(html, { cls: 'modal-guide vg-modal-wrap' });
+  if (!modal) return;
+  function paint() {
+    const v = GUIDE_VIDEOS.find((x) => x.id === cur) || GUIDE_VIDEOS[0];
+    modal.querySelectorAll('.vg-tab').forEach((b) => { const on = b.dataset.vgTab === v.id; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    const stage = modal.querySelector('#vg-stage');
+    if (stage) stage.innerHTML = `<iframe id="vg-iframe" src="https://www.youtube.com/embed/${v.yt}?rel=0&playsinline=1" title="${v.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    const a = modal.querySelector('#vg-open-yt'); if (a) a.href = `https://youtu.be/${v.yt}`;
+  }
+  modal.querySelectorAll('.vg-tab').forEach((b) => b.addEventListener('click', () => { cur = b.dataset.vgTab; paint(); }));
+  modal.querySelector('#guide-close')?.addEventListener('click', () => closeModal());
+  modal.querySelector('#vg-text-guide')?.addEventListener('click', () => { closeModal(); openClassGuideModal(); });
+  paint();
+  try { applyI18n(modal); } catch (_) {}
+}
+
 // 🔗 공유하기 (Web Share API 우선 → 없으면 링크 복사 + 토스트)
 async function sharePlayOnPage() {
   const url = `${location.origin}${location.pathname}`;
@@ -67,9 +108,9 @@ async function sharePlayOnPage() {
   toast('링크가 복사됐어요!', 'ok');
 }
 function thumb(img, art, alt) { return img ? `<img class="card-img" src="${img}" alt="${alt}" loading="lazy">` : art; }
-import { createStage, THREE } from '../three/engine.js?v=20261220-vmove1';
-import { buildWorld } from '../three/worlds.js?v=20261220-vmove1';
-import { createAvatar } from '../three/avatar.js?v=20261220-vmove1';
+import { createStage, THREE } from '../three/engine.js?v=20261220-uxfix1';
+import { buildWorld } from '../three/worlds.js?v=20261220-uxfix1';
+import { createAvatar } from '../three/avatar.js?v=20261220-uxfix1';
 
 export function mountHome(root, app) {
   const cleanups = [];
@@ -104,6 +145,7 @@ root.innerHTML = `
         <p class="hero-sub">설치 없이 웹에서 바로! 공간과 게임을 고르고 문제만 올리면 수업·행사가 3D 게임으로 변해요.</p>
         <div class="hero-cta">
           <a class="btn btn-hero" href="#/create" id="hero-create">3D 방 만들기 (1분) <span>→</span></a>
+          <button type="button" class="btn btn-hero-ghost" id="hero-video-guide">🎬 영상으로 보기 · 사용 가이드</button>
           <a class="btn btn-hero-ghost" href="#/room/DOKDO" id="hero-dokdo"><span class="hero-dokdo-flag">🇰🇷</span> <span>독도 행사 맵 바로 체험</span></a>
           <button type="button" class="btn btn-hero-ghost pwa-hero-btn" data-pwa-install id="hero-install">📲 <span class="pwa-label">앱 설치</span></button>
         </div>
@@ -407,7 +449,9 @@ root.innerHTML = `
 
   // ---- 🎬 수업 가이드 모달 · 🔗 공유하기 ----
   const guideBtn = root.querySelector('#home-guide-btn');
-  if (guideBtn) guideBtn.addEventListener('click', () => { try { unlockAudio(); } catch (_) {} openClassGuideModal(); });
+  if (guideBtn) guideBtn.addEventListener('click', () => { try { unlockAudio(); } catch (_) {} openVideoGuideModal('school'); });
+  const heroVideoBtn = root.querySelector('#hero-video-guide');
+  if (heroVideoBtn) heroVideoBtn.addEventListener('click', () => { try { unlockAudio(); } catch (_) {} openVideoGuideModal('intro'); });
   const shareBtn = root.querySelector('#home-share-btn');
   if (shareBtn) shareBtn.addEventListener('click', sharePlayOnPage);
 
