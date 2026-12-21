@@ -1,15 +1,16 @@
 // PLAY ON 3D — 간편 방 만들기 (3단계 마법사: 공간 → 게임 → 문제 → 방 코드·링크·QR 발급)
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261221-icon1';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261221-icon1';
-import { BUILTIN_QUESTIONS, SUBJECTS } from '../data/questions.js?v=20261221-icon1';
-import { spaceArt, gameArt } from '../core/art.js?v=20261221-icon1';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261221-adlock1';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261221-adlock1';
+import { BUILTIN_QUESTIONS, SUBJECTS } from '../data/questions.js?v=20261221-adlock1';
+import { spaceArt, gameArt } from '../core/art.js?v=20261221-adlock1';
 import {
   createRoom, inviteUrl, getCustomQuestions, addCustomQuestions, removeCustomQuestion,
   normalizeText, uid,
-} from '../core/store.js?v=20261221-icon1';
-import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, buildQuestionFromForm, TYPE_LABEL, triggerDownload } from '../core/question-bank.js?v=20261221-icon1';
-import { qrSvg } from '../core/qr.js?v=20261221-icon1';
-import { toast, esc, copyText } from '../core/ui.js?v=20261221-icon1';
+} from '../core/store.js?v=20261221-adlock1';
+import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, buildQuestionFromForm, TYPE_LABEL, triggerDownload } from '../core/question-bank.js?v=20261221-adlock1';
+import { qrSvg } from '../core/qr.js?v=20261221-adlock1';
+import { toast, esc, copyText } from '../core/ui.js?v=20261221-adlock1';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261221-adlock1';
 
 // 각 미니게임 고유 실제 3D 캡처 썸네일 (메인 페이지와 동일 · 실패 시 gameArt SVG로 자동 폴백)
 const GAME_IMG = {
@@ -196,7 +197,7 @@ export function mountCreate(root, app) {
           </div>
           <div class="done-actions">
             <a class="btn btn-hero" id="enter-room-btn" href="#">지금 입장하기 →</a>
-            <a class="btn btn-white" href="#/admin">관리자 페이지 보기</a>
+            <a class="btn btn-white" href="#/admin" data-owner-only>관리자 페이지 보기</a>
             <a class="btn btn-white" href="#/">메인으로</a>
           </div>
         </div>
@@ -209,6 +210,8 @@ export function mountCreate(root, app) {
       <button type="button" class="btn btn-next" id="wiz-next">다음 단계 →</button>
     </footer>
   </div>`;
+  // 🔒 관리자 페이지 링크는 대표 계정에게만 표시
+  const offOwnerGuard = mountOwnerGuard(root);
 
   const $ = (sel) => root.querySelector(sel);
   const $$ = (sel) => Array.from(root.querySelectorAll(sel));
@@ -434,5 +437,5 @@ export function mountCreate(root, app) {
   // QA/디버그용
   app.setDebug && app.setDebug({ wizard: () => ({ step: state.step, spaces: [...state.spaces], games: [...state.games], quizCount: state.quizCount, mode: state.mode, room: state.room ? state.room.code : null }), gotoWizardStep: (n) => setStep(n) });
 
-  return () => {};
+  return () => { try { offOwnerGuard(); } catch (_) {} };
 }

@@ -1,11 +1,11 @@
 // GAME 10. ⚽ 축구 슛 — 골대 방향을 고르고 슛! 골키퍼를 피해 골인 (터치 한 번 · 완성 후 자동 문제)
-import { THREE, toon, canvasTex, makeLabelSprite, sceneBase, bigButton, lerpCamera, progressHtml, setProgress } from './mini.js?v=20261221-icon1';
-import { makeAvatar, makeConfetti } from './common.js?v=20261221-icon1';
-import { gateHtml, createGate } from './gate.js?v=20261221-icon1';
-import { sfx, unlockAudio } from '../core/sfx.js?v=20261221-icon1';
-import { DIFF3, diffIdx, getDifficulty } from '../core/stars.js?v=20261221-icon1';
-import { screenShake } from '../core/fx.js?v=20261221-icon1';
-import { t } from '../core/i18n.js?v=20261221-icon1';
+import { THREE, toon, canvasTex, makeLabelSprite, sceneBase, bigButton, lerpCamera, progressHtml, setProgress } from './mini.js?v=20261221-adlock1';
+import { makeAvatar, makeConfetti } from './common.js?v=20261221-adlock1';
+import { gateHtml, createGate } from './gate.js?v=20261221-adlock1';
+import { sfx, unlockAudio } from '../core/sfx.js?v=20261221-adlock1';
+import { DIFF3, diffIdx, getDifficulty } from '../core/stars.js?v=20261221-adlock1';
+import { screenShake } from '../core/fx.js?v=20261221-adlock1';
+import { t } from '../core/i18n.js?v=20261221-adlock1';
 
 export function createSoccer(ctx) {
   const { scene, camera, quizCount = 3 } = ctx;

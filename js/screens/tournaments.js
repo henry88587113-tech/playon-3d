@@ -7,18 +7,19 @@ import {
   TOURN_MODES, TOURN_SPACES, TOURN_MODE_MAP, TOURN_SPACE_MAP,
   createTournament, getTournament, listTournaments, getLastTournCode, setLastTournCode,
   startTournamentDemo, joinUrl, spaceName, teamName,
-} from '../core/tournament.js?v=20261221-icon1';
-import { qrSvg } from '../core/qr.js?v=20261221-icon1';
-import { toast, esc, copyText } from '../core/ui.js?v=20261221-icon1';
-import { applyI18n } from '../core/i18n.js?v=20261221-icon1';
+} from '../core/tournament.js?v=20261221-adlock1';
+import { qrSvg } from '../core/qr.js?v=20261221-adlock1';
+import { toast, esc, copyText } from '../core/ui.js?v=20261221-adlock1';
+import { applyI18n } from '../core/i18n.js?v=20261221-adlock1';
 import {
   initAuth, getAuthUser, subscribeAuth, signInEmail, signUpEmail, signInGoogle, signOutAuth, authErrorMessage, preloadGoogleSdk,
-} from '../core/auth.js?v=20261221-icon1';
+} from '../core/auth.js?v=20261221-adlock1';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261221-adlock1';
 import {
   createRoom, joinRoom, leaveRoom, closeRoom, startRoom, restartRoom, finishRoom, getRoom,
   createProgressWriter, subscribeRoom, computeRoomState, pickQuestions, roomInviteUrl,
   normalizeCode, QUIZ_COUNT, POLL_MS,
-} from '../core/live-room.js?v=20261221-icon1';
+} from '../core/live-room.js?v=20261221-adlock1';
 
 const SPACE_LABEL = { dokdo: '독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };
 const SPACE_CHIP_LABEL = { dokdo: '🇰🇷 독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };
@@ -124,6 +125,7 @@ export function mountTournaments(root, app) {
       <div class="tn-nav-title">🏆 3D 대회 · 반 대항전</div>
       <span class="install-slot" data-install-slot></span>
       <span class="lang-slot" data-lang-slot></span>
+      <span class="owner-admin-slot" data-owner-admin-slot></span>
       <a class="nav-cta nav-cta-ghost" href="#/">← 메인으로</a>
     </header>
 
@@ -1222,6 +1224,8 @@ export function mountTournaments(root, app) {
 
   // ============================================================ 시작 / 깊은 링크 / 세션 복원
   const offAuth = subscribeAuth(onAuthChange);
+  // 🔒 대표 계정에게만 🔒 관리자 버튼 표시 (방문객·비대표 계정 DOM에서 제거)
+  const offOwnerGuard = mountOwnerGuard(root);
 
   function bootDeepLink() {
     if (state.booted) return;
@@ -1331,6 +1335,7 @@ export function mountTournaments(root, app) {
     stopPolling(); stopTick();
     if (state.writer) { try { state.writer.stop(); } catch (_) {} state.writer = null; }
     offAuth();
+    try { offOwnerGuard(); } catch (_) {}
     state.timers.forEach((id) => clearTimeout(id));
   };
 }

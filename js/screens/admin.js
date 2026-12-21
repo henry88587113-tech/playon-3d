@@ -1,17 +1,25 @@
-// PLAY ON 3D — 공간 대여자 전용 관리자 페이지 (#/admin)
-// 실제 플레이 기록(이 기기 저장) + 데모 학생을 합쳐 핵심 지표 · 과목별 정답률 · 미션 상태 · 엑셀 다운로드를 제공
-import { buildAdminStats, studentTotals, missionStatus, GOAL, onStoreChange, resetRecords, getCustomQuestions, getRentalByCode, getDokdoStats, seedDemoSessions, clearDemoSessions, demoSummary, getVenueActivity } from '../core/store.js?v=20261221-icon1';
-import { DOKDO_COURSES, COURSE_MAP } from '../data/dokdo-global.js?v=20261221-icon1';
-import { GAME_MAP } from '../data/games.js?v=20261221-icon1';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261221-icon1';
-import { exportLearningReport } from '../core/excel.js?v=20261221-icon1';
-import { downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261221-icon1';
-import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261221-icon1';
-import { toast, esc, fmtTime, fmtDate } from '../core/ui.js?v=20261221-icon1';
+// PLAY ON 3D — 🔒 대표(성헌님) 전용 관리자 페이지 (#/admin)
+// · 대표 계정(admin-guard.js 의 OWNER_EMAILS)으로 로그인했을 때만 대시보드를 그립니다.
+//   로그아웃 상태 = 관리자 로그인 게이트, 다른 계정 = 접근 권한 없음 카드 (관리 데이터 0건 렌더).
+// · ⚠️ 화면 잠금은 클라이언트 UI 보호이며, 실제 Firestore 데이터 보호는 Firestore 보안 규칙이 담당합니다.
+// · 로그인 후: 실제 플레이 기록(이 기기 저장) + 데모 학생을 합쳐 핵심 지표 · 과목별 정답률 · 미션 상태 · 엑셀 다운로드를 제공
+import { buildAdminStats, studentTotals, missionStatus, GOAL, onStoreChange, resetRecords, getCustomQuestions, getRentalByCode, getDokdoStats, seedDemoSessions, clearDemoSessions, demoSummary, getVenueActivity } from '../core/store.js?v=20261221-adlock1';
+import { DOKDO_COURSES, COURSE_MAP } from '../data/dokdo-global.js?v=20261221-adlock1';
+import { GAME_MAP } from '../data/games.js?v=20261221-adlock1';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261221-adlock1';
+import { exportLearningReport } from '../core/excel.js?v=20261221-adlock1';
+import { downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261221-adlock1';
+import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261221-adlock1';
+import { toast, esc, fmtTime, fmtDate } from '../core/ui.js?v=20261221-adlock1';
+import { isOwnerUser } from '../core/admin-guard.js?v=20261221-adlock1';
+import { getAuthUser, subscribeAuth, initAuth, signInEmail, signInGoogle, signOutAuth, authErrorMessage, preloadGoogleSdk } from '../core/auth.js?v=20261221-adlock1';
+import { applyI18n, mountLangSwitch } from '../core/i18n.js?v=20261221-adlock1';
+import { mountInstallButtons } from '../core/pwa.js?v=20261221-adlock1';
 
 const GAME_NAME = (id) => (GAME_MAP[id] ? `${GAME_MAP[id].emoji} ${GAME_MAP[id].name}` : id === 'dokdoQuiz' ? '🇰🇷 독도 골든벨' : id);
 
-export function mountAdmin(root, app, params = {}) {
+/** 대표 계정 확인 후에만 호출 — 기존 관리자 대시보드 전체를 그립니다 */
+function mountDashboard(root, app, params = {}) {
   const rentalCode = params.rental ? String(params.rental).toUpperCase() : null;
   const rental = rentalCode ? getRentalByCode(rentalCode) : null;
   let includeDemo = rental ? false : params.demo !== '0';
@@ -27,7 +35,7 @@ export function mountAdmin(root, app, params = {}) {
     <header class="admin-nav">
       <a class="brand" href="#/"><span class="brand-mark">🎮</span><span class="brand-name">PLAY ON <b>3D</b></span></a>
       <div class="admin-nav-title">📊 공간 대여자 관리자 페이지</div>
-      <div class="admin-nav-links"><a href="#/create">＋ 방 만들기</a><a href="#/room/DOKDO">독도 행사 맵</a><a href="#/">홈으로</a><span class="install-slot" data-install-slot></span>
+      <div class="admin-nav-links"><a href="#/create">＋ 방 만들기</a><a href="#/room/DOKDO">독도 행사 맵</a><a class="adm-home-link" id="adm-home-btn" href="#/">← 홈으로</a><button type="button" class="adm-logout-btn" id="adm-logout">로그아웃</button><span class="install-slot" data-install-slot></span>
         <span class="lang-slot" data-lang-slot></span></div>
     </header>
 
@@ -118,6 +126,14 @@ export function mountAdmin(root, app, params = {}) {
   root.querySelector('.adm-notice').innerHTML = root.querySelector('.adm-notice').innerHTML.replace('{DEMO_N}', String(buildAdminStats({ includeDemo: true }).demo.length));
 
   const $ = (s) => root.querySelector(s);
+
+  // 헤더 [로그아웃] — 로그아웃하면 바깥 mountAdmin 의 인증 구독이 관리자 게이트로 바꿔 줍니다.
+  const admLogoutBtn = $('#adm-logout');
+  if (admLogoutBtn) admLogoutBtn.addEventListener('click', async () => {
+    if (admLogoutBtn.disabled) return;
+    admLogoutBtn.disabled = true;
+    try { await signOutAuth(); toast('로그아웃했어요.', 'ok'); } catch (_) { admLogoutBtn.disabled = false; }
+  });
 
   function computeKpis(stats) {
     let online = 0; let visits = 0; let plays = 0; let succ = 0; let solved = 0; let correct = 0; let learnMs = 0;
@@ -404,4 +420,169 @@ export function mountAdmin(root, app, params = {}) {
     renderDemoStrip();
   });
   return () => { if (offStore) offStore(); cancelAnimationFrame(raf); };
+}
+
+/* =====================================================================
+   🔒 대표(성헌님) 전용 잠금 게이트 — #/admin 진입점
+   · 로그아웃: 관리자 로그인 게이트만 표시 (관리 데이터·표·엑셀 버튼 0건)
+   · 대표가 아닌 계정: 접근 권한 없음 카드만 표시 (관리 데이터 0건)
+   · 대표 계정: mountDashboard() 로 기존 관리자 대시보드 전체 표시
+   ===================================================================== */
+export function mountAdmin(root, app, params = {}) {
+  let offAuth = null;
+  let dashCleanup = null;
+  let viewKey = '';
+  let disposed = false;
+
+  function clearDashboard() {
+    if (dashCleanup) { try { dashCleanup(); } catch (_) {} dashCleanup = null; }
+  }
+
+  function renderShell(html) {
+    root.innerHTML = html;
+    try { mountLangSwitch(root); mountInstallButtons(root); applyI18n(root); } catch (_) {}
+  }
+
+  function gateHeader() {
+    return `
+    <header class="admin-nav">
+      <a class="brand" href="#/"><span class="brand-mark">🎮</span><span class="brand-name">PLAY ON <b>3D</b></span></a>
+      <div class="admin-nav-title">🔒 관리자 전용</div>
+      <div class="admin-nav-links">
+        <a class="adm-home-link" href="#/">← 홈으로</a>
+        <span class="install-slot" data-install-slot></span>
+        <span class="lang-slot" data-lang-slot></span>
+      </div>
+    </header>`;
+  }
+
+  // ---------- 1) 로그아웃 상태: 관리자 로그인 게이트 ----------
+  function showGate() {
+    renderShell(`
+  <div class="admin admin-gate-page notranslate" translate="no" data-admin-gate="signed-out">
+    ${gateHeader()}
+    <main class="adm-gate-wrap">
+      <section class="adm-gate" aria-labelledby="adm-gate-title">
+        <div class="adm-gate-ico" aria-hidden="true">🔒</div>
+        <h1 id="adm-gate-title">관리자 전용 페이지</h1>
+        <p class="adm-gate-desc">관리자 전용 페이지입니다. 대표 계정으로 로그인하세요.</p>
+        <button type="button" class="btn qk-google" id="adm-g-google"><span class="qk-g" data-i18n-skip="1">G</span><span>Google로 계속하기</span></button>
+        <div class="qk-or"><span>또는 이메일로</span></div>
+        <label class="qk-field"><span>이메일</span><input type="email" id="adm-g-email" class="tn-input" placeholder="name@example.com" autocomplete="email" inputmode="email"></label>
+        <label class="qk-field"><span>비밀번호 (6자 이상)</span><input type="password" id="adm-g-pw" class="tn-input" placeholder="비밀번호" autocomplete="current-password"></label>
+        <p class="qk-err" id="adm-g-err" hidden></p>
+        <div class="qk-login-actions">
+          <button type="button" class="btn btn-hero" id="adm-g-login">로그인</button>
+          <a class="btn btn-white" href="#/">🏠 홈으로 돌아가기</a>
+        </div>
+        <p class="qk-login-note">대표 계정(성헌님)만 이용할 수 있어요. 로그인하면 관리자 화면이 열려요.</p>
+      </section>
+    </main>
+  </div>`);
+
+    const errEl = root.querySelector('#adm-g-err');
+    const setErr = (m) => {
+      if (!errEl) return;
+      if (m) { errEl.textContent = m; errEl.hidden = false; try { applyI18n(errEl); } catch (_) {} }
+      else { errEl.textContent = ''; errEl.hidden = true; }
+    };
+    const btn = root.querySelector('#adm-g-login');
+    const doEmail = async () => {
+      if (!btn || btn.disabled) return;
+      const email = root.querySelector('#adm-g-email').value.trim();
+      const pw = root.querySelector('#adm-g-pw').value;
+      setErr('');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setErr(authErrorMessage({ code: 'INVALID_EMAIL' })); return; }
+      if (pw.length < 6) { setErr(authErrorMessage({ code: 'WEAK_PASSWORD' })); return; }
+      btn.disabled = true; btn.textContent = '로그인 중...'; try { applyI18n(btn); } catch (_) {}
+      try {
+        await signInEmail(email, pw);
+        const pwEl = root.querySelector('#adm-g-pw');
+        if (pwEl) pwEl.value = '';
+      } catch (e) {
+        setErr(authErrorMessage(e));
+      } finally {
+        btn.disabled = false; btn.textContent = '로그인'; try { applyI18n(btn); } catch (_) {}
+      }
+    };
+    if (btn) btn.addEventListener('click', doEmail);
+    ['#adm-g-email', '#adm-g-pw'].forEach((sel) => {
+      const el = root.querySelector(sel);
+      if (el) el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); doEmail(); } });
+    });
+    const gbtn = root.querySelector('#adm-g-google');
+    if (gbtn) gbtn.addEventListener('click', async () => {
+      if (gbtn.disabled) return;
+      gbtn.disabled = true; setErr('');
+      try {
+        const res = await signInGoogle();
+        if (res && res.redirecting) toast('Google 로그인 화면으로 이동해요...', 'ok');
+      } catch (e) {
+        setErr(authErrorMessage(e));
+      } finally {
+        gbtn.disabled = false;
+      }
+    });
+    try { preloadGoogleSdk(); } catch (_) {}
+    app.setDebug({ admin: () => ({ locked: true, reason: 'signed-out' }) });
+  }
+
+  // ---------- 2) 대표가 아닌 계정: 접근 권한 없음 ----------
+  function showDenied(user) {
+    renderShell(`
+  <div class="admin admin-gate-page notranslate" translate="no" data-admin-gate="denied">
+    ${gateHeader()}
+    <main class="adm-gate-wrap">
+      <section class="adm-gate adm-gate-denied" aria-labelledby="adm-gate-title">
+        <div class="adm-gate-ico" aria-hidden="true">🚫</div>
+        <h1 id="adm-gate-title">접근 권한이 없습니다 (관리자 전용)</h1>
+        <p class="adm-gate-desc">이 계정으로는 관리자 페이지에 들어갈 수 없어요. 대표 계정으로 로그인하세요.</p>
+        <p class="adm-gate-who" data-i18n-skip="1">${esc((user && (user.email || user.displayName)) || '')}</p>
+        <div class="qk-login-actions">
+          <button type="button" class="btn btn-hero" id="adm-d-logout">로그아웃</button>
+          <a class="btn btn-white" href="#/">🏠 홈으로 돌아가기</a>
+        </div>
+      </section>
+    </main>
+  </div>`);
+    const lb = root.querySelector('#adm-d-logout');
+    if (lb) lb.addEventListener('click', async () => {
+      if (lb.disabled) return;
+      lb.disabled = true;
+      try { await signOutAuth(); toast('로그아웃했어요.', 'ok'); }
+      catch (_) { lb.disabled = false; }
+    });
+    app.setDebug({ admin: () => ({ locked: true, reason: 'not-owner', email: (user && user.email) || '' }) });
+  }
+
+  // ---------- 3) 인증 상태에 따른 화면 전환 ----------
+  function evaluate(user) {
+    if (disposed) return;
+    const owner = isOwnerUser(user);
+    const key = owner ? 'owner' : (user ? 'denied' : 'signed-out');
+    if (key === viewKey) return;
+    viewKey = key;
+    clearDashboard();
+    delete root.dataset.kpi;
+    delete root.dataset.venues;
+    if (key === 'owner') {
+      dashCleanup = mountDashboard(root, app, params);
+    } else if (key === 'denied') {
+      showDenied(user);
+    } else {
+      showGate();
+    }
+  }
+
+  // 1) 저장된 로그인 세션(localStorage)으로 즉시 판정 — 대표 계정이면 바로 대시보드
+  evaluate(getAuthUser());
+  // 2) Google 리다이렉트 복귀 결과 반영 + 이후 로그인/로그아웃 변화 구독
+  initAuth().then(() => evaluate(getAuthUser())).catch(() => {});
+  offAuth = subscribeAuth((u) => evaluate(u));
+
+  return () => {
+    disposed = true;
+    try { if (offAuth) offAuth(); } catch (_) {}
+    clearDashboard();
+  };
 }

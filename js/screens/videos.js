@@ -1,12 +1,13 @@
 // PLAY ON 3D — 🎬 영상 · 가이드 전용 페이지 (#/videos)
 // · VIDEO_GUIDES 배열(js/data/videos.js)만 고치면 카드 그리드·재생 모달이 자동 반영됩니다.
 // · 월드 영상 2편(YouTube 임베드)만 노출합니다. (영고·말문클릭 전용 가이드 2편은 2026-12-20 rl8에 제거)
-import { VIDEO_GUIDES, VIDEO_BY_ID, videoOpenUrl, videoEmbedUrl } from '../data/videos.js?v=20261221-icon1';
-import { openModal, closeModal, esc } from '../core/ui.js?v=20261221-icon1';
-import { applyI18n } from '../core/i18n.js?v=20261221-icon1';
-import { openClassGuideModal } from './class-guide.js?v=20261221-icon1';
+import { VIDEO_GUIDES, VIDEO_BY_ID, videoOpenUrl, videoEmbedUrl } from '../data/videos.js?v=20261221-adlock1';
+import { openModal, closeModal, esc } from '../core/ui.js?v=20261221-adlock1';
+import { applyI18n } from '../core/i18n.js?v=20261221-adlock1';
+import { openClassGuideModal } from './class-guide.js?v=20261221-adlock1';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261221-adlock1';
 
-const VQ = '?v=20261221-icon1';
+const VQ = '?v=20261221-adlock1';
 
 function sourceLabel(v) {
   return v.kind === 'youtube' ? '▶ YouTube' : `▶ MP4 · ${v.lang || ''}`.trim();
@@ -81,7 +82,7 @@ export function mountVideos(root, app) {
         <a class="nav-link" href="#/create">방 만들기</a>
         <a class="nav-link" href="#/rentals">대여 공간</a>
         <a class="nav-link active" href="#/videos">🎬 영상·가이드</a>
-        <a class="nav-link" href="#/admin">관리자</a>
+        <span class="owner-admin-slot" data-owner-admin-slot></span>
       </nav>
       <span class="install-slot" data-install-slot></span>
       <span class="lang-slot" data-lang-slot></span>
@@ -109,7 +110,7 @@ export function mountVideos(root, app) {
 
     <footer class="footer">
       <div class="footer-brand"><span class="brand-mark">🎮</span> PLAY ON <b>3D</b></div>
-      <div class="footer-links"><a href="#/create">방 만들기</a><a href="#/room/DOKDO">독도 행사 맵</a><a href="#/videos">🎬 영상·가이드</a><a href="#/my">📊 내 학습 기록</a><a href="#/admin">관리자 페이지</a></div>
+      <div class="footer-links"><a href="#/create">방 만들기</a><a href="#/room/DOKDO">독도 행사 맵</a><a href="#/videos">🎬 영상·가이드</a><a href="#/my">📊 내 학습 기록</a><a class="footer-lock" href="#/admin" data-admin-login-link aria-label="관리자 로그인" title="관리자 로그인">🔒</a><span data-owner-admin-slot data-owner-variant="footer"></span></div>
       <div class="footer-note">PLAY ON 3D · 놀면서 배우는 3D 교육 게임 월드</div>
     </footer>
   </div>`;
@@ -117,7 +118,8 @@ export function mountVideos(root, app) {
   root.querySelectorAll('[data-vid-play]').forEach((b) => {
     b.addEventListener('click', () => openVideoModal(b.dataset.vidPlay));
   });
+  const offOwnerGuard = mountOwnerGuard(root);
 
   app.setDebug({ videos: () => VIDEO_GUIDES.map((v) => ({ id: v.id, kind: v.kind, title: v.title })) });
-  return () => {};
+  return () => { try { offOwnerGuard(); } catch (_) {} };
 }

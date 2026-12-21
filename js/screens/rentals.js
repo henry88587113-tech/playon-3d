@@ -1,16 +1,17 @@
 // PLAY ON 3D — 대여 공간 (플레이온 가맹점 스타일: 기관 전용 상설 3D 공간 생성·입장·초대·통계)
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261221-icon1';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261221-icon1';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261221-icon1';
-import { spaceArt } from '../core/art.js?v=20261221-icon1';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261221-adlock1';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261221-adlock1';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261221-adlock1';
+import { spaceArt } from '../core/art.js?v=20261221-adlock1';
 import {
   getRentals, createRental, deleteRental, rentalInviteUrl, rentalSummary, suggestSlug, slugifyRental,
   RENTAL_EMOJIS, RENTAL_THEMES, getCustomQuestions, addCustomQuestions, getLogos, saveLogo, clearLogo,
-} from '../core/store.js?v=20261221-icon1';
-import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261221-icon1';
-import { qrSvg } from '../core/qr.js?v=20261221-icon1';
-import { toast, esc, openModal, closeModal, copyText } from '../core/ui.js?v=20261221-icon1';
-import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261221-icon1';
+} from '../core/store.js?v=20261221-adlock1';
+import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261221-adlock1';
+import { qrSvg } from '../core/qr.js?v=20261221-adlock1';
+import { toast, esc, openModal, closeModal, copyText } from '../core/ui.js?v=20261221-adlock1';
+import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261221-adlock1';
+import { mountOwnerGuard, syncOwnerGuard } from '../core/admin-guard.js?v=20261221-adlock1';
 
 export function mountRentals(root, app) {
   let wiz = null; // 새 대여 공간 만들기 상태
@@ -25,7 +26,7 @@ export function mountRentals(root, app) {
         <a class="nav-link" href="#/create">방 만들기</a>
         <a class="nav-link active" href="#/rentals">대여 공간</a>
         <a class="nav-link" href="#/videos">🎬 영상·가이드</a>
-        <a class="nav-link" href="#/admin">관리자</a>
+        <span class="owner-admin-slot" data-owner-admin-slot></span>
       </nav>
       <span class="install-slot" data-install-slot></span>
       <span class="lang-slot" data-lang-slot></span>
@@ -101,7 +102,7 @@ export function mountRentals(root, app) {
 
     <footer class="footer">
       <div class="footer-brand"><span class="brand-mark">🎮</span> PLAY ON <b>3D</b></div>
-      <div class="footer-links"><a href="#/create">방 만들기</a><a href="#/room/DOKDO">독도 행사 맵</a><a href="#/rentals">대여 공간</a><a href="#/admin">관리자 페이지</a></div>
+      <div class="footer-links"><a href="#/create">방 만들기</a><a href="#/room/DOKDO">독도 행사 맵</a><a href="#/rentals">대여 공간</a><a class="footer-lock" href="#/admin" data-admin-login-link aria-label="관리자 로그인" title="관리자 로그인">🔒</a><span data-owner-admin-slot data-owner-variant="footer"></span></div>
       <div class="footer-note">PLAY ON 3D · 놀면서 배우는 3D 교육 게임 월드</div>
     </footer>
   </div>`;
@@ -159,10 +160,10 @@ export function mountRentals(root, app) {
             ${r.special
               ? `<a class="btn btn-card" href="#/dokdo-global" data-act="enter" data-rental-code="${esc(r.code)}">🌏 체험관 입장</a>
                  <button type="button" class="btn btn-card-ghost" data-invite="${esc(r.id)}">🔗 초대 링크/QR</button>
-                 <a class="btn btn-card-ghost" href="#/admin?tab=dokdo" data-act="stats" data-rental-code="${esc(r.code)}">📊 관리자 통계</a>`
+                 <a class="btn btn-card-ghost" href="#/admin?tab=dokdo" data-act="stats" data-rental-code="${esc(r.code)}" data-owner-only>📊 관리자 통계</a>`
               : `<a class="btn btn-card" href="#/room/${esc(r.code)}" data-act="enter" data-rental-code="${esc(r.code)}">🚀 공간 입장</a>
                  <button type="button" class="btn btn-card-ghost" data-invite="${esc(r.id)}">🔗 초대 링크/QR</button>
-                 <a class="btn btn-card-ghost" href="#/admin?rental=${esc(r.code)}" data-act="stats" data-rental-code="${esc(r.code)}">📊 관리자 통계</a>`}
+                 <a class="btn btn-card-ghost" href="#/admin?rental=${esc(r.code)}" data-act="stats" data-rental-code="${esc(r.code)}" data-owner-only>📊 관리자 통계</a>`}
           </div>
           ${r.sample || r.special ? '' : `<button type="button" class="rent-del" data-del="${esc(r.id)}" title="대여 공간 삭제">✕ 삭제</button>`}
         </div>
@@ -181,7 +182,7 @@ export function mountRentals(root, app) {
       if (window.confirm(`'${r.name}' 대여 공간을 목록에서 삭제할까요? (기록은 남아 있어요)`)) {
         deleteRental(r.id); renderList(); toast('대여 공간을 삭제했어요', 'ok');
       }
-    }));
+    }));    try { syncOwnerGuard(root); } catch (_) {}
   }
 
   root.insertAdjacentHTML('beforeend', '<input type="file" id="rent-logo-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>');
@@ -207,10 +208,11 @@ export function mountRentals(root, app) {
       <div class="qr-note">📱 폰 카메라로 찍으면 바로 입장!</div>
       <div class="inv-actions">
         <a class="btn btn-card" href="${enterHref}" id="rent-inv-enter">🚀 지금 입장</a>
-        <a class="btn btn-card-ghost" href="${statsHref}">📊 관리자 통계</a>
+        <a class="btn btn-card-ghost" href="${statsHref}" data-owner-only>📊 관리자 통계</a>
         <button type="button" class="btn btn-white" id="rent-inv-close">닫기</button>
       </div>
     </div>`);
+    try { syncOwnerGuard(document.getElementById('modal-root') || document); } catch (_) {}
     const copyBtn = document.getElementById('rent-inv-copy');
     copyBtn.addEventListener('click', async () => { await copyText(url); toast('초대 링크를 복사했어요! 📋', 'ok'); });
     document.getElementById('rent-inv-close').addEventListener('click', closeModal);
@@ -378,7 +380,7 @@ export function mountRentals(root, app) {
                 <div class="rs-row"><span>미니게임</span><b>${rental.games.map((id) => GAME_MAP[id].emoji + ' ' + GAME_MAP[id].name).join(', ')}</b></div>
                 <div class="rm-done-actions">
                   <a class="btn btn-card" href="#/room/${esc(rental.code)}">🚀 공간 입장</a>
-                  <a class="btn btn-card-ghost" href="#/admin?rental=${esc(rental.code)}">📊 관리자 통계</a>
+                  <a class="btn btn-card-ghost" href="#/admin?rental=${esc(rental.code)}" data-owner-only>📊 관리자 통계</a>
                 </div>
               </div>
             </div>
@@ -386,6 +388,7 @@ export function mountRentals(root, app) {
         const cp = q('#rm-done-copy');
         cp.addEventListener('click', async () => { await copyText(url); toast('전용 주소를 복사했어요! 📋', 'ok'); });
         setStep(4);
+        try { syncOwnerGuard(document.getElementById('modal-root') || document); } catch (_) {}
         renderList();
         toast('대여 공간이 개설됐어요! 🎉', 'ok');
       }
@@ -395,7 +398,8 @@ export function mountRentals(root, app) {
 
   $('#rent-new-btn').addEventListener('click', openNewRentalModal);
   renderList();
+  const offOwnerGuard = mountOwnerGuard(root);
 
   app.setDebug({ rentals: () => getRentals().map((r) => ({ id: r.id, slug: r.slug, org: r.org, name: r.name, code: r.code, spaces: r.spaces, games: r.games, sample: !!r.sample })) });
-  return () => {};
+  return () => { try { offOwnerGuard(); } catch (_) {} };
 }

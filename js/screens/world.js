@@ -1,38 +1,39 @@
 // PLAY ON 3D — 3D 게임 월드 화면 (공간 이동 · 아바타 이동 · 자동 설치 게임 부스 · 아바타/랭킹 · 독도 골든벨)
-import { THREE, createStage } from '../three/engine.js?v=20261221-icon1';
-import { buildWorld } from '../three/worlds.js?v=20261221-icon1';
-import { createAvatar, AVATAR_COLORS, HAIR_STYLES, OUTFIT_STYLES } from '../three/avatar.js?v=20261221-icon1';
-import { SPACE_MAP } from '../data/spaces.js?v=20261221-icon1';
-import { GAME_MAP } from '../data/games.js?v=20261221-icon1';
+import { THREE, createStage } from '../three/engine.js?v=20261221-adlock1';
+import { buildWorld } from '../three/worlds.js?v=20261221-adlock1';
+import { createAvatar, AVATAR_COLORS, HAIR_STYLES, OUTFIT_STYLES } from '../three/avatar.js?v=20261221-adlock1';
+import { SPACE_MAP } from '../data/spaces.js?v=20261221-adlock1';
+import { GAME_MAP } from '../data/games.js?v=20261221-adlock1';
 import {
   roomFromInvite, getRoom, saveRoom, DOKDO_PRESET, getProfile, saveProfile,
   recordVisit, recordGame, recordSession, getRecords, getRentalBySlug,
-} from '../core/store.js?v=20261221-icon1';
-import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261221-icon1';
-import { trackLiveActivity } from '../core/live-activity-tracker.js?v=20261221-icon1';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261221-icon1';
-import { t, applyI18n, getLang } from '../core/i18n.js?v=20261221-icon1';
-import { mountModeToggle, getControlMode } from '../core/control-mode.js?v=20261221-icon1';
-import { createActionQueue } from '../core/action-queue.js?v=20261221-icon1';
-import { speechSupported, createRecognizer, parseCommandChain, SPEECH_LANG } from '../core/voice.js?v=20261221-icon1';
-import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261221-icon1';
-import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261221-icon1';
-import { toast, esc, openModal, closeModal, isModalOpen, fmtTime, copyText } from '../core/ui.js?v=20261221-icon1';
-import { isWebGLError, reportWebGLError, showWebGLFallback } from '../core/webgl-fallback.js?v=20261221-icon1';
-import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261221-icon1';
-import { inviteUrl, roomLinkPayload } from '../core/store.js?v=20261221-icon1';
-import { qrSvg } from '../core/qr.js?v=20261221-icon1';
-import { createRun100 } from '../games/run100.js?v=20261221-icon1';
-import { createHurdle } from '../games/hurdle.js?v=20261221-icon1';
-import { createRelay } from '../games/relay.js?v=20261221-icon1';
-import { createGourd } from '../games/gourd.js?v=20261221-icon1';
-import { createEscape } from '../games/escape.js?v=20261221-icon1';
-import { createCooking } from '../games/cooking.js?v=20261221-icon1';
-import { createConvenience } from '../games/convenience.js?v=20261221-icon1';
-import { createBasketball } from '../games/basketball.js?v=20261221-icon1';
-import { createSoccer } from '../games/soccer.js?v=20261221-icon1';
-import { createSwimming } from '../games/swimming.js?v=20261221-icon1';
-import { createBowling } from '../games/bowling.js?v=20261221-icon1';
+} from '../core/store.js?v=20261221-adlock1';
+import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261221-adlock1';
+import { trackLiveActivity } from '../core/live-activity-tracker.js?v=20261221-adlock1';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261221-adlock1';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261221-adlock1';
+import { t, applyI18n, getLang } from '../core/i18n.js?v=20261221-adlock1';
+import { mountModeToggle, getControlMode } from '../core/control-mode.js?v=20261221-adlock1';
+import { createActionQueue } from '../core/action-queue.js?v=20261221-adlock1';
+import { speechSupported, createRecognizer, parseCommandChain, SPEECH_LANG } from '../core/voice.js?v=20261221-adlock1';
+import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261221-adlock1';
+import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261221-adlock1';
+import { toast, esc, openModal, closeModal, isModalOpen, fmtTime, copyText } from '../core/ui.js?v=20261221-adlock1';
+import { isWebGLError, reportWebGLError, showWebGLFallback } from '../core/webgl-fallback.js?v=20261221-adlock1';
+import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261221-adlock1';
+import { inviteUrl, roomLinkPayload } from '../core/store.js?v=20261221-adlock1';
+import { qrSvg } from '../core/qr.js?v=20261221-adlock1';
+import { createRun100 } from '../games/run100.js?v=20261221-adlock1';
+import { createHurdle } from '../games/hurdle.js?v=20261221-adlock1';
+import { createRelay } from '../games/relay.js?v=20261221-adlock1';
+import { createGourd } from '../games/gourd.js?v=20261221-adlock1';
+import { createEscape } from '../games/escape.js?v=20261221-adlock1';
+import { createCooking } from '../games/cooking.js?v=20261221-adlock1';
+import { createConvenience } from '../games/convenience.js?v=20261221-adlock1';
+import { createBasketball } from '../games/basketball.js?v=20261221-adlock1';
+import { createSoccer } from '../games/soccer.js?v=20261221-adlock1';
+import { createSwimming } from '../games/swimming.js?v=20261221-adlock1';
+import { createBowling } from '../games/bowling.js?v=20261221-adlock1';
 
 const GAME_FACTORY = { run100: createRun100, hurdle: createHurdle, relay: createRelay, gourd: createGourd, escape: createEscape, cooking: createCooking, convenience: createConvenience, basketball: createBasketball, soccer: createSoccer, swimming: createSwimming, bowling: createBowling };
 
@@ -76,7 +77,7 @@ export function mountWorld(root, app, params = {}) {
         <button type="button" class="w-chip w-mode-chip" id="w-mode-chip">${room.mode === 'event' ? '🎉 ' + t('이벤트·행사') : room.mode === 'quiz' ? '📝 ' + t('문제 풀이만') : '🏫 ' + t('학교·학원')}</button>
         <button type="button" class="w-chip" id="w-rank-btn">🏆 <span class="hide-sm">랭킹</span></button>
         <button type="button" class="w-chip" id="w-invite-btn">🔗 <span class="hide-sm">초대</span></button>
-        <a class="w-chip" href="#/admin" id="w-admin-link">📊 <span class="hide-sm">관리자</span></a>
+        <a class="w-chip" href="#/admin" id="w-admin-link" data-owner-only>📊 <span class="hide-sm">관리자</span></a>
       </div>
       <div class="world-subrow">
         <div class="world-game-chips" id="w-game-chips"></div>
@@ -129,6 +130,8 @@ export function mountWorld(root, app, params = {}) {
 
     <div class="world-fade" id="w-fade"></div>
   </div>`;
+  // 🔒 관리자 링크는 대표 계정에게만 표시
+  const offOwnerGuard = mountOwnerGuard(root);
 
   const $ = (s) => root.querySelector(s);
   const canvas = $('#world-canvas');
@@ -1112,6 +1115,7 @@ export function mountWorld(root, app, params = {}) {
 
   return () => {
     disposed = true;
+    try { offOwnerGuard(); } catch (_) {}
     quizOnlySeq += 1;
     clearQuizOnlyTimer();
     try { queue.cancel(); } catch (_) {}

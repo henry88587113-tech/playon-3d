@@ -1,12 +1,13 @@
 // PLAY ON 3D — 메인 랜딩(로비): ZEP 스타일 밝고 직관적인 3D 교육 게임 플랫폼 첫 화면
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261221-icon1';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261221-icon1';
-import { spaceArt, gameArt } from '../core/art.js?v=20261221-icon1';
-import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261221-icon1';
-import { toast, copyText } from '../core/ui.js?v=20261221-icon1';
-import { getLogos } from '../core/store.js?v=20261221-icon1';
-import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261221-icon1';
-import { VIDEO_GUIDES } from '../data/videos.js?v=20261221-icon1';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261221-adlock1';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261221-adlock1';
+import { spaceArt, gameArt } from '../core/art.js?v=20261221-adlock1';
+import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261221-adlock1';
+import { toast, copyText } from '../core/ui.js?v=20261221-adlock1';
+import { getLogos } from '../core/store.js?v=20261221-adlock1';
+import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261221-adlock1';
+import { VIDEO_GUIDES } from '../data/videos.js?v=20261221-adlock1';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261221-adlock1';
 
 // 실제 3D 캡처 썸네일 (없으면 기존 SVG 아트로 자동 폴백)
 const SPACE_IMG = {
@@ -38,9 +39,9 @@ async function sharePlayOnPage() {
   toast('링크가 복사됐어요!', 'ok');
 }
 function thumb(img, art, alt) { return img ? `<img class="card-img" src="${img}" alt="${alt}" loading="lazy">` : art; }
-import { createStage, THREE } from '../three/engine.js?v=20261221-icon1';
-import { buildWorld } from '../three/worlds.js?v=20261221-icon1';
-import { createAvatar } from '../three/avatar.js?v=20261221-icon1';
+import { createStage, THREE } from '../three/engine.js?v=20261221-adlock1';
+import { buildWorld } from '../three/worlds.js?v=20261221-adlock1';
+import { createAvatar } from '../three/avatar.js?v=20261221-adlock1';
 
 export function mountHome(root, app) {
   const cleanups = [];
@@ -62,7 +63,7 @@ root.innerHTML = `
         <a class="nav-link tn-top-link" href="#/tournaments">🏆 대회</a>
         <a class="nav-link" href="#/videos">🎬 영상·가이드</a>
         <button type="button" class="nav-link" data-scroll="reviews">리뷰</button>
-        <a class="nav-link" href="#/admin">관리자</a>
+        <span class="owner-admin-slot" data-owner-admin-slot></span>
       </nav>
       <span class="install-slot" data-install-slot></span>
       <span class="lang-slot" data-lang-slot></span>
@@ -98,7 +99,7 @@ root.innerHTML = `
     <section class="section home-video-banner" id="home-videos">
       <div class="hvb-card">
         <a class="hvb-thumb" href="#/videos" id="home-videos-thumb" aria-label="영상 · 가이드 모음 보기">
-          <img src="./assets/videos/video-world-intro.jpg?v=20261221-icon1" alt="PLAY ON 3D 영상 · 가이드 모음 대표 썸네일" loading="lazy">
+          <img src="./assets/videos/video-world-intro.jpg?v=20261221-adlock1" alt="PLAY ON 3D 영상 · 가이드 모음 대표 썸네일" loading="lazy">
           <span class="hvb-play" aria-hidden="true">▶</span>
           <span class="hvb-tag">🎬 ${VIDEO_GUIDES.length}편</span>
         </a>
@@ -391,7 +392,7 @@ root.innerHTML = `
 
     <footer class="footer">
       <div class="footer-brand"><span class="brand-mark">🎮</span> PLAY ON <b>3D</b></div>
-      <div class="footer-links"><a href="#/create">방 만들기</a><a href="#/room/DOKDO">독도 행사 맵</a><a href="#/my">📊 내 학습 기록</a><a href="#/admin">관리자 페이지</a></div>
+      <div class="footer-links"><a href="#/create">방 만들기</a><a href="#/room/DOKDO">독도 행사 맵</a><a href="#/my">📊 내 학습 기록</a><a class="footer-lock" href="#/admin" data-admin-login-link aria-label="관리자 로그인" title="관리자 로그인">🔒</a><span data-owner-admin-slot data-owner-variant="footer"></span></div>
       <div class="footer-note">PLAY ON 3D · 놀면서 배우는 3D 교육 게임 월드</div>
     </footer>
   </div>`;
@@ -406,6 +407,8 @@ root.innerHTML = `
 
   // ---- 키워드 리뷰 (탭 필터 · 막대그래프 · 3초 리뷰 남기기) ----
   cleanups.push(mountReviews(root));
+  // 🔒 대표 계정에게만 🔒 관리자 버튼 표시 (방문객·비대표 계정 DOM에서 제거)
+  cleanups.push(mountOwnerGuard(root));
 
   // ---- 🌐 허브 카테고리 필터 탭 · 🔗 공유하기 ----
   try { bindHubCats(root); } catch (e) { console.warn('[hub-cats]', e && e.message); }

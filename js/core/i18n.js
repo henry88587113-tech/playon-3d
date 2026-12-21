@@ -2,7 +2,7 @@
 // · 브라우저 자동번역(notranslate)은 그대로 잠가 두고, 우리 사전으로만 번역합니다.
 // · 화면이 그려진 뒤(DOM) + 나중에 뜨는 모달·퀴즈·토스트(MutationObserver)까지 자동 번역합니다.
 // · 한국어 원문을 기억해 두었다가 언어를 바꾸면 원문에서 다시 번역하므로 전환이 즉시·정확합니다.
-import { DICT, DYN_RULES, PHRASE_EXTRA } from '../data/i18n-dict.js?v=20261221-icon1';
+import { DICT, DYN_RULES, PHRASE_EXTRA } from '../data/i18n-dict.js?v=20261221-adlock1';
 
 export const LANGS = [
   { code: 'ko', label: 'KO', name: '한국어', htmlLang: 'ko' },

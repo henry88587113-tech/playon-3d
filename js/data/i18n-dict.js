@@ -11337,3 +11337,17 @@ DYN_RULES.push(...[
     ]
   ]
 ]);
+
+/* ==== 🔒 2026-12-21 관리자 대표(성헌님) 전용 잠금 — admin-guard / 로그인 게이트 (7개국어) ==== */
+Object.assign(DICT, {
+  "🔒 관리자": ["🔒 Admin", "🔒 管理者", "🔒 管理员", "🔒 Quản trị", "🔒 Admin", "🔒 Administrador"],
+  "🔒 관리자 로그인": ["🔒 Admin login", "🔒 管理者ログイン", "🔒 管理员登录", "🔒 Đăng nhập quản trị", "🔒 Login admin", "🔒 Inicio de sesión de administrador"],
+  "관리자 로그인": ["Admin login", "管理者ログイン", "管理员登录", "Đăng nhập quản trị", "Login admin", "Inicio de sesión de administrador"],
+  "🔒 관리자 전용": ["🔒 Admin only", "🔒 管理者専用", "🔒 仅限管理员", "🔒 Chỉ dành cho quản trị", "🔒 Khusus admin", "🔒 Solo administrador"],
+  "관리자 전용 페이지": ["Admin-only page", "管理者専用ページ", "管理员专用页面", "Trang dành riêng cho quản trị", "Halaman khusus admin", "Página solo para administradores"],
+  "관리자 전용 페이지입니다. 대표 계정으로 로그인하세요.": ["This page is for administrators only. Sign in with the owner account.", "管理者専用ページです。代表アカウントでログインしてください。", "这是管理员专用页面。请使用代表账号登录。", "Đây là trang dành riêng cho quản trị viên. Hãy đăng nhập bằng tài khoản chính.", "Ini halaman khusus admin. Silakan login dengan akun pemilik.", "Esta página es solo para administradores. Inicia sesión con la cuenta del propietario."],
+  "대표 계정(성헌님)만 이용할 수 있어요. 로그인하면 관리자 화면이 열려요.": ["Only the owner account can use this. Sign in to open the admin screen.", "代表アカウントのみ利用できます。ログインすると管理画面が開きます。", "仅代表账号可以使用。登录后即可打开管理页面。", "Chỉ tài khoản chính mới sử dụng được. Đăng nhập để mở màn hình quản trị.", "Hanya akun pemilik yang dapat menggunakan ini. Login untuk membuka layar admin.", "Solo la cuenta del propietario puede usarla. Inicia sesión para abrir la pantalla de administración."],
+  "접근 권한이 없습니다 (관리자 전용)": ["Access denied (administrators only)", "アクセス権限がありません（管理者専用）", "没有访问权限（仅限管理员）", "Không có quyền truy cập (chỉ dành cho quản trị)", "Tidak memiliki izin akses (khusus admin)", "No tienes permiso de acceso (solo administradores)"],
+  "이 계정으로는 관리자 페이지에 들어갈 수 없어요. 대표 계정으로 로그인하세요.": ["This account cannot enter the admin page. Sign in with the owner account.", "このアカウントでは管理ページに入れません。代表アカウントでログインしてください。", "该账号无法进入管理页面。请使用代表账号登录。", "Tài khoản này không thể vào trang quản trị. Hãy đăng nhập bằng tài khoản chính.", "Akun ini tidak dapat masuk ke halaman admin. Silakan login dengan akun pemilik.", "Esta cuenta no puede entrar a la página de administración. Inicia sesión con la cuenta del propietario."],
+  "← 홈으로": ["← Home", "← ホームへ", "← 返回首页", "← Về trang chủ", "← Ke beranda", "← Inicio"]
+});

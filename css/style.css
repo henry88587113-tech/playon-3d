@@ -2441,3 +2441,39 @@ body.vmode-voice #toast-wrap { bottom: 120px; }
   .qk-res-row { flex-wrap: wrap; gap: 5px 8px; }
   .qk-res-correct small { display: inline; margin-left: 3px; }
 }
+
+/* =========================================================
+   🔒 2026-12-21 관리자 대표(성헌님) 전용 잠금 — admin-guard + 게이트 화면
+   · 🔒 관리자 버튼은 대표 계정에게만 DOM에 존재 (방문객에겐 안 보임 · DOM에 없음)
+   · 푸터의 작은 자물쇠(🔒)는 관리자 로그인 게이트로 들어가는 조용한 입구
+   ========================================================= */
+.owner-admin-slot { display: contents; }
+.nav-link.admin-owner-link { color: #1f2f5c; background: #eef3ff; font-weight: 900; }
+.nav-link.admin-owner-link:hover { background: #dfe9ff; color: #2d55c8; }
+.footer-links { align-items: center; }
+.footer-lock { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 999px; font-size: 12px; line-height: 1; opacity: .5; text-decoration: none; filter: grayscale(1); }
+.footer-lock:hover, .footer-lock:focus-visible { opacity: 1; filter: none; background: #eef3ff; }
+.footer-owner-admin { display: inline-flex; align-items: center; gap: 4px; font-weight: 900; color: #2d55c8; background: #eef3ff; border: 1px solid #cfe0ff; border-radius: 999px; padding: 3px 10px; font-size: 12.5px; white-space: nowrap; }
+.owner-admin-chip { display: inline-flex; align-items: center; gap: 4px; font-weight: 900; color: #2d55c8; background: #eef3ff; border: 1px solid #cfe0ff; border-radius: 999px; padding: 4px 10px; font-size: 12px; white-space: nowrap; text-decoration: none; }
+.page-admin-foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 26px; opacity: .9; }
+.admin-nav-links { align-items: center; }
+.adm-logout-btn { background: #fff1f2; border: 1px solid #fecdd3; color: #b4122e; border-radius: 999px; padding: 7px 14px; font-weight: 800; font-size: 13px; cursor: pointer; }
+.adm-logout-btn:hover { background: #ffe4e7; }
+.adm-logout-btn:disabled { opacity: .6; }
+.adm-home-link { font-weight: 800; color: var(--blue-d); }
+
+/* 관리자 로그인 게이트 · 접근 권한 없음 카드 */
+.admin-gate-page { display: flex; flex-direction: column; }
+.adm-gate-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 28px 14px 60px; }
+.adm-gate { width: min(440px, 100%); background: #fff; border: 2px solid #d7e3fb; border-radius: 26px; box-shadow: 0 16px 40px rgba(35, 60, 120, .14); padding: 26px 22px 22px; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.adm-gate-ico { width: 58px; height: 58px; border-radius: 18px; background: #eef3ff; display: grid; place-items: center; font-size: 30px; margin: 0 auto 2px; }
+.adm-gate h1 { margin: 0; font-size: clamp(21px, 3vw, 26px); letter-spacing: -.02em; color: #17223b; text-align: center; line-height: 1.3; word-break: keep-all; }
+.adm-gate-desc { margin: 0 0 6px; font-size: 14px; line-height: 1.55; color: #43527c; font-weight: 700; text-align: center; word-break: keep-all; }
+.adm-gate-who { margin: 0 0 4px; text-align: center; font-size: 12.5px; font-weight: 800; color: #6a7899; overflow-wrap: anywhere; }
+.adm-gate .qk-login-actions { margin-top: 4px; }
+.adm-gate .qk-login-note { text-align: center; }
+.adm-gate-denied .adm-gate-ico { background: #fff1ef; }
+@media (max-width: 760px) {
+  .adm-gate { border-radius: 22px; padding: 20px 16px 18px; }
+  .adm-gate h1 { font-size: 20px; }
+}

@@ -2,35 +2,36 @@
 // "당신은 어디서 출발하시겠습니까?" (인천공항 ✈️ · 제주도 🍊 · 부산 🌊)
 //   → 3개 구간: 이동 수단 → 관광지 → 미니게임(계단 오르기 · 방탈출 · 박 터뜨리기 · 장애물 · 달리기 · 계주) → 한국 상식 3문제 → [나가기 · 다음 관광지로] → …
 //   → 울릉도 → 독도 최종 행사장(3D: 메인 무대 + LED, 로고 자리, 집결 광장, 홍보관, 포토존, 인증서 발급소)
-import { THREE, createStage } from '../three/engine.js?v=20261221-icon1';
-import { buildWorld } from '../three/worlds.js?v=20261221-icon1';
-import { createAvatar } from '../three/avatar.js?v=20261221-icon1';
-import { DOKDO_COURSES, COURSE_MAP, COUNTRIES, DOKDO_FACTS, LICENSE_INFO, DOKDO_ROOM_CODE } from '../data/dokdo-global.js?v=20261221-icon1';
-import { BUILTIN_QUESTIONS, PLACE_LABEL } from '../data/questions.js?v=20261221-icon1';
-import { GAME_MAP } from '../data/games.js?v=20261221-icon1';
+import { THREE, createStage } from '../three/engine.js?v=20261221-adlock1';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261221-adlock1';
+import { buildWorld } from '../three/worlds.js?v=20261221-adlock1';
+import { createAvatar } from '../three/avatar.js?v=20261221-adlock1';
+import { DOKDO_COURSES, COURSE_MAP, COUNTRIES, DOKDO_FACTS, LICENSE_INFO, DOKDO_ROOM_CODE } from '../data/dokdo-global.js?v=20261221-adlock1';
+import { BUILTIN_QUESTIONS, PLACE_LABEL } from '../data/questions.js?v=20261221-adlock1';
+import { GAME_MAP } from '../data/games.js?v=20261221-adlock1';
 import {
   getProfile, getLogos, saveLogo, clearLogo, getDokdoPlayer, startDokdoCourse, recordDokdoMission,
   courseComplete, recordDokdoArrival, issueDokdoCertificate, recordGame, recordSession, recordVisit, getDokdoStats, getCustomQuestions,
-} from '../core/store.js?v=20261221-icon1';
-import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261221-icon1';
-import { toast, esc, openModal, closeModal, isModalOpen, fmtDate } from '../core/ui.js?v=20261221-icon1';
-import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261221-icon1';
-import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261221-icon1';
-import { drawTaegeukgi } from '../core/flags.js?v=20261221-icon1';
-import { createRun100 } from '../games/run100.js?v=20261221-icon1';
-import { createHurdle } from '../games/hurdle.js?v=20261221-icon1';
-import { createRelay } from '../games/relay.js?v=20261221-icon1';
-import { createGourd } from '../games/gourd.js?v=20261221-icon1';
-import { createEscape } from '../games/escape.js?v=20261221-icon1';
-import { createCooking } from '../games/cooking.js?v=20261221-icon1';
-import { createConvenience } from '../games/convenience.js?v=20261221-icon1';
-import { createBasketball } from '../games/basketball.js?v=20261221-icon1';
-import { createSoccer } from '../games/soccer.js?v=20261221-icon1';
-import { createSwimming } from '../games/swimming.js?v=20261221-icon1';
-import { createBowling } from '../games/bowling.js?v=20261221-icon1';
-import { createClimb } from '../games/climb.js?v=20261221-icon1';
-import { buildTravelScene } from '../three/landmarks.js?v=20261221-icon1';
-import { t, tf } from '../core/i18n.js?v=20261221-icon1';
+} from '../core/store.js?v=20261221-adlock1';
+import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261221-adlock1';
+import { toast, esc, openModal, closeModal, isModalOpen, fmtDate } from '../core/ui.js?v=20261221-adlock1';
+import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261221-adlock1';
+import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261221-adlock1';
+import { drawTaegeukgi } from '../core/flags.js?v=20261221-adlock1';
+import { createRun100 } from '../games/run100.js?v=20261221-adlock1';
+import { createHurdle } from '../games/hurdle.js?v=20261221-adlock1';
+import { createRelay } from '../games/relay.js?v=20261221-adlock1';
+import { createGourd } from '../games/gourd.js?v=20261221-adlock1';
+import { createEscape } from '../games/escape.js?v=20261221-adlock1';
+import { createCooking } from '../games/cooking.js?v=20261221-adlock1';
+import { createConvenience } from '../games/convenience.js?v=20261221-adlock1';
+import { createBasketball } from '../games/basketball.js?v=20261221-adlock1';
+import { createSoccer } from '../games/soccer.js?v=20261221-adlock1';
+import { createSwimming } from '../games/swimming.js?v=20261221-adlock1';
+import { createBowling } from '../games/bowling.js?v=20261221-adlock1';
+import { createClimb } from '../games/climb.js?v=20261221-adlock1';
+import { buildTravelScene } from '../three/landmarks.js?v=20261221-adlock1';
+import { t, tf } from '../core/i18n.js?v=20261221-adlock1';
 
 const GAME_FACTORY = { run100: createRun100, hurdle: createHurdle, relay: createRelay, gourd: createGourd, escape: createEscape, climb: createClimb, cooking: createCooking, convenience: createConvenience, basketball: createBasketball, soccer: createSoccer, swimming: createSwimming, bowling: createBowling };
 const countryOf = (code) => COUNTRIES.find((c) => c.code === code) || COUNTRIES[0];
@@ -107,7 +108,7 @@ export function mountDokdoGlobal(root, app) {
         <div class="dg-nav-links">
           <button type="button" class="nav-link" id="dg-license-btn">📜 라이선스 · 출처</button>
           <a class="nav-link" href="#/rentals">🏢 대여 공간</a>
-          <a class="nav-link" href="#/admin?tab=dokdo">📊 관리자</a>
+          <a class="nav-link" href="#/admin?tab=dokdo" data-owner-only>📊 관리자</a>
           <a class="nav-cta nav-cta-ghost" href="#/">홈으로</a>
           <span class="install-slot" data-install-slot></span>
           <span class="lang-slot" data-lang-slot></span>
@@ -209,6 +210,8 @@ export function mountDokdoGlobal(root, app) {
     <input type="file" id="dg-logo-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
     <div class="world-fade" id="dg-fade"></div>
   </div>`;
+  // 🔒 관리자 링크는 대표 계정에게만 표시
+  const offOwnerGuard = mountOwnerGuard(root);
 
   const $ = (s) => root.querySelector(s);
   const $$ = (s) => Array.from(root.querySelectorAll(s));
@@ -1044,6 +1047,7 @@ export function mountDokdoGlobal(root, app) {
 
   return () => {
     disposed = true;
+    try { offOwnerGuard(); } catch (_) {}
     clearTimeout(travelTimer);
     try { cancelQuiz(); } catch (_) {}
     window.removeEventListener('keydown', onKeyDown);
