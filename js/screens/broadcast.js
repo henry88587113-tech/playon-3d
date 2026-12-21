@@ -5,11 +5,11 @@
 // · 종료 시 우승 시상식(1·2·3위 + 팡파레·컨페티)
 import {
   TOURN_MODE_MAP, TOURN_SPACE_MAP, getTournament, finishTournament, startTournamentDemo, simulate, casterLine, fmtRemain, makePreviewRoom, teamName,
-} from '../core/tournament.js?v=20261221-bots3';
-import { toast, esc } from '../core/ui.js?v=20261221-bots3';
-import { applyI18n, getLang, onLangChange, mountLangSwitch } from '../core/i18n.js?v=20261221-bots3';
-import { sfx, unlockAudio } from '../core/sfx.js?v=20261221-bots3';
-import { subscribeRoom, computeRoomState, roomMaxPlayers, POLL_MS } from '../core/live-room.js?v=20261221-bots3';
+} from '../core/tournament.js?v=20261221-bots4';
+import { toast, esc } from '../core/ui.js?v=20261221-bots4';
+import { applyI18n, getLang, onLangChange, mountLangSwitch } from '../core/i18n.js?v=20261221-bots4';
+import { sfx, unlockAudio } from '../core/sfx.js?v=20261221-bots4';
+import { subscribeRoom, computeRoomState, roomMaxPlayers, POLL_MS } from '../core/live-room.js?v=20261221-bots4';
 
 const SPACE_LABEL = { dokdo: '독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };
 const SPACE_TAG = { dokdo: '독도 글로벌 체험관', malmun: '말문클릭 카페 탈출', younggo: '영고학원 3D 방탈출', hangyeore: '한겨레중 1~3층 반탈출', uiwang: '의왕시청소년수련관 3D' };
@@ -780,9 +780,9 @@ function mountCloudBroadcast(root, app, code) {
     const ranksEl = $('#bd-vic-ranks');
     if (ranksEl) {
       const extra = isTeams
-        ? st.teams.slice(3, 11).map((tm) => ({ rank: tm.rank, name: teamName(tm.name, getLang()), score: tm.score }))
-        : st.ranked.slice(3, 11).map((r) => ({ rank: r.rank, name: r.name, score: r.score }));
-      ranksEl.innerHTML = extra.map((it) => `<div class="bd-vic-rank"><span class="bd-vic-rank-no">${it.rank}</span><span class="bd-vic-rank-name" data-i18n-skip="1">${esc(it.name)}</span><b class="bd-vic-rank-score">${it.score}</b></div>`).join('');
+        ? st.teams.slice(3, 11).map((tm) => ({ rank: tm.rank, name: tm.name, score: tm.score, skip: false }))
+        : st.ranked.slice(3, 11).map((r) => ({ rank: r.rank, name: r.name, score: r.score, skip: true }));
+      ranksEl.innerHTML = extra.map((it) => `<div class="bd-vic-rank"><span class="bd-vic-rank-no">${it.rank}</span><span class="bd-vic-rank-name"${it.skip ? ' data-i18n-skip="1"' : ''}>${esc(it.name)}</span><b class="bd-vic-rank-score">${it.score}</b></div>`).join('');
       ranksEl.hidden = extra.length === 0;
     }
     vic.hidden = false;
