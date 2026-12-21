@@ -11613,3 +11613,279 @@ DYN_RULES.push(...[
 Object.assign(DICT, {
   "이미 정원이 가득 차 있어요.": ["The room is already full.", "すでに定員がいっぱいです。", "名额已满。", "Phòng đã đầy.", "Ruangan sudah penuh.", "La sala ya está llena."]
 });
+
+/* ==== 🔥 2026-12-21 인기 체험 TOP 3 · PLAYON Chat · 친구에게 추천하기 추가 사전 (7개국어) ==== */
+Object.assign(DICT, {
+  "PLAY ON 3D — 1분 만에 만드는 우리 반 3D 게임 월드": [
+    "PLAY ON 3D — Build your class 3D game world in 1 minute",
+    "PLAY ON 3D — 1分で作れるクラスの3Dゲームワールド",
+    "PLAY ON 3D — 1分钟打造班级3D游戏世界",
+    "PLAY ON 3D — Tạo thế giới game 3D của lớp bạn trong 1 phút",
+    "PLAY ON 3D — Buat dunia game 3D kelasmu dalam 1 menit",
+    "PLAY ON 3D — Crea el mundo de juegos 3D de tu clase en 1 minuto"
+  ],
+  "🔥 인기 체험 TOP 3": [
+    "🔥 Top 3 Popular Experiences",
+    "🔥 人気体験 TOP 3",
+    "🔥 人气体验 TOP 3",
+    "🔥 Top 3 trải nghiệm hot",
+    "🔥 TOP 3 Pengalaman Populer",
+    "🔥 Top 3 experiencias populares"
+  ],
+  "처음 오셨나요? 1 → 2 → 3 순서대로 눌러 보세요!": [
+    "First time here? Tap in order: 1 → 2 → 3!",
+    "はじめてですか？1 → 2 → 3 の順に押してみてください！",
+    "第一次来？按 1 → 2 → 3 的顺序点一点吧！",
+    "Lần đầu đến? Hãy nhấn theo thứ tự 1 → 2 → 3 nhé!",
+    "Baru pertama kali? Coba tekan berurutan 1 → 2 → 3!",
+    "¿Primera vez aquí? ¡Pulsa en orden: 1 → 2 → 3!"
+  ],
+  "외국인·한국어 학습자 반응이 가장 좋은 3곳 — 클릭 한 번으로 바로 시작!": [
+    "The 3 places foreign visitors and Korean learners love most — one click to start!",
+    "外国人・韓国語学習者の反応がいちばん良い3か所 — ワンクリックですぐスタート！",
+    "外国游客和韩语学习者反响最好的 3 个地方 — 点一下马上开始！",
+    "3 nơi được du khách nước ngoài và người học tiếng Hàn yêu thích nhất — nhấp một lần là bắt đầu ngay!",
+    "3 tempat yang paling disukai wisatawan asing dan pembelajar bahasa Korea — sekali klik langsung mulai!",
+    "Los 3 lugares favoritos de los visitantes extranjeros y estudiantes de coreano — ¡un clic para empezar!"
+  ],
+  "추천 순서 1 → 2 → 3": [
+    "Recommended order 1 → 2 → 3",
+    "おすすめ順 1 → 2 → 3",
+    "推荐顺序 1 → 2 → 3",
+    "Thứ tự gợi ý 1 → 2 → 3",
+    "Urutan rekomendasi 1 → 2 → 3",
+    "Orden recomendado 1 → 2 → 3"
+  ],
+  "🇰🇷 한국 여행 · 문화": [
+    "🇰🇷 Korea Travel · Culture",
+    "🇰🇷 韓国旅行・文化",
+    "🇰🇷 韩国旅行 · 文化",
+    "🇰🇷 Du lịch Hàn Quốc · Văn hóa",
+    "🇰🇷 Wisata Korea · Budaya",
+    "🇰🇷 Viajes a Corea · Cultura"
+  ],
+  "🇰🇷 서울 여행 · 한국 문화": [
+    "🇰🇷 Seoul Trip · Korean Culture",
+    "🇰🇷 ソウル旅行・韓国文化",
+    "🇰🇷 首尔旅行 · 韩国文化",
+    "🇰🇷 Du lịch Seoul · Văn hóa Hàn Quốc",
+    "🇰🇷 Wisata Seoul · Budaya Korea",
+    "🇰🇷 Viaje a Seúl · Cultura coreana"
+  ],
+  "₩500,000으로 서울 5곳 정복 + 한복 체험": [
+    "Conquer 5 Seoul spots with ₩500,000 + hanbok experience",
+    "₩500,000でソウル5か所を制覇＋韓服体験",
+    "用₩500,000玩转首尔5大景点 + 韩服体验",
+    "Chinh phục 5 điểm đến Seoul với ₩500.000 + trải nghiệm hanbok",
+    "Taklukkan 5 tempat di Seoul dengan ₩500.000 + pengalaman hanbok",
+    "Conquista 5 lugares de Seúl con ₩500.000 + experiencia con hanbok"
+  ],
+  "지금 바로 체험 →": [
+    "Try it now →",
+    "今すぐ体験 →",
+    "立即体验 →",
+    "Trải nghiệm ngay →",
+    "Coba sekarang →",
+    "Pruébalo ahora →"
+  ],
+  "💬 실전 한국어 · 장소 탈출": [
+    "💬 Real-life Korean · Place escape",
+    "💬 実践韓国語・場所脱出",
+    "💬 实战韩语 · 场所逃脱",
+    "💬 Tiếng Hàn thực tế · Thoát khỏi địa điểm",
+    "💬 Bahasa Korea praktis · Kabur dari tempat",
+    "💬 Coreano real · Escapa del lugar"
+  ],
+  "말문 월드": [
+    "Malmun Click World",
+    "マルムンクリック・ワールド",
+    "Malmun Click 世界",
+    "Thế giới Malmun Click",
+    "Dunia Malmun Click",
+    "Mundo Malmun Click"
+  ],
+  "카페·편의점·병원 실전 한국어 탈출!": [
+    "Escape a cafe, convenience store and hospital with real-life Korean!",
+    "カフェ・コンビニ・病院で実践韓国語脱出！",
+    "咖啡店·便利店·医院，实战韩语大逃脱！",
+    "Thoát khỏi quán cà phê·cửa hàng tiện lợi·bệnh viện bằng tiếng Hàn thực tế!",
+    "Kabur dari kafe·minimarket·rumah sakit dengan bahasa Korea praktis!",
+    "¡Escapa de la cafetería, la tienda y el hospital con coreano real!"
+  ],
+  "🚗 한국어 운전 · 음성 명령": [
+    "🚗 Korean driving · Voice commands",
+    "🚗 韓国語ドライブ・音声コマンド",
+    "🚗 韩语驾驶 · 语音指令",
+    "🚗 Lái xe tiếng Hàn · Lệnh thoại",
+    "🚗 Mengemudi bahasa Korea · Perintah suara",
+    "🚗 Conducir en coreano · Órdenes de voz"
+  ],
+  "AI 드라이브 3D": [
+    "AI Drive 3D",
+    "AIドライブ 3D",
+    "AI 驾驶 3D",
+    "AI Drive 3D",
+    "AI Drive 3D",
+    "AI Drive 3D"
+  ],
+  "직진·우회전! 한국어 말로 운전하기": [
+    "Go straight · Turn right! Drive by speaking Korean",
+    "直進・右折！韓国語の音声で運転",
+    "直行·右转！用韩语语音开车",
+    "Đi thẳng·Rẽ phải! Lái xe bằng tiếng Hàn",
+    "Lurus·Belok kanan! Mengemudi dengan bahasa Korea",
+    "¡Recto y gira a la derecha! Conduce hablando coreano"
+  ],
+  "PLAYON KOREA WORLD 서울 경복궁 3D 체험": [
+    "PLAYON KOREA WORLD — Gyeongbokgung Seoul 3D experience",
+    "PLAYON KOREA WORLD ソウル景福宮 3D体験",
+    "PLAYON KOREA WORLD 首尔景福宫 3D 体验",
+    "PLAYON KOREA WORLD — Trải nghiệm 3D Gyeongbokgung Seoul",
+    "PLAYON KOREA WORLD — Pengalaman 3D Gyeongbokgung Seoul",
+    "PLAYON KOREA WORLD — Experiencia 3D en Gyeongbokgung, Seúl"
+  ],
+  "말문 월드 3D 카페 탈출": [
+    "Malmun Click World 3D cafe escape",
+    "マルムンクリック・ワールド 3Dカフェ脱出",
+    "Malmun Click 世界 3D 咖啡店逃脱",
+    "Thế giới Malmun Click — Thoát khỏi quán cà phê 3D",
+    "Dunia Malmun Click — Kabur dari kafe 3D",
+    "Mundo Malmun Click — Escape de cafetería 3D"
+  ],
+  "AI 드라이브 3D 도심 도로": [
+    "AI Drive 3D city road",
+    "AIドライブ 3D 市街地の道路",
+    "AI 驾驶 3D 城市道路",
+    "AI Drive 3D — Đường phố đô thị",
+    "AI Drive 3D — Jalan kota",
+    "AI Drive 3D — Carretera urbana"
+  ],
+  "🔥 인기 체험 TOP 3 바로 가기": [
+    "🔥 Jump to the Top 3 experiences",
+    "🔥 人気体験 TOP 3 へ",
+    "🔥 直达人气体验 TOP 3",
+    "🔥 Đi đến Top 3 trải nghiệm hot",
+    "🔥 Langsung ke TOP 3 pengalaman populer",
+    "🔥 Ir a las Top 3 experiencias"
+  ],
+  "✅ 처음 온 외국인이라면 🔥 인기 체험 TOP 3부터!": [
+    "✅ First time here? Start with the 🔥 Top 3 experiences!",
+    "✅ はじめての外国人は🔥人気体験TOP 3から！",
+    "✅ 第一次来的外国朋友，先看 🔥 人气体验 TOP 3！",
+    "✅ Khách nước ngoài lần đầu hãy bắt đầu từ 🔥 Top 3 trải nghiệm hot!",
+    "✅ Wisatawan asing baru mulai dari 🔥 TOP 3 pengalaman populer!",
+    "✅ ¿Primera vez? ¡Empieza por las 🔥 Top 3 experiencias!"
+  ],
+  "🟢 LIVE 8 · 전체 체험관 오픈!": [
+    "🟢 LIVE 8 · All pavilions open!",
+    "🟢 LIVE 8・全体験館オープン！",
+    "🟢 LIVE 8 · 全部体验馆开放！",
+    "🟢 LIVE 8 · Mở cửa toàn bộ nhà trải nghiệm!",
+    "🟢 LIVE 8 · Semua paviliun dibuka!",
+    "🟢 LIVE 8 · ¡Todos los pabellones abiertos!"
+  ],
+  "이 페이지 하나만 열면 PLAYON KOREA WORLD · 말문 월드 · AI 드라이브 3D · 독도 · 영고 · 한겨레중 · 의왕수련관 · 독도사랑회 의왕지회 전시관 3D 체험관으로 바로 들어갈 수 있어요. 각 체험관에는 ← PLAY ON 3D 허브로 돌아가기 동선을 연결합니다.": [
+    "Open just this page to enter the <b>PLAYON KOREA WORLD · Malmun Click World · AI Drive 3D · Dokdo · Younggo · Hangyeore Middle School · Uiwang Youth Center · Dokdo Love Association Uiwang Branch Exhibit</b> 3D pavilions. Each pavilion has a <b>← Back to PLAY ON 3D Hub</b> path.",
+    "このページ1つで<b>PLAYON KOREA WORLD・マルムンクリック・ワールド・AIドライブ3D・独島・ヨンゴ・ハンギョレ中・義王修練館・独島愛会義王支部展示館</b>の3D体験館へすぐ入れます。各体験館には<b>← PLAY ON 3Dハブに戻る</b>動線をつなぎます。",
+    "打开这一页即可进入<b>PLAYON KOREA WORLD · Malmun Click 世界 · AI 驾驶 3D · 独岛 · 永高 · 韩民族中 · 义王修炼馆 · 独岛爱会义王支部展览馆</b> 3D 体验馆。每个体验馆都连上<b>← 返回 PLAY ON 3D 枢纽</b>的动线。",
+    "Mở trang này để vào ngay các nhà 3D <b>PLAYON KOREA WORLD · Thế giới Malmun Click · AI Drive 3D · Dokdo · Younggo · THCS Hangyeore · Trung tâm Uiwang · Phòng trưng bày Chi hội Uiwang Hội Yêu Dokdo</b>. Mỗi nơi có đường dẫn <b>← Về trung tâm PLAY ON 3D</b>.",
+    "Buka halaman ini untuk langsung masuk paviliun 3D <b>PLAYON KOREA WORLD · Dunia Malmun Click · AI Drive 3D · Dokdo · Younggo · SMP Hangyeore · Pusat Uiwang · Galeri Cabang Uiwang Perkumpulan Cinta Dokdo</b>. Setiap paviliun punya jalur <b>← Kembali ke Hub PLAY ON 3D</b>.",
+    "Abre esta página para entrar en los pabellones 3D <b>PLAYON KOREA WORLD · Mundo Malmun Click · AI Drive 3D · Dokdo · Younggo · Instituto Hangyeore · Centro de Uiwang · Exposición de la Sucursal Uiwang de la Asociación Amor por Dokdo</b>. Cada uno tiene <b>← Volver al Hub PLAY ON 3D</b>."
+  ],
+  "💬 말문 월드 (한국어)": [
+    "💬 Malmun Click World (Korean)",
+    "💬 マルムンクリック・ワールド（韓国語）",
+    "💬 Malmun Click 世界（韩语）",
+    "💬 Thế giới Malmun Click (tiếng Hàn)",
+    "💬 Dunia Malmun Click (Korea)",
+    "💬 Mundo Malmun Click (coreano)"
+  ],
+  "말문 월드 · 카페 탈출": [
+    "Malmun Click World · Cafe Escape",
+    "マルムンクリック・ワールド・カフェ脱出",
+    "Malmun Click 世界 · 咖啡店逃脱",
+    "Thế giới Malmun Click · Thoát quán cà phê",
+    "Dunia Malmun Click · Kabur dari Kafe",
+    "Mundo Malmun Click · Escape de cafetería"
+  ],
+  "경복궁·명동·N서울타워·홍대·한강": [
+    "Gyeongbokgung · Myeongdong · N Seoul Tower · Hongdae · Hangang",
+    "景福宮・明洞・Nソウルタワー・弘大・漢江",
+    "景福宫·明洞·N首尔塔·弘大·汉江",
+    "Gyeongbokgung · Myeongdong · N Seoul Tower · Hongdae · Sông Hàn",
+    "Gyeongbokgung · Myeongdong · N Seoul Tower · Hongdae · Hangang",
+    "Gyeongbokgung · Myeongdong · N Seoul Tower · Hongdae · Hangang"
+  ],
+  "AI 드라이브 · 내비게이션 3D": [
+    "AI Drive · Navigation 3D",
+    "AIドライブ・ナビゲーション 3D",
+    "AI 驾驶 · 导航 3D",
+    "AI Drive · Điều hướng 3D",
+    "AI Drive · Navigasi 3D",
+    "AI Drive · Navegación 3D"
+  ],
+  "음성 명령 10종 · 내비 따라 운전 · 자유 길찾기": [
+    "10 voice commands · Follow-the-nav driving · Free navigation",
+    "音声コマンド10種・ナビに従って運転・自由ルート探し",
+    "10种语音指令 · 跟随导航驾驶 · 自由寻路",
+    "10 lệnh thoại · Lái theo chỉ dẫn · Tự do tìm đường",
+    "10 perintah suara · Mengemudi ikuti navigasi · Cari rute bebas",
+    "10 órdenes de voz · Conducir siguiendo el GPS · Ruta libre"
+  ],
+  "사진 출처 · PLAYON KOREA WORLD·독도·말문클릭·독도사랑회 의왕지회 전시관·AI 드라이브 3D = 실제 3D 캡처 / 영고 = Wikimedia Commons CC0 (제작자: Wikideas1 · TheCatalyst31) / 의왕시청소년수련관·한겨레중학교 = 제공 사진": [
+    "Photo credits · PLAYON KOREA WORLD, Dokdo, Malmun Click, Dokdo Love Association Uiwang Branch Exhibit and AI Drive 3D = real 3D captures / Younggo = Wikimedia Commons CC0 (by Wikideas1 · TheCatalyst31) / Uiwang Youth Center and Hangyeore Middle School = provided photos",
+    "写真出典・PLAYON KOREA WORLD・独島・マルムンクリック・独島愛会義王支部展示館・AIドライブ3D = 実際の3Dキャプチャ / ヨンゴ = Wikimedia Commons CC0（制作：Wikideas1・TheCatalyst31）/ 義王修練館・ハンギョレ中 = 提供写真",
+    "图片来源 · PLAYON KOREA WORLD·独岛·Malmun Click·独岛爱会义王支部展览馆·AI 驾驶 3D = 实际 3D 截图 / 永高 = Wikimedia Commons CC0（作者：Wikideas1 · TheCatalyst31）/ 义王修炼馆·韩民族中 = 提供照片",
+    "Nguồn ảnh · PLAYON KOREA WORLD·Dokdo·Malmun Click·Phòng trưng bày Chi hội Uiwang Hội Yêu Dokdo·AI Drive 3D = ảnh chụp 3D thực tế / Younggo = Wikimedia Commons CC0 (tác giả: Wikideas1 · TheCatalyst31) / Trung tâm Uiwang·THCS Hangyeore = ảnh do đơn vị cung cấp",
+    "Sumber foto · PLAYON KOREA WORLD·Dokdo·Malmun Click·Galeri Cabang Uiwang Perkumpulan Cinta Dokdo·AI Drive 3D = tangkapan 3D asli / Younggo = Wikimedia Commons CC0 (karya: Wikideas1 · TheCatalyst31) / Pusat Uiwang·SMP Hangyeore = foto dari penyedia",
+    "Créditos de fotos · PLAYON KOREA WORLD, Dokdo, Malmun Click, Exposición de la Sucursal Uiwang de la Asociación Amor por Dokdo y AI Drive 3D = capturas 3D reales / Younggo = Wikimedia Commons CC0 (de Wikideas1 · TheCatalyst31) / Centro de Uiwang e Instituto Hangyeore = fotos proporcionadas"
+  ],
+  "💬 학생 실시간 채팅방 (@AI 하나쌤)": [
+    "💬 Student Live Chat (@AI Hana)",
+    "💬 生徒リアルタイムチャット（@AI ハナ先生）",
+    "💬 学生实时聊天室（@AI 韩娜老师）",
+    "💬 Phòng chat trực tiếp học sinh (@AI cô Hana)",
+    "💬 Ruang chat langsung siswa (@AI Bu Hana)",
+    "💬 Chat en vivo de estudiantes (@AI profe Hana)"
+  ],
+  "PLAYON Chat — 학생 실시간 채팅방": [
+    "PLAYON Chat — Live Student Chat Room",
+    "PLAYON Chat — 生徒リアルタイムチャットルーム",
+    "PLAYON Chat — 学生实时聊天室",
+    "PLAYON Chat — Phòng chat trực tiếp học sinh",
+    "PLAYON Chat — Ruang chat langsung siswa",
+    "PLAYON Chat — Sala de chat en vivo para estudiantes"
+  ],
+  "공지 · 수다 · 한국어 질문 · 대회 질문을 한 곳에서! @AI 하나쌤이 24시간 7개국어로 답장해요.": [
+    "Announcements, chat, Korean questions and tournament Q&A in one place! @AI Hana replies 24/7 in 7 languages.",
+    "お知らせ・雑談・韓国語の質問・大会の質問を一か所に！@AI ハナ先生が24時間7か国語で返信します。",
+    "公告、聊天、韩语提问、大赛提问都在这里！@AI 韩娜老师24小时用7种语言回复。",
+    "Thông báo, tán gẫu, hỏi tiếng Hàn, hỏi giải đấu ở một nơi! @AI cô Hana trả lời 24/7 bằng 7 ngôn ngữ.",
+    "Pengumuman, obrolan, tanya bahasa Korea, tanya turnamen di satu tempat! @AI Bu Hana membalas 24/7 dalam 7 bahasa.",
+    "¡Avisos, charla, dudas de coreano y del torneo en un solo lugar! @AI profe Hana responde 24/7 en 7 idiomas."
+  ],
+  "💬 채팅방 입장하기 →": [
+    "💬 Enter the chat room →",
+    "💬 チャットルームに入る →",
+    "💬 进入聊天室 →",
+    "💬 Vào phòng chat →",
+    "💬 Masuk ruang chat →",
+    "💬 Entrar a la sala de chat →"
+  ],
+  "🔗 친구에게 추천하기": [
+    "🔗 Recommend to a friend",
+    "🔗 友だちにすすめる",
+    "🔗 推荐给朋友",
+    "🔗 Giới thiệu cho bạn bè",
+    "🔗 Rekomendasikan ke teman",
+    "🔗 Recomendar a un amigo"
+  ],
+  "🔗 링크가 복사됐어요! 친구에게 붙여넣기만 하면 돼요.": [
+    "🔗 Link copied! Just paste it to your friend.",
+    "🔗 リンクをコピーしました！友だちに貼り付けるだけです。",
+    "🔗 链接已复制！粘贴给朋友就行。",
+    "🔗 Đã sao chép liên kết! Chỉ cần dán gửi bạn bè.",
+    "🔗 Tautan tersalin! Cukup tempel ke teman.",
+    "🔗 ¡Enlace copiado! Solo pégalo y envíalo a tu amigo."
+  ]
+});

@@ -1,17 +1,17 @@
 // PLAY ON 3D — 대여 공간 (플레이온 가맹점 스타일: 기관 전용 상설 3D 공간 생성·입장·초대·통계)
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261221-bots4';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261221-bots4';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261221-bots4';
-import { spaceArt } from '../core/art.js?v=20261221-bots4';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261221-top3';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261221-top3';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261221-top3';
+import { spaceArt } from '../core/art.js?v=20261221-top3';
 import {
   getRentals, createRental, deleteRental, rentalInviteUrl, rentalSummary, suggestSlug, slugifyRental,
   RENTAL_EMOJIS, RENTAL_THEMES, getCustomQuestions, addCustomQuestions, getLogos, saveLogo, clearLogo,
-} from '../core/store.js?v=20261221-bots4';
-import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261221-bots4';
-import { qrSvg } from '../core/qr.js?v=20261221-bots4';
-import { toast, esc, openModal, closeModal, copyText } from '../core/ui.js?v=20261221-bots4';
-import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261221-bots4';
-import { mountOwnerGuard, syncOwnerGuard } from '../core/admin-guard.js?v=20261221-bots4';
+} from '../core/store.js?v=20261221-top3';
+import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261221-top3';
+import { qrSvg } from '../core/qr.js?v=20261221-top3';
+import { toast, esc, openModal, closeModal, copyText } from '../core/ui.js?v=20261221-top3';
+import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261221-top3';
+import { mountOwnerGuard, syncOwnerGuard } from '../core/admin-guard.js?v=20261221-top3';
 
 export function mountRentals(root, app) {
   let wiz = null; // 새 대여 공간 만들기 상태

@@ -1,13 +1,14 @@
 // PLAY ON 3D — 메인 랜딩(로비): ZEP 스타일 밝고 직관적인 3D 교육 게임 플랫폼 첫 화면
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261221-bots4';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261221-bots4';
-import { spaceArt, gameArt } from '../core/art.js?v=20261221-bots4';
-import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261221-bots4';
-import { toast, copyText } from '../core/ui.js?v=20261221-bots4';
-import { getLogos } from '../core/store.js?v=20261221-bots4';
-import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261221-bots4';
-import { VIDEO_GUIDES } from '../data/videos.js?v=20261221-bots4';
-import { mountOwnerGuard } from '../core/admin-guard.js?v=20261221-bots4';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261221-top3';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261221-top3';
+import { spaceArt, gameArt } from '../core/art.js?v=20261221-top3';
+import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261221-top3';
+import { toast, copyText } from '../core/ui.js?v=20261221-top3';
+import { getLogos } from '../core/store.js?v=20261221-top3';
+import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261221-top3';
+import { VIDEO_GUIDES } from '../data/videos.js?v=20261221-top3';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261221-top3';
+import { getLang, t } from '../core/i18n.js?v=20261221-top3';
 
 // 실제 3D 캡처 썸네일 (없으면 기존 SVG 아트로 자동 폴백)
 const SPACE_IMG = {
@@ -26,22 +27,33 @@ const HUB_IMG = {
   dokdoExhibit: './assets/hub/dokdo-uiwang-exhibit.jpg?v=20261220-live6',
 };
 
-// 🔗 공유하기 (Web Share API 우선 → 없으면 링크 복사 + 토스트)
+// 🔗 친구에게 추천하기 (Web Share API 우선 → 없으면 링크 복사 + 토스트 · 7개국어 메시지 자동 전환)
+const SHARE_TEXT = {
+  ko: '🔥 PLAY ON 3D — 1분 만에 만드는 3D 게임 월드! 한국어·한국 문화를 3D로 바로 체험해 보세요:',
+  en: '🔥 PLAY ON 3D — Play and learn in 3D! Try Korean culture, real-life Korean missions and voice driving for free:',
+  ja: '🔥 PLAY ON 3D — 3Dで楽しく学ぼう！韓国文化・実践韓国語・音声ドライブを無料で体験：',
+  zh: '🔥 PLAY ON 3D — 在3D里边玩边学！免费体验韩国文化、实战韩语和语音驾驶：',
+  vi: '🔥 PLAY ON 3D — Chơi và học trong thế giới 3D! Trải nghiệm văn hóa Hàn Quốc, tiếng Hàn thực tế và lái xe bằng giọng nói miễn phí:',
+  id: '🔥 PLAY ON 3D — Bermain dan belajar dalam 3D! Coba budaya Korea, bahasa Korea praktis, dan mengemudi dengan suara secara gratis:',
+  es: '🔥 PLAY ON 3D — ¡Juega y aprende en 3D! Prueba gratis la cultura coreana, el coreano real y la conducción por voz:',
+};
 async function sharePlayOnPage() {
   const url = `${location.origin}${location.pathname}`;
-  const payload = { title: 'PLAY ON 3D', text: 'PLAY ON 3D — 1분 만에 만드는 우리 반 3D 게임 월드', url };
+  const lang = getLang();
+  const text = SHARE_TEXT[lang] || SHARE_TEXT.en;
+  const payload = { title: 'PLAY ON 3D', text, url };
   try {
     if (navigator.share) { await navigator.share(payload); return; }
   } catch (e) {
     if (e && e.name === 'AbortError') return;
   }
-  await copyText(url);
-  toast('링크가 복사됐어요!', 'ok');
+  await copyText(`${text} ${url}`);
+  toast(t('🔗 링크가 복사됐어요! 친구에게 붙여넣기만 하면 돼요.'), 'ok');
 }
 function thumb(img, art, alt) { return img ? `<img class="card-img" src="${img}" alt="${alt}" loading="lazy">` : art; }
-import { createStage, THREE } from '../three/engine.js?v=20261221-bots4';
-import { buildWorld } from '../three/worlds.js?v=20261221-bots4';
-import { createAvatar } from '../three/avatar.js?v=20261221-bots4';
+import { createStage, THREE } from '../three/engine.js?v=20261221-top3';
+import { buildWorld } from '../three/worlds.js?v=20261221-top3';
+import { createAvatar } from '../three/avatar.js?v=20261221-top3';
 
 export function mountHome(root, app) {
   const cleanups = [];
@@ -76,11 +88,13 @@ root.innerHTML = `
         <h1>1분 만에 만드는<br>우리 반 <em>3D 게임 월드</em></h1>
         <p class="hero-sub">설치 없이 웹에서 바로! 공간과 게임을 고르고 문제만 올리면 수업·행사가 3D 게임으로 변해요.</p>
         <div class="hero-cta">
+          <button type="button" class="btn btn-hot" data-scroll="top3" id="hero-top3">🔥 인기 체험 TOP 3 바로 가기</button>
           <a class="btn btn-hero" href="#/create" id="hero-create">3D 방 만들기 (1분) <span>→</span></a>
           <a class="btn btn-hero-ghost" href="#/room/DOKDO" id="hero-dokdo"><span class="hero-dokdo-flag">🇰🇷</span> <span>독도 행사 맵 바로 체험</span></a>
           <button type="button" class="btn btn-hero-ghost pwa-hero-btn" data-pwa-install id="hero-install">📲 <span class="pwa-label">앱 설치</span></button>
         </div>
         <ul class="hero-points">
+          <li>✅ 처음 온 외국인이라면 🔥 인기 체험 TOP 3부터!</li>
           <li>✅ 초등 1학년부터 어르신까지 1분이면 OK</li>
           <li>✅ 공간·게임 여러 개 골라도 자동으로 연결</li>
           <li>✅ 문제만 올리면 ${GAMES.length}개 게임에서 자동 퀴즈</li>
@@ -96,10 +110,65 @@ root.innerHTML = `
       </div>
     </section>
 
+    <section class="section top3-band" id="top3">
+      <div class="top3-head">
+        <div>
+          <span class="top3-kicker">🔥 인기 체험 TOP 3</span>
+          <h2>처음 오셨나요? 1 → 2 → 3 순서대로 눌러 보세요!</h2>
+          <p>외국인·한국어 학습자 반응이 가장 좋은 3곳 — 클릭 한 번으로 바로 시작!</p>
+        </div>
+        <div class="top3-head-side">
+          <span class="top3-order">추천 순서 1 → 2 → 3</span>
+          <button type="button" class="btn-share" data-share-btn>🔗 친구에게 추천하기</button>
+        </div>
+      </div>
+      <div class="top3-grid">
+        <a class="top3-card top3-1" href="https://henry88587113-tech.github.io/korea-travel-3d/" target="_blank" rel="noopener noreferrer" data-top3="1" id="top3-korea">
+          <div class="top3-thumb">
+            <img src="./assets/hub/korea-travel.jpg?v=20261221-top3" alt="PLAYON KOREA WORLD 서울 경복궁 3D 체험" loading="lazy">
+            <span class="top3-hot">🔥 HOT</span>
+            <span class="top3-rank" aria-label="TOP 1">1</span>
+          </div>
+          <div class="top3-body">
+            <span class="top3-tag">🇰🇷 서울 여행 · 한국 문화</span>
+            <h3>PLAYON KOREA WORLD</h3>
+            <p class="top3-appeal">₩500,000으로 서울 5곳 정복 + 한복 체험</p>
+            <span class="top3-go">지금 바로 체험 →</span>
+          </div>
+        </a>
+        <a class="top3-card top3-2" href="https://henry88587113-tech.github.io/malmun-3d-town/" target="_blank" rel="noopener noreferrer" data-top3="2" id="top3-malmun">
+          <div class="top3-thumb">
+            <img src="./assets/hub/malmun.jpg?v=20261221-top3" alt="말문 월드 3D 카페 탈출" loading="lazy">
+            <span class="top3-hot">🔥 HOT</span>
+            <span class="top3-rank" aria-label="TOP 2">2</span>
+          </div>
+          <div class="top3-body">
+            <span class="top3-tag">💬 실전 한국어 · 장소 탈출</span>
+            <h3>말문 월드</h3>
+            <p class="top3-appeal">카페·편의점·병원 실전 한국어 탈출!</p>
+            <span class="top3-go">지금 바로 체험 →</span>
+          </div>
+        </a>
+        <a class="top3-card top3-3" href="https://henry88587113-tech.github.io/ai-drive-3d/" target="_blank" rel="noopener noreferrer" data-top3="3" id="top3-aidrive">
+          <div class="top3-thumb">
+            <img src="./assets/hub/aidrive.jpg?v=20261221-top3" alt="AI 드라이브 3D 도심 도로" loading="lazy">
+            <span class="top3-hot">🔥 HOT</span>
+            <span class="top3-rank" aria-label="TOP 3">3</span>
+          </div>
+          <div class="top3-body">
+            <span class="top3-tag">🚗 한국어 운전 · 음성 명령</span>
+            <h3>AI 드라이브 3D</h3>
+            <p class="top3-appeal">직진·우회전! 한국어 말로 운전하기</p>
+            <span class="top3-go">지금 바로 체험 →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
     <section class="section home-video-banner" id="home-videos">
       <div class="hvb-card">
         <a class="hvb-thumb" href="#/videos" id="home-videos-thumb" aria-label="영상 · 가이드 모음 보기">
-          <img src="./assets/videos/video-world-intro.jpg?v=20261221-bots4" alt="PLAY ON 3D 영상 · 가이드 모음 대표 썸네일" loading="lazy">
+          <img src="./assets/videos/video-world-intro.jpg?v=20261221-top3" alt="PLAY ON 3D 영상 · 가이드 모음 대표 썸네일" loading="lazy">
           <span class="hvb-play" aria-hidden="true">▶</span>
           <span class="hvb-tag">🎬 ${VIDEO_GUIDES.length}편</span>
         </a>
@@ -168,16 +237,62 @@ root.innerHTML = `
       <div class="section-head">
         <div>
           <h2>🌐 PLAY ON 3D 통합 허브 — 모든 3D 체험관 한 곳에서</h2>
-          <p>이 페이지 하나만 열면 <b>독도 · 말문클릭 · 영고 · 한겨레중 · 의왕수련관 · 독도사랑회 의왕지회 전시관</b> 3D 체험관으로 바로 들어갈 수 있어요. 각 체험관에는 <b>← PLAY ON 3D 허브로 돌아가기</b> 동선을 연결합니다.</p>
+          <p>이 페이지 하나만 열면 <b>PLAYON KOREA WORLD · 말문 월드 · AI 드라이브 3D · 독도 · 영고 · 한겨레중 · 의왕수련관 · 독도사랑회 의왕지회 전시관</b> 3D 체험관으로 바로 들어갈 수 있어요. 각 체험관에는 <b>← PLAY ON 3D 허브로 돌아가기</b> 동선을 연결합니다.</p>
         </div>
         <div class="hub-head-actions">
-          <span class="soft-badge">🟢 LIVE 6 · 전체 체험관 오픈!</span>
+          <span class="soft-badge">🟢 LIVE 8 · 전체 체험관 오픈!</span>
           <a class="hub-tool-btn" href="#/my" id="home-my-btn">📊 내 학습 기록</a>
-          <button type="button" class="hub-tool-btn hub-share-btn" id="home-share-btn">🔗 공유하기</button>
+          <a class="hub-tool-btn hub-chat-btn" href="https://henry88587113-tech.github.io/playon-chat/" target="_blank" rel="noopener noreferrer" id="home-chat-btn">💬 학생 실시간 채팅방 (@AI 하나쌤)</a>
+          <button type="button" class="hub-tool-btn hub-share-btn" id="home-share-btn" data-share-btn>🔗 친구에게 추천하기</button>
         </div>
       </div>
       ${hubCatsHtml()}
       <div class="hub-grid">
+        <a class="hub-card is-hot" href="https://henry88587113-tech.github.io/korea-travel-3d/" target="_blank" rel="noopener noreferrer" data-cats="travel" id="hub-korea">
+          <div class="hub-thumb" data-hub="korea" style="--c1:#d94a1f;--c2:#ffd36e">
+            <img class="hub-img" src="./assets/hub/korea-travel.jpg?v=20261221-top3" alt="PLAYON KOREA WORLD 서울 경복궁 3D 체험" loading="lazy">
+            <span class="hub-hot">🔥 HOT</span>
+            <span class="hub-state live">🟢 LIVE</span>
+            <div class="hub-thumb-title">PLAYON KOREA WORLD</div>
+          </div>
+          <div class="hub-meta">
+            <span class="hub-tag">🇰🇷 서울 여행 · 한국 문화</span>
+            <h3>PLAYON KOREA WORLD</h3>
+            <p class="hub-appeal">₩500,000으로 서울 5곳 정복 + 한복 체험</p>
+            <div class="hub-foot"><span>경복궁·명동·N서울타워·홍대·한강</span><span class="hub-go">입장하기 →</span></div>
+          </div>
+        </a>
+        <article class="hub-card hub-card-more is-hot" data-cats="malmun">
+          <a class="hub-card-link" href="https://henry88587113-tech.github.io/malmun-3d-town/" target="_blank" rel="noopener noreferrer">
+            <div class="hub-thumb" data-hub="malmun" style="--c1:#8a4b1f;--c2:#f3b06a">
+              <img class="hub-img" src="./assets/hub/malmun.jpg?v=20261221-top3" alt="말문 월드 3D 카페 탈출" loading="lazy">
+              <span class="hub-hot">🔥 HOT</span>
+              <span class="hub-state live">🟢 LIVE</span>
+              <div class="hub-thumb-title">말문 월드 · 카페 탈출</div>
+            </div>
+            <div class="hub-meta">
+              <span class="hub-tag">한국어 · 카페</span>
+              <h3>코리언클릭 국제교육원</h3>
+              <p class="hub-appeal">카페·편의점·병원 실전 한국어 탈출!</p>
+              <div class="hub-foot"><span>장소별 3D 방탈출 · 한국어</span><span class="hub-go">입장하기 →</span></div>
+            </div>
+          </a>
+          <a class="hub-more-btn" href="https://henry88587113-tech.github.io/malmun-3d-town/#/more" target="_blank" rel="noopener noreferrer" data-more="malmun">🎮 일상·동물·우리집·드라이브 4종 →</a>
+        </article>
+        <a class="hub-card is-hot" href="https://henry88587113-tech.github.io/ai-drive-3d/" target="_blank" rel="noopener noreferrer" data-cats="malmun younggo" id="hub-aidrive">
+          <div class="hub-thumb" data-hub="aidrive" style="--c1:#1f7a4d;--c2:#b8f0c8">
+            <img class="hub-img" src="./assets/hub/aidrive.jpg?v=20261221-top3" alt="AI 드라이브 3D 도심 도로" loading="lazy">
+            <span class="hub-hot">🔥 HOT</span>
+            <span class="hub-state live">🟢 LIVE</span>
+            <div class="hub-thumb-title">AI 드라이브 3D</div>
+          </div>
+          <div class="hub-meta">
+            <span class="hub-tag">🚗 한국어 운전 · 음성 명령</span>
+            <h3>AI 드라이브 · 내비게이션 3D</h3>
+            <p class="hub-appeal">직진·우회전! 한국어 말로 운전하기</p>
+            <div class="hub-foot"><span>음성 명령 10종 · 내비 따라 운전 · 자유 길찾기</span><span class="hub-go">입장하기 →</span></div>
+          </div>
+        </a>
         <a class="hub-card" href="#/dokdo-global" data-cats="school">
           <div class="hub-thumb" data-hub="dokdo" style="--c1:#0e8f7a;--c2:#6fe0c8">
             <img class="hub-img" src="./assets/hub/dokdo.jpg" alt="독도 글로벌 체험관 3D" loading="lazy">
@@ -190,21 +305,6 @@ root.innerHTML = `
             <div class="hub-foot"><span>공항·제주·부산 → 울릉도 → 독도</span><span class="hub-go">입장하기 →</span></div>
           </div>
         </a>
-        <article class="hub-card hub-card-more" data-cats="malmun">
-          <a class="hub-card-link" href="https://henry88587113-tech.github.io/malmun-3d-town/" target="_blank" rel="noopener noreferrer">
-            <div class="hub-thumb" data-hub="malmun" style="--c1:#8a4b1f;--c2:#f3b06a">
-              <img class="hub-img" src="./assets/hub/malmun.jpg" alt="말문클릭 3D 카페 탈출" loading="lazy">
-              <span class="hub-state live">🟢 LIVE</span>
-              <div class="hub-thumb-title">말문클릭 3D · 카페 탈출</div>
-            </div>
-            <div class="hub-meta">
-              <span class="hub-tag">한국어 · 카페</span>
-              <h3>코리언클릭 국제교육원</h3>
-              <div class="hub-foot"><span>장소별 3D 방탈출 · 한국어</span><span class="hub-go">입장하기 →</span></div>
-            </div>
-          </a>
-          <a class="hub-more-btn" href="https://henry88587113-tech.github.io/malmun-3d-town/#/more" target="_blank" rel="noopener noreferrer" data-more="malmun">🎮 일상·동물·우리집·드라이브 4종 →</a>
-        </article>
         <article class="hub-card hub-card-more" data-cats="younggo">
           <a class="hub-card-link" href="https://henry88587113-tech.github.io/younggo-3d-escape/" target="_blank" rel="noopener noreferrer">
             <div class="hub-thumb" data-hub="younggo" style="--c1:#20408f;--c2:#7fb4ff">
@@ -257,7 +357,15 @@ root.innerHTML = `
           </div>
         </a>
       </div>
-      <p class="hub-credit">사진 출처 · 독도·말문클릭·독도사랑회 의왕지회 전시관 = 실제 3D 캡처 / 영고 = Wikimedia Commons CC0 (제작자: Wikideas1 · TheCatalyst31) / 의왕시청소년수련관·한겨레중학교 = 제공 사진</p>
+      <p class="hub-credit">사진 출처 · PLAYON KOREA WORLD·독도·말문클릭·독도사랑회 의왕지회 전시관·AI 드라이브 3D = 실제 3D 캡처 / 영고 = Wikimedia Commons CC0 (제작자: Wikideas1 · TheCatalyst31) / 의왕시청소년수련관·한겨레중학교 = 제공 사진</p>
+      <a class="chat-band" href="https://henry88587113-tech.github.io/playon-chat/" target="_blank" rel="noopener noreferrer" id="hub-chat-band">
+        <span class="chat-band-ic" aria-hidden="true">💬</span>
+        <span class="chat-band-copy">
+          <b>PLAYON Chat — 학생 실시간 채팅방</b>
+          <p>공지 · 수다 · 한국어 질문 · 대회 질문을 한 곳에서! @AI 하나쌤이 24시간 7개국어로 답장해요.</p>
+        </span>
+        <span class="chat-band-go">💬 채팅방 입장하기 →</span>
+      </a>
     </section>
 
     <section class="dokdo-banner" id="dokdo">
@@ -392,7 +500,7 @@ root.innerHTML = `
 
     <footer class="footer">
       <div class="footer-brand"><span class="brand-mark">🎮</span> PLAY ON <b>3D</b></div>
-      <div class="footer-links"><a href="#/create">방 만들기</a><a href="#/room/DOKDO">독도 행사 맵</a><a href="#/my">📊 내 학습 기록</a><a class="footer-lock" href="#/admin" data-admin-login-link aria-label="관리자 로그인" title="관리자 로그인">🔒</a><span data-owner-admin-slot data-owner-variant="footer"></span></div>
+      <div class="footer-links"><a href="#/create">방 만들기</a><a href="#/room/DOKDO">독도 행사 맵</a><a href="#/my">📊 내 학습 기록</a><a href="https://henry88587113-tech.github.io/playon-chat/" target="_blank" rel="noopener noreferrer">💬 PLAYON Chat</a><button type="button" class="footer-share" data-share-btn>🔗 친구에게 추천하기</button><a class="footer-lock" href="#/admin" data-admin-login-link aria-label="관리자 로그인" title="관리자 로그인">🔒</a><span data-owner-admin-slot data-owner-variant="footer"></span></div>
       <div class="footer-note">PLAY ON 3D · 놀면서 배우는 3D 교육 게임 월드</div>
     </footer>
   </div>`;
@@ -412,8 +520,8 @@ root.innerHTML = `
 
   // ---- 🌐 허브 카테고리 필터 탭 · 🔗 공유하기 ----
   try { bindHubCats(root); } catch (e) { console.warn('[hub-cats]', e && e.message); }
-  const shareBtn = root.querySelector('#home-share-btn');
-  if (shareBtn) shareBtn.addEventListener('click', sharePlayOnPage);
+  // 🔗 친구에게 추천하기 — TOP 3 · 통합 허브 · 푸터의 모든 공유 버튼 1클릭 연결
+  root.querySelectorAll('[data-share-btn], #home-share-btn').forEach((b) => b.addEventListener('click', sharePlayOnPage));
 
   // ---- 히어로 실시간 3D 미리보기 ----
   let stage = null; let ro = null; let waveTimer = null;

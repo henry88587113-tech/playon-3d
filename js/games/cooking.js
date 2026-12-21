@@ -1,11 +1,11 @@
 // GAME 07. 🍳 요리하기 — 순서대로 재료를 톡톡 넣어 K-요리 완성! (터치 한 번 · 효과음 · 완성 후 자동 문제)
-import { THREE, toon, basicMat, makeLabelSprite, sceneBase, bigButton, lerpCamera, progressHtml, setProgress, makeSteam } from './mini.js?v=20261221-bots4';
-import { makeAvatar, makeConfetti } from './common.js?v=20261221-bots4';
-import { gateHtml, createGate } from './gate.js?v=20261221-bots4';
-import { sfx, unlockAudio } from '../core/sfx.js?v=20261221-bots4';
-import { DIFF3, diffIdx, getDifficulty } from '../core/stars.js?v=20261221-bots4';
-import { screenShake } from '../core/fx.js?v=20261221-bots4';
-import { t, tf } from '../core/i18n.js?v=20261221-bots4';
+import { THREE, toon, basicMat, makeLabelSprite, sceneBase, bigButton, lerpCamera, progressHtml, setProgress, makeSteam } from './mini.js?v=20261221-top3';
+import { makeAvatar, makeConfetti } from './common.js?v=20261221-top3';
+import { gateHtml, createGate } from './gate.js?v=20261221-top3';
+import { sfx, unlockAudio } from '../core/sfx.js?v=20261221-top3';
+import { DIFF3, diffIdx, getDifficulty } from '../core/stars.js?v=20261221-top3';
+import { screenShake } from '../core/fx.js?v=20261221-top3';
+import { t, tf } from '../core/i18n.js?v=20261221-top3';
 
 const DISHES = {
   tteokbokki: {

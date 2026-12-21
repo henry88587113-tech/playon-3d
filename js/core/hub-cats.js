@@ -3,7 +3,8 @@
 // · 카드에 data-cats="malmun younggo" 처럼 공백으로 구분해 여러 카테고리를 지정할 수 있어요.
 export const HUB_CATS = [
   { id: 'all', name: '전체' },
-  { id: 'malmun', name: '💬 말문클릭 (한국어)' },
+  { id: 'travel', name: '🇰🇷 한국 여행 · 문화' },
+  { id: 'malmun', name: '💬 말문 월드 (한국어)' },
   { id: 'younggo', name: '🎓 영고 (영어)' },
   { id: 'school', name: '🏫 학교 · 기관 · 전시' },
 ];

@@ -1,25 +1,25 @@
 // PLAY ON 3D — 앱 라우터 (#/ , #/create, #/room/:code, #/admin, #/tournaments, #/broadcast)
-import { mountHome } from './screens/home.js?v=20261221-bots4';
-import { mountCreate } from './screens/create.js?v=20261221-bots4';
-import { mountWorld } from './screens/world.js?v=20261221-bots4';
-import { isWebGLError, reportWebGLError, showWebGLFallback } from './core/webgl-fallback.js?v=20261221-bots4';
-import { mountAdmin } from './screens/admin.js?v=20261221-bots4';
-import { mountRentals } from './screens/rentals.js?v=20261221-bots4';
-import { mountDokdoGlobal } from './screens/dokdo-global.js?v=20261221-bots4';
-import { mountTournaments } from './screens/tournaments.js?v=20261221-bots4';
-import { mountBroadcast } from './screens/broadcast.js?v=20261221-bots4';
-import { mountMy } from './screens/my.js?v=20261221-bots4';
-import { mountVideos } from './screens/videos.js?v=20261221-bots4';
-import { closeModal } from './core/ui.js?v=20261221-bots4';
-import { installFlagify } from './core/flags.js?v=20261221-bots4';
-import { initI18n, mountLangSwitch, applyI18n, t, tf, getLang, setLang, onLangChange } from './core/i18n.js?v=20261221-bots4';
-import { initPwa, mountInstallButtons } from './core/pwa.js?v=20261221-bots4';
-import { installAppInstallCounter } from './core/app-install-counter.js?v=20261221-bots4';
-import { installSiteVisitCounter } from './core/site-visit-counter.js?v=20261221-bots4';
-import { installLiveActivity } from './core/live-activity-tracker.js?v=20261221-bots4';
-import * as store from './core/store.js?v=20261221-bots4';
-import { isOwnerUser, OWNER_EMAILS } from './core/admin-guard.js?v=20261221-bots4';
-import * as quiz from './core/quiz-engine.js?v=20261221-bots4';
+import { mountHome } from './screens/home.js?v=20261221-top3';
+import { mountCreate } from './screens/create.js?v=20261221-top3';
+import { mountWorld } from './screens/world.js?v=20261221-top3';
+import { isWebGLError, reportWebGLError, showWebGLFallback } from './core/webgl-fallback.js?v=20261221-top3';
+import { mountAdmin } from './screens/admin.js?v=20261221-top3';
+import { mountRentals } from './screens/rentals.js?v=20261221-top3';
+import { mountDokdoGlobal } from './screens/dokdo-global.js?v=20261221-top3';
+import { mountTournaments } from './screens/tournaments.js?v=20261221-top3';
+import { mountBroadcast } from './screens/broadcast.js?v=20261221-top3';
+import { mountMy } from './screens/my.js?v=20261221-top3';
+import { mountVideos } from './screens/videos.js?v=20261221-top3';
+import { closeModal } from './core/ui.js?v=20261221-top3';
+import { installFlagify } from './core/flags.js?v=20261221-top3';
+import { initI18n, mountLangSwitch, applyI18n, t, tf, getLang, setLang, onLangChange } from './core/i18n.js?v=20261221-top3';
+import { initPwa, mountInstallButtons } from './core/pwa.js?v=20261221-top3';
+import { installAppInstallCounter } from './core/app-install-counter.js?v=20261221-top3';
+import { installSiteVisitCounter } from './core/site-visit-counter.js?v=20261221-top3';
+import { installLiveActivity } from './core/live-activity-tracker.js?v=20261221-top3';
+import * as store from './core/store.js?v=20261221-top3';
+import { isOwnerUser, OWNER_EMAILS } from './core/admin-guard.js?v=20261221-top3';
+import * as quiz from './core/quiz-engine.js?v=20261221-top3';
 
 const root = document.getElementById('app');
 let cleanup = null;
@@ -94,7 +94,7 @@ window.addEventListener('DOMContentLoaded', () => {});
 
 window.__playon3d = {
   version: '1.0.0',
-  build: '20261221-bots4',
+  build: '20261221-top3',
   route: () => currentRoute,
   debug: () => debug,
   get world() { return debug.world ? debug.world() : null; },
