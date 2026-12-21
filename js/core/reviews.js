@@ -1,7 +1,7 @@
 // PLAY ON 3D — 키워드 리뷰 저장소 (localStorage · 로그인 없이 3초 리뷰)
 // · 예시(샘플) 후기(SAMPLE_REVIEWS, demo:true)와 이용자가 직접 남긴 실제 리뷰를 합쳐서 보여 줍니다.
 // · 이용자가 남긴 리뷰는 이 브라우저(localStorage)에만 저장됩니다.
-import { SAMPLE_REVIEWS } from '../data/reviews.js?v=20261221-live1';
+import { SAMPLE_REVIEWS } from '../data/reviews.js?v=20261221-icon1';
 
 const LS_KEY = 'playon3d_reviews_v1';
 
