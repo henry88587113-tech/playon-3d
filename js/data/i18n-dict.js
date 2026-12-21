@@ -11351,3 +11351,265 @@ Object.assign(DICT, {
   "이 계정으로는 관리자 페이지에 들어갈 수 없어요. 대표 계정으로 로그인하세요.": ["This account cannot enter the admin page. Sign in with the owner account.", "このアカウントでは管理ページに入れません。代表アカウントでログインしてください。", "该账号无法进入管理页面。请使用代表账号登录。", "Tài khoản này không thể vào trang quản trị. Hãy đăng nhập bằng tài khoản chính.", "Akun ini tidak dapat masuk ke halaman admin. Silakan login dengan akun pemilik.", "Esta cuenta no puede entrar a la página de administración. Inicia sesión con la cuenta del propietario."],
   "← 홈으로": ["← Home", "← ホームへ", "← 返回首页", "← Về trang chủ", "← Ke beranda", "← Inicio"]
 });
+
+
+/* ==== 🤖 2026-12-21 AI 봇 채우기 + 🏆 2트랙 안내 추가 사전 (7개국어) ==== */
+Object.assign(DICT, {
+  "대회 트랙 안내": [
+    "Tournament tracks guide",
+    "大会トラック案内",
+    "赛事赛道指南",
+    "Hướng dẫn giải đấu",
+    "Panduan jalur turnamen",
+    "Guía de torneos"
+  ],
+  "⚡ 가벼운 수시 대결 · 여기 PLAY ON 3D": [
+    "⚡ Quick casual matches · here on PLAY ON 3D",
+    "⚡ 気軽な即時対戦 · ここ PLAY ON 3D",
+    "⚡ 轻量即时对战 · 这里 PLAY ON 3D",
+    "⚡ Đấu nhanh thường xuyên · tại PLAY ON 3D",
+    "⚡ Duel cepat santai · di PLAY ON 3D",
+    "⚡ Duelos rápidos casuales · aquí en PLAY ON 3D"
+  ],
+  "4자리 코드로 바로 1:1 · 2:2 · 3:3 · 30명 + 16:9 중계": [
+    "Jump into 1:1 · 2:2 · 3:3 · 30-player matches with a 4-digit code + 16:9 broadcast",
+    "4桁コードですぐ 1:1 · 2:2 · 3:3 · 30人 + 16:9 中継",
+    "4位代码即刻开始 1:1 · 2:2 · 3:3 · 30人 + 16:9 直播",
+    "Vào ngay 1:1 · 2:2 · 3:3 · 30 người bằng mã 4 số + phát sóng 16:9",
+    "Langsung 1:1 · 2:2 · 3:3 · 30 pemain dengan kode 4 angka + siaran 16:9",
+    "Entra a 1:1 · 2:2 · 3:3 · 30 jugadores con código de 4 dígitos + emisión 16:9"
+  ],
+  "친구와 다른 폰·PC로 바로 겨루고, 🤖 AI 봇으로 빈자리를 채워 소수 인원도 30명 대회처럼 즐겨요.": [
+    "Play instantly with friends on other phones or PCs, and fill empty seats with 🤖 AI bots to enjoy a full 30-player match even with just a few people.",
+    "友だちと別のスマホ・PCですぐ対戦。🤖 AIボットで空き席を埋めれば、少人数でも30人大会のように楽しめます。",
+    "和好友用不同的手机·电脑立刻对战，用 🤖 AI机器人填补空位，少数人也能像30人比赛一样畅玩。",
+    "Thi đấu ngay với bạn bè trên điện thoại·PC khác, lấp chỗ trống bằng 🤖 bot AI để tận hưởng trận 30 người dù chỉ có ít người.",
+    "Bermain langsung dengan teman di ponsel·PC lain, isi kursi kosong dengan 🤖 bot AI untuk menikmati pertandingan 30 pemain meski hanya sedikit orang.",
+    "Juega al instante con amigos en otros móviles·PC y llena los huecos con 🤖 bots de IA para disfrutar de una partida de 30 jugadores aunque seáis pocos."
+  ],
+  "🏆 정식 큰 대회 · 월드컵": [
+    "🏆 Big official tournaments · World Cup",
+    "🏆 正式大会・ワールドカップ",
+    "🏆 官方大型赛事 · 世界杯",
+    "🏆 Giải lớn chính thức · World Cup",
+    "🏆 Turnamen besar resmi · Piala Dunia",
+    "🏆 Grandes torneos oficiales · Copa del Mundo"
+  ],
+  "16강~결승 토너먼트 · 공식 대회는 배틀링고에서": [
+    "Round of 16 to the final · Official tournaments on BattleLingo",
+    "16強〜決勝トーナメント・公式大会はバトルリンゴで",
+    "16强~决赛淘汰赛 · 官方赛事在 BattleLingo",
+    "Vòng 16 đội đến chung kết · Giải chính thức tại BattleLingo",
+    "Babak 16 besar hingga final · Turnamen resmi di BattleLingo",
+    "Eliminatorias de octavos a la final · Torneos oficiales en BattleLingo"
+  ],
+  "배틀링고 대회 본부에서 16강·결승 토너먼트와 월드컵·공식 대회를 열고 운영해요.": [
+    "BattleLingo Tournament HQ runs round-of-16, finals, World Cup and official tournaments.",
+    "バトルリンゴ大会本部で16強・決勝トーナメントやワールドカップ・公式大会を開催・運営します。",
+    "在 BattleLingo 赛事总部举办并运营 16强·决赛淘汰赛、世界杯和官方赛事。",
+    "Trung tâm giải đấu BattleLingo tổ chức và điều hành vòng 16 đội, chung kết, World Cup và các giải chính thức.",
+    "Markas Turnamen BattleLingo menyelenggarakan babak 16 besar, final, Piala Dunia, dan turnamen resmi.",
+    "La sede de torneos de BattleLingo organiza octavos, finales, Copa del Mundo y torneos oficiales."
+  ],
+  "🤖 AI 봇": [
+    "🤖 AI Bots",
+    "🤖 AIボット",
+    "🤖 AI机器人",
+    "🤖 Bot AI",
+    "🤖 Bot AI",
+    "🤖 Bots de IA"
+  ],
+  "팀 수": [
+    "Teams",
+    "チーム数",
+    "队伍数",
+    "Số đội",
+    "Jumlah tim",
+    "Equipos"
+  ],
+  "🤖 빈자리 AI 봇으로 채우기": [
+    "🤖 Fill empty seats with AI bots",
+    "🤖 空き席をAIボットで埋める",
+    "🤖 用AI机器人填补空位",
+    "🤖 Lấp chỗ trống bằng bot AI",
+    "🤖 Isi kursi kosong dengan bot AI",
+    "🤖 Rellenar huecos con bots de IA"
+  ],
+  "🧹 봇 모두 비우기": [
+    "🧹 Clear all bots",
+    "🧹 ボットをすべて空にする",
+    "🧹 清空所有机器人",
+    "🧹 Xóa tất cả bot",
+    "🧹 Hapus semua bot",
+    "🧹 Quitar todos los bots"
+  ],
+  "🤖 AI 봇은 방장 화면에서 자동으로 문제를 풀어요. 사람 전용 대회로 돌아갈 땐 [🧹 봇 모두 비우기]를 누르세요.": [
+    "🤖 AI bots solve the questions automatically from the host device. To return to a humans-only match, press [🧹 Clear all bots].",
+    "🤖 AIボットはホストの画面で自動的に問題を解きます。人間だけの対戦に戻すには［🧹 ボットをすべて空にする］を押してください。",
+    "🤖 AI机器人会在房主设备上自动答题。想回到纯真人对战，请按 [🧹 清空所有机器人]。",
+    "🤖 Bot AI sẽ tự động giải câu hỏi trên thiết bị của chủ phòng. Để quay lại trận chỉ có người, hãy bấm [🧹 Xóa tất cả bot].",
+    "🤖 Bot AI otomatis menjawab soal dari perangkat host. Untuk kembali ke pertandingan khusus manusia, tekan [🧹 Hapus semua bot].",
+    "🤖 Los bots de IA resuelven las preguntas automáticamente desde el dispositivo del anfitrión. Para volver a una partida solo de personas, pulsa [🧹 Quitar todos los bots]."
+  ],
+  "봇 채우는 중...": [
+    "Filling bots...",
+    "ボットを追加中...",
+    "正在添加机器人...",
+    "Đang thêm bot...",
+    "Menambahkan bot...",
+    "Añadiendo bots..."
+  ],
+  "봇 비우는 중...": [
+    "Clearing bots...",
+    "ボットを削除中...",
+    "正在清空机器人...",
+    "Đang xóa bot...",
+    "Menghapus bot...",
+    "Quitando bots..."
+  ],
+  "봇은 방장만 채우거나 비울 수 있어요.": [
+    "Only the host can fill or clear bots.",
+    "ボットの追加・削除はホストのみ可能です。",
+    "只有房主可以添加或清空机器人。",
+    "Chỉ chủ phòng mới có thể thêm hoặc xóa bot.",
+    "Hanya host yang dapat mengisi atau menghapus bot.",
+    "Solo el anfitrión puede añadir o quitar bots."
+  ],
+  "방장만 봇을 채울 수 있어요.": [
+    "Only the host can fill bots.",
+    "ボットを追加できるのはホストだけです。",
+    "只有房主可以添加机器人。",
+    "Chỉ chủ phòng mới thêm được bot.",
+    "Hanya host yang bisa mengisi bot.",
+    "Solo el anfitrión puede añadir bots."
+  ],
+  "방장만 봇을 비울 수 있어요.": [
+    "Only the host can clear bots.",
+    "ボットを削除できるのはホストだけです。",
+    "只有房主可以清空机器人。",
+    "Chỉ chủ phòng mới xóa được bot.",
+    "Hanya host yang bisa menghapus bot.",
+    "Solo el anfitrión puede quitar bots."
+  ],
+  "게임 시작 전 대기실에서만 봇을 채울 수 있어요.": [
+    "You can fill bots only in the lobby before the game starts.",
+    "ゲーム開始前の待機室でのみボットを追加できます。",
+    "只能在游戏开始前的等候室添加机器人。",
+    "Chỉ có thể thêm bot trong phòng chờ trước khi trò chơi bắt đầu.",
+    "Bot hanya bisa diisi di ruang tunggu sebelum permainan dimulai.",
+    "Solo puedes añadir bots en la sala de espera antes de que empiece la partida."
+  ],
+  "게임 시작 전 대기실에서만 봇을 비울 수 있어요.": [
+    "You can clear bots only in the lobby before the game starts.",
+    "ゲーム開始前の待機室でのみボットを削除できます。",
+    "只能在游戏开始前的等候室清空机器人。",
+    "Chỉ có thể xóa bot trong phòng chờ trước khi trò chơi bắt đầu.",
+    "Bot hanya bisa dihapus di ruang tunggu sebelum permainan dimulai.",
+    "Solo puedes quitar bots en la sala de espera antes de que empiece la partida."
+  ],
+  "AI 봇을 채우지 못했어요. 다시 시도해 주세요.": [
+    "Could not fill AI bots. Please try again.",
+    "AIボットを追加できませんでした。もう一度お試しください。",
+    "未能添加AI机器人，请重试。",
+    "Không thêm được bot AI. Hãy thử lại.",
+    "Gagal mengisi bot AI. Coba lagi.",
+    "No se pudieron añadir los bots de IA. Inténtalo de nuevo."
+  ],
+  "AI 봇을 비우지 못했어요. 다시 시도해 주세요.": [
+    "Could not clear AI bots. Please try again.",
+    "AIボットを削除できませんでした。もう一度お試しください。",
+    "未能清空AI机器人，请重试。",
+    "Không xóa được bot AI. Hãy thử lại.",
+    "Gagal menghapus bot AI. Coba lagi.",
+    "No se pudieron quitar los bots de IA. Inténtalo de nuevo."
+  ],
+  "AI 봇을 채우지 못했어요. 잠시 후 다시 시도해 주세요.": [
+    "Could not fill AI bots. Please try again shortly.",
+    "AIボットを追加できませんでした。少し後で再試行してください。",
+    "未能添加AI机器人，请稍后再试。",
+    "Không thêm được bot AI. Hãy thử lại sau ít phút.",
+    "Gagal mengisi bot AI. Coba lagi sebentar lagi.",
+    "No se pudieron añadir los bots de IA. Inténtalo de nuevo en un momento."
+  ],
+  "AI 봇을 비우지 못했어요. 잠시 후 다시 시도해 주세요.": [
+    "Could not clear AI bots. Please try again shortly.",
+    "AIボットを削除できませんでした。少し後で再試行してください。",
+    "未能清空AI机器人，请稍后再试。",
+    "Không xóa được bot AI. Hãy thử lại sau ít phút.",
+    "Gagal menghapus bot AI. Coba lagi sebentar lagi.",
+    "No se pudieron quitar los bots de IA. Inténtalo de nuevo en un momento."
+  ],
+  "이미 빈자리까지 AI 봇이 가득해요.": [
+    "AI bots already fill every empty seat.",
+    "すでに空き席までAIボットでいっぱいです。",
+    "所有空位已经由AI机器人填满了。",
+    "Bot AI đã lấp đầy mọi chỗ trống.",
+    "Bot AI sudah memenuhi semua kursi kosong.",
+    "Los bots de IA ya ocupan todos los huecos."
+  ],
+  "비울 AI 봇이 없어요.": [
+    "There are no AI bots to clear.",
+    "削除するAIボットはいません。",
+    "没有可清空的AI机器人。",
+    "Không có bot AI nào để xóa.",
+    "Tidak ada bot AI untuk dihapus.",
+    "No hay bots de IA que quitar."
+  ]
+});
+DYN_RULES.push(...[
+  [
+    "^사람 (\\d+)명 · 🤖 봇 (\\d+)명 · 총 (\\d+)명$",
+    [
+      "👤 $1 humans · 🤖 $2 bots · $3 total",
+      "人間 $1人 · 🤖 ボット $2人 · 合計 $3人",
+      "选手 $1人 · 🤖 机器人 $2人 · 共 $3人",
+      "Người $1 · 🤖 Bot $2 · Tổng $3",
+      "Manusia $1 · 🤖 Bot $2 · Total $3",
+      "Humanos $1 · 🤖 Bots $2 · Total $3"
+    ]
+  ],
+  [
+    "^(\\d+)팀 \\((\\d+)명\\)$",
+    [
+      "$1 teams ($2 players)",
+      "$1チーム（$2人）",
+      "$1队（$2人）",
+      "$1 đội ($2 người)",
+      "$1 tim ($2 pemain)",
+      "$1 equipos ($2 jugadores)"
+    ]
+  ],
+  [
+    "^(\\d+)팀$",
+    [
+      "$1 teams",
+      "$1チーム",
+      "$1队",
+      "$1 đội",
+      "$1 tim",
+      "$1 equipos"
+    ]
+  ],
+  [
+    "^🤖 AI 봇 (\\d+)명을 채웠어요!$",
+    [
+      "🤖 Added $1 AI bots!",
+      "🤖 AIボットを$1人追加しました！",
+      "🤖 已添加 $1 个AI机器人！",
+      "🤖 Đã thêm $1 bot AI!",
+      "🤖 Menambahkan $1 bot AI!",
+      "¡🤖 Se añadieron $1 bots de IA!"
+    ]
+  ]
+]);
+/* 팀 이름 A팀~Z팀 — 7개국어 (A팀·B팀은 기존 사전 유지) */
+(() => {
+  for (let i = 0; i < 26; i++) {
+    const L = String.fromCharCode(65 + i);
+    const key = `${L}팀`;
+    if (!DICT[key]) DICT[key] = [`Team ${L}`, `${L}チーム`, `${L}队`, `Đội ${L}`, `Tim ${L}`, `Equipo ${L}`];
+  }
+})();
+Object.assign(DICT, {
+  "이미 정원이 가득 차 있어요.": ["The room is already full.", "すでに定員がいっぱいです。", "名额已满。", "Phòng đã đầy.", "Ruangan sudah penuh.", "La sala ya está llena."]
+});

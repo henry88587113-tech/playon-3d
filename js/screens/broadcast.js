@@ -5,11 +5,11 @@
 // · 종료 시 우승 시상식(1·2·3위 + 팡파레·컨페티)
 import {
   TOURN_MODE_MAP, TOURN_SPACE_MAP, getTournament, finishTournament, startTournamentDemo, simulate, casterLine, fmtRemain, makePreviewRoom, teamName,
-} from '../core/tournament.js?v=20261221-adlock1';
-import { toast, esc } from '../core/ui.js?v=20261221-adlock1';
-import { applyI18n, getLang, onLangChange, mountLangSwitch } from '../core/i18n.js?v=20261221-adlock1';
-import { sfx, unlockAudio } from '../core/sfx.js?v=20261221-adlock1';
-import { subscribeRoom, computeRoomState, POLL_MS } from '../core/live-room.js?v=20261221-adlock1';
+} from '../core/tournament.js?v=20261221-bots1';
+import { toast, esc } from '../core/ui.js?v=20261221-bots1';
+import { applyI18n, getLang, onLangChange, mountLangSwitch } from '../core/i18n.js?v=20261221-bots1';
+import { sfx, unlockAudio } from '../core/sfx.js?v=20261221-bots1';
+import { subscribeRoom, computeRoomState, roomMaxPlayers, POLL_MS } from '../core/live-room.js?v=20261221-bots1';
 
 const SPACE_LABEL = { dokdo: '독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };
 const SPACE_TAG = { dokdo: '독도 글로벌 체험관', malmun: '말문클릭 카페 탈출', younggo: '영고학원 3D 방탈출', hangyeore: '한겨레중 1~3층 반탈출', uiwang: '의왕시청소년수련관 3D' };
@@ -532,6 +532,9 @@ function mountCloudBroadcast(root, app, code) {
   let isTeams = false;
   let mode = TOURN_MODE_MAP['1v1'];
   let space = TOURN_SPACE_MAP.dokdo;
+  let stageOrder = '';
+  let teamCardOrder = '';
+  let lastTail = '';
 
   const $ = (s) => root.querySelector(s);
   const $$ = (s) => Array.from(root.querySelectorAll(s));
@@ -649,6 +652,7 @@ function mountCloudBroadcast(root, app, code) {
           <span class="bd-vic-kicker" id="bd-vic-kicker">🏆 우승 시상식</span>
           <h2 class="bd-vic-title">우승을 축하합니다!</h2>
           <div class="bd-podium" id="bd-podium"></div>
+          <div class="bd-vic-ranks" id="bd-vic-ranks"></div>
           <div class="bd-vic-actions">
             <a class="bd-vic-btn ghost" href="#/tournaments?tab=quick">← 간편 대결로</a>
           </div>
@@ -657,7 +661,7 @@ function mountCloudBroadcast(root, app, code) {
     </div>
   </div>`;
     $('#bd-stage-title').textContent = room.name || `#${room.code}`;
-    $('#bd-sm-tail').textContent = mode.teams ? `${mode.players}명` : '단체전';
+    lastTail = '';
     $('#bd-bt-team').hidden = !isTeams;
     $('#bd-bt-30').hidden = !!isTeams;
     applyI18n(root);
@@ -678,12 +682,17 @@ function mountCloudBroadcast(root, app, code) {
     const rowsEl = $('#bd-rows');
     const bottom = $('#bd-stage-bottom');
     teamBoard.hidden = !isTeams;
+    const tn = (room.teamNames && room.teamNames.length ? room.teamNames : ['A팀', 'B팀']);
     if (isTeams) {
-      teamBoard.innerHTML = (room.teamNames && room.teamNames.length ? room.teamNames : ['A팀', 'B팀']).map((tn, i) => `
+      const many = tn.length > 4;
+      const mid = tn.length > 2 && tn.length <= 4;
+      teamBoard.classList.toggle('many', many);
+      teamBoard.classList.toggle('mid', mid);
+      teamBoard.innerHTML = tn.map((name, i) => `
         <div class="bd-team-card" data-team="${i}">
           <div class="bd-team-top">
             <span class="bd-team-rank" data-trank>1</span>
-            <b class="bd-team-name">${esc(tn)}</b>
+            <b class="bd-team-name">${esc(name)}</b>
             <span class="bd-team-score"><b data-tscore>0</b><small>점</small></span>
           </div>
           <div class="bd-team-bar"><i data-tbar style="width:0%"></i></div>
@@ -693,14 +702,20 @@ function mountCloudBroadcast(root, app, code) {
         el, rank: el.querySelector('[data-trank]'), score: el.querySelector('[data-tscore]'), bar: el.querySelector('[data-tbar]'),
         pct: el.querySelector('[data-tpct]'), members: el.querySelector('.bd-team-members'),
       }));
-      bottom.innerHTML = (room.teamNames || ['A팀', 'B팀']).map((tn, i) => `
+      teamRefs.forEach((tr, i) => {
+        tr.members.textContent = room.participants.filter((p) => (p.team == null ? 0 : p.team) === i)
+          .map((p) => (p.bot ? `🤖 ${p.name}` : p.name)).join(' · ');
+      });
+      bottom.innerHTML = tn.map((name, i) => `
         <div class="bd-tbar" data-team="${i}">
-          <b class="bd-tbar-name">${esc(tn)}</b>
+          <b class="bd-tbar-name">${esc(name)}</b>
           <span class="bd-tbar-track"><i data-tbar2 style="width:0%"></i></span>
           <span class="bd-tbar-pct"><b data-tpct2>0</b>%</span>
         </div>`).join('');
       stageTeamRefs = $$('#bd-stage-bottom .bd-tbar').map((el) => ({ el, bar: el.querySelector('[data-tbar2]'), pct: el.querySelector('[data-tpct2]') }));
       stageTop3 = [];
+      stageOrder = '';
+      teamCardOrder = '';
     } else {
       bottom.innerHTML = [0, 1, 2].map((i) => `
         <div class="bd-top3" data-slot="${i}">
@@ -715,7 +730,7 @@ function mountCloudBroadcast(root, app, code) {
     rowsEl.innerHTML = room.participants.map((p) => `
       <div class="bd-row" data-pid="${esc(p.uid)}" data-team="${p.team == null ? '' : p.team}">
         <span class="bd-rank">-</span>
-        <span class="bd-name" data-i18n-skip="1">${esc(p.name)}</span>
+        <span class="bd-name" data-i18n-skip="1">${esc(p.bot ? `🤖 ${p.name}` : p.name)}</span>
         ${isTeams ? `<span class="bd-team-pill">${esc(room.teamNames?.[p.team] || '')}</span>` : ''}
         <span class="bd-bar"><i style="width:0%"></i></span>
         <span class="bd-pct"><b>0</b>%</span>
@@ -733,8 +748,8 @@ function mountCloudBroadcast(root, app, code) {
 
   function podiumItems(st) {
     if (isTeams) {
-      return st.teams.slice(0, 2).map((tm, i) => ({
-        pos: i + 1, name: tm.name, score: tm.score, sub: membersOf(st, tm.team), skip: false,
+      return st.teams.slice(0, 3).map((tm, i) => ({
+        pos: i + 1, name: teamName(tm.name, getLang()), score: tm.score, sub: membersOf(st, tm.team), skip: false,
       }));
     }
     return st.ranked.slice(0, 3).map((p, i) => ({ pos: i + 1, name: p.name, score: p.score, sub: '', skip: true }));
@@ -760,6 +775,14 @@ function mountCloudBroadcast(root, app, code) {
       conf += `<i style="--x:${Math.round(Math.random() * 95)}%;--d:${(Math.random() * 1.6).toFixed(2)}s;--t:${(1.9 + Math.random() * 1.7).toFixed(2)}s;--c:${colors[i % colors.length]}"></i>`;
     }
     $('#bd-confetti').innerHTML = conf;
+    const ranksEl = $('#bd-vic-ranks');
+    if (ranksEl) {
+      const extra = isTeams
+        ? st.teams.slice(3, 11).map((tm) => ({ rank: tm.rank, name: teamName(tm.name, getLang()), score: tm.score }))
+        : st.ranked.slice(3, 11).map((r) => ({ rank: r.rank, name: r.name, score: r.score }));
+      ranksEl.innerHTML = extra.map((it) => `<div class="bd-vic-rank"><span class="bd-vic-rank-no">${it.rank}</span><span class="bd-vic-rank-name" data-i18n-skip="1">${esc(it.name)}</span><b class="bd-vic-rank-score">${it.score}</b></div>`).join('');
+      ranksEl.hidden = extra.length === 0;
+    }
     vic.hidden = false;
     const bd = $('#bd');
     if (bd) bd.classList.add('is-victory');
@@ -786,6 +809,8 @@ function mountCloudBroadcast(root, app, code) {
     if (sig !== boardSig) { boardSig = sig; buildBoard(); }
 
     const teamMode = isTeams;
+    const tail = teamMode ? `${roomMaxPlayers(room)}명` : '단체전';
+    if (tail !== lastTail) { lastTail = tail; const te = $('#bd-sm-tail'); if (te) { te.textContent = tail; applyI18n(te); } }
     const leadName = teamMode ? (st.leaderTeam ? teamName(st.leaderTeam.name, getLang()) : '-') : (st.leader ? st.leader.name : '-');
     const leadPct = teamMode ? (st.leaderTeam ? st.leaderTeam.progress : 0) : (st.leader ? st.leader.progress : 0);
     const leadScore = teamMode ? (st.leaderTeam ? st.leaderTeam.score : 0) : (st.leader ? st.leader.score : 0);
@@ -795,9 +820,15 @@ function mountCloudBroadcast(root, app, code) {
     $('#bd-leader-bar').style.width = `${Math.min(100, leadPct)}%`;
 
     if (teamMode) {
-      st.teams.forEach((tm) => {
+      const maxBars = stageTeamRefs.length > 4 ? 5 : stageTeamRefs.length;
+      const orderKey = st.teams.map((tm) => tm.team).join(',');
+      st.teams.forEach((tm, k) => {
         const ref = stageTeamRefs[tm.team];
-        if (ref) { ref.bar.style.width = `${Math.min(100, tm.progress)}%`; ref.pct.textContent = String(Math.round(tm.progress)); }
+        if (ref) {
+          ref.el.style.display = k < maxBars ? '' : 'none';
+          ref.bar.style.width = `${Math.min(100, tm.progress)}%`;
+          ref.pct.textContent = String(Math.round(tm.progress));
+        }
         const card = teamRefs[tm.team];
         if (card) {
           card.rank.textContent = String(tm.rank);
@@ -808,6 +839,17 @@ function mountCloudBroadcast(root, app, code) {
           card.members.textContent = membersOf(st, tm.team);
         }
       });
+      stageTeamRefs.forEach((ref, t) => { if (!st.teams.some((tm) => tm.team === t)) ref.el.style.display = 'none'; });
+      if (orderKey !== stageOrder) {
+        stageOrder = orderKey;
+        const bottomEl = $('#bd-stage-bottom');
+        if (bottomEl) st.teams.forEach((tm) => { const ref = stageTeamRefs[tm.team]; if (ref) bottomEl.appendChild(ref.el); });
+      }
+      if (orderKey !== teamCardOrder) {
+        teamCardOrder = orderKey;
+        const tb = $('#bd-team-board');
+        if (tb) st.teams.forEach((tm) => { const card = teamRefs[tm.team]; if (card) tb.appendChild(card.el); });
+      }
     } else {
       stageTop3.forEach((ref, i) => {
         const row = st.ranked[i];
@@ -897,7 +939,7 @@ function mountCloudBroadcast(root, app, code) {
         total: st.total, finishedCount: st.finishedCount,
         leader: st.leader ? { name: st.leader.name, score: st.leader.score, progress: st.leader.progress, rank: st.leader.rank } : null,
         teams: st.teams.map((tm) => ({ name: tm.name, score: tm.score, progress: tm.progress, rank: tm.rank })),
-        rows: st.ranked.map((x) => ({ rank: x.rank, name: x.name, team: x.team, score: x.score, progress: x.progress, correct: x.correct })),
+        rows: st.ranked.map((x) => ({ rank: x.rank, name: x.name, team: x.team, bot: !!x.bot, score: x.score, progress: x.progress, correct: x.correct })),
         caster: $('#bd-caster-line') ? $('#bd-caster-line').textContent : '',
         victoryOpen: $('#bd-victory') ? !$('#bd-victory').hidden : false,
         soundFired,

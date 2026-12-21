@@ -2,8 +2,8 @@
 // 실제 플레이 기록·문제·방 설정을 브라우저 localStorage에 저장합니다.
 // 2차에서 서버(Firebase/Colyseus)로 옮길 수 있도록 데이터 접근을 이 파일 하나로 모았습니다.
 
-import { DOKDO_COURSES, COURSE_MAP, COUNTRIES } from '../data/dokdo-global.js?v=20261221-adlock1';
-import { recordUnifiedSession, getStudentKey } from './unified-history.js?v=20261221-adlock1';
+import { DOKDO_COURSES, COURSE_MAP, COUNTRIES } from '../data/dokdo-global.js?v=20261221-bots1';
+import { recordUnifiedSession, getStudentKey } from './unified-history.js?v=20261221-bots1';
 
 const K = {
   profile: 'p3d.profile.v1',

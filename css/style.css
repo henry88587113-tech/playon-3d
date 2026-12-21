@@ -2477,3 +2477,72 @@ body.vmode-voice #toast-wrap { bottom: 120px; }
   .adm-gate { border-radius: 22px; padding: 20px 16px 18px; }
   .adm-gate h1 { font-size: 20px; }
 }
+
+/* =========================================================
+   🏆 2026-12-21 대회 2트랙 안내 배너 + 🤖 AI 봇 채우기 + 다팀 16:9 중계
+   · 상단 2트랙 배너(가벼운 수시 대결 PLAY ON 3D / 정식 큰 대회·월드컵 배틀링고)
+   · 대기실 AI 봇 채우기 상자 · 봇 참가자 칩 · 5팀 이상 컴팩트 팀 보드
+   ========================================================= */
+.tn-tracks { max-width: 1240px; margin: 0 auto; padding: 14px 5vw 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tn-track { min-width: 0; display: flex; flex-direction: column; gap: 4px; border-radius: 18px; padding: 12px 14px; border: 1.5px solid #e3ecff; background: #fff; box-shadow: var(--shadow-s); }
+.tn-track-quick { border-color: #bfe9dd; background: linear-gradient(150deg, #f2fffb, #fff); }
+.tn-track-official { border-color: #f0d48a; background: linear-gradient(150deg, #fff9e8, #fff); }
+.tn-track-tag { align-self: flex-start; max-width: 100%; font-size: 11.5px; font-weight: 900; border-radius: 999px; padding: 3px 9px; background: #e6fbf3; color: #0b6b5c; border: 1px solid #9fe6d6; overflow-wrap: anywhere; }
+.tn-track-official .tn-track-tag { background: #fff3cf; color: #7a5600; border-color: #ffd970; }
+.tn-track-title { font-size: 14px; font-weight: 900; color: #16224a; line-height: 1.35; overflow-wrap: anywhere; }
+.tn-track-desc { margin: 0; font-size: 12px; line-height: 1.5; color: #5d6b8f; font-weight: 600; overflow-wrap: anywhere; word-break: keep-all; }
+.tn-track-link { align-self: flex-start; margin-top: 4px; font-size: 12.5px; padding: 8px 12px; white-space: normal; text-align: center; }
+
+/* 🤖 AI 봇 채우기 상자 (대기실 · 방장) */
+.qk-bot-box { margin-top: 10px; border: 1.5px solid #cfe0ff; border-radius: 18px; padding: 12px 14px; background: linear-gradient(160deg, #f3f8ff, #fff); min-width: 0; }
+.qk-bot-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.qk-bot-head b { font-size: 14.5px; color: #1f2f5c; }
+.qk-bot-count { font-size: 12.5px; font-weight: 800; color: #43527c; }
+.qk-bot-teamchip { font-size: 11.5px; font-weight: 900; background: #fff; border: 1px solid #d3e0ff; color: #2d55c8; border-radius: 999px; padding: 2px 8px; }
+.qk-bot-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.qk-bot-teamrow { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 900; color: #1f2f5c; min-width: 0; }
+.qk-bot-select { border: 2px solid #d7e3fb; border-radius: 10px; padding: 7px 8px; font-size: 13px; font-weight: 800; color: #1f2f5c; background: #fff; max-width: 100%; }
+.qk-bot-actions { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 auto; min-width: 0; }
+.qk-bot-actions .btn { flex: 1 1 170px; justify-content: center; text-align: center; white-space: normal; font-size: 13.5px; padding: 10px 12px; }
+.qk-bot-actions .btn:disabled { opacity: .55; }
+.qk-bot-hint { margin: 8px 0 0; font-size: 11.5px; line-height: 1.5; color: #6a7899; font-weight: 600; }
+.qk-pchip.bot { border-style: dashed; border-color: #b9c9ee; background: #f5f8ff; color: #43527c; }
+.qk-bot-ico { font-size: 12px; margin-right: 1px; }
+.qk-teams.many { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.qk-teams.many .qk-team { padding: 8px 8px 6px; border-radius: 12px; }
+.qk-teams.many .qk-team-head b { font-size: 12.5px; }
+.qk-teams.many .qk-pchip, .qk-teams.many .qk-slot { font-size: 11px; padding: 4px 7px; }
+.qk-mini-teams.many { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.qk-mini-teams.many .qk-mini-team { padding: 4px 7px; font-size: 11.5px; }
+
+/* 📺 16:9 중계: 다팀(5팀 이상) 컴팩트 팀 보드 + 시상식 순위표 */
+.bd-team-board.mid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bd-team-board.many { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.bd-team-board.many .bd-team-card { padding: 4px 6px; border-radius: 8px; }
+.bd-team-board.many .bd-team-top { gap: 4px; }
+.bd-team-board.many .bd-team-rank { width: 15px; height: 15px; font-size: 9.5px; }
+.bd-team-board.many .bd-team-name { font-size: 11px; }
+.bd-team-board.many .bd-team-score { font-size: 12px; }
+.bd-team-board.many .bd-team-score small { display: none; }
+.bd-team-board.many .bd-team-bar { height: 4px; margin: 3px 0 0; }
+.bd-team-board.many .bd-team-meta { display: none; }
+.bd-vic-ranks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; width: min(100%, 520px); margin: 0 auto 10px; }
+.bd-vic-ranks[hidden] { display: none; }
+.bd-vic-rank { display: flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(246, 222, 148, .22); border-radius: 9px; padding: 4px 8px; font-size: 11.5px; font-weight: 800; color: #dfe7ff; min-width: 0; }
+.bd-vic-rank-no { width: 18px; text-align: center; color: #f6de94; font-weight: 900; flex-shrink: 0; }
+.bd-vic-rank-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bd-vic-rank-score { color: #f6de94; flex-shrink: 0; }
+
+@media (max-width: 760px) {
+  .tn-tracks { grid-template-columns: 1fr; padding: 12px 5vw 0; }
+  .qk-teams.many { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .qk-bot-actions .btn { flex: 1 1 100%; }
+}
+@media (max-width: 390px) {
+  .tn-track-title { font-size: 13px; }
+  .tn-track-desc { font-size: 11.5px; }
+  .qk-bot-head b { font-size: 13.5px; }
+}
+
+/* 다팀 중계: 2번째 카드 nth-child 색상 규칙이 다른 팀에 섞이지 않도록 팀 번호 색만 유지 */
+.bd-team-board .bd-team-card[data-team]:not([data-team="0"]):not([data-team="1"]) .bd-team-bar i { background: linear-gradient(90deg, #f6de94, #ffb02e); }

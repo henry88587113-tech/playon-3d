@@ -7,19 +7,24 @@ import {
   TOURN_MODES, TOURN_SPACES, TOURN_MODE_MAP, TOURN_SPACE_MAP,
   createTournament, getTournament, listTournaments, getLastTournCode, setLastTournCode,
   startTournamentDemo, joinUrl, spaceName, teamName,
-} from '../core/tournament.js?v=20261221-adlock1';
-import { qrSvg } from '../core/qr.js?v=20261221-adlock1';
-import { toast, esc, copyText } from '../core/ui.js?v=20261221-adlock1';
-import { applyI18n } from '../core/i18n.js?v=20261221-adlock1';
+} from '../core/tournament.js?v=20261221-bots1';
+import { qrSvg } from '../core/qr.js?v=20261221-bots1';
+import { toast, esc, copyText } from '../core/ui.js?v=20261221-bots1';
+import { applyI18n } from '../core/i18n.js?v=20261221-bots1';
 import {
   initAuth, getAuthUser, subscribeAuth, signInEmail, signUpEmail, signInGoogle, signOutAuth, authErrorMessage, preloadGoogleSdk,
-} from '../core/auth.js?v=20261221-adlock1';
-import { mountOwnerGuard } from '../core/admin-guard.js?v=20261221-adlock1';
+} from '../core/auth.js?v=20261221-bots1';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261221-bots1';
 import {
   createRoom, joinRoom, leaveRoom, closeRoom, startRoom, restartRoom, finishRoom, getRoom,
   createProgressWriter, subscribeRoom, computeRoomState, pickQuestions, roomInviteUrl,
   normalizeCode, QUIZ_COUNT, POLL_MS,
-} from '../core/live-room.js?v=20261221-adlock1';
+  fillBotsWithAi, clearBots, commitBotProgress, roomTeamCount, roomMaxPlayers,
+} from '../core/live-room.js?v=20261221-bots1';
+import {
+  MAX_TEAMS, MAX_TEAM_PLAYERS, BOT_FLUSH_MS, BOT_TICK_MS, teamNamesFor, teamNameAt, maxTeamsForMode,
+  computeBotStates, diffBotPatches,
+} from '../core/bot-sim.js?v=20261221-bots1';
 
 const SPACE_LABEL = { dokdo: '독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };
 const SPACE_CHIP_LABEL = { dokdo: '🇰🇷 독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };
@@ -85,6 +90,13 @@ export function mountTournaments(root, app) {
     lastMiniHtml: '',
     booted: false,
     timers: [],
+    // 🤖 AI 봇 채우기 (대기실 · 방장)
+    botTeamPick: 0,
+    botBusy: false,
+    botTimer: null,
+    botKey: '',
+    botLastFlush: 0,
+    botInFlight: false,
   };
 
   const modeCards = (prefix) => TOURN_MODES.map((m) => `
@@ -128,6 +140,21 @@ export function mountTournaments(root, app) {
       <span class="owner-admin-slot" data-owner-admin-slot></span>
       <a class="nav-cta nav-cta-ghost" href="#/">← 메인으로</a>
     </header>
+
+    <!-- 🏆 2트랙 안내 — 가벼운 수시 대결(여기 PLAY ON 3D) vs 정식 큰 대회·월드컵(배틀링고) -->
+    <section class="tn-tracks" aria-label="대회 트랙 안내">
+      <div class="tn-track tn-track-quick">
+        <span class="tn-track-tag">⚡ 가벼운 수시 대결 · 여기 PLAY ON 3D</span>
+        <b class="tn-track-title">4자리 코드로 바로 1:1 · 2:2 · 3:3 · 30명 + 16:9 중계</b>
+        <p class="tn-track-desc">친구와 다른 폰·PC로 바로 겨루고, 🤖 AI 봇으로 빈자리를 채워 소수 인원도 30명 대회처럼 즐겨요.</p>
+      </div>
+      <div class="tn-track tn-track-official">
+        <span class="tn-track-tag">🏆 정식 큰 대회 · 월드컵</span>
+        <b class="tn-track-title">16강~결승 토너먼트 · 공식 대회는 배틀링고에서</b>
+        <p class="tn-track-desc">배틀링고 대회 본부에서 16강·결승 토너먼트와 월드컵·공식 대회를 열고 운영해요.</p>
+        <a class="btn btn-gold tn-track-link" id="tn-track-battlelingo" href="https://henry88587113-tech.github.io/battlelingo-app/" target="_blank" rel="noopener noreferrer">🏆 배틀링고 대회 본부 열기 →</a>
+      </div>
+    </section>
 
     <section class="tn-hero">
       <span class="tn-kicker">⚡ 간편 실시간 대결 · 🏆 3D 대회 · 반 대항전</span>
@@ -795,7 +822,91 @@ export function mountTournaments(root, app) {
     if (state.finishTried === key) return;
     state.finishTried = key;
     try { if (state.writer) state.writer.flush(); } catch (_) {}
-    if (getAuthUser()) { finishRoom(room.code).catch(() => {}); }
+    const user = getAuthUser();
+    if (!user) return;
+    if (!roomHasBots(room)) { finishRoom(room.code).catch(() => {}); return; }
+    if (state.role === 'host') { finishWithBots(room); return; }
+    // 참가자(비방장): 방장이 봇 마지막 점수를 저장하고 마무리할 때까지 잠시 기다렸다가,
+    // 응답이 없을 때만 안전하게 직접 마무리합니다. (봇 시뮬레이션은 방장 1곳에서만)
+    const code = room.code; const startedAt = room.startedAt;
+    const t = setTimeout(async () => {
+      try {
+        if (state.phase !== 'room' || !state.room || state.room.code !== code) return;
+        if (state.room.status !== 'live' || state.room.startedAt !== startedAt) return;
+        const fresh = await getRoom(code);
+        if (fresh && fresh.status === 'live' && fresh.startedAt === startedAt) await finishRoom(code);
+      } catch (_) {}
+    }, 6500);
+    state.timers.push(t);
+  }
+
+  // ---------- 🤖 AI 봇 호스트 시뮬레이션 (방장 기기 1곳에서만 · Firestore 배치 쓰기) ----------
+  function roomHasBots(room) {
+    return !!(room && Array.isArray(room.participants) && room.participants.some((p) => p.bot));
+  }
+  function stopBotSim() {
+    if (state.botTimer) { clearInterval(state.botTimer); state.botTimer = null; }
+    state.botInFlight = false;
+    state.botKey = '';
+  }
+  function syncBotSim() {
+    const room = state.room;
+    const isHost = state.phase === 'room' && state.role === 'host' && room && room.hostUid === myUid();
+    if (!isHost || room.status !== 'live' || !roomHasBots(room)) {
+      if (state.botTimer) stopBotSim();
+      state.botKey = '';
+      return;
+    }
+    const key = `${room.code}:${room.startedAt}`;
+    if (state.botTimer && state.botKey === key) return;
+    stopBotSim();
+    state.botKey = key;
+    state.botLastFlush = 0;
+    state.botTimer = setInterval(botSimTick, BOT_TICK_MS);
+    botSimTick();
+  }
+  async function botSimTick() {
+    if (!state.botTimer) return;
+    const room = state.room;
+    if (!room || room.status !== 'live' || state.role !== 'host') { stopBotSim(); return; }
+    if (state.botInFlight) return;
+    const now = Date.now();
+    const st = computeRoomState(room, now);
+    const due = st.isDone || (now - state.botLastFlush >= BOT_FLUSH_MS);
+    if (!due) return;
+    const desired = computeBotStates(room, now);
+    const patches = diffBotPatches(room, desired);
+    if (!patches.length) return; // 바뀐 봇 점수가 없으면 쓰지 않음 (Firestore 쓰기 절약)
+    state.botInFlight = true;
+    state.botLastFlush = now;
+    try {
+      const updated = await commitBotProgress(room.code, myUid(), desired);
+      if (updated && updated.status === 'live' && state.phase === 'room' && state.room
+        && state.room.code === room.code && state.room.startedAt === room.startedAt) {
+        state.room = updated;
+        renderRoom(false);
+      }
+    } catch (e) {
+      if (e && (e.code === 'not-host' || e.code === 'auth-required')) stopBotSim();
+    } finally {
+      state.botInFlight = false;
+    }
+  }
+  async function finishWithBots(room) {
+    const code = room.code; const startedAt = room.startedAt;
+    stopBotSim();
+    try {
+      // 마지막 문제까지의 봇 점수를 한 번에 저장한 뒤 finished 로 마무리 (최종 순위표 확정)
+      const desired = computeBotStates(room, Date.now() + 50);
+      await commitBotProgress(code, myUid(), desired);
+    } catch (_) {}
+    try { await finishRoom(code); } catch (_) {}
+    try {
+      if (state.phase === 'room' && state.room && state.room.code === code && state.room.startedAt === startedAt) {
+        const fresh = await getRoom(code);
+        if (fresh) { state.room = fresh; renderRoom(false); }
+      }
+    } catch (_) {}
   }
   function onTick() {
     if (state.phase !== 'room' || !state.room) return;
@@ -820,6 +931,7 @@ export function mountTournaments(root, app) {
   function enterRoom(room, role) {
     state.room = room; state.code = room.code; state.role = role; state.phase = 'room';
     state.urlJoin = '';
+    state.botTeamPick = 0; state.botBusy = false;
     try { history.replaceState(null, '', '#/tournaments?tab=quick'); } catch (_) {}
     saveSession({ code: room.code, role });
     hideLogin(); setEntryMsg(''); setJoinMsg('');
@@ -833,11 +945,11 @@ export function mountTournaments(root, app) {
   }
 
   function exitRoomLocal() {
-    stopPolling(); stopTick();
+    stopPolling(); stopTick(); stopBotSim();
     if (state.writer) { try { state.writer.stop(); } catch (_) {} state.writer = null; }
     state.room = null; state.code = null; state.role = null; state.phase = 'form';
     state.game = null; state.lastSig = ''; state.renderKey = ''; state.finishTried = '';
-    state.urlJoin = '';
+    state.urlJoin = ''; state.botTeamPick = 0; state.botBusy = false;
     saveSession(null);
     const roomEl = $('#qk-room');
     if (roomEl) { roomEl.hidden = true; roomEl.innerHTML = ''; }
@@ -923,6 +1035,77 @@ export function mountTournaments(root, app) {
     }
   }
 
+  // ---------- 🤖 AI 봇 채우기 / 모두 비우기 (대기실 · 방장) ----------
+  async function onBotFill() {
+    const room = state.room;
+    if (!room || state.botBusy) return;
+    if (state.role !== 'host') { toast('봇은 방장만 채우거나 비울 수 있어요.', 'err'); return; }
+    state.botBusy = true;
+    const btn = $('#qk-bot-fill');
+    if (btn) { btn.disabled = true; btn.textContent = '봇 채우는 중...'; }
+    try {
+      const mode = TOURN_MODE_MAP[room.mode] || TOURN_MODE_MAP['1v1'];
+      const teamSel = $('#qk-bot-teamcount');
+      const opts = (mode.teams && mode.id !== '1v1' && teamSel) ? { teamCount: Number(teamSel.value) || 0 } : {};
+      const res = await fillBotsWithAi(room.code, myUid(), opts);
+      if (res && res.ok) {
+        const before = room.participants.filter((p) => p.bot).length;
+        const after = res.room.participants.filter((p) => p.bot).length;
+        const added = Math.max(0, after - before);
+        state.room = res.room;
+        state.botTeamPick = 0;
+        toast(added > 0 ? `🤖 AI 봇 ${added}명을 채웠어요!` : (res.room.participants.length >= roomMaxPlayers(res.room) ? '이미 정원이 가득 차 있어요.' : '이미 빈자리까지 AI 봇이 가득해요.'), 'ok');
+        state.lastSig = ''; state.renderKey = '';
+        renderRoom(true);
+      } else if (res && res.error === 'not-ready') {
+        toast('게임 시작 전 대기실에서만 봇을 채울 수 있어요.', 'err');
+      } else {
+        toast('AI 봇을 채우지 못했어요. 다시 시도해 주세요.', 'err');
+      }
+    } catch (e) {
+      const msg = e && e.code === 'not-host' ? '방장만 봇을 채울 수 있어요.'
+        : e && e.code === 'auth-required' ? '로그인이 필요해요. 다시 로그인해 주세요.'
+        : 'AI 봇을 채우지 못했어요. 잠시 후 다시 시도해 주세요.';
+      toast(msg, 'err');
+      if (e && e.code === 'auth-required') { state.pending = { type: 'resume', code: room.code }; showLogin('resume'); }
+    } finally {
+      state.botBusy = false;
+      if (state.phase === 'room' && state.room) { state.lastSig = ''; renderRoom(true); }
+    }
+  }
+
+  async function onBotClear() {
+    const room = state.room;
+    if (!room || state.botBusy) return;
+    if (state.role !== 'host') { toast('봇은 방장만 채우거나 비울 수 있어요.', 'err'); return; }
+    state.botBusy = true;
+    const btn = $('#qk-bot-clear');
+    if (btn) { btn.disabled = true; btn.textContent = '봇 비우는 중...'; }
+    try {
+      const res = await clearBots(room.code, myUid());
+      if (res && res.ok) {
+        state.room = res.room;
+        state.botTeamPick = 0;
+        toast(res.removed > 0 ? '🧹 봇을 모두 비웠어요.' : '비울 AI 봇이 없어요.', 'ok');
+        state.lastSig = ''; state.renderKey = '';
+        renderRoom(true);
+      } else if (res && res.error === 'not-ready') {
+        toast('게임 시작 전 대기실에서만 봇을 비울 수 있어요.', 'err');
+      } else {
+        toast('AI 봇을 비우지 못했어요. 다시 시도해 주세요.', 'err');
+      }
+    } catch (e) {
+      const msg = e && e.code === 'not-host' ? '방장만 봇을 비울 수 있어요.'
+        : e && e.code === 'auth-required' ? '로그인이 필요해요. 다시 로그인해 주세요.'
+        : 'AI 봇을 비우지 못했어요. 잠시 후 다시 시도해 주세요.';
+      toast(msg, 'err');
+      if (e && e.code === 'auth-required') { state.pending = { type: 'resume', code: room.code }; showLogin('resume'); }
+    } finally {
+      state.botBusy = false;
+      if (state.phase === 'room' && state.room) { state.lastSig = ''; renderRoom(true); }
+    }
+  }
+
   function onAnswer(idx) {
     const room = state.room;
     if (!room || room.status !== 'live' || !state.game) return;
@@ -948,35 +1131,39 @@ export function mountTournaments(root, app) {
 
   // ---------- 방 화면 그리기 ----------
   function pChip(p, hostUid, me) {
-    return `<span class="qk-pchip${p.uid === me ? ' me' : ''}${p.uid === hostUid ? ' host' : ''}" data-uid="${esc(p.uid)}" title="${esc(p.name)}">${p.uid === hostUid ? '<span class="qk-crown" data-i18n-skip="1">👑</span>' : ''}<span data-i18n-skip="1">${esc(p.name)}</span></span>`;
+    const bot = !!p.bot;
+    return `<span class="qk-pchip${p.uid === me ? ' me' : ''}${p.uid === hostUid ? ' host' : ''}${bot ? ' bot' : ''}" data-uid="${esc(p.uid)}" title="${esc((bot ? '🤖 ' : '') + p.name)}">${p.uid === hostUid ? '<span class="qk-crown" data-i18n-skip="1">👑</span>' : ''}${bot ? '<span class="qk-bot-ico" data-i18n-skip="1">🤖</span>' : ''}<span data-i18n-skip="1">${esc(p.name)}</span></span>`;
   }
 
   function participantsHtml(room, st, me) {
     const mode = TOURN_MODE_MAP[room.mode] || TOURN_MODE_MAP['1v1'];
     if (mode.teams) {
-      return `<div class="qk-teams">${[0, 1].map((t) => {
+      const teamCount = roomTeamCount(room);
+      const names = (room.teamNames && room.teamNames.length) ? room.teamNames : teamNamesFor(teamCount);
+      const cls = teamCount > 4 ? ' many' : teamCount > 2 ? ' mid' : '';
+      return `<div class="qk-teams${cls}">${Array.from({ length: teamCount }, (_, t) => {
         const list = room.participants.filter((p) => (p.team == null ? 0 : p.team) === t);
         const cap = mode.teamSize;
         const slots = Array.from({ length: Math.max(0, cap - list.length) }).map(() => '<span class="qk-slot">빈 자리</span>').join('');
-        return `<div class="qk-team qk-team-${t}">
-          <div class="qk-team-head"><b>${esc(teamName(t === 0 ? 'A팀' : 'B팀', 'ko'))}</b><span class="qk-team-count">${list.length}/${cap}</span></div>
+        return `<div class="qk-team ${t < 2 ? `qk-team-${t}` : 'qk-team-x'}" data-team="${t}">
+          <div class="qk-team-head"><b>${esc(teamNameAt(names, t))}</b><span class="qk-team-count">${list.length}/${cap}</span></div>
           <div class="qk-team-list">${list.map((p) => pChip(p, room.hostUid, me)).join('')}${slots}</div>
         </div>`;
       }).join('')}</div>`;
     }
-    const cap = mode.players;
+    const cap = roomMaxPlayers(room);
     return `<div class="qk-team qk-team-30">
       <div class="qk-team-head"><b>🏟️ 참가자</b><span class="qk-team-count">${room.participants.length}/${cap}</span></div>
       <div class="qk-team-list">${room.participants.map((p) => pChip(p, room.hostUid, me)).join('')}${room.participants.length === 0 ? '<span class="qk-slot">빈 자리</span>' : ''}</div>
     </div>`;
   }
 
-  function miniBoardHtml(st, me) {
-    const teams = st.teams.length ? `<div class="qk-mini-teams">${st.teams.map((tm) => `<div class="qk-mini-team t${tm.team}"><b>${esc(tm.name)}</b><span>${tm.score}</span></div>`).join('')}</div>` : '';
+  function miniBoardHtml(room, st, me) {
+    const teams = st.teams.length ? `<div class="qk-mini-teams${st.teams.length > 2 ? ' many' : ''}">${st.teams.map((tm) => `<div class="qk-mini-team t${tm.team}"><b>${esc(teamNameAt(room.teamNames, tm.team))}</b><span>${tm.score}</span></div>`).join('')}</div>` : '';
     const rows = st.ranked.slice(0, 12).map((r) => `<div class="qk-mb-row${r.uid === me ? ' me' : ''}">
         <span class="qk-mb-rank">${r.rank}</span>
         <span class="qk-mb-name" data-i18n-skip="1">${esc(r.name)}</span>
-        ${r.team != null ? `<span class="qk-mb-team t${r.team}">${r.team === 0 ? 'A팀' : 'B팀'}</span>` : ''}
+        ${r.team != null ? `<span class="qk-mb-team t${r.team}">${esc(teamNameAt(room.teamNames, r.team))}</span>` : ''}
         <b class="qk-mb-score">${r.score}</b>
       </div>`).join('');
     return `${teams}<div class="qk-mb-rows">${rows || '<p class="qk-hint">아직 참가자가 없어요.</p>'}</div>`;
@@ -1021,7 +1208,7 @@ export function mountTournaments(root, app) {
     const myRank = st.ranked.find((r) => r.uid === me);
     let podium = '';
     if (isTeam) {
-      podium = `<div class="qk-podium">${st.teams.map((tm) => {
+      podium = `<div class="qk-podium">${st.teams.slice(0, 3).map((tm) => {
         const members = st.ranked.filter((r) => (r.team == null ? 0 : r.team) === tm.team).map((r) => r.name).join(' · ');
         const medal = tm.rank === 1 ? '🥇' : tm.rank === 2 ? '🥈' : '🥉';
         const mine = myRank && (myRank.team == null ? 0 : myRank.team) === tm.team;
@@ -1045,7 +1232,7 @@ export function mountTournaments(root, app) {
     const rows = st.ranked.map((r) => `<div class="qk-res-row${r.uid === me ? ' me' : ''}">
         <span class="qk-res-rank">${r.rank}</span>
         <span class="qk-res-name" data-i18n-skip="1">${esc(r.name)}${r.uid === room.hostUid ? ' 👑' : ''}</span>
-        ${r.team != null ? `<span class="qk-mb-team t${r.team}">${r.team === 0 ? 'A팀' : 'B팀'}</span>` : ''}
+        ${r.team != null ? `<span class="qk-mb-team t${r.team}">${esc(teamNameAt(room.teamNames, r.team))}</span>` : ''}
         <span class="qk-res-correct"><b>${r.correct}</b><small>문제 정답</small></span>
         <b class="qk-res-score">${r.score}<small>점</small></b>
       </div>`).join('');
@@ -1061,6 +1248,40 @@ export function mountTournaments(root, app) {
         ${state.role === 'host' ? '<button type="button" class="btn btn-gold" id="qk-again">🔁 같은 멤버로 다시 하기</button>' : ''}
         <a class="btn btn-white" href="#/broadcast?code=${esc(room.code)}" id="qk-result-broadcast">📺 16:9 중계 보기</a>
       </div>
+    </div>`;
+  }
+
+  // 🤖 AI 봇 채우기 상자 (대기실 · 방장 전용)
+  function botBoxHtml(room) {
+    const mode = TOURN_MODE_MAP[room.mode] || TOURN_MODE_MAP['1v1'];
+    const humans = room.participants.filter((p) => !p.bot).length;
+    const bots = room.participants.filter((p) => p.bot).length;
+    const total = humans + bots;
+    const teamCount = roomTeamCount(room);
+    let teamRow = '';
+    if (mode.teams && mode.id !== '1v1') {
+      const maxT = maxTeamsForMode(mode);
+      const cur = state.botTeamPick || teamCount;
+      const set = new Set([2, 4, 8, maxT, teamCount, cur]);
+      const opts = [...set].filter((n) => n >= 2 && n <= maxT).sort((a, b) => a - b)
+        .map((n) => `<option value="${n}"${n === cur ? ' selected' : ''}>${n}팀 (${n * mode.teamSize}명)</option>`).join('');
+      teamRow = `<label class="qk-bot-teamrow" for="qk-bot-teamcount"><span>팀 수</span><select id="qk-bot-teamcount" class="qk-bot-select">${opts}</select></label>`;
+    }
+    const busy = !!state.botBusy;
+    return `<div class="qk-bot-box" id="qk-bot-box">
+      <div class="qk-bot-head">
+        <b>🤖 AI 봇</b>
+        <span class="qk-bot-count">사람 ${humans}명 · 🤖 봇 ${bots}명 · 총 ${total}명</span>
+        ${mode.teams ? `<span class="qk-bot-teamchip">${teamCount}팀</span>` : ''}
+      </div>
+      <div class="qk-bot-row">
+        ${teamRow}
+        <div class="qk-bot-actions">
+          <button type="button" class="btn btn-hero" id="qk-bot-fill" ${busy ? 'disabled' : ''}>🤖 빈자리 AI 봇으로 채우기</button>
+          <button type="button" class="btn btn-white" id="qk-bot-clear" ${(bots === 0 || busy) ? 'disabled' : ''}>🧹 봇 모두 비우기</button>
+        </div>
+      </div>
+      <p class="qk-bot-hint">🤖 AI 봇은 방장 화면에서 자동으로 문제를 풀어요. 사람 전용 대회로 돌아갈 땐 [🧹 봇 모두 비우기]를 누르세요.</p>
     </div>`;
   }
 
@@ -1086,6 +1307,7 @@ export function mountTournaments(root, app) {
           </div>
           <div class="qk-lobby-right">
             ${participantsHtml(room, st, me)}
+            ${botBoxHtml(room)}
             <div class="qk-host-actions">
               <a class="btn btn-gold" id="qk-broadcast" href="${broadcast}" target="_blank" rel="noopener">📺 16:9 중계 열기</a>
               <button type="button" class="btn btn-hero" id="qk-start" ${canStart ? '' : 'disabled'}>▶ 게임 시작!</button>
@@ -1103,7 +1325,7 @@ export function mountTournaments(root, app) {
           </div>
           <div class="qk-lobby-right">
             ${participantsHtml(room, st, me)}
-            <p class="qk-hint">최대 ${modeInfo.players}명까지 들어올 수 있어요.</p>
+            <p class="qk-hint">최대 ${roomMaxPlayers(room)}명까지 들어올 수 있어요.</p>
           </div>
         </div>`;
       }
@@ -1124,7 +1346,7 @@ export function mountTournaments(root, app) {
         </div>
         <aside class="qk-game-side">
           <h3>⚡ 실시간 순위</h3>
-          <div class="qk-mini-board" id="qk-mini-board">${miniBoardHtml(st, me)}</div>
+          <div class="qk-mini-board" id="qk-mini-board">${miniBoardHtml(room, st, me)}</div>
         </aside>
       </div>`;
     }
@@ -1159,6 +1381,12 @@ export function mountTournaments(root, app) {
     if (againBtn) againBtn.addEventListener('click', onRestartGame);
     const leaveBtn = $('#qk-leave-top');
     if (leaveBtn) leaveBtn.addEventListener('click', onLeaveClick);
+    const botFillBtn = $('#qk-bot-fill');
+    if (botFillBtn) botFillBtn.addEventListener('click', onBotFill);
+    const botClearBtn = $('#qk-bot-clear');
+    if (botClearBtn) botClearBtn.addEventListener('click', onBotClear);
+    const botTeamSel = $('#qk-bot-teamcount');
+    if (botTeamSel) botTeamSel.addEventListener('change', () => { state.botTeamPick = Number(botTeamSel.value) || 0; });
     $$('[data-qk-opt]').forEach((b) => b.addEventListener('click', () => onAnswer(b.dataset.qkOpt)));
   }
 
@@ -1173,6 +1401,7 @@ export function mountTournaments(root, app) {
     const answeredNow = phase === 'question' && state.game && state.game.answers[st.qIndex] ? JSON.stringify(state.game.answers[st.qIndex]) : '';
     const sig = [
       phase, st.qIndex, me, state.role,
+      room.mode, roomTeamCount(room), (room.teamNames || []).join(','),
       room.participants.map((p) => `${p.uid}:${p.team}`).join(','),
       room.participants.map((p) => p.name).join(','),
       answeredNow,
@@ -1190,6 +1419,7 @@ export function mountTournaments(root, app) {
       state.lastMiniHtml = '';
     }
     updateRoomDynamic(st);
+    syncBotSim();
   }
 
   function updateRoomDynamic(st) {
@@ -1216,7 +1446,7 @@ export function mountTournaments(root, app) {
       if (scoreEl && state.game) scoreEl.textContent = String(state.game.score);
       const mini = $('#qk-mini-board');
       if (mini) {
-        const html = miniBoardHtml(st, me);
+        const html = miniBoardHtml(room, st, me);
         if (html !== state.lastMiniHtml) { state.lastMiniHtml = html; mini.innerHTML = html; applyI18n(mini); }
       }
     }
@@ -1313,8 +1543,16 @@ export function mountTournaments(root, app) {
           loggedIn: !!u, uid: u ? u.uid : '', email: u ? u.email : '', displayName: u ? u.displayName : '',
           phase: state.phase, code: state.code, role: state.role,
           status: r ? r.status : null, mode: r ? r.mode : null, space: r ? r.space : null,
-          participants: r ? r.participants.map((p) => ({ uid: p.uid, name: p.name, team: p.team, score: p.score, correct: p.correct, answered: p.answered, progress: p.progress })) : [],
+          participants: r ? r.participants.map((p) => ({ uid: p.uid, name: p.name, team: p.team, bot: !!p.bot, score: p.score, correct: p.correct, answered: p.answered, progress: p.progress })) : [],
           hostUid: r ? r.hostUid : '',
+          teamCount: r ? roomTeamCount(r) : 0,
+          maxPlayers: r ? roomMaxPlayers(r) : 0,
+          teamNames: r ? (r.teamNames || []) : [],
+          bots: r ? r.participants.filter((p) => p.bot).length : 0,
+          botSim: !!state.botTimer,
+          botBusy: !!state.botBusy,
+          botTeamPick: state.botTeamPick || 0,
+          botBox: !!$('#qk-bot-box'),
           loginOpen: $('#qk-login') ? !$('#qk-login').hidden : false,
           loginWhy: $('#qk-login-why') ? $('#qk-login-why').textContent : '',
           entryMsg: $('#qk-entry-msg') && !$('#qk-entry-msg').hidden ? $('#qk-entry-msg').textContent : '',
@@ -1332,7 +1570,7 @@ export function mountTournaments(root, app) {
   });
 
   return () => {
-    stopPolling(); stopTick();
+    stopPolling(); stopTick(); stopBotSim();
     if (state.writer) { try { state.writer.stop(); } catch (_) {} state.writer = null; }
     offAuth();
     try { offOwnerGuard(); } catch (_) {}

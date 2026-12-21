@@ -12,9 +12,12 @@
  *    - 만료된 방은 새 방을 만들 때 조용히 정리합니다.
  * · Firebase SDK 없이 REST 로만 동작(추가 용량 0KB) · 모든 실패는 Error(code) 로만 던집니다.
  */
-import { TOURN_MODE_MAP } from './tournament.js?v=20261221-adlock1';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261221-adlock1';
-import { ensureFreshToken } from './auth.js?v=20261221-adlock1';
+import { TOURN_MODE_MAP } from './tournament.js?v=20261221-bots1';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261221-bots1';
+import { ensureFreshToken } from './auth.js?v=20261221-bots1';
+import {
+  MAX_TEAMS, MAX_TEAM_PLAYERS, teamNamesFor, makeBotParticipant, maxTeamsForMode,
+} from './bot-sim.js?v=20261221-bots1';
 
 const FB = { projectId: 'playon-academy', apiKey: 'AIzaSyC9HzfiqS21HlJfK31lkr7YpIV4HLUTMqQ' };
 const DOCS = `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents`;
@@ -79,9 +82,30 @@ export function normalizeCode(v) {
   return digits.slice(0, 4);
 }
 
+function normalizePart(p) {
+  return {
+    uid: String(p.uid),
+    name: String(p.name || '?'),
+    displayName: String(p.displayName || p.name || '?'),
+    team: p.team == null ? null : num(p.team),
+    score: num(p.score),
+    correct: num(p.correct),
+    answered: num(p.answered),
+    progress: num(p.progress),
+    joinedAt: num(p.joinedAt),
+    bot: !!p.bot,
+  };
+}
+
 function decodeRoom(doc) {
   if (!doc || !doc.fields) return null;
   const f = decFields(doc.fields);
+  const modeInfo = TOURN_MODE_MAP[f.mode] || TOURN_MODE_MAP['1v1'];
+  const rawTeamNames = Array.isArray(f.teamNames) ? f.teamNames : [];
+  const teamCount = modeInfo.teams
+    ? Math.max(2, Math.min(MAX_TEAMS, num(f.teamCount) || rawTeamNames.length || modeInfo.teams))
+    : 0;
+  const maxPlayers = Math.min(MAX_TEAM_PLAYERS, num(f.maxPlayers) || (modeInfo.teams ? teamCount * modeInfo.teamSize : modeInfo.players));
   const room = {
     code: String(f.code || (doc.name || '').split('/').pop() || ''),
     kind: f.kind || 'casual',
@@ -100,22 +124,28 @@ function decodeRoom(doc) {
     qCount: num(f.qCount) || QUIZ_COUNT,
     perQMs: num(f.perQMs) || PER_Q_MS,
     countdownMs: num(f.countdownMs) || COUNTDOWN_MS,
-    teamNames: Array.isArray(f.teamNames) ? f.teamNames : [],
-    participants: Array.isArray(f.participants) ? f.participants.filter((p) => p && p.uid).map((p) => ({
-      uid: String(p.uid),
-      name: String(p.name || '?'),
-      displayName: String(p.displayName || p.name || '?'),
-      team: p.team == null ? null : num(p.team),
-      score: num(p.score),
-      correct: num(p.correct),
-      answered: num(p.answered),
-      progress: num(p.progress),
-      joinedAt: num(p.joinedAt),
-    })) : [],
+    teamNames: rawTeamNames,
+    teamCount,
+    maxPlayers,
+    participants: Array.isArray(f.participants) ? f.participants.filter((p) => p && p.uid).map(normalizePart) : [],
     version: num(f.version) || 1,
     _updateTime: doc.updateTime || '',
   };
   return room;
+}
+
+/** 팀전 방의 팀 수 (기본 2팀 · 봇 채우기로 최대 16팀까지 확장) */
+export function roomTeamCount(room) {
+  const mode = TOURN_MODE_MAP[room && room.mode] || TOURN_MODE_MAP['1v1'];
+  if (!mode.teams) return 0;
+  return Math.max(2, Math.min(MAX_TEAMS, num(room.teamCount) || (Array.isArray(room.teamNames) && room.teamNames.length) || mode.teams));
+}
+
+/** 방 정원 (개인전 30명 · 팀전 팀 수 × 팀 인원 · 최대 32명) */
+export function roomMaxPlayers(room) {
+  const mode = TOURN_MODE_MAP[room && room.mode] || TOURN_MODE_MAP['1v1'];
+  if (!mode.teams) return num(room && room.maxPlayers) || mode.players;
+  return Math.min(MAX_TEAM_PLAYERS, num(room && room.maxPlayers) || roomTeamCount(room) * mode.teamSize);
 }
 
 async function fetchRaw(code) {
@@ -264,6 +294,8 @@ export async function createRoom({ mode = '1v1', space = 'dokdo', user, nickname
       status: 'ready', startedAt: 0, finishedAt: 0,
       seed: 0, qCount: QUIZ_COUNT, perQMs: PER_Q_MS, countdownMs: COUNTDOWN_MS,
       teamNames: mInfo.teams ? ['A팀', 'B팀'] : [],
+      teamCount: mInfo.teams ? 2 : 0,
+      maxPlayers: mInfo.players,
       participants: [buildParticipant(user, nick, mInfo.teams ? 0 : null, now)],
       version: 1,
     };
@@ -284,6 +316,26 @@ export async function createRoom({ mode = '1v1', space = 'dokdo', user, nickname
 }
 
 // ---------------- 방 입장 ----------------
+// 사람이 가장 적은 팀을 고르고, 팀이 꽉 차 있지만 AI 봇이 있으면 봇 한 자리를 비워 사람이 들어갈 수 있게 합니다.
+function chooseTeamForJoin(parts, teamCount, teamSize) {
+  let best = null;
+  for (let t = 0; t < teamCount; t++) {
+    const idxs = [];
+    for (let i = 0; i < parts.length; i++) if ((parts[i].team == null ? 0 : parts[i].team) === t) idxs.push(i);
+    const humans = idxs.filter((i) => !parts[i].bot).length;
+    const botIdxs = idxs.filter((i) => parts[i].bot);
+    const free = teamSize - idxs.length;
+    if (free <= 0 && botIdxs.length === 0) continue; // 사람만으로 꽉 참 → 들어갈 자리 없음
+    const evict = free > 0 ? -1 : botIdxs[botIdxs.length - 1];
+    const key = [humans, free > 0 ? 0 : 1, t];
+    if (!best || key[0] < best.key[0]
+      || (key[0] === best.key[0] && (key[1] < best.key[1] || (key[1] === best.key[1] && key[2] < best.key[2])))) {
+      best = { team: t, evict, key };
+    }
+  }
+  return best;
+}
+
 export async function joinRoom(code, user, nickname = '') {
   if (!user || !user.uid) return { ok: false, error: 'auth-required' };
   const c = normalizeCode(code);
@@ -317,14 +369,22 @@ export async function joinRoom(code, user, nickname = '') {
     }
     if (room.status !== 'ready') return { ok: false, error: room.status === 'finished' ? 'finished' : 'started', room };
     const mInfo = mode[room.mode] || mode['1v1'];
-    if (room.participants.length >= mInfo.players) return { ok: false, error: 'full', room };
-    // A팀/B팀 자동 균형 배정 (적은 팀으로)
+    const cap = roomMaxPlayers(room);
+    const teamCount = roomTeamCount(room);
     let team = null;
+    let evictIdx = -1;
     if (mInfo.teams) {
-      const c0 = room.participants.filter((p) => p.team === 0).length;
-      const c1 = room.participants.filter((p) => p.team === 1).length;
-      team = c0 <= c1 ? 0 : 1;
+      // 사람이 적은 팀으로 균형 배정 · 팀이 꽉 찼어도 AI 봇이 있으면 그 자리를 사람에게
+      const pick = chooseTeamForJoin(room.participants, teamCount, mInfo.teamSize);
+      if (!pick) return { ok: false, error: 'full', room };
+      team = pick.team; evictIdx = pick.evict;
+    } else if (room.participants.length >= cap) {
+      // 30명 개인전: 정원이지만 AI 봇이 있으면 봇 한 명을 비우고 사람이 입장
+      const botIdxs = room.participants.map((p, i) => (p.bot ? i : -1)).filter((i) => i >= 0);
+      if (!botIdxs.length) return { ok: false, error: 'full', room };
+      evictIdx = botIdxs[botIdxs.length - 1];
     }
+    if (evictIdx >= 0) room.participants.splice(evictIdx, 1);
     room.participants.push(buildParticipant(user, nick, team, now));
     room.version = num(room.version) + 1;
     room.updatedAt = now;
@@ -348,7 +408,10 @@ export async function joinRoom(code, user, nickname = '') {
   if (lastRoom.participants.some((p) => p.uid === user.uid)) return { ok: true, room: lastRoom, rejoined: true };
   const lm = mode[lastRoom.mode] || mode['1v1'];
   if (lastRoom.status !== 'ready') return { ok: false, error: lastRoom.status === 'finished' ? 'finished' : 'started', room: lastRoom };
-  if (lastRoom.participants.length >= lm.players) return { ok: false, error: 'full', room: lastRoom };
+  const lastFull = lm.teams
+    ? !chooseTeamForJoin(lastRoom.participants, roomTeamCount(lastRoom), lm.teamSize)
+    : (lastRoom.participants.length >= roomMaxPlayers(lastRoom) && !lastRoom.participants.some((p) => p.bot));
+  if (lastFull) return { ok: false, error: 'full', room: lastRoom };
   throw new RoomError('conflict');
 }
 
@@ -511,6 +574,184 @@ export async function submitProgress(code, uid, patch) {
   throw new RoomError('conflict');
 }
 
+// ---------------- 🤖 AI 봇으로 빈자리 채우기 / 봇 모두 비우기 (대기실 · 방장만) ----------------
+function sameParticipants(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+
+// 사람은 그대로 두고, 모드에 맞게 봇 참가자를 다시 구성합니다.
+//  · 30명 개인전: 정원 30명까지 빈자리를 AI 봇으로
+//  · 팀전(2:2 · 3:3): 지정한 팀 수(최대 16팀/32명)까지 팀을 만들고 빈 자리를 AI 봇으로
+function rebuildForBots(room, humans, targetTeamCount) {
+  const mode = TOURN_MODE_MAP[room.mode] || TOURN_MODE_MAP['1v1'];
+  const now = Date.now();
+  const list = humans.map((h) => ({ ...h })).sort((a, b) => (num(a.joinedAt) - num(b.joinedAt)) || String(a.uid).localeCompare(String(b.uid)));
+  if (mode.teams) {
+    const teamSize = mode.teamSize;
+    const maxTeams = maxTeamsForMode(mode);
+    const minTeams = Math.max(2, Math.ceil(list.length / teamSize));
+    let target = targetTeamCount ? Math.round(num(targetTeamCount)) : Math.max(roomTeamCount(room), minTeams);
+    target = Math.max(minTeams, Math.min(maxTeams, target));
+    // 기존 팀이 유효하면 유지, 아니면 사람이 적은 팀으로
+    const counts = new Array(target).fill(0);
+    list.forEach((h) => {
+      const t = h.team == null ? -1 : Number(h.team);
+      if (t >= 0 && t < target && counts[t] < teamSize) { h.team = t; counts[t] += 1; }
+      else h.team = null;
+    });
+    list.forEach((h) => {
+      if (h.team != null) return;
+      let best = 0;
+      for (let t = 1; t < target; t++) if (counts[t] < counts[best]) best = t;
+      h.team = best; counts[best] += 1;
+    });
+    const parts = list.slice();
+    let seq = 0;
+    for (let t = 0; t < target; t++) {
+      for (let k = counts[t]; k < teamSize; k++) { seq += 1; parts.push(makeBotParticipant(seq, t, now)); }
+    }
+    return { participants: parts, teamCount: target, teamNames: teamNamesFor(target), maxPlayers: target * teamSize };
+  }
+  const cap = mode.players;
+  const parts = list.slice(0, cap);
+  let seq = 0;
+  while (parts.length < cap) { seq += 1; parts.push(makeBotParticipant(seq, null, now)); }
+  return { participants: parts, teamCount: 0, teamNames: [], maxPlayers: cap };
+}
+
+export async function fillBotsWithAi(code, uid, { teamCount } = {}) {
+  const c = normalizeCode(code);
+  if (!/^\d{4}$/.test(c)) throw new RoomError('not-found');
+  const token = await tokenOrThrow();
+  for (let attempt = 0; attempt < 10; attempt++) {
+    const raw = await fetchRaw(c);
+    if (!raw || !raw.room) throw new RoomError('not-found');
+    const room = raw.room;
+    if (room.hostUid !== uid) throw new RoomError('not-host');
+    if (room.status !== 'ready') return { ok: false, error: 'not-ready', room };
+    const humans = room.participants.filter((p) => !p.bot);
+    const next = rebuildForBots(room, humans, teamCount);
+    const nextParts = next.participants.map(normalizePart);
+    const addedBots = nextParts.filter((p) => p.bot).length;
+    const same = sameParticipants(nextParts, room.participants.map(normalizePart))
+      && JSON.stringify(next.teamNames) === JSON.stringify(room.teamNames || [])
+      && next.teamCount === num(room.teamCount)
+      && next.maxPlayers === num(room.maxPlayers);
+    if (same) return { ok: true, room, addedBots, unchanged: true };
+    const now = Date.now();
+    const patch = {
+      participants: nextParts, teamNames: next.teamNames, teamCount: next.teamCount,
+      maxPlayers: next.maxPlayers, version: num(room.version) + 1, updatedAt: now,
+    };
+    try {
+      await commit([{
+        update: { name: docName(c), fields: encFields(patch) },
+        updateMask: { fieldPaths: Object.keys(patch) },
+        currentDocument: { updateTime: raw.doc.updateTime },
+      }], token);
+      Object.assign(room, patch);
+      return { ok: true, room, addedBots, teamCount: next.teamCount };
+    } catch (e) {
+      if (e.code === 'conflict') { await jitter(); continue; }
+      throw e;
+    }
+  }
+  throw new RoomError('conflict');
+}
+
+export async function clearBots(code, uid) {
+  const c = normalizeCode(code);
+  if (!/^\d{4}$/.test(c)) throw new RoomError('not-found');
+  const token = await tokenOrThrow();
+  for (let attempt = 0; attempt < 10; attempt++) {
+    const raw = await fetchRaw(c);
+    if (!raw || !raw.room) throw new RoomError('not-found');
+    const room = raw.room;
+    if (room.hostUid !== uid) throw new RoomError('not-host');
+    if (room.status !== 'ready') return { ok: false, error: 'not-ready', room };
+    const humans = room.participants.filter((p) => !p.bot)
+      .map((h) => ({ ...h }))
+      .sort((a, b) => (num(a.joinedAt) - num(b.joinedAt)) || String(a.uid).localeCompare(String(b.uid)));
+    const removed = room.participants.length - humans.length;
+    if (!removed) return { ok: true, room, removed: 0, unchanged: true };
+    const mode = TOURN_MODE_MAP[room.mode] || TOURN_MODE_MAP['1v1'];
+    let patch;
+    if (mode.teams) {
+      const teamSize = mode.teamSize;
+      const needed = Math.max(mode.teams, Math.min(MAX_TEAMS, Math.max(2, Math.ceil(humans.length / teamSize))));
+      humans.forEach((h, i) => { h.team = Math.min(needed - 1, Math.floor(i / teamSize)); });
+      patch = {
+        participants: humans.map(normalizePart), teamNames: teamNamesFor(needed), teamCount: needed,
+        maxPlayers: needed * teamSize, version: num(room.version) + 1, updatedAt: Date.now(),
+      };
+    } else {
+      patch = {
+        participants: humans.map(normalizePart), teamNames: [], teamCount: 0,
+        maxPlayers: mode.players, version: num(room.version) + 1, updatedAt: Date.now(),
+      };
+    }
+    try {
+      await commit([{
+        update: { name: docName(c), fields: encFields(patch) },
+        updateMask: { fieldPaths: Object.keys(patch) },
+        currentDocument: { updateTime: raw.doc.updateTime },
+      }], token);
+      Object.assign(room, patch);
+      return { ok: true, room, removed };
+    } catch (e) {
+      if (e.code === 'conflict') { await jitter(); continue; }
+      throw e;
+    }
+  }
+  throw new RoomError('conflict');
+}
+
+/**
+ * 방장 전용 · 봇 점수 묶음 저장 (2.5초 주기 1문서/배치).
+ * 최신 문서를 다시 읽어 그 사이에 들어온 사람 점수는 건드리지 않고,
+ * states({ uid: {score,correct,answered,progress} })에 있는 봇들만 반영합니다.
+ */
+export async function commitBotProgress(code, uid, states) {
+  const c = normalizeCode(code);
+  if (!/^\d{4}$/.test(c)) return null;
+  const token = await tokenOrThrow();
+  const map = states || {};
+  for (let attempt = 0; attempt < 12; attempt++) {
+    const raw = await fetchRaw(c);
+    if (!raw || !raw.room) return null;
+    const room = raw.room;
+    if (room.hostUid !== uid) throw new RoomError('not-host');
+    if (room.status !== 'live') return room;
+    let changed = false;
+    const participants = room.participants.map((p) => {
+      if (!p.bot) return p;
+      const d = map[p.uid];
+      if (!d) return p;
+      const next = {
+        ...p, score: num(d.score), correct: num(d.correct),
+        answered: num(d.answered), progress: clampPct(d.progress),
+      };
+      if (next.score !== p.score || next.correct !== p.correct || next.answered !== p.answered || next.progress !== p.progress) changed = true;
+      return next;
+    });
+    if (!changed) return room;
+    room.version = num(room.version) + 1;
+    room.updatedAt = Date.now();
+    try {
+      await commit([{
+        update: { name: docName(c), fields: encFields({ participants, version: room.version, updatedAt: room.updatedAt }) },
+        updateMask: { fieldPaths: ['participants', 'version', 'updatedAt'] },
+        currentDocument: { updateTime: raw.doc.updateTime },
+      }], token);
+      room.participants = participants;
+      return room;
+    } catch (e) {
+      if (e.code === 'conflict') { await jitter(120); continue; }
+      if (e.code === 'not-found') return null;
+      throw e;
+    }
+  }
+  throw new RoomError('conflict');
+}
+
 /** 시간이 다 됐을 때 방 상태를 finished 로 마무리 (참가자 누구나 1회 · 이미 끝났으면 쓰지 않음) */
 export async function finishRoom(code) {
   const c = normalizeCode(code);
@@ -659,8 +900,10 @@ export function computeRoomState(room, now = Date.now()) {
   const rows = (room.participants || []).map((p, i) => {
     const answered = num(p.answered);
     const progress = p.progress ? clampPct(p.progress) : clampPct((answered / qCount) * 100);
+    const isBot = !!p.bot;
     return {
-      id: p.uid, idx: i, uid: p.uid, name: p.name || '?', team: p.team == null ? null : p.team,
+      id: p.uid, idx: i, uid: p.uid, name: isBot ? `🤖 ${p.name || 'AI'}` : (p.name || '?'), team: p.team == null ? null : p.team,
+      bot: isBot,
       score: num(p.score), correct: num(p.correct), answered,
       progress: isDone && answered >= qCount ? 100 : progress,
       finished: isDone || answered >= qCount,
@@ -679,7 +922,7 @@ export function computeRoomState(room, now = Date.now()) {
     });
     teams = Object.values(map).map((tm) => ({
       ...tm,
-      name: (room.teamNames && room.teamNames[tm.team]) || (tm.team === 0 ? 'A팀' : 'B팀'),
+      name: (room.teamNames && room.teamNames[tm.team]) || teamNamesFor(tm.team + 1)[tm.team] || 'A팀',
       progress: Math.round((tm.progressSum / Math.max(1, tm.count)) * 10) / 10,
     })).sort((a, b) => (b.score - a.score) || (b.progress - a.progress) || (a.team - b.team));
     teams.forEach((tm, k) => { tm.rank = k + 1; });

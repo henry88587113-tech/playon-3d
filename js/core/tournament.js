@@ -47,15 +47,17 @@ export function modeName(id, lang = 'ko') {
   return row[lang] || row.ko;
 }
 
-// 팀 이름(A팀·B팀) 7개국어 — 캐스터 멘트·중계 헤더용
-const TEAM_I18N = {
-  'A팀': { en: 'Team A', ja: 'Aチーム', zh: 'A队', vi: 'Đội A', id: 'Tim A', es: 'Equipo A' },
-  'B팀': { en: 'Team B', ja: 'Bチーム', zh: 'B队', vi: 'Đội B', id: 'Tim B', es: 'Equipo B' },
-};
+// 팀 이름(A팀·B팀·C팀 … 최대 P팀) 7개국어 — 캐스터 멘트·중계 헤더용
+const TEAM_WORDS = { ko: '팀', en: 'Team', ja: 'チーム', zh: '队', vi: 'Đội', id: 'Tim', es: 'Equipo' };
 export function teamName(name, lang = 'ko') {
-  const row = TEAM_I18N[name];
-  if (!row || lang === 'ko') return name;
-  return row[lang] || name;
+  const s = String(name == null ? '' : name).trim();
+  const m = /^([A-Z])팀?$/.exec(s);
+  if (!m) return name;
+  const letter = m[1];
+  const L = LANG_KEYS.includes(lang) ? lang : 'ko';
+  if (L === 'ko') return `${letter}팀`;
+  const w = TEAM_WORDS[L] || 'Team';
+  return (L === 'ja' || L === 'zh') ? `${letter}${w}` : `${w} ${letter}`;
 }
 
 // ---------------- 저장소 ----------------
