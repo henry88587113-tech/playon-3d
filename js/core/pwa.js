@@ -1,5 +1,5 @@
 // PLAY ON 3D — PWA 앱 설치 (📲 앱 설치 버튼 · beforeinstallprompt · iOS/미지원 브라우저 3단계 안내 모달)
-import { openModal, closeModal } from './ui.js?v=20261221-top3';
+import { openModal, closeModal } from './ui.js?v=20261221-muse1';
 
 let deferredPrompt = null;
 let installed = false;
@@ -57,7 +57,7 @@ function refreshInstallButtons() {
 }
 
 export function installButtonHtml(cls = '') {
-  return `<button type="button" class="pwa-install-btn ${cls}" data-pwa-install>📲 <span class="pwa-label">앱 설치</span></button>`;
+  return `<button type="button" class="pwa-install-btn ${cls}" data-pwa-install aria-label="앱 설치" title="앱 설치">📲 <span class="pwa-label">앱 설치</span></button>`;
 }
 
 // 헤더의 [data-install-slot] 자리에 설치 버튼을 넣고, 화면 안의 [data-pwa-install] 버튼을 연결합니다.

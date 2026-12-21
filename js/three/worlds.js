@@ -1,10 +1,11 @@
 // PLAY ON 3D — 절차적 카툰 로우폴리 3D 공간 6종 (학교·놀이공원·바닷가·부엌·회사·독도 행사 맵)
 // 외부 모델/CDN 없이 모든 에셋을 코드로 만들기 때문에 0원 · CORS 0 · 실패 0입니다.
-import { THREE, toon, basicMat, canvasTex, makeLabelSprite, makeSky, makeCloud, makeTree, makeFlower } from './engine.js?v=20261221-top3';
-import { drawTaegeukgi } from '../core/flags.js?v=20261221-top3';
-import { GAME_MAP } from '../data/games.js?v=20261221-top3';
-import { BOOTH_SLOTS } from '../data/spaces.js?v=20261221-top3';
-import { enhanceDokdoSea, enhanceDokdoVenue, makeDokdoIslets, makeWavingFlag, makeGullFlock } from './landmarks.js?v=20261221-top3';
+import { THREE, toon, basicMat, canvasTex, makeLabelSprite, makeSky, makeCloud, makeTree, makeFlower } from './engine.js?v=20261221-muse1';
+import { drawTaegeukgi } from '../core/flags.js?v=20261221-muse1';
+import { GAME_MAP } from '../data/games.js?v=20261221-muse1';
+import { BOOTH_SLOTS } from '../data/spaces.js?v=20261221-muse1';
+import { enhanceDokdoSea, enhanceDokdoVenue, makeDokdoIslets, makeWavingFlag, makeGullFlock } from './landmarks.js?v=20261221-muse1';
+import { t } from '../core/i18n.js?v=20261221-muse1';
 
 export const WORLD_BOUNDS = { minX: -12.3, maxX: 12.3, minZ: -11.2, maxZ: 11.2 };
 
@@ -697,12 +698,12 @@ function buildDokdo(group, updaters) {
   stage.add(box(11.2, 0.18, 3.4, '#ffffff', 0, 0.58, 0));
   [-4.8, 4.8].forEach((x) => stage.add(cyl(0.14, 0.16, 8.0, 8, '#ffffff', x, 4.0, -1.2)));
   stage.add(box(10.2, 2.2, 0.4, '#e8483c', 0, 5.7, -1.2));
-  const bannerText = makeLabelSprite('🇰🇷 독도 행사', { bg: '#e8483c', color: '#ffffff', border: '#ffe066', fontSize: 72, scale: 1.35, cap: { maxH: 0.16, maxW: 0.5 } });
+  const bannerText = makeLabelSprite(t('🇰🇷 독도 행사'), { bg: '#e8483c', color: '#ffffff', border: '#ffe066', fontSize: 72, scale: 1.35, cap: { maxH: 0.16, maxW: 0.5 } });
   bannerText.position.set(0, 5.7, -0.86); stage.add(bannerText);
   stage.add(box(10.4, 0.24, 0.5, '#ffe066', 0, 6.95, -1.18));
   stage.add(box(10.4, 0.24, 0.5, '#ffe066', 0, 4.45, -1.18));
   // 바닥 문구는 앞 캐릭터에 가려졌으므로 빨간 간판 바로 아래 띄우는 현수막으로 올림
-  const bannerText2 = makeLabelSprite('독도는 우리 땅 · 골든벨 이벤트', { bg: '#ffffff', color: '#e8483c', border: '#ffd23c', fontSize: 44, scale: 0.72, cap: { maxH: 0.085, maxW: 0.52 } });
+  const bannerText2 = makeLabelSprite(t('독도는 우리 땅 · 골든벨 이벤트'), { bg: '#ffffff', color: '#e8483c', border: '#ffd23c', fontSize: 44, scale: 0.72, cap: { maxH: 0.085, maxW: 0.52 } });
   bannerText2.position.set(0, 3.95, -0.86); stage.add(bannerText2);
   stage.position.set(0, 0, -9.6); group.add(stage);
 
@@ -714,7 +715,7 @@ function buildDokdo(group, updaters) {
   kiosk.add(sph(0.62, '#ffd23c', 0, 1.95, 0, null, 14, 10)); // 금빛 종
   kiosk.add(cyl(0.12, 0.12, 0.3, 8, '#8a5a2c', 0, 1.42, 0));
   kiosk.add(sph(0.16, '#8a5a2c', 0, 1.28, 0, null, 8, 6));
-  const nameS = makeLabelSprite('🇰🇷 독도 골든벨', { bg: '#ffffff', color: '#c8322a', border: '#ffd23c', fontSize: 50, scale: 0.8, cap: { maxH: 0.1, maxW: 0.36 } });
+  const nameS = makeLabelSprite(t('🇰🇷 독도 골든벨'), { bg: '#ffffff', color: '#c8322a', border: '#ffd23c', fontSize: 50, scale: 0.8, cap: { maxH: 0.1, maxW: 0.36 } });
   nameS.position.set(0, 3.15, 0); kiosk.add(nameS);
   const arrow = cone(0.34, 0.6, 4, '#ffd23c', 0, 3.95, 0); arrow.rotation.x = Math.PI; kiosk.add(arrow);
   const hit = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.3, 4.6, 12), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
@@ -726,7 +727,7 @@ function buildDokdo(group, updaters) {
   const stone = new THREE.Group();
   stone.add(box(2.4, 1.5, 0.6, '#b9c3d6', 0, 0.85, 0));
   stone.add(cyl(1.5, 1.6, 0.3, 10, '#8f9bb3', 0, 0.15, 0));
-  const st = makeLabelSprite('독도', { bg: '#ffffff', color: '#22315a', border: '#4f9dff', fontSize: 66, scale: 0.95, cap: { maxH: 0.12, maxW: 0.42 } });
+  const st = makeLabelSprite(t('독도'), { bg: '#ffffff', color: '#22315a', border: '#4f9dff', fontSize: 66, scale: 0.95, cap: { maxH: 0.12, maxW: 0.42 } });
   st.position.set(0, 1.5, 0.5); stone.add(st);
   stone.position.set(-5.9, 0, 2.2); stone.rotation.y = 0.28; group.add(stone);
 
@@ -867,7 +868,7 @@ export function buildBooth(gameId, slot, index = 0) {
   }
 
   // 떠 있는 이름표 + 화살표 (가까이 가서도 너무 커지지 않게 최대 크기 제한 — 방탈출 말풍선 등)
-  const label = makeLabelSprite(`${g ? g.emoji + ' ' + g.name : gameId}`, { bg: '#ffffff', color: '#22315a', border: color, fontSize: 48, scale: 0.86, cap: { maxH: 0.1, maxW: 0.4 } });
+  const label = makeLabelSprite(`${g ? g.emoji + ' ' + t(g.name) : gameId}`, { bg: '#ffffff', color: '#22315a', border: color, fontSize: 48, scale: 0.86, cap: { maxH: 0.1, maxW: 0.4 } });
   label.position.set(0, 4.05, 0); group.add(label);
   const arrow = cone(0.32, 0.58, 4, color, 0, 3.1, 0); arrow.rotation.x = Math.PI; group.add(arrow);
 
@@ -1026,9 +1027,9 @@ function buildDokdoVenue(group, updaters, opts = {}) {
     const spkCone2 = cyl(0.34, 0.34, 0.32, 14, '#4f7cff', x, 1.8, z + 0.6); spkCone2.rotation.x = Math.PI / 2; stage.add(spkCone2);
   });
   // 상단 배너 (크기 제한 cap — 가까이 가도 화면을 가리지 않음)
-  const topBanner = makeLabelSprite('🇰🇷 독도 글로벌 체험관', { bg: '#e8483c', color: '#ffffff', border: '#ffe066', fontSize: 72, scale: 1.15, cap: { maxH: 0.14, maxW: 0.52 } });
+  const topBanner = makeLabelSprite(t('🇰🇷 독도 글로벌 체험관'), { bg: '#e8483c', color: '#ffffff', border: '#ffe066', fontSize: 72, scale: 1.15, cap: { maxH: 0.14, maxW: 0.52 } });
   topBanner.position.set(0, 10.3, 1.6); stage.add(topBanner);
-  const subBanner = makeLabelSprite('의왕시 × 의왕시 독도사랑회', { bg: '#ffffff', color: '#0e5a8a', border: '#5fe0ff', fontSize: 46, scale: 0.62, cap: { maxH: 0.075, maxW: 0.42 } });
+  const subBanner = makeLabelSprite(t('의왕시 × 의왕시 독도사랑회'), { bg: '#ffffff', color: '#0e5a8a', border: '#5fe0ff', fontSize: 46, scale: 0.62, cap: { maxH: 0.075, maxW: 0.42 } });
   subBanner.position.set(0, 8.05, 2.7); stage.add(subBanner);
   stage.position.set(0, 0, -10.2); group.add(stage);
   // 무대 앞 스포트라이트 점

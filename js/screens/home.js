@@ -1,14 +1,14 @@
 // PLAY ON 3D — 메인 랜딩(로비): ZEP 스타일 밝고 직관적인 3D 교육 게임 플랫폼 첫 화면
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261221-top3';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261221-top3';
-import { spaceArt, gameArt } from '../core/art.js?v=20261221-top3';
-import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261221-top3';
-import { toast, copyText } from '../core/ui.js?v=20261221-top3';
-import { getLogos } from '../core/store.js?v=20261221-top3';
-import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261221-top3';
-import { VIDEO_GUIDES } from '../data/videos.js?v=20261221-top3';
-import { mountOwnerGuard } from '../core/admin-guard.js?v=20261221-top3';
-import { getLang, t } from '../core/i18n.js?v=20261221-top3';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261221-muse1';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261221-muse1';
+import { spaceArt, gameArt } from '../core/art.js?v=20261221-muse1';
+import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261221-muse1';
+import { toast, copyText } from '../core/ui.js?v=20261221-muse1';
+import { getLogos } from '../core/store.js?v=20261221-muse1';
+import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261221-muse1';
+import { VIDEO_GUIDES } from '../data/videos.js?v=20261221-muse1';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261221-muse1';
+import { getLang, t } from '../core/i18n.js?v=20261221-muse1';
 
 // 실제 3D 캡처 썸네일 (없으면 기존 SVG 아트로 자동 폴백)
 const SPACE_IMG = {
@@ -51,9 +51,7 @@ async function sharePlayOnPage() {
   toast(t('🔗 링크가 복사됐어요! 친구에게 붙여넣기만 하면 돼요.'), 'ok');
 }
 function thumb(img, art, alt) { return img ? `<img class="card-img" src="${img}" alt="${alt}" loading="lazy">` : art; }
-import { createStage, THREE } from '../three/engine.js?v=20261221-top3';
-import { buildWorld } from '../three/worlds.js?v=20261221-top3';
-import { createAvatar } from '../three/avatar.js?v=20261221-top3';
+// 3D 미리보기(three.js 670KB)는 첫 화면이 그려진 뒤에 동적으로 불러옵니다 (첫 로딩 단축)
 
 export function mountHome(root, app) {
   const cleanups = [];
@@ -64,7 +62,7 @@ export function mountHome(root, app) {
     .map(([k, t]) => `<img class="gb-logo-img" src="${_logos[k].dataUrl}" alt="${t} 로고">`).join('');
 root.innerHTML = `
   <div class="landing notranslate" translate="no">
-    <header class="nav">
+    <header class="nav landing-nav">
       <a class="brand" href="#/"><span class="brand-mark">🎮</span><span class="brand-name">PLAY ON <b>3D</b></span></a>
       <nav class="nav-links">
         <button type="button" class="nav-link" data-scroll="spaces">공간 템플릿</button>
@@ -88,10 +86,12 @@ root.innerHTML = `
         <h1>1분 만에 만드는<br>우리 반 <em>3D 게임 월드</em></h1>
         <p class="hero-sub">설치 없이 웹에서 바로! 공간과 게임을 고르고 문제만 올리면 수업·행사가 3D 게임으로 변해요.</p>
         <div class="hero-cta">
-          <button type="button" class="btn btn-hot" data-scroll="top3" id="hero-top3">🔥 인기 체험 TOP 3 바로 가기</button>
-          <a class="btn btn-hero" href="#/create" id="hero-create">3D 방 만들기 (1분) <span>→</span></a>
-          <a class="btn btn-hero-ghost" href="#/room/DOKDO" id="hero-dokdo"><span class="hero-dokdo-flag">🇰🇷</span> <span>독도 행사 맵 바로 체험</span></a>
-          <button type="button" class="btn btn-hero-ghost pwa-hero-btn" data-pwa-install id="hero-install">📲 <span class="pwa-label">앱 설치</span></button>
+          <a class="btn btn-hero btn-hero-main" href="#/create" id="hero-create">3D 방 만들기 (1분) <span>→</span></a>
+        </div>
+        <div class="hero-quick">
+          <button type="button" class="hero-quick-chip is-hot" data-scroll="top3" id="hero-top3">🔥 인기 체험 TOP 3</button>
+          <a class="hero-quick-chip" href="#/room/DOKDO" id="hero-dokdo"><span class="hero-dokdo-flag">🇰🇷</span> <span>독도 행사 맵</span></a>
+          <button type="button" class="hero-quick-chip" data-pwa-install id="hero-install">📲 <span class="pwa-label">앱 설치</span></button>
         </div>
         <ul class="hero-points">
           <li>✅ 처음 온 외국인이라면 🔥 인기 체험 TOP 3부터!</li>
@@ -103,6 +103,7 @@ root.innerHTML = `
       <div class="hero-visual">
         <div class="hero-canvas-wrap">
           <canvas id="hero-canvas" aria-label="PLAY ON 3D 실시간 3D 미리보기"></canvas>
+          <div class="hero-canvas-load" id="hero-canvas-load" aria-hidden="true"><span class="hcl-spin"></span><span>3D 미리보기 불러오는 중…</span></div>
           <div class="hero-live-tag">🟢 LIVE 3D 미리보기</div>
           <div class="hero-chip chip-a">🏫 학교 · 🎡 놀이공원</div>
           <div class="hero-chip chip-b">🧠 게임 속 자동 문제 풀이</div>
@@ -125,7 +126,7 @@ root.innerHTML = `
       <div class="top3-grid">
         <a class="top3-card top3-1" href="https://henry88587113-tech.github.io/korea-travel-3d/" target="_blank" rel="noopener noreferrer" data-top3="1" id="top3-korea">
           <div class="top3-thumb">
-            <img src="./assets/hub/korea-travel.jpg?v=20261221-top3" alt="PLAYON KOREA WORLD 서울 경복궁 3D 체험" loading="lazy">
+            <img src="./assets/hub/korea-travel.jpg?v=20261221-muse1" alt="PLAYON KOREA WORLD 서울 경복궁 3D 체험" loading="lazy">
             <span class="top3-hot">🔥 HOT</span>
             <span class="top3-rank" aria-label="TOP 1">1</span>
           </div>
@@ -138,7 +139,7 @@ root.innerHTML = `
         </a>
         <a class="top3-card top3-2" href="https://henry88587113-tech.github.io/malmun-3d-town/" target="_blank" rel="noopener noreferrer" data-top3="2" id="top3-malmun">
           <div class="top3-thumb">
-            <img src="./assets/hub/malmun.jpg?v=20261221-top3" alt="말문 월드 3D 카페 탈출" loading="lazy">
+            <img src="./assets/hub/malmun.jpg?v=20261221-muse1" alt="말문 월드 3D 카페 탈출" loading="lazy">
             <span class="top3-hot">🔥 HOT</span>
             <span class="top3-rank" aria-label="TOP 2">2</span>
           </div>
@@ -151,7 +152,7 @@ root.innerHTML = `
         </a>
         <a class="top3-card top3-3" href="https://henry88587113-tech.github.io/ai-drive-3d/" target="_blank" rel="noopener noreferrer" data-top3="3" id="top3-aidrive">
           <div class="top3-thumb">
-            <img src="./assets/hub/aidrive.jpg?v=20261221-top3" alt="AI 드라이브 3D 도심 도로" loading="lazy">
+            <img src="./assets/hub/aidrive.jpg?v=20261221-muse1" alt="AI 드라이브 3D 도심 도로" loading="lazy">
             <span class="top3-hot">🔥 HOT</span>
             <span class="top3-rank" aria-label="TOP 3">3</span>
           </div>
@@ -168,7 +169,7 @@ root.innerHTML = `
     <section class="section home-video-banner" id="home-videos">
       <div class="hvb-card">
         <a class="hvb-thumb" href="#/videos" id="home-videos-thumb" aria-label="영상 · 가이드 모음 보기">
-          <img src="./assets/videos/video-world-intro.jpg?v=20261221-top3" alt="PLAY ON 3D 영상 · 가이드 모음 대표 썸네일" loading="lazy">
+          <img src="./assets/videos/video-world-intro.jpg?v=20261221-muse1" alt="PLAY ON 3D 영상 · 가이드 모음 대표 썸네일" loading="lazy">
           <span class="hvb-play" aria-hidden="true">▶</span>
           <span class="hvb-tag">🎬 ${VIDEO_GUIDES.length}편</span>
         </a>
@@ -250,7 +251,7 @@ root.innerHTML = `
       <div class="hub-grid">
         <a class="hub-card is-hot" href="https://henry88587113-tech.github.io/korea-travel-3d/" target="_blank" rel="noopener noreferrer" data-cats="travel" id="hub-korea">
           <div class="hub-thumb" data-hub="korea" style="--c1:#d94a1f;--c2:#ffd36e">
-            <img class="hub-img" src="./assets/hub/korea-travel.jpg?v=20261221-top3" alt="PLAYON KOREA WORLD 서울 경복궁 3D 체험" loading="lazy">
+            <img class="hub-img" src="./assets/hub/korea-travel.jpg?v=20261221-muse1" alt="PLAYON KOREA WORLD 서울 경복궁 3D 체험" loading="lazy">
             <span class="hub-hot">🔥 HOT</span>
             <span class="hub-state live">🟢 LIVE</span>
             <div class="hub-thumb-title">PLAYON KOREA WORLD</div>
@@ -265,7 +266,7 @@ root.innerHTML = `
         <article class="hub-card hub-card-more is-hot" data-cats="malmun">
           <a class="hub-card-link" href="https://henry88587113-tech.github.io/malmun-3d-town/" target="_blank" rel="noopener noreferrer">
             <div class="hub-thumb" data-hub="malmun" style="--c1:#8a4b1f;--c2:#f3b06a">
-              <img class="hub-img" src="./assets/hub/malmun.jpg?v=20261221-top3" alt="말문 월드 3D 카페 탈출" loading="lazy">
+              <img class="hub-img" src="./assets/hub/malmun.jpg?v=20261221-muse1" alt="말문 월드 3D 카페 탈출" loading="lazy">
               <span class="hub-hot">🔥 HOT</span>
               <span class="hub-state live">🟢 LIVE</span>
               <div class="hub-thumb-title">말문 월드 · 카페 탈출</div>
@@ -281,7 +282,7 @@ root.innerHTML = `
         </article>
         <a class="hub-card is-hot" href="https://henry88587113-tech.github.io/ai-drive-3d/" target="_blank" rel="noopener noreferrer" data-cats="malmun younggo" id="hub-aidrive">
           <div class="hub-thumb" data-hub="aidrive" style="--c1:#1f7a4d;--c2:#b8f0c8">
-            <img class="hub-img" src="./assets/hub/aidrive.jpg?v=20261221-top3" alt="AI 드라이브 3D 도심 도로" loading="lazy">
+            <img class="hub-img" src="./assets/hub/aidrive.jpg?v=20261221-muse1" alt="AI 드라이브 3D 도심 도로" loading="lazy">
             <span class="hub-hot">🔥 HOT</span>
             <span class="hub-state live">🟢 LIVE</span>
             <div class="hub-thumb-title">AI 드라이브 3D</div>
@@ -523,42 +524,65 @@ root.innerHTML = `
   // 🔗 친구에게 추천하기 — TOP 3 · 통합 허브 · 푸터의 모든 공유 버튼 1클릭 연결
   root.querySelectorAll('[data-share-btn], #home-share-btn').forEach((b) => b.addEventListener('click', sharePlayOnPage));
 
-  // ---- 히어로 실시간 3D 미리보기 ----
-  let stage = null; let ro = null; let waveTimer = null;
-  try {
-    const canvas = root.querySelector('#hero-canvas');
-    stage = createStage(canvas, { shadowSize: 1024, pixelRatioCap: 1.5 });
-    const world = buildWorld('park', { installedGames: ['run100'] });
-    stage.scene.add(world.group);
-    if (world.sky) stage.scene.add(world.sky);
-    stage.scene.fog = new THREE.Fog('#ffeaf3', 34, 100);
-    const hero = createAvatar({ color: '#ff8a5b', hair: 'cap', outfit: 'hoodie' }, '');
-    hero.group.position.set(0.6, 0, 3.6); hero.group.rotation.y = Math.PI + 0.35; hero.group.scale.setScalar(1.15);
-    stage.scene.add(hero.group);
-    let lastWave = -10;
-    stage.addUpdate((dt, t) => {
-      world.update(dt, t);
-      if (t - lastWave > 4.2) { hero.wave(); lastWave = t; }
-      hero.update(dt, { speed: 0, grounded: true, t });
-      const a = Math.sin(t * 0.16) * 0.5;
-      const cam = stage.camera;
-      cam.position.set(Math.sin(a) * 17.5, 8.6 + Math.sin(t * 0.4) * 0.5, Math.cos(a) * 17.5);
-      cam.lookAt(0, 2.8, -2.2);
-    });
-    stage.resize();
-    stage.start();
-    if (typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(() => { try { stage.resize(); } catch (_) {} });
-      ro.observe(canvas.parentElement);
+  // ---- 히어로 실시간 3D 미리보기 (three.js 모듈은 첫 화면 뒤 비동기 로딩) ----
+  let stage = null; let ro = null;
+  let disposedHome = false;
+  cleanups.push(() => { disposedHome = true; if (ro) { try { ro.disconnect(); } catch (_) {} ro = null; } if (stage) { try { stage.dispose(); } catch (_) {} stage = null; } });
+  const startHeroPreview = async () => {
+    try {
+      const [eng, wld, avt] = await Promise.all([
+        import('../three/engine.js?v=20261221-muse1'),
+        import('../three/worlds.js?v=20261221-muse1'),
+        import('../three/avatar.js?v=20261221-muse1'),
+      ]);
+      if (disposedHome) return;
+      const canvas = root.querySelector('#hero-canvas');
+      if (!canvas) return;
+      const { createStage, THREE } = eng;
+      const { buildWorld } = wld;
+      const { createAvatar } = avt;
+      stage = createStage(canvas, { shadowSize: 1024, pixelRatioCap: 1.5 });
+      const world = buildWorld('park', { installedGames: ['run100'] });
+      stage.scene.add(world.group);
+      if (world.sky) stage.scene.add(world.sky);
+      stage.scene.fog = new THREE.Fog('#ffeaf3', 34, 100);
+      const hero = createAvatar({ color: '#ff8a5b', hair: 'cap', outfit: 'hoodie' }, '');
+      hero.group.position.set(0.6, 0, 3.6); hero.group.rotation.y = Math.PI + 0.35; hero.group.scale.setScalar(1.15);
+      stage.scene.add(hero.group);
+      let lastWave = -10;
+      stage.addUpdate((dt, t) => {
+        world.update(dt, t);
+        if (t - lastWave > 4.2) { hero.wave(); lastWave = t; }
+        hero.update(dt, { speed: 0, grounded: true, t });
+        const a = Math.sin(t * 0.16) * 0.5;
+        const cam = stage.camera;
+        cam.position.set(Math.sin(a) * 17.5, 8.6 + Math.sin(t * 0.4) * 0.5, Math.cos(a) * 17.5);
+        cam.lookAt(0, 2.8, -2.2);
+      });
+      stage.resize();
+      stage.start();
+      if (typeof ResizeObserver !== 'undefined') {
+        ro = new ResizeObserver(() => { try { stage && stage.resize(); } catch (_) {} });
+        ro.observe(canvas.parentElement);
+      }
+      const loadEl = root.querySelector('#hero-canvas-load');
+      if (loadEl) loadEl.remove();
+      // QA용 표시
+      canvas.dataset.ready = '1';
+    } catch (e) {
+      console.warn('[hero preview] 3D preview fallback:', e && e.message, e && e.stack);
+      if (disposedHome) return;
+      const wrap = root.querySelector('.hero-canvas-wrap');
+      if (wrap) wrap.innerHTML = `<div class="hero-fallback">${spaceArt('park')}<div class="hero-live-tag">🎡 PLAY ON 3D 공간 미리보기</div></div>`;
     }
-    cleanups.push(() => { if (ro) ro.disconnect(); stage.dispose(); });
-    // QA용 표시
-    canvas.dataset.ready = '1';
-  } catch (e) {
-    console.warn('[hero preview] 3D preview fallback:', e && e.message, e && e.stack);
-    const wrap = root.querySelector('.hero-canvas-wrap');
-    if (wrap) wrap.innerHTML = `<div class="hero-fallback">${spaceArt('park')}<div class="hero-live-tag">🎡 PLAY ON 3D 공간 미리보기</div></div>`;
-  }
+  };
+  // 첫 화면이 먼저 그려지고 부팅 막대가 걷힌 뒤에 three.js(670KB)를 불러옵니다.
+  // (three.js 파싱·WebGL 초기화가 첫 화면을 막지 않도록 450ms 뒤 + 유휴 시간에 시작)
+  setTimeout(() => {
+    if (disposedHome) return;
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(() => { if (!disposedHome) startHeroPreview(); }, { timeout: 600 });
+    else startHeroPreview();
+  }, 450);
 
   return () => { cleanups.forEach((fn) => { try { fn(); } catch (_) {} }); };
 }

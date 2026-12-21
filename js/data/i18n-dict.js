@@ -11889,3 +11889,459 @@ Object.assign(DICT, {
     "🔗 ¡Enlace copiado! Solo pégalo y envíalo a tu amigo."
   ]
 });
+
+/* ==== 🛠️ 2026-12-21 뮤즈 ① 수리 — 누락 7개국어 사전 (EN 한글 누출 0 · 명령 안내 · 아바타/랭킹/초대 팝업) ==== */
+Object.assign(DICT, {
+ "PLAY ON 3D 실시간 3D 미리보기": [
+  "PLAY ON 3D live 3D preview",
+  "PLAY ON 3D リアルタイム3Dプレビュー",
+  "PLAY ON 3D 实时3D预览",
+  "Xem trước 3D trực tiếp PLAY ON 3D",
+  "Pratinjau 3D langsung PLAY ON 3D",
+  "Vista previa 3D en vivo de PLAY ON 3D"
+ ],
+ "3D 미리보기 불러오는 중…": [
+  "Loading 3D preview…",
+  "3Dプレビューを読み込み中…",
+  "正在加载3D预览…",
+  "Đang tải xem trước 3D…",
+  "Memuat pratinjau 3D…",
+  "Cargando vista previa 3D…"
+ ],
+ "PLAY ON 3D 게임 월드": [
+  "PLAY ON 3D Game World",
+  "PLAY ON 3D ゲームワールド",
+  "PLAY ON 3D 游戏世界",
+  "Thế giới game PLAY ON 3D",
+  "Dunia Game PLAY ON 3D",
+  "Mundo de juegos PLAY ON 3D"
+ ],
+ "📊 내 기록": [
+  "📊 My Records",
+  "📊 わたしの記録",
+  "📊 我的记录",
+  "📊 Bản ghi của tôi",
+  "📊 Riwayat Saya",
+  "📊 Mis registros"
+ ],
+ "🇰🇷 독도 스탬프": [
+  "🇰🇷 Dokdo Stamp",
+  "🇰🇷 独島スタンプ",
+  "🇰🇷 独岛印章",
+  "🇰🇷 Con dấu Dokdo",
+  "🇰🇷 Stempel Dokdo",
+  "🇰🇷 Sello de Dokdo"
+ ],
+ "독도 스탬프 획득!": [
+  "Dokdo stamp earned!",
+  "独島スタンプを獲得！",
+  "获得独岛印章！",
+  "Đã nhận con dấu Dokdo!",
+  "Mendapatkan stempel Dokdo!",
+  "¡Sello de Dokdo obtenido!"
+ ],
+ "독도 박사 인증!": [
+  "Dokdo Expert Certified!",
+  "独島博士認定！",
+  "独岛博士认证！",
+  "Chứng nhận chuyên gia Dokdo!",
+  "Sertifikasi Ahli Dokdo!",
+  "¡Certificado de experto en Dokdo!"
+ ],
+ "독도 행사 맵의 모든 골든벨 스탬프를 모았어요!": [
+  "You collected all the Golden Bell stamps of the Dokdo Event Map!",
+  "独島イベントマップのゴールデンベルスタンプを全部集めました！",
+  "你集齐了独岛活动地图的所有金钟印章！",
+  "Bạn đã thu thập đủ tất cả con dấu Golden Bell của Bản đồ sự kiện Dokdo!",
+  "Kamu mengumpulkan semua stempel Golden Bell di Peta Acara Dokdo!",
+  "¡Reuniste todos los sellos Golden Bell del Mapa del evento Dokdo!"
+ ],
+ "🇰🇷 독도 스탬프 3 / 3": [
+  "🇰🇷 Dokdo Stamp 3 / 3",
+  "🇰🇷 独島スタンプ 3 / 3",
+  "🇰🇷 独岛印章 3 / 3",
+  "🇰🇷 Con dấu Dokdo 3 / 3",
+  "🇰🇷 Stempel Dokdo 3 / 3",
+  "🇰🇷 Sello de Dokdo 3 / 3"
+ ],
+ "도전 계속하기": [
+  "Keep Playing",
+  "挑戦を続ける",
+  "继续挑战",
+  "Tiếp tục thử thách",
+  "Lanjutkan Tantangan",
+  "Seguir jugando"
+ ],
+ "독도 행사 퀴즈에 도전해요!": [
+  "Take on the Dokdo Event quiz!",
+  "独島イベントクイズに挑戦しよう！",
+  "来挑战独岛活动问答吧！",
+  "Thử thách bài đố sự kiện Dokdo nào!",
+  "Ikuti kuis Acara Dokdo!",
+  "¡Atrévete con el quiz del evento Dokdo!"
+ ],
+ "독도 행사": [
+  "Dokdo Event",
+  "独島イベント",
+  "独岛活动",
+  "Sự kiện Dokdo",
+  "Acara Dokdo",
+  "Evento Dokdo"
+ ],
+ "🇰🇷 독도 행사": [
+  "🇰🇷 Dokdo Event",
+  "🇰🇷 独島イベント",
+  "🇰🇷 独岛活动",
+  "🇰🇷 Sự kiện Dokdo",
+  "🇰🇷 Acara Dokdo",
+  "🇰🇷 Evento Dokdo"
+ ],
+ "독도는 우리 땅 · 골든벨 이벤트": [
+  "Dokdo is our land · Golden Bell Event",
+  "独島はわが領土 · ゴールデンベルイベント",
+  "独岛是我们的土地 · 金钟活动",
+  "Dokdo là đất của chúng ta · Sự kiện Golden Bell",
+  "Dokdo adalah tanah kami · Acara Golden Bell",
+  "Dokdo es nuestra tierra · Evento Golden Bell"
+ ],
+ "시작하기": [
+  "Start",
+  "はじめる",
+  "开始",
+  "Bắt đầu",
+  "Mulai",
+  "Empezar"
+ ],
+ "다가와서 누르거나": [
+  "walk up and press",
+  "近づいて押すか",
+  "走近后按",
+  "đến gần và nhấn",
+  "dekati lalu tekan",
+  "acércate y pulsa"
+ ],
+ "클릭": [
+  "or click",
+  "またはクリック",
+  "或点击",
+  "hoặc nhấp",
+  "atau klik",
+  "o haz clic"
+ ],
+ "책상": [
+  "Desk",
+  "机",
+  "书桌",
+  "Bàn học",
+  "Meja",
+  "Escritorio"
+ ],
+ "게임 부스": [
+  "Game Booth",
+  "ゲームブース",
+  "游戏摊位",
+  "Gian hàng game",
+  "Stan Game",
+  "Puesto de juegos"
+ ],
+ "골든벨": [
+  "Golden Bell",
+  "ゴールデンベル",
+  "金钟",
+  "Golden Bell",
+  "Golden Bell",
+  "Golden Bell"
+ ],
+ "포토존": [
+  "Photo Zone",
+  "フォトゾーン",
+  "拍照区",
+  "Khu chụp ảnh",
+  "Zona Foto",
+  "Zona de fotos"
+ ],
+ "홍보관": [
+  "Pavilion",
+  "広報館",
+  "宣传馆",
+  "Nhà trưng bày",
+  "Paviliun",
+  "Pabellón"
+ ],
+ "지원 명령: 앞으로 · 뒤로 · 왼쪽 · 오른쪽 (go forward, back, left, right) · 점프 · 손 흔들어 · 인사 · 앉아 · 일어나 · “무대로 가”": [
+  "Supported commands: forward · back · left · right (go forward, back, left, right) · jump · wave · bow · sit · stand · “go to the stage”",
+  "対応コマンド：前・後ろ・左・右（go forward, back, left, right）・ジャンプ・手を振る・おじぎ・座る・立つ・「ステージへ行く」",
+  "支持指令：前 · 后 · 左 · 右（go forward, back, left, right）· 跳 · 挥手 · 鞠躬 · 坐下 · 站起 · “去舞台”",
+  "Lệnh hỗ trợ: tiến · lùi · trái · phải (go forward, back, left, right) · nhảy · vẫy tay · cúi chào · ngồi · đứng · “đến sân khấu”",
+  "Perintah didukung: maju · mundur · kiri · kanan (go forward, back, left, right) · lompat · lambaikan tangan · membungkuk · duduk · berdiri · “pergi ke panggung”",
+  "Comandos admitidos: adelante · atrás · izquierda · derecha (go forward, back, left, right) · saltar · saludar con la mano · inclinarse · sentarse · levantarse · “ir al escenario”"
+ ],
+ "앞이 막혀 있어요! 다른 방향으로 가거나 “무대로 가”처럼 목적지를 말해 보세요.": [
+  "It's blocked ahead! Try another direction or name a place like “go to the stage”.",
+  "前がふさがっています！別の方向へ進むか、「ステージへ行く」のように目的地を言ってみてください。",
+  "前面被挡住了！试试其他方向，或者像“去舞台”那样说出目的地。",
+  "Phía trước bị chặn! Hãy thử hướng khác hoặc nói đích đến như “đến sân khấu”.",
+  "Jalan di depan terhalang! Coba arah lain atau sebutkan tujuan seperti “pergi ke panggung”.",
+  "¡Está bloqueado delante! Prueba otra dirección o di un destino como “ir al escenario”."
+ ],
+ "가는 길이 막혀 있어요! 다른 방향으로 돌아가 보세요.": [
+  "The path is blocked! Try going around another way.",
+  "行く手がふさがっています！別の方向へ回ってみてください。",
+  "路被挡住了！试着从其他方向绕过去。",
+  "Đường đi bị chặn! Hãy thử đi vòng hướng khác.",
+  "Jalannya terhalang! Coba memutar lewat arah lain.",
+  "¡El camino está bloqueado! Intenta rodear por otra dirección."
+ ],
+ "자리로 가는 길이 막혀 있어요! 다른 방향으로 가 보세요.": [
+  "The way to the seat is blocked! Try another direction.",
+  "席への道がふさがっています！別の方向へ行ってみてください。",
+  "去座位的路被挡住了！试试其他方向。",
+  "Đường đến chỗ ngồi bị chặn! Hãy thử hướng khác.",
+  "Jalan ke tempat duduk terhalang! Coba arah lain.",
+  "¡El camino al asiento está bloqueado! Prueba otra dirección."
+ ],
+ "게임을 나간 뒤에 공간을 옮길 수 있어요": [
+  "You can switch spaces after leaving the game",
+  "ゲームを出てから空間を移動できます",
+  "退出游戏后才能切换空间",
+  "Bạn có thể chuyển không gian sau khi rời trò chơi",
+  "Kamu bisa pindah ruang setelah keluar dari game",
+  "Puedes cambiar de espacio después de salir del juego"
+ ],
+ "게임을 나왔어요": [
+  "Left the game",
+  "ゲームを出ました",
+  "已退出游戏",
+  "Đã rời trò chơi",
+  "Keluar dari game",
+  "Saliste del juego"
+ ],
+ "아바타를 저장했어요! ✨": [
+  "Avatar saved! ✨",
+  "アバターを保存しました！ ✨",
+  "头像已保存！ ✨",
+  "Đã lưu avatar! ✨",
+  "Avatar disimpan! ✨",
+  "¡Avatar guardado! ✨"
+ ],
+ "🔗 친구 초대하기": [
+  "🔗 Invite Friends",
+  "🔗 友だちを招待",
+  "🔗 邀请好友",
+  "🔗 Mời bạn bè",
+  "🔗 Undang Teman",
+  "🔗 Invitar amigos"
+ ],
+ "이 링크를 보내거나 QR을 찍으면 같은 공간·게임·문제 설정으로 바로 입장해요!": [
+  "Send this link or scan the QR code to join instantly with the same space, games, and quiz settings!",
+  "このリンクを送るかQRを読み取ると、同じ空間・ゲーム・問題設定のまますぐ入場できます！",
+  "发送此链接或扫描二维码，就能以相同的空间·游戏·题目设置直接进入！",
+  "Gửi liên kết này hoặc quét mã QR để vào ngay với cùng không gian, trò chơi và câu hỏi!",
+  "Kirim tautan ini atau pindai QR untuk langsung masuk dengan ruang, permainan, dan soal yang sama!",
+  "¡Envía este enlace o escanea el QR para entrar al instante con el mismo espacio, juegos y preguntas!"
+ ],
+ "🏆 랭킹": [
+  "🏆 Ranking",
+  "🏆 ランキング",
+  "🏆 排名",
+  "🏆 Bảng xếp hạng",
+  "🏆 Peringkat",
+  "🏆 Clasificación"
+ ],
+ "게임을 잘하지 않아도 꾸준히 문제를 풀면 학습 랭킹이 올라가요!": [
+  "Even if you're not great at games, solving questions steadily will raise your learning ranking!",
+  "ゲームが得意でなくても、問題をコツコツ解けば学習ランキングが上がります！",
+  "就算不太擅长游戏，坚持答题也能提升学习排名！",
+  "Dù chơi game không giỏi, giải đều câu hỏi sẽ giúp thứ hạng học tập của bạn tăng lên!",
+  "Meski tidak jago bermain, menjawab soal dengan rutin akan menaikkan peringkat belajarmu!",
+  "¡Aunque no se te den bien los juegos, resolver preguntas con constancia sube tu clasificación de aprendizaje!"
+ ],
+ "🧑 내 아바타 꾸미기": [
+  "🧑 Customize My Avatar",
+  "🧑 アバターを着せ替え",
+  "🧑 装扮我的头像",
+  "🧑 Tùy chỉnh avatar",
+  "🧑 Atur Avatar Saya",
+  "🧑 Personalizar mi avatar"
+ ],
+ "🎨 캐릭터 컬러": [
+  "🎨 Character Color",
+  "🎨 キャラクターカラー",
+  "🎨 角色颜色",
+  "🎨 Màu nhân vật",
+  "🎨 Warna Karakter",
+  "🎨 Color del personaje"
+ ],
+ "💇 헤어 스타일": [
+  "💇 Hair Style",
+  "💇 ヘアスタイル",
+  "💇 发型",
+  "💇 Kiểu tóc",
+  "💇 Gaya Rambut",
+  "💇 Peinado"
+ ],
+ "👕 의상 스타일": [
+  "👕 Outfit Style",
+  "👕 服装スタイル",
+  "👕 服装款式",
+  "👕 Trang phục",
+  "👕 Gaya Pakaian",
+  "👕 Estilo de ropa"
+ ],
+ "저장 완료": [
+  "Save",
+  "保存する",
+  "保存",
+  "Lưu",
+  "Simpan",
+  "Guardar"
+ ],
+ "코랄": [
+  "Coral",
+  "コーラル",
+  "珊瑚色",
+  "San hô",
+  "Koral",
+  "Coral"
+ ],
+ "하늘": [
+  "Sky",
+  "スカイ",
+  "天空蓝",
+  "Bầu trời",
+  "Langit",
+  "Cielo"
+ ],
+ "민트": [
+  "Mint",
+  "ミント",
+  "薄荷绿",
+  "Bạc hà",
+  "Mint",
+  "Menta"
+ ],
+ "포도": [
+  "Grape",
+  "ぶどう",
+  "葡萄紫",
+  "Nho",
+  "Anggur",
+  "Uva"
+ ],
+ "레몬": [
+  "Lemon",
+  "レモン",
+  "柠檬黄",
+  "Chanh",
+  "Lemon",
+  "Limón"
+ ],
+ "장미": [
+  "Rose",
+  "ローズ",
+  "玫瑰粉",
+  "Hồng",
+  "Mawar",
+  "Rosa"
+ ],
+ "짧은 머리": [
+  "Short hair",
+  "ショートヘア",
+  "短发",
+  "Tóc ngắn",
+  "Rambut pendek",
+  "Pelo corto"
+ ],
+ "스파이키": [
+  "Spiky",
+  "スパイキー",
+  "刺猬头",
+  "Tóc dựng",
+  "Rambut berduri",
+  "Picos"
+ ],
+ "긴 머리": [
+  "Long hair",
+  "ロングヘア",
+  "长发",
+  "Tóc dài",
+  "Rambut panjang",
+  "Pelo largo"
+ ],
+ "동그리 묶음": [
+  "Bun",
+  "お団子",
+  "丸子头",
+  "Búi tròn",
+  "Sanggul",
+  "Moño"
+ ],
+ "보브": [
+  "Bob",
+  "ボブ",
+  "波波头",
+  "Tóc bob",
+  "Bob",
+  "Bob"
+ ],
+ "야구모자": [
+  "Baseball cap",
+  "キャップ",
+  "棒球帽",
+  "Mũ lưỡi trai",
+  "Topi bisbol",
+  "Gorra de béisbol"
+ ],
+ "반팔 티셔츠": [
+  "T-shirt",
+  "半袖Tシャツ",
+  "短袖T恤",
+  "Áo phông",
+  "Kaos",
+  "Camiseta"
+ ],
+ "후드티": [
+  "Hoodie",
+  "パーカー",
+  "连帽衫",
+  "Áo hoodie",
+  "Hoodie",
+  "Sudadera con capucha"
+ ],
+ "원피스": [
+  "Dress",
+  "ワンピース",
+  "连衣裙",
+  "Váy liền",
+  "Gaun",
+  "Vestido"
+ ],
+ "정장": [
+  "Suit",
+  "スーツ",
+  "西装",
+  "Bộ vest",
+  "Jas",
+  "Traje"
+ ]
+});
+
+/* ==== 🛠️ 2026-12-21 뮤즈 ① 수리 2차 — 입장코드 라벨 ==== */
+Object.assign(DICT, {
+ "입장코드": [
+  "Entry Code",
+  "入場コード",
+  "入场码",
+  "Mã vào phòng",
+  "Kode Masuk",
+  "Código de entrada"
+ ],
+ "✅ 앱 설치됨": [
+  "✅ App installed",
+  "✅ アプリインストール済み",
+  "✅ 已安装应用",
+  "✅ Đã cài ứng dụng",
+  "✅ Aplikasi terpasang",
+  "✅ Aplicación instalada"
+ ]
+});

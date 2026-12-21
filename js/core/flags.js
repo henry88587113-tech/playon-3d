@@ -2,6 +2,7 @@
 // - HTML: installFlagify() 가 화면의 모든 '🇰🇷' 텍스트 노드를 인라인 SVG 태극기로 바꿔 준다. (동적 모달·토스트 포함)
 // - Canvas: drawTaegeukgi(ctx, cx, cy, size) 로 같은 태극기를 그린다. (engine.js makeLabelSprite도 사용)
 // 태극기 도형: 대한민국 정부 고시 태극기 제작 규격(위키미디어 Flag of South Korea.svg, 144×96 기준)을 그대로 사용
+import { t } from './i18n.js?v=20261221-muse1';
 
 const VIEW_W = 144, VIEW_H = 96;
 const ROT = 33.69006752598; // atan(2/3) — 태극·사괘 회전각
@@ -12,7 +13,10 @@ const TAE_BLUE = 'M0 0a12 12 0 1124 0 24 24 0 11-48 0 12 12 0 1024 0';
 
 /** 태극기 SVG 마크업 문자열 (인라인 삽입용, 크기는 CSS .flag-inline 이 글자 크기에 맞춰 조절) */
 export function krFlagSvg(cls = 'flag-inline') {
-  return `<svg class="${cls}" viewBox="-72 -48 144 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="대한민국 태극기" focusable="false">`
+  // aria-label도 현재 언어로 (EN 모드에서 한글 aria-label 누출 방지)
+  let flagLabel = '대한민국 태극기';
+  try { flagLabel = t('대한민국 태극기'); } catch (_) {}
+  return `<svg class="${cls}" viewBox="-72 -48 144 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${flagLabel}" focusable="false">`
     + `<rect x="-72" y="-48" width="144" height="96" rx="7" fill="#ffffff" stroke="#ccd6e8" stroke-width="3.2" vector-effect="non-scaling-stroke"/>`
     + `<g stroke="#000000" stroke-width="4" fill="none">`
     + `<path transform="rotate(${ROT})" d="${TRIGRAM_A}"/>`
@@ -24,7 +28,7 @@ export function krFlagSvg(cls = 'flag-inline') {
     + `</g></svg>`;
 }
 
-export const KR_SVG = krFlagSvg();
+export function KR_SVG() { return krFlagSvg(); }
 
 let _paths = null;
 function getPaths() {
@@ -75,7 +79,7 @@ function roundRectPath(ctx, x, y, w, h, r) {
 
 /** 나라 코드가 대한민국이면 인라인 SVG 태극기, 아니면 이모지 */
 export function flagHtml(code, emoji) {
-  if (code === 'KR') return KR_SVG;
+  if (code === 'KR') return krFlagSvg();
   return emoji || '🌍';
 }
 
@@ -84,7 +88,7 @@ const FLAG_EMOJI = '\u{1F1F0}\u{1F1F7}'; // 🇰🇷
 function makeFlagSvgEl() {
   const wrap = document.createElement('span');
   wrap.className = 'flag-wrap';
-  wrap.innerHTML = KR_SVG;
+  wrap.innerHTML = krFlagSvg();
   return wrap.firstElementChild;
 }
 
@@ -143,5 +147,5 @@ export function installFlagify(root = document.body) {
 
 /** HTML 문자열 안의 '🇰🇷'를 SVG로 바꿔 준다 (observer가 닿지 않는 곳용) */
 export function flagifyHtml(html) {
-  return String(html ?? '').split(FLAG_EMOJI).join(KR_SVG);
+  return String(html ?? '').split(FLAG_EMOJI).join(krFlagSvg());
 }

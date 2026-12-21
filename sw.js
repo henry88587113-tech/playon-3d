@@ -3,14 +3,16 @@
 // · HTML·CSS·JS(앱 껍데기)는 항상 네트워크 우선(no-cache 재검증) → 오프라인일 때만 캐시 사용.
 //   (2026-12-20 mobfix: 예전 cache-first v2 시절의 옛 style.css가 폰에 남아 허브 카드가 깨지던 문제를 뿌리부터 차단)
 // · 나머지 요청은 서비스 워커가 가로채지 않습니다 (항상 최신·원래 성능 그대로).
-const VERSION = 'playon3d-v31-2026-12-21-top3';
-const V = '20261221-top3';
+const VERSION = 'playon3d-v32-2026-12-21-muse1';
+const V = '20261221-muse1';
 const CORE = [
   './',
   './index.html',
   `./css/style.css?v=${V}`,
   `./js/app.js?v=${V}`,
   `./js/core/i18n.js?v=${V}`,
+  `./js/core/lazy-vendor.js?v=${V}`,
+  `./js/screens/home.js?v=${V}`,
   `./js/data/i18n-dict.js?v=${V}`,
   `./js/core/tournament.js?v=${V}`,
   `./js/core/bot-sim.js?v=${V}`,

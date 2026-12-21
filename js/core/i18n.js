@@ -2,7 +2,25 @@
 // · 브라우저 자동번역(notranslate)은 그대로 잠가 두고, 우리 사전으로만 번역합니다.
 // · 화면이 그려진 뒤(DOM) + 나중에 뜨는 모달·퀴즈·토스트(MutationObserver)까지 자동 번역합니다.
 // · 한국어 원문을 기억해 두었다가 언어를 바꾸면 원문에서 다시 번역하므로 전환이 즉시·정확합니다.
-import { DICT, DYN_RULES, PHRASE_EXTRA } from '../data/i18n-dict.js?v=20261221-top3';
+// · 2026-12-21 muse1: 사전(508KB)은 한국어 사용자에겐 필요 없으므로 '다른 언어'일 때만 지연 로딩합니다.
+//   (첫 로딩에서 508KB를 빼서 첫 화면을 빠르게 — lang=ko 이면 사전을 아예 내려받지 않음)
+let DICT = {};
+let DYN_RULES = [];
+let PHRASE_EXTRA = [];
+let dictReady = false;
+let dictPromise = null;
+export function isDictReady() { return dictReady; }
+export function ensureI18nDict() {
+  if (dictReady) return Promise.resolve();
+  if (dictPromise) return dictPromise;
+  dictPromise = import('../data/i18n-dict.js?v=20261221-muse1').then((m) => {
+    DICT = m.DICT || {};
+    DYN_RULES = m.DYN_RULES || [];
+    PHRASE_EXTRA = m.PHRASE_EXTRA || [];
+    dictReady = true;
+  }).catch((e) => { dictPromise = null; console.warn('[i18n] dict load failed:', e && e.message); });
+  return dictPromise;
+}
 
 export const LANGS = [
   { code: 'ko', label: 'KO', name: '한국어', htmlLang: 'ko' },
@@ -85,9 +103,10 @@ export function phraseTranslate(str) {
   return s;
 }
 
-export function setLang(code) {
+export async function setLang(code) {
   if (!LANGS.some((l) => l.code === code)) return;
   if (code === lang) { renderSwitches(); return; }
+  if (code !== 'ko') { await ensureI18nDict(); if (!dictReady) return; }
   lang = code;
   try { localStorage.setItem(LS_KEY, code); } catch (_) {}
   document.documentElement.lang = langInfo().htmlLang;
@@ -205,10 +224,15 @@ function domValue(el, asHtml) {
 function processElement(el) {
   if (!el || el.nodeType !== 1) return;
   const tag = el.tagName;
-  if (SKIP.has(tag)) return;
-  if (el.closest && el.closest('svg')) {
-    if (String(tag).toLowerCase() === 'svg') processAttrs(el); // 태극기 SVG의 aria-label 등
+  if (SKIP.has(tag)) {
+    // CANVAS·TEXTAREA 등 건너뛰는 태그도 aria-label·placeholder 같은 속성은 번역합니다
+    try { processAttrs(el); } catch (_) {}
     return;
+  }
+  if (el.closest && el.closest('svg')) {
+    const tgUp = String(tag).toUpperCase();
+    if (tgUp === 'SVG') { processAttrs(el); el.querySelectorAll('text').forEach((tx) => { try { processElement(tx); } catch (_) {} }); return; }
+    if (tgUp !== 'TEXT') return; // SVG 안의 <text> 라벨(예: 독도 행사)만 번역 대상으로 허용
   }
   if (el.getAttribute && el.getAttribute('data-i18n-skip') === '1') return;
   processAttrs(el);
@@ -383,10 +407,13 @@ export function mountLangSwitch(root) {
   bindLangSwitch(root); bindLangSwitch(document);
 }
 
-export function initI18n() {
+export async function initI18n() {
   document.documentElement.lang = langInfo().htmlLang;
   installI18nObserver();
-  if (lang !== 'ko') retranslateAll();
+  if (lang !== 'ko') {
+    await ensureI18nDict();
+    retranslateAll();
+  }
 }
 
 // ---------------- QA용: 화면에 보이는 '번역이 필요한 한국어 블록' 수집 ----------------

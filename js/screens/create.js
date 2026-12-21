@@ -1,16 +1,16 @@
 // PLAY ON 3D — 간편 방 만들기 (3단계 마법사: 공간 → 게임 → 문제 → 방 코드·링크·QR 발급)
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261221-top3';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261221-top3';
-import { BUILTIN_QUESTIONS, SUBJECTS } from '../data/questions.js?v=20261221-top3';
-import { spaceArt, gameArt } from '../core/art.js?v=20261221-top3';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261221-muse1';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261221-muse1';
+import { BUILTIN_QUESTIONS, SUBJECTS } from '../data/questions.js?v=20261221-muse1';
+import { spaceArt, gameArt } from '../core/art.js?v=20261221-muse1';
 import {
   createRoom, inviteUrl, getCustomQuestions, addCustomQuestions, removeCustomQuestion,
   normalizeText, uid,
-} from '../core/store.js?v=20261221-top3';
-import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, buildQuestionFromForm, TYPE_LABEL, triggerDownload } from '../core/question-bank.js?v=20261221-top3';
-import { qrSvg } from '../core/qr.js?v=20261221-top3';
-import { toast, esc, copyText } from '../core/ui.js?v=20261221-top3';
-import { mountOwnerGuard } from '../core/admin-guard.js?v=20261221-top3';
+} from '../core/store.js?v=20261221-muse1';
+import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, buildQuestionFromForm, TYPE_LABEL, triggerDownload } from '../core/question-bank.js?v=20261221-muse1';
+import { qrSvg } from '../core/qr.js?v=20261221-muse1';
+import { toast, esc, copyText } from '../core/ui.js?v=20261221-muse1';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261221-muse1';
 
 // 각 미니게임 고유 실제 3D 캡처 썸네일 (메인 페이지와 동일 · 실패 시 gameArt SVG로 자동 폴백)
 const GAME_IMG = {
@@ -372,7 +372,7 @@ export function mountCreate(root, app) {
     }
     e.target.value = '';
   });
-  $('#dl-sample-xlsx').addEventListener('click', () => { downloadSampleXLSX(); toast('샘플 양식(.xlsx)을 저장했어요', 'ok'); });
+  $('#dl-sample-xlsx').addEventListener('click', async () => { await downloadSampleXLSX(); toast('샘플 양식(.xlsx)을 저장했어요', 'ok'); });
   $('#dl-sample-csv').addEventListener('click', () => {
     downloadSampleCSV(); toast('샘플 양식(.csv)을 저장했어요', 'ok');
   });

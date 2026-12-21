@@ -2632,3 +2632,50 @@ body.vmode-voice #toast-wrap { bottom: 120px; }
   .top3-order { font-size: 11.5px; padding: 7px 10px; }
   .btn-share { font-size: 12.5px; padding: 9px 12px; }
 }
+
+
+/* =========================================================
+   2026-12-21 muse1 — 모바일 헤더 슬림화 · 핵심 CTA 1개 강조 · 3D 미리보기 첫 화면 노출 · 부팅 진행 막대
+   ========================================================= */
+.hero-quick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.hero-quick-chip{display:inline-flex;align-items:center;gap:5px;border:2px solid #d9e6ff;background:#fff;color:#2d55c8;font-weight:800;font-size:14px;padding:9px 14px;border-radius:999px;cursor:pointer;box-shadow:0 4px 12px rgba(40,90,180,.10);white-space:nowrap;line-height:1.15;text-decoration:none}
+.hero-quick-chip:hover{background:#f2f7ff;transform:translateY(-1px)}
+.hero-quick-chip.is-hot{border-color:#ffc94d;background:linear-gradient(135deg,#fff8e6,#fff);color:#a55600}
+.btn-hero-main{font-size:19px;padding:18px 34px;letter-spacing:-.01em}
+.hero-canvas-load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:13.5px;color:#3159e0;background:linear-gradient(180deg,rgba(123,208,255,.55),rgba(255,233,244,.75));z-index:2}
+.hcl-spin{width:34px;height:34px;border-radius:50%;border:4px solid rgba(49,89,224,.22);border-top-color:#4f7cff;animation:hclSpin .8s linear infinite}
+@keyframes hclSpin{to{transform:rotate(360deg)}}
+#boot-loading .boot-step{display:block}
+#boot-loading .boot-meta{display:flex}
+@media (max-width:900px){
+  .landing-nav{flex-wrap:nowrap !important;row-gap:0 !important;gap:6px !important;padding:8px 12px !important;padding-top:max(8px,env(safe-area-inset-top)) !important}
+  .landing-nav .brand{gap:7px;flex:0 0 auto}
+  .landing-nav .brand-mark{width:32px;height:32px;border-radius:10px;font-size:17px}
+  .landing-nav .brand-name{font-size:17px}
+  .landing-nav .nav-cta{display:none}
+  .landing-nav .install-slot{order:2;margin-left:auto;flex:0 0 auto}
+  .landing-nav .lang-slot{order:3;flex:0 0 auto;margin-left:0}
+  .landing-nav .pwa-install-btn{padding:8px 9px;font-size:14px;min-height:36px;line-height:1}
+  .landing-nav .pwa-install-btn .pwa-label{display:none}
+  .landing-nav .lang-pick{min-height:36px;font-size:12.5px;padding:0 24px 0 9px;gap:4px}
+  .landing-nav .lang-pick .lp-globe{font-size:14px}
+  .landing-nav .lang-pick .lp-caret{right:9px}
+  .hero{padding:18px 4vw 12px !important;gap:14px !important}
+  .hero-badge{font-size:12px;padding:5px 11px}
+  .hero h1{font-size:30px !important;margin:10px 0 8px;line-height:1.13}
+  .hero-sub{font-size:14.5px;line-height:1.45;margin:0 0 14px}
+  .hero-cta{margin-bottom:8px}
+  .hero-cta .btn{width:100%}
+  .btn-hero-main{font-size:17px;padding:15px 22px}
+  .hero-quick{gap:6px;margin-bottom:10px}
+  .hero-quick-chip{font-size:12.5px;padding:7px 11px}
+  .hero-points{font-size:12.5px;gap:3px}
+  .hero-chip{font-size:11.5px;padding:6px 10px}
+  .hero-live-tag{font-size:11.5px;padding:6px 11px;top:10px;left:10px}
+  .hero-canvas-wrap{height:auto;aspect-ratio:16/9;min-height:190px;border-radius:22px;border-width:4px}
+  #spaces, #games, #research, #reviews, #live-venues, #how, #dokdo, #dokdo-global-banner, #top3 { scroll-margin-top: 64px !important; }
+}
+@media (max-width:390px){
+  .hero h1{font-size:28px !important}
+  .hero-sub{font-size:13.5px}
+}

@@ -3,18 +3,18 @@
 //   로그아웃 상태 = 관리자 로그인 게이트, 다른 계정 = 접근 권한 없음 카드 (관리 데이터 0건 렌더).
 // · ⚠️ 화면 잠금은 클라이언트 UI 보호이며, 실제 Firestore 데이터 보호는 Firestore 보안 규칙이 담당합니다.
 // · 로그인 후: 실제 플레이 기록(이 기기 저장) + 데모 학생을 합쳐 핵심 지표 · 과목별 정답률 · 미션 상태 · 엑셀 다운로드를 제공
-import { buildAdminStats, studentTotals, missionStatus, GOAL, onStoreChange, resetRecords, getCustomQuestions, getRentalByCode, getDokdoStats, seedDemoSessions, clearDemoSessions, demoSummary, getVenueActivity } from '../core/store.js?v=20261221-top3';
-import { DOKDO_COURSES, COURSE_MAP } from '../data/dokdo-global.js?v=20261221-top3';
-import { GAME_MAP } from '../data/games.js?v=20261221-top3';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261221-top3';
-import { exportLearningReport } from '../core/excel.js?v=20261221-top3';
-import { downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261221-top3';
-import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261221-top3';
-import { toast, esc, fmtTime, fmtDate } from '../core/ui.js?v=20261221-top3';
-import { isOwnerUser } from '../core/admin-guard.js?v=20261221-top3';
-import { getAuthUser, subscribeAuth, initAuth, signInEmail, signInGoogle, signOutAuth, authErrorMessage, preloadGoogleSdk } from '../core/auth.js?v=20261221-top3';
-import { applyI18n, mountLangSwitch } from '../core/i18n.js?v=20261221-top3';
-import { mountInstallButtons } from '../core/pwa.js?v=20261221-top3';
+import { buildAdminStats, studentTotals, missionStatus, GOAL, onStoreChange, resetRecords, getCustomQuestions, getRentalByCode, getDokdoStats, seedDemoSessions, clearDemoSessions, demoSummary, getVenueActivity } from '../core/store.js?v=20261221-muse1';
+import { DOKDO_COURSES, COURSE_MAP } from '../data/dokdo-global.js?v=20261221-muse1';
+import { GAME_MAP } from '../data/games.js?v=20261221-muse1';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261221-muse1';
+import { exportLearningReport } from '../core/excel.js?v=20261221-muse1';
+import { downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261221-muse1';
+import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261221-muse1';
+import { toast, esc, fmtTime, fmtDate } from '../core/ui.js?v=20261221-muse1';
+import { isOwnerUser } from '../core/admin-guard.js?v=20261221-muse1';
+import { getAuthUser, subscribeAuth, initAuth, signInEmail, signInGoogle, signOutAuth, authErrorMessage, preloadGoogleSdk } from '../core/auth.js?v=20261221-muse1';
+import { applyI18n, mountLangSwitch } from '../core/i18n.js?v=20261221-muse1';
+import { mountInstallButtons } from '../core/pwa.js?v=20261221-muse1';
 
 const GAME_NAME = (id) => (GAME_MAP[id] ? `${GAME_MAP[id].emoji} ${GAME_MAP[id].name}` : id === 'dokdoQuiz' ? '🇰🇷 독도 골든벨' : id);
 
@@ -376,9 +376,9 @@ function mountDashboard(root, app, params = {}) {
 
   $('#adm-demo-toggle').addEventListener('change', (e) => { includeDemo = e.target.checked; openPid = null; render(); });
   root.querySelectorAll('.adm-tab').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.admTab; render(); window.scrollTo(0, 0); }));
-  $('#adm-excel').addEventListener('click', () => {
+  $('#adm-excel').addEventListener('click', async () => {
     try {
-      const res = exportLearningReport({ includeDemo, code: rentalCode, title: rental ? `${rental.org} · ${rental.name}` : null });
+      const res = await exportLearningReport({ includeDemo, code: rentalCode, title: rental ? `${rental.org} · ${rental.name}` : null });
       window.__lastExcel = res.filename;
       toast(`엑셀 파일을 저장했어요: ${res.filename}`, 'ok', 3200);
     } catch (e) {
@@ -386,7 +386,7 @@ function mountDashboard(root, app, params = {}) {
       toast('엑셀 저장에 실패했어요: ' + e.message, 'err');
     }
   });
-  $('#adm-sample').addEventListener('click', () => { downloadSampleXLSX(); toast('문제 샘플 양식(.xlsx)을 저장했어요', 'ok'); });
+  $('#adm-sample').addEventListener('click', async () => { await downloadSampleXLSX(); toast('문제 샘플 양식(.xlsx)을 저장했어요', 'ok'); });
   root.querySelectorAll('#adm-rank-tabs .rank-tab').forEach((b) => b.addEventListener('click', () => { rankTab = b.dataset.rankTab; render(); }));
   $('#adm-reset').addEventListener('click', () => {
     resetRecords();

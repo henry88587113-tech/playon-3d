@@ -1,8 +1,9 @@
 // PLAY ON 3D — 관리자 학습 결과 엑셀(.xlsx) 내보내기 (SheetJS, 로컬 번들)
-import { buildAdminStats, studentTotals, missionStatus, GOAL, getDokdoStats, getVenueActivity } from './store.js?v=20261221-top3';
-import { SUBJECTS } from '../data/questions.js?v=20261221-top3';
-import { COURSE_MAP, COUNTRIES } from '../data/dokdo-global.js?v=20261221-top3';
-import { TYPE_LABEL } from './question-bank.js?v=20261221-top3';
+import { buildAdminStats, studentTotals, missionStatus, GOAL, getDokdoStats, getVenueActivity } from './store.js?v=20261221-muse1';
+import { SUBJECTS } from '../data/questions.js?v=20261221-muse1';
+import { COURSE_MAP, COUNTRIES } from '../data/dokdo-global.js?v=20261221-muse1';
+import { TYPE_LABEL } from './question-bank.js?v=20261221-muse1';
+import { ensureXlsx } from './lazy-vendor.js?v=20261221-muse1';
 
 function fmtDur(ms) {
   const min = Math.floor(ms / 60000);
@@ -164,8 +165,11 @@ export function buildWorkbook({ includeDemo = true, code = null, title = null } 
   return wb;
 }
 
-export function exportLearningReport({ includeDemo = true, code = null, title = null } = {}) {
-  const XLSX = window.XLSX;
+export async function exportLearningReport({ includeDemo = true, code = null, title = null } = {}) {
+  // 엑셀 도구는 내보내기 버튼을 눌렀을 때만 내려받습니다 (첫 화면 로딩에서 제외)
+  let XLSX = null;
+  try { XLSX = await ensureXlsx(); } catch (_) { XLSX = window.XLSX || null; }
+  if (!XLSX) throw new Error('엑셀 도구를 불러오지 못했어요.');
   const wb = buildWorkbook({ includeDemo, code, title });
   const d = new Date();
   const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;

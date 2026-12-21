@@ -1,4 +1,5 @@
 // PLAY ON 3D — 공통 UI 유틸 (토스트, 모달, 포맷)
+import { t } from './i18n.js?v=20261221-muse1';
 
 export function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -36,7 +37,10 @@ export function toast(msg, kind = 'ok', ms = 2400) {
   const el = document.createElement('div');
   el.className = `toast toast-${kind}`;
   el.setAttribute('role', 'status');
-  el.textContent = msg;
+  // 토스트는 #app 바깥(toast-wrap)에 붙어 i18n 자동 번역 대상이 아니므로 여기서 t()를 적용합니다.
+  let shown = String(msg ?? '');
+  try { shown = t(shown); } catch (_) {}
+  el.textContent = shown;
   wrap.appendChild(el);
   requestAnimationFrame(() => el.classList.add('show'));
   setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 300); }, ms);

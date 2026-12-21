@@ -1,6 +1,7 @@
 // PLAY ON 3D — 문제은행 관리 (내장 문제 + CSV/엑셀 업로드 + 직접 추가 + 샘플 양식)
-import { BUILTIN_QUESTIONS, SAMPLE_ROWS } from '../data/questions.js?v=20261221-top3';
-import { getCustomQuestions, addCustomQuestions, normalizeText, uid } from './store.js?v=20261221-top3';
+import { BUILTIN_QUESTIONS, SAMPLE_ROWS } from '../data/questions.js?v=20261221-muse1';
+import { getCustomQuestions, addCustomQuestions, normalizeText, uid } from './store.js?v=20261221-muse1';
+import { ensureXlsx } from './lazy-vendor.js?v=20261221-muse1';
 
 export function loadXLSX() {
   return window.XLSX || null;
@@ -101,7 +102,9 @@ export function rowsToQuestions(rows) {
 
 // 파일(.csv/.xlsx/.xls) → 행 배열
 export async function parseQuestionFile(file) {
-  const XLSX = loadXLSX();
+  // 엑셀 도구(882KB)는 파일을 올릴 때만 내려받습니다 (첫 화면 로딩에서 제외)
+  let XLSX = null;
+  try { XLSX = await ensureXlsx(); } catch (_) { XLSX = window.XLSX || null; }
   if (!XLSX) return { questions: [], errors: ['엑셀 도구를 불러오지 못했어요.'] };
   const buf = await file.arrayBuffer();
   let wb;
@@ -135,9 +138,10 @@ export function downloadSampleCSV() {
   const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
   triggerDownload(blob, 'playon-3d-문제양식.csv');
 }
-export function downloadSampleXLSX() {
-  const XLSX = loadXLSX();
-  if (!XLSX) return;
+export async function downloadSampleXLSX() {
+  let XLSX = null;
+  try { XLSX = await ensureXlsx(); } catch (_) { XLSX = window.XLSX || null; }
+  if (!XLSX) return null;
   const ws = XLSX.utils.aoa_to_sheet(SAMPLE_ROWS);
   ws['!cols'] = [{ wch: 12 }, { wch: 10 }, { wch: 40 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 16 }, { wch: 36 }];
   const wb = XLSX.utils.book_new();

@@ -1,39 +1,39 @@
 // PLAY ON 3D — 3D 게임 월드 화면 (공간 이동 · 아바타 이동 · 자동 설치 게임 부스 · 아바타/랭킹 · 독도 골든벨)
-import { THREE, createStage } from '../three/engine.js?v=20261221-top3';
-import { buildWorld } from '../three/worlds.js?v=20261221-top3';
-import { createAvatar, AVATAR_COLORS, HAIR_STYLES, OUTFIT_STYLES } from '../three/avatar.js?v=20261221-top3';
-import { SPACE_MAP } from '../data/spaces.js?v=20261221-top3';
-import { GAME_MAP } from '../data/games.js?v=20261221-top3';
+import { THREE, createStage } from '../three/engine.js?v=20261221-muse1';
+import { buildWorld } from '../three/worlds.js?v=20261221-muse1';
+import { createAvatar, AVATAR_COLORS, HAIR_STYLES, OUTFIT_STYLES } from '../three/avatar.js?v=20261221-muse1';
+import { SPACE_MAP } from '../data/spaces.js?v=20261221-muse1';
+import { GAME_MAP } from '../data/games.js?v=20261221-muse1';
 import {
   roomFromInvite, getRoom, saveRoom, DOKDO_PRESET, getProfile, saveProfile,
   recordVisit, recordGame, recordSession, getRecords, getRentalBySlug,
-} from '../core/store.js?v=20261221-top3';
-import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261221-top3';
-import { trackLiveActivity } from '../core/live-activity-tracker.js?v=20261221-top3';
-import { mountOwnerGuard } from '../core/admin-guard.js?v=20261221-top3';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261221-top3';
-import { t, applyI18n, getLang } from '../core/i18n.js?v=20261221-top3';
-import { mountModeToggle, getControlMode } from '../core/control-mode.js?v=20261221-top3';
-import { createActionQueue } from '../core/action-queue.js?v=20261221-top3';
-import { speechSupported, createRecognizer, parseCommandChain, SPEECH_LANG } from '../core/voice.js?v=20261221-top3';
-import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261221-top3';
-import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261221-top3';
-import { toast, esc, openModal, closeModal, isModalOpen, fmtTime, copyText } from '../core/ui.js?v=20261221-top3';
-import { isWebGLError, reportWebGLError, showWebGLFallback } from '../core/webgl-fallback.js?v=20261221-top3';
-import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261221-top3';
-import { inviteUrl, roomLinkPayload } from '../core/store.js?v=20261221-top3';
-import { qrSvg } from '../core/qr.js?v=20261221-top3';
-import { createRun100 } from '../games/run100.js?v=20261221-top3';
-import { createHurdle } from '../games/hurdle.js?v=20261221-top3';
-import { createRelay } from '../games/relay.js?v=20261221-top3';
-import { createGourd } from '../games/gourd.js?v=20261221-top3';
-import { createEscape } from '../games/escape.js?v=20261221-top3';
-import { createCooking } from '../games/cooking.js?v=20261221-top3';
-import { createConvenience } from '../games/convenience.js?v=20261221-top3';
-import { createBasketball } from '../games/basketball.js?v=20261221-top3';
-import { createSoccer } from '../games/soccer.js?v=20261221-top3';
-import { createSwimming } from '../games/swimming.js?v=20261221-top3';
-import { createBowling } from '../games/bowling.js?v=20261221-top3';
+} from '../core/store.js?v=20261221-muse1';
+import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261221-muse1';
+import { trackLiveActivity } from '../core/live-activity-tracker.js?v=20261221-muse1';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261221-muse1';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261221-muse1';
+import { t, applyI18n, getLang } from '../core/i18n.js?v=20261221-muse1';
+import { mountModeToggle, getControlMode } from '../core/control-mode.js?v=20261221-muse1';
+import { createActionQueue } from '../core/action-queue.js?v=20261221-muse1';
+import { speechSupported, createRecognizer, parseCommandChain, SPEECH_LANG } from '../core/voice.js?v=20261221-muse1';
+import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261221-muse1';
+import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261221-muse1';
+import { toast, esc, openModal, closeModal, isModalOpen, fmtTime, copyText } from '../core/ui.js?v=20261221-muse1';
+import { isWebGLError, reportWebGLError, showWebGLFallback } from '../core/webgl-fallback.js?v=20261221-muse1';
+import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261221-muse1';
+import { inviteUrl, roomLinkPayload } from '../core/store.js?v=20261221-muse1';
+import { qrSvg } from '../core/qr.js?v=20261221-muse1';
+import { createRun100 } from '../games/run100.js?v=20261221-muse1';
+import { createHurdle } from '../games/hurdle.js?v=20261221-muse1';
+import { createRelay } from '../games/relay.js?v=20261221-muse1';
+import { createGourd } from '../games/gourd.js?v=20261221-muse1';
+import { createEscape } from '../games/escape.js?v=20261221-muse1';
+import { createCooking } from '../games/cooking.js?v=20261221-muse1';
+import { createConvenience } from '../games/convenience.js?v=20261221-muse1';
+import { createBasketball } from '../games/basketball.js?v=20261221-muse1';
+import { createSoccer } from '../games/soccer.js?v=20261221-muse1';
+import { createSwimming } from '../games/swimming.js?v=20261221-muse1';
+import { createBowling } from '../games/bowling.js?v=20261221-muse1';
 
 const GAME_FACTORY = { run100: createRun100, hurdle: createHurdle, relay: createRelay, gourd: createGourd, escape: createEscape, cooking: createCooking, convenience: createConvenience, basketball: createBasketball, soccer: createSoccer, swimming: createSwimming, bowling: createBowling };
 
@@ -81,7 +81,7 @@ export function mountWorld(root, app, params = {}) {
       </div>
       <div class="world-subrow">
         <div class="world-game-chips" id="w-game-chips"></div>
-        <div class="world-dokdo-hud" id="w-dokdo-hud" hidden>🇰🇷 독도 스탬프 <b id="w-stamp">0</b> / 3</div>
+        <div class="world-dokdo-hud" id="w-dokdo-hud" hidden><span>🇰🇷 독도 스탬프</span> <b id="w-stamp">0</b> / 3</div>
         <div class="vmode-bar" id="w-vmode"></div>
       </div>
     </header>
@@ -313,11 +313,19 @@ export function mountWorld(root, app, params = {}) {
   function cancelMotion() {
     if (motion || motionResolve) { motion = null; const fn = motionResolve; motionResolve = null; if (fn) fn(false); }
   }
+  // 🧭 명령이 실패했을 때 조용히 무시하지 않고 보여 주는 “지원 명령” 안내 (text/voice 공통)
+  const CMD_GUIDE = '지원 명령: 앞으로 · 뒤로 · 왼쪽 · 오른쪽 (go forward, back, left, right) · 점프 · 손 흔들어 · 인사 · 앉아 · 일어나 · “무대로 가”';
+  const DIR_LABEL = { forward: '⬆️ 앞으로 가요', back: '⬇️ 뒤로 가요', left: '⬅️ 왼쪽으로 가요', right: '➡️ 오른쪽으로 가요' };
+  function cmdHelpToast() {
+    toast(t('무슨 명령인지 모르겠어요. 예) “벤치에 앉아”, “무대로 가”, “손 흔들어”') + ' ' + t(CMD_GUIDE), 'err');
+  }
   function walkToPoint(tx, tz, { speed = 4.6, faceYaw = null, onArrive = null } = {}) {
     cancelMotion();
     player.faceTarget = null;
     return new Promise((resolve) => {
-      motion = { tx, tz, speed, faceYaw, onArrive, avoidT: 0, avoidSign: 0, stuckT: 0 };
+      const dist0 = Math.hypot(tx - player.x, tz - player.z);
+      // 막힘/시간 초과 안전장치(2026-12-21 muse1): 벽에 막혀 영원히 멈춤 상태로 남지 않도록
+      motion = { tx, tz, speed, faceYaw, onArrive, avoidT: 0, avoidSign: 0, stuckT: 0, stuckAcc: 0, elapsed: 0, maxDur: Math.max(1.9, dist0 / Math.max(0.5, speed) * 2.6 + 1.2) };
       motionResolve = resolve;
     });
   }
@@ -348,7 +356,8 @@ export function mountWorld(root, app, params = {}) {
     // 1) 좌석 앞·뒤의 자유 지점까지 정확히 걷기
     const ax = seat.approach ? seat.approach.x : seat.x; const az = seat.approach ? seat.approach.z : seat.z;
     const ok = await walkToPoint(ax, az, { speed: 4.4, faceYaw: seat.rotY });
-    if (ctx.cancelled() || !ok) return false;
+    if (ctx.cancelled()) return false;
+    if (!ok) { toast(t('자리로 가는 길이 막혀 있어요! 다른 방향으로 가 보세요.') + ' ' + t(CMD_GUIDE), 'err'); return false; }
     // 2) 좌판 윗면 높이 y에 정확히 착석 (0.3초 동안 미끄러지듯 앉음)
     player.sitGlide = {
       fromX: player.x, fromZ: player.z, fromY: player.y, fromRot: player.facing,
@@ -402,8 +411,11 @@ export function mountWorld(root, app, params = {}) {
         : cmd.dir === 'right' ? { x: rx, z: rz }
         : cmd.dir === 'back' ? { x: -fx, z: -fz } : { x: fx, z: fz };
       const dist = 2.4;
+      // 이동 시작 피드백 — 예전에는 성공해도 아무 말이 없어 “무반응”처럼 보였습니다
+      toast(t(DIR_LABEL[cmd.dir] || '⬆️ 앞으로 가요'), 'ok', 1200);
       const ok = await walkToPoint(player.x + v.x * dist, player.z + v.z * dist, { speed: 4.6 });
-      if (ctx.cancelled() || !ok) return;
+      if (ctx.cancelled()) return;
+      if (!ok) { toast(t('앞이 막혀 있어요! 다른 방향으로 가거나 “무대로 가”처럼 목적지를 말해 보세요.') + ' ' + t(CMD_GUIDE), 'err', 3600); return; }
       await ctx.sleep(90);
       return;
     }
@@ -413,20 +425,21 @@ export function mountWorld(root, app, params = {}) {
       const tx = tg.standX != null ? tg.standX : (tg.x != null ? tg.x : player.x);
       const tz = tg.standZ != null ? tg.standZ : (tg.z != null ? tg.z : player.z);
       const ok = await walkToPoint(tx, tz, { speed: 4.6, faceYaw: tg.faceYaw != null ? tg.faceYaw : null });
-      if (ctx.cancelled() || !ok) return;
+      if (ctx.cancelled()) return;
+      if (!ok) { toast(t('가는 길이 막혀 있어요! 다른 방향으로 돌아가 보세요.') + ' ' + t(CMD_GUIDE), 'err', 3600); return; }
       const label = tg.label ? t(tg.label) : '';
       toast(`📍 ${t('도착!')}${label ? ` · ${label}` : ''}`, 'ok');
       await ctx.sleep(120);
       return;
     }
-    toast(t('무슨 명령인지 모르겠어요. 예) “벤치에 앉아”, “무대로 가”, “손 흔들어”'), 'err');
+    cmdHelpToast();
   }
 
   function handleCommand(raw) {
     const text = String(raw || '').trim();
     if (!text) return [];
     const cmds = parseCommandChain(text, ctxPoints());
-    if (!cmds.length) { toast(t('무슨 명령인지 모르겠어요. 예) “벤치에 앉아”, “무대로 가”, “손 흔들어”'), 'err'); return []; }
+    if (!cmds.length) { cmdHelpToast(); return []; }
     const steps = cmds.map((cmd) => ({ label: cmd.text || text, run: (ctx) => runCommand(cmd, ctx) }));
     queue.run(steps);
     return cmds;
@@ -549,7 +562,7 @@ export function mountWorld(root, app, params = {}) {
   }
 
   function switchSpace(spaceId) {
-    if (activeGame) { toast('게임을 나간 뒤에 공간을 옮길 수 있어요', 'err'); return; }
+    if (activeGame) { toast(t('게임을 나간 뒤에 공간을 옮길 수 있어요'), 'err'); return; }
     if (spaceId === currentSpace || !room.spaces.includes(spaceId)) return;
     const fade = $('#w-fade');
     fade.classList.add('on');
@@ -717,7 +730,7 @@ export function mountWorld(root, app, params = {}) {
   $('#game-quit-btn').addEventListener('click', () => {
     if (!activeGame) return;
     cleanupGame();
-    toast('게임을 나왔어요', 'ok');
+    toast(t('게임을 나왔어요'), 'ok');
   });
 
   // ---------------- 독도 골든벨 (특별 퀴즈) ----------------
@@ -741,7 +754,7 @@ export function mountWorld(root, app, params = {}) {
       </div>`, { cls: 'modal-cert' });
       document.querySelector('#cert-close').addEventListener('click', closeModal);
     } else {
-      toast(`🇰🇷 독도 스탬프 획득! (${stamps} / 3)`, 'ok');
+      toast(`🇰🇷 ${t('독도 스탬프 획득!')} (${stamps} / 3)`, 'ok');
     }
   }
 
@@ -817,7 +830,7 @@ export function mountWorld(root, app, params = {}) {
     openModal(`<div class="invite-modal notranslate" translate="no">
       <h3>🔗 친구 초대하기</h3>
       <p>이 링크를 보내거나 QR을 찍으면 <b>같은 공간·게임·문제 설정</b>으로 바로 입장해요!</p>
-      <div class="invite-code">방 코드 <b>${esc(room.code)}</b></div>
+      <div class="invite-code"><span>방 코드</span> <b>${esc(room.code)}</b></div>
       <div class="link-row"><input type="text" id="inv-link" readonly value="${esc(validUrl)}"><button type="button" class="btn btn-copy" id="inv-copy">📋 복사</button></div>
       <div class="done-qr">${qrSvg(validUrl, { cell: 5, margin: 2 })}</div>
       <button type="button" class="btn btn-white" id="inv-close">닫기</button>
@@ -831,7 +844,7 @@ export function mountWorld(root, app, params = {}) {
     const temp = { ...cur.avatar };
     openModal(`<div class="avatar-modal notranslate" translate="no">
       <h3>🧑 내 아바타 꾸미기</h3>
-      <label class="av-name-label">이름 <input type="text" id="av-name" maxlength="12" value="${esc(cur.name)}"></label>
+      <label class="av-name-label"><span>이름</span> <input type="text" id="av-name" maxlength="12" value="${esc(cur.name)}"></label>
       <div class="av-sec"><span class="av-label">🎨 캐릭터 컬러</span>
         <div class="swatches">${AVATAR_COLORS.map((c) => `<button type="button" class="swatch ${temp.color === c.hex ? 'on' : ''}" data-color="${c.hex}" style="background:${c.hex}" title="${c.name}"><span>${c.name}</span></button>`).join('')}</div>
       </div>
@@ -951,6 +964,7 @@ export function mountWorld(root, app, params = {}) {
 
     if (motion && !paused) {
       // 등록 지점 좌표로 정밀하게 걷기 (도착하면 faceYaw 로 정면 회전)
+      motion.elapsed += dt;
       const dx = motion.tx - player.x; const dz = motion.tz - player.z;
       const dist = Math.hypot(dx, dz);
       if (dist < 0.14) {
@@ -975,14 +989,23 @@ export function mountWorld(root, app, params = {}) {
         const movedLen = Math.hypot(nx - player.x, nz - player.z);
         if (movedLen < step * 0.4) {
           motion.stuckT += dt;
+          motion.stuckAcc = (motion.stuckAcc || 0) + dt;
           if (motion.stuckT > 0.16 && motion.avoidT <= 0) {
             motion.avoidT = 0.55; motion.stuckT = 0;
             if (!motion.avoidSign) motion.avoidSign = (player.x * dirZ - player.z * dirX) > 0 ? 1 : -1;
           }
-        } else motion.stuckT = Math.max(0, motion.stuckT - dt * 0.5);
+        } else {
+          motion.stuckT = Math.max(0, motion.stuckT - dt * 0.5);
+          motion.stuckAcc = Math.max(0, (motion.stuckAcc || 0) - dt * 0.5);
+        }
         player.x = nx; player.z = nz;
         player.facing = lerpAngle(player.facing, Math.atan2(dirX, dirZ), Math.min(1, dt * 10));
         player.speed = motion.speed;
+        // 2026-12-21 muse1: 벽·경계에 막혀 0.9초 이상 꼼짝 못 하면 실패로 끝내고 안내 메시지를 띄웁니다
+        if ((motion.stuckAcc || 0) > 0.9 || motion.elapsed > motion.maxDur) {
+          player.speed = 0;
+          finishMotion(false);
+        }
       }
     } else if (inputMoving && !paused) {
       player.faceTarget = null;
@@ -1057,7 +1080,7 @@ export function mountWorld(root, app, params = {}) {
         if (near) {
           promptEl.hidden = false;
           promptEl.style.setProperty('--pc', near.color || '#4f7cff');
-          promptEl.innerHTML = `<span class="prompt-emoji">${near.type === 'special' ? '🎓' : '▶'}</span> <b>${esc(near.label)}</b> 시작하기 <small>다가와서 누르거나 <kbd>E</kbd> / 클릭</small>`;
+          promptEl.innerHTML = `<span class="prompt-emoji">${near.type === 'special' ? '🎓' : '▶'}</span> <b>${esc(t(near.label))}</b> <span>${t('시작하기')}</span> <small><span>${t('다가와서 누르거나')}</span> <kbd>E</kbd> / <span>${t('클릭')}</span></small>`;
         } else promptEl.hidden = true;
       }
     }

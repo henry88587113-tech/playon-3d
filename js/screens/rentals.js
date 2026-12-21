@@ -1,17 +1,17 @@
 // PLAY ON 3D — 대여 공간 (플레이온 가맹점 스타일: 기관 전용 상설 3D 공간 생성·입장·초대·통계)
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261221-top3';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261221-top3';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261221-top3';
-import { spaceArt } from '../core/art.js?v=20261221-top3';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261221-muse1';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261221-muse1';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261221-muse1';
+import { spaceArt } from '../core/art.js?v=20261221-muse1';
 import {
   getRentals, createRental, deleteRental, rentalInviteUrl, rentalSummary, suggestSlug, slugifyRental,
   RENTAL_EMOJIS, RENTAL_THEMES, getCustomQuestions, addCustomQuestions, getLogos, saveLogo, clearLogo,
-} from '../core/store.js?v=20261221-top3';
-import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261221-top3';
-import { qrSvg } from '../core/qr.js?v=20261221-top3';
-import { toast, esc, openModal, closeModal, copyText } from '../core/ui.js?v=20261221-top3';
-import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261221-top3';
-import { mountOwnerGuard, syncOwnerGuard } from '../core/admin-guard.js?v=20261221-top3';
+} from '../core/store.js?v=20261221-muse1';
+import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261221-muse1';
+import { qrSvg } from '../core/qr.js?v=20261221-muse1';
+import { toast, esc, openModal, closeModal, copyText } from '../core/ui.js?v=20261221-muse1';
+import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261221-muse1';
+import { mountOwnerGuard, syncOwnerGuard } from '../core/admin-guard.js?v=20261221-muse1';
 
 export function mountRentals(root, app) {
   let wiz = null; // 새 대여 공간 만들기 상태
@@ -202,7 +202,7 @@ export function mountRentals(root, app) {
     openModal(`<div class="invite-modal notranslate" translate="no">
       <h3>${esc(r.emoji)} ${esc(r.name)} <small class="inv-org">${esc(r.org)}</small></h3>
       <p>이 링크를 보내거나 QR을 찍으면 <b>${esc(r.name)}</b> 전용 공간으로 바로 입장해요!</p>
-      <div class="invite-code">전용 주소 <b>#/${r.special ? 'dokdo-global' : 'rent/' + esc(r.slug)}</b>${r.special ? '' : ` · 입장코드 <b>${esc(r.code)}</b>`}</div>
+      <div class="invite-code"><span>전용 주소</span> <b>#/${r.special ? 'dokdo-global' : 'rent/' + esc(r.slug)}</b>${r.special ? '' : ` · <span>입장코드</span> <b>${esc(r.code)}</b>`}</div>
       <div class="link-row"><input type="text" id="rent-inv-link" readonly value="${esc(url)}"><button type="button" class="btn btn-copy" id="rent-inv-copy">📋 복사</button></div>
       <div class="done-qr">${qrSvg(url, { cell: 5, margin: 2 })}</div>
       <div class="qr-note">📱 폰 카메라로 찍으면 바로 입장!</div>
@@ -320,7 +320,7 @@ export function mountRentals(root, app) {
       } catch (err) { box.classList.add('bad'); box.textContent = '파일을 읽지 못했어요. CSV 또는 .xlsx 파일인지 확인해 주세요.'; }
       e.target.value = '';
     });
-    q('#rm-sample-xlsx').addEventListener('click', () => { downloadSampleXLSX(); toast('샘플 양식(.xlsx)을 저장했어요', 'ok'); });
+    q('#rm-sample-xlsx').addEventListener('click', async () => { await downloadSampleXLSX(); toast('샘플 양식(.xlsx)을 저장했어요', 'ok'); });
     q('#rm-sample-csv').addEventListener('click', () => { downloadSampleCSV(); toast('샘플 양식(.csv)을 저장했어요', 'ok'); });
 
     q('#rm-close').addEventListener('click', () => { closeModal(); renderList(); });
