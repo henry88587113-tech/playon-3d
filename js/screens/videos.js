@@ -1,13 +1,13 @@
 // PLAY ON 3D — 🎬 영상 · 가이드 전용 페이지 (#/videos)
 // · VIDEO_GUIDES 배열(js/data/videos.js)만 고치면 카드 그리드·재생 모달이 자동 반영됩니다.
 // · 월드 영상 2편(YouTube 임베드)만 노출합니다. (영고·말문클릭 전용 가이드 2편은 2026-12-20 rl8에 제거)
-import { VIDEO_GUIDES, VIDEO_BY_ID, videoOpenUrl, videoEmbedUrl } from '../data/videos.js?v=20261221-bots2';
-import { openModal, closeModal, esc } from '../core/ui.js?v=20261221-bots2';
-import { applyI18n } from '../core/i18n.js?v=20261221-bots2';
-import { openClassGuideModal } from './class-guide.js?v=20261221-bots2';
-import { mountOwnerGuard } from '../core/admin-guard.js?v=20261221-bots2';
+import { VIDEO_GUIDES, VIDEO_BY_ID, videoOpenUrl, videoEmbedUrl } from '../data/videos.js?v=20261221-bots3';
+import { openModal, closeModal, esc } from '../core/ui.js?v=20261221-bots3';
+import { applyI18n } from '../core/i18n.js?v=20261221-bots3';
+import { openClassGuideModal } from './class-guide.js?v=20261221-bots3';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261221-bots3';
 
-const VQ = '?v=20261221-bots2';
+const VQ = '?v=20261221-bots3';
 
 function sourceLabel(v) {
   return v.kind === 'youtube' ? '▶ YouTube' : `▶ MP4 · ${v.lang || ''}`.trim();

@@ -5,11 +5,11 @@
 // · 종료 시 우승 시상식(1·2·3위 + 팡파레·컨페티)
 import {
   TOURN_MODE_MAP, TOURN_SPACE_MAP, getTournament, finishTournament, startTournamentDemo, simulate, casterLine, fmtRemain, makePreviewRoom, teamName,
-} from '../core/tournament.js?v=20261221-bots2';
-import { toast, esc } from '../core/ui.js?v=20261221-bots2';
-import { applyI18n, getLang, onLangChange, mountLangSwitch } from '../core/i18n.js?v=20261221-bots2';
-import { sfx, unlockAudio } from '../core/sfx.js?v=20261221-bots2';
-import { subscribeRoom, computeRoomState, roomMaxPlayers, POLL_MS } from '../core/live-room.js?v=20261221-bots2';
+} from '../core/tournament.js?v=20261221-bots3';
+import { toast, esc } from '../core/ui.js?v=20261221-bots3';
+import { applyI18n, getLang, onLangChange, mountLangSwitch } from '../core/i18n.js?v=20261221-bots3';
+import { sfx, unlockAudio } from '../core/sfx.js?v=20261221-bots3';
+import { subscribeRoom, computeRoomState, roomMaxPlayers, POLL_MS } from '../core/live-room.js?v=20261221-bots3';
 
 const SPACE_LABEL = { dokdo: '독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };
 const SPACE_TAG = { dokdo: '독도 글로벌 체험관', malmun: '말문클릭 카페 탈출', younggo: '영고학원 3D 방탈출', hangyeore: '한겨레중 1~3층 반탈출', uiwang: '의왕시청소년수련관 3D' };
@@ -757,7 +757,9 @@ function mountCloudBroadcast(root, app, code) {
 
   function showVictory(st, { sound = true } = {}) {
     const vic = $('#bd-victory');
-    if (!vic || !vic.hidden) return;
+    if (!vic) return;
+    // 이미 열려 있어도 최종 점수(방 finished 확정)가 도착하면 순위표를 최신으로 다시 그립니다.
+    const wasOpen = !vic.hidden;
     const items = podiumItems(st);
     const medals = { 1: '🥇', 2: '🥈', 3: '🥉' };
     $('#bd-podium').innerHTML = items.map((it) => `
@@ -787,7 +789,7 @@ function mountCloudBroadcast(root, app, code) {
     const bd = $('#bd');
     if (bd) bd.classList.add('is-victory');
     applyI18n(vic);
-    if (sound) {
+    if (sound && !wasOpen) {
       try { unlockAudio(); sfx.finish(); setTimeout(() => { try { sfx.cheer(); sfx.applause(); } catch (_) {} }, 420); soundFired = true; } catch (_) {}
     }
   }
