@@ -1,11 +1,12 @@
 // PLAY ON 3D — 공통 교육 퀴즈 엔진 (5개 게임 모두 이 모달 하나를 재사용)
 // 객관식·OX·빈칸·단어배열을 지원하고, 문항별 정오와 유효 학습시간을 기록합니다.
-import { getActiveBank, TYPE_LABEL } from './question-bank.js?v=20261221-excl2';
-import { recordAnswer, normalizeText, uid } from './store.js?v=20261221-excl2';
-import { openModal, closeModal, esc, fmtTime } from './ui.js?v=20261221-excl2';
-import { sfx } from './sfx.js?v=20261221-excl2';
-import { isKo, t, tf, getLang } from './i18n.js?v=20261221-excl2';
-import { QEN } from '../data/questions-en.js?v=20261221-excl2';
+import { getActiveBank, TYPE_LABEL } from './question-bank.js?v=20261221-live1';
+import { recordAnswer, normalizeText, uid } from './store.js?v=20261221-live1';
+import { openModal, closeModal, esc, fmtTime } from './ui.js?v=20261221-live1';
+import { sfx } from './sfx.js?v=20261221-live1';
+import { isKo, t, tf, getLang } from './i18n.js?v=20261221-live1';
+import { QEN } from '../data/questions-en.js?v=20261221-live1';
+import { trackLiveActivity } from './live-activity-tracker.js?v=20261221-live1';
 
 function shuffle(arr) {
   const a = arr.slice();
@@ -316,6 +317,8 @@ function finish() {
   const correct = s.correct;
   const accuracy = asked ? Math.round((correct / asked) * 100) : 0;
   const result = { asked, correct, wrong: asked - correct, accuracy, results: s.results.slice(), durationMs, gameId: s.gameId };
+  // 👥 관제탑 「실제 사람 실시간 활동」 — 퀴즈를 끝까지 풀었을 때 완주 1건(화면당 세션 1번 · QA·로봇 제외)
+  try { trackLiveActivity('game_complete'); } catch (_) {}
 
   openModal(`
     <div class="quiz-modal quiz-summary notranslate" translate="no">
