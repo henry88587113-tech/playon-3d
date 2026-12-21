@@ -12345,3 +12345,31 @@ Object.assign(DICT, {
   "✅ Aplicación instalada"
  ]
 });
+
+/* ==== 🗂️ 2026-12-21 PLAY ON 3D 메인에서 PLAYON KOREA WORLD(서울투어) 내리기 — 허브 7장 · TOP 3 교체(독도사랑회 3D 전시관) ==== */
+Object.assign(DICT, {
+  "이 페이지 하나만 열면 말문 월드 · AI 드라이브 3D · 독도 글로벌 체험관 · 영고 · 한겨레중 · 의왕수련관 · 독도사랑회 의왕지회 전시관 3D 체험관으로 바로 들어갈 수 있어요. 각 체험관에는 ← PLAY ON 3D 허브로 돌아가기 동선을 연결합니다.": [
+    "Open just this page to enter the <b>Malmun Click World · AI Drive 3D · Dokdo Global Pavilion · Younggo · Hangyeore Middle School · Uiwang Youth Center · Dokdo Love Association Uiwang Branch Exhibit</b> 3D pavilions. Each pavilion has a <b>← Back to PLAY ON 3D Hub</b> path.",
+    "このページ1つで<b>マルムンクリック・ワールド・AIドライブ3D・独島グローバル体験館・ヨンゴ・ハンギョレ中・義王修練館・独島愛会義王支部展示館</b>の3D体験館へすぐ入れます。各体験館には<b>← PLAY ON 3Dハブに戻る</b>動線をつなぎます。",
+    "打开这一页即可进入<b>Malmun Click 世界 · AI 驾驶 3D · 独岛全球体验馆 · 永高 · 韩民族中 · 义王修炼馆 · 独岛爱会义王支部展览馆</b> 3D 体验馆。每个体验馆都连上<b>← 返回 PLAY ON 3D 枢纽</b>的动线。",
+    "Mở trang này để vào ngay các nhà 3D <b>Thế giới Malmun Click · AI Drive 3D · Nhà trải nghiệm toàn cầu Dokdo · Younggo · THCS Hangyeore · Trung tâm Uiwang · Phòng trưng bày Chi hội Uiwang Hội Yêu Dokdo</b>. Mỗi nơi có đường dẫn <b>← Về trung tâm PLAY ON 3D</b>.",
+    "Buka halaman ini untuk langsung masuk paviliun 3D <b>Dunia Malmun Click · AI Drive 3D · Paviliun Global Dokdo · Younggo · SMP Hangyeore · Pusat Uiwang · Galeri Cabang Uiwang Perkumpulan Cinta Dokdo</b>. Setiap paviliun punya jalur <b>← Kembali ke Hub PLAY ON 3D</b>.",
+    "Abre esta página para entrar en los pabellones 3D <b>Mundo Malmun Click · AI Drive 3D · Pabellón Global de Dokdo · Younggo · Instituto Hangyeore · Centro de Uiwang · Exposición de la Sucursal Uiwang de la Asociación Amor por Dokdo</b>. Cada uno tiene <b>← Volver al Hub PLAY ON 3D</b>."
+  ],
+  "사진 출처 · 독도·말문클릭·독도사랑회 의왕지회 전시관·AI 드라이브 3D = 실제 3D 캡처 / 영고 = Wikimedia Commons CC0 (제작자: Wikideas1 · TheCatalyst31) / 의왕시청소년수련관·한겨레중학교 = 제공 사진": [
+    "Photo credits · Dokdo, Malmun Click, Dokdo Love Association Uiwang Branch Exhibit and AI Drive 3D = real 3D captures / Younggo = Wikimedia Commons CC0 (by Wikideas1 · TheCatalyst31) / Uiwang Youth Center and Hangyeore Middle School = provided photos",
+    "写真出典・独島・マルムンクリック・独島愛会義王支部展示館・AIドライブ3D = 実際の3Dキャプチャ / ヨンゴ = Wikimedia Commons CC0（制作：Wikideas1・TheCatalyst31）/ 義王修練館・ハンギョレ中 = 提供写真",
+    "图片来源 · 独岛·Malmun Click·独岛爱会义王支部展览馆·AI 驾驶 3D = 实际 3D 截图 / 永高 = Wikimedia Commons CC0（作者：Wikideas1 · TheCatalyst31）/ 义王修炼馆·韩民族中 = 提供照片",
+    "Nguồn ảnh · Dokdo·Malmun Click·Phòng trưng bày Chi hội Uiwang Hội Yêu Dokdo·AI Drive 3D = ảnh chụp 3D thực tế / Younggo = Wikimedia Commons CC0 (tác giả: Wikideas1 · TheCatalyst31) / Trung tâm Uiwang·THCS Hangyeore = ảnh do đơn vị cung cấp",
+    "Sumber foto · Dokdo·Malmun Click·Galeri Cabang Uiwang Perkumpulan Cinta Dokdo·AI Drive 3D = tangkapan 3D asli / Younggo = Wikimedia Commons CC0 (karya: Wikideas1 · TheCatalyst31) / Pusat Uiwang·SMP Hangyeore = foto dari penyedia",
+    "Créditos de fotos · Dokdo, Malmun Click, Exposición de la Sucursal Uiwang de la Asociación Amor por Dokdo y AI Drive 3D = capturas 3D reales / Younggo = Wikimedia Commons CC0 (de Wikideas1 · TheCatalyst31) / Centro de Uiwang e Instituto Hangyeore = fotos proporcionadas"
+  ],
+  "걸어서 관람하는 4개 전시 구역 + 명예 관람 인증서!": [
+    "Walk through 4 exhibit zones + earn an honor certificate!",
+    "歩いて巡る4つの展示ゾーン＋名誉観覧証書！",
+    "步行游览4大展览区 + 赢取名誉参观证书！",
+    "Dạo bước qua 4 khu trưng bày + nhận chứng nhận danh dự!",
+    "Jelajahi 4 zona pameran + dapatkan sertifikat kehormatan!",
+    "¡Recorre 4 zonas de exposición y gana un certificado de honor!"
+  ]
+});
