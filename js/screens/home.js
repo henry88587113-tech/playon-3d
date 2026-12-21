@@ -1,13 +1,13 @@
 // PLAY ON 3D — 메인 랜딩(로비): ZEP 스타일 밝고 직관적인 3D 교육 게임 플랫폼 첫 화면
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261221-bots1';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261221-bots1';
-import { spaceArt, gameArt } from '../core/art.js?v=20261221-bots1';
-import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261221-bots1';
-import { toast, copyText } from '../core/ui.js?v=20261221-bots1';
-import { getLogos } from '../core/store.js?v=20261221-bots1';
-import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261221-bots1';
-import { VIDEO_GUIDES } from '../data/videos.js?v=20261221-bots1';
-import { mountOwnerGuard } from '../core/admin-guard.js?v=20261221-bots1';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261221-bots2';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261221-bots2';
+import { spaceArt, gameArt } from '../core/art.js?v=20261221-bots2';
+import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261221-bots2';
+import { toast, copyText } from '../core/ui.js?v=20261221-bots2';
+import { getLogos } from '../core/store.js?v=20261221-bots2';
+import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261221-bots2';
+import { VIDEO_GUIDES } from '../data/videos.js?v=20261221-bots2';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261221-bots2';
 
 // 실제 3D 캡처 썸네일 (없으면 기존 SVG 아트로 자동 폴백)
 const SPACE_IMG = {
@@ -39,9 +39,9 @@ async function sharePlayOnPage() {
   toast('링크가 복사됐어요!', 'ok');
 }
 function thumb(img, art, alt) { return img ? `<img class="card-img" src="${img}" alt="${alt}" loading="lazy">` : art; }
-import { createStage, THREE } from '../three/engine.js?v=20261221-bots1';
-import { buildWorld } from '../three/worlds.js?v=20261221-bots1';
-import { createAvatar } from '../three/avatar.js?v=20261221-bots1';
+import { createStage, THREE } from '../three/engine.js?v=20261221-bots2';
+import { buildWorld } from '../three/worlds.js?v=20261221-bots2';
+import { createAvatar } from '../three/avatar.js?v=20261221-bots2';
 
 export function mountHome(root, app) {
   const cleanups = [];
@@ -99,7 +99,7 @@ root.innerHTML = `
     <section class="section home-video-banner" id="home-videos">
       <div class="hvb-card">
         <a class="hvb-thumb" href="#/videos" id="home-videos-thumb" aria-label="영상 · 가이드 모음 보기">
-          <img src="./assets/videos/video-world-intro.jpg?v=20261221-bots1" alt="PLAY ON 3D 영상 · 가이드 모음 대표 썸네일" loading="lazy">
+          <img src="./assets/videos/video-world-intro.jpg?v=20261221-bots2" alt="PLAY ON 3D 영상 · 가이드 모음 대표 썸네일" loading="lazy">
           <span class="hvb-play" aria-hidden="true">▶</span>
           <span class="hvb-tag">🎬 ${VIDEO_GUIDES.length}편</span>
         </a>

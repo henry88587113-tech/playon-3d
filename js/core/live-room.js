@@ -12,12 +12,12 @@
  *    - 만료된 방은 새 방을 만들 때 조용히 정리합니다.
  * · Firebase SDK 없이 REST 로만 동작(추가 용량 0KB) · 모든 실패는 Error(code) 로만 던집니다.
  */
-import { TOURN_MODE_MAP } from './tournament.js?v=20261221-bots1';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261221-bots1';
-import { ensureFreshToken } from './auth.js?v=20261221-bots1';
+import { TOURN_MODE_MAP } from './tournament.js?v=20261221-bots2';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261221-bots2';
+import { ensureFreshToken } from './auth.js?v=20261221-bots2';
 import {
   MAX_TEAMS, MAX_TEAM_PLAYERS, teamNamesFor, makeBotParticipant, maxTeamsForMode,
-} from './bot-sim.js?v=20261221-bots1';
+} from './bot-sim.js?v=20261221-bots2';
 
 const FB = { projectId: 'playon-academy', apiKey: 'AIzaSyC9HzfiqS21HlJfK31lkr7YpIV4HLUTMqQ' };
 const DOCS = `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents`;
@@ -677,7 +677,8 @@ export async function clearBots(code, uid) {
     if (mode.teams) {
       const teamSize = mode.teamSize;
       const needed = Math.max(mode.teams, Math.min(MAX_TEAMS, Math.max(2, Math.ceil(humans.length / teamSize))));
-      humans.forEach((h, i) => { h.team = Math.min(needed - 1, Math.floor(i / teamSize)); });
+      // 사람을 팀에 라운드로빈으로 고르게 분산 (예: 2:2 사람 2명 → A팀·B팀 한 명씩)
+      humans.forEach((h, i) => { h.team = i % needed; });
       patch = {
         participants: humans.map(normalizePart), teamNames: teamNamesFor(needed), teamCount: needed,
         maxPlayers: needed * teamSize, version: num(room.version) + 1, updatedAt: Date.now(),
