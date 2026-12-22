@@ -1,5 +1,5 @@
 // PLAY ON 3D — 랭킹 (게임 랭킹 · 학습 랭킹 · 종합 랭킹) — 게임 점수와 학습 점수를 분리
-import { buildAdminStats, studentTotals } from './store.js?v=20261221-remkorea1';
+import { buildAdminStats, studentTotals } from './store.js?v=20261222-fromtag1';
 
 export function buildRankings({ includeDemo = true } = {}) {
   const stats = buildAdminStats({ includeDemo });

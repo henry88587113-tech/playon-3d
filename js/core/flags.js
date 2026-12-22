@@ -2,7 +2,7 @@
 // - HTML: installFlagify() 가 화면의 모든 '🇰🇷' 텍스트 노드를 인라인 SVG 태극기로 바꿔 준다. (동적 모달·토스트 포함)
 // - Canvas: drawTaegeukgi(ctx, cx, cy, size) 로 같은 태극기를 그린다. (engine.js makeLabelSprite도 사용)
 // 태극기 도형: 대한민국 정부 고시 태극기 제작 규격(위키미디어 Flag of South Korea.svg, 144×96 기준)을 그대로 사용
-import { t } from './i18n.js?v=20261221-remkorea1';
+import { t } from './i18n.js?v=20261222-fromtag1';
 
 const VIEW_W = 144, VIEW_H = 96;
 const ROT = 33.69006752598; // atan(2/3) — 태극·사괘 회전각

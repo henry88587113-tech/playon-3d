@@ -22,10 +22,15 @@
  *  · 첫 화면을 그리는 것을 막지 않는다 — 부팅 뒤 잠깐 뒤에 조용히 보낸다.
  *  · 실패해도 앱 동작에는 아무 영향이 없다(콘솔 에러 없음).
  *
+ * 유입 꼬리표 (?from= / ?ref=)
+ *  · QR·링크 주소의 꼬리표를 from-tag.js 로 읽어 90일 기억하고, 설치 문서에도 from 필드로 남긴다.
+ *
  * 사용법 (app.js)
  *   import { installAppInstallCounter } from './core/app-install-counter.js';
  *   installAppInstallCounter({ site: 'playon3d', site_label: 'PLAY ON 3D' });
  */
+
+import { captureFrom } from './from-tag.js?v=20261222-fromtag1';
 
 const FB = {
   projectId: 'playon-academy',
@@ -255,6 +260,19 @@ async function send(site, label, deviceId, docId, method) {
 
   const base = `projects/${FB.projectId}/databases/(default)/documents`;
   const platform = platformOf();
+  const from = captureFrom(site);
+  const docFields = {
+    site: { stringValue: site },
+    site_label: { stringValue: label },
+    device_id: { stringValue: deviceId },
+    platform: { stringValue: platform },
+    method: { stringValue: method },
+    standalone: { booleanValue: isStandalone() },
+    created_at: { timestampValue: new Date().toISOString() },
+    ua: { stringValue: String(navigator.userAgent || '').slice(0, 300) },
+    lang: { stringValue: String(navigator.language || '').slice(0, 20) },
+  };
+  if (from) docFields.from = { stringValue: from };
   /* 한 번의 커밋(트랜잭션)으로 두 가지를 같이 한다.
       ① app_installs/{site}_{device_id} 문서 만들기 — 이미 있으면(같은 기기) 통째로 실패 → 중복 0
       ② app_stats/{site} 합계 숫자 +1 — ①이 실패하면 ②도 적용되지 않는다(숫자 부풀림 0) */
@@ -263,17 +281,7 @@ async function send(site, label, deviceId, docId, method) {
       {
         update: {
           name: `${base}/${COLLECTION}/${docId}`,
-          fields: {
-            site: { stringValue: site },
-            site_label: { stringValue: label },
-            device_id: { stringValue: deviceId },
-            platform: { stringValue: platform },
-            method: { stringValue: method },
-            standalone: { booleanValue: isStandalone() },
-            created_at: { timestampValue: new Date().toISOString() },
-            ua: { stringValue: String(navigator.userAgent || '').slice(0, 300) },
-            lang: { stringValue: String(navigator.language || '').slice(0, 20) },
-          },
+          fields: docFields,
         },
         currentDocument: { exists: false },
       },
@@ -344,6 +352,7 @@ export function installAppInstallCounter({ site, site_label = '', delayMs = 1200
     platform: platformOf(),
     isStandalone: isStandalone(),
     excluded,
+    from: captureFrom(site),
     probe: (method) => countAppInstall({ site, method: method || 'qa', site_label }),
   };
 }
