@@ -1,14 +1,14 @@
 // PLAY ON 3D — 메인 랜딩(로비): ZEP 스타일 밝고 직관적인 3D 교육 게임 플랫폼 첫 화면
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261223-route3';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261223-route3';
-import { spaceArt, gameArt } from '../core/art.js?v=20261223-route3';
-import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261223-route3';
-import { toast, copyText } from '../core/ui.js?v=20261223-route3';
-import { getLogos } from '../core/store.js?v=20261223-route3';
-import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261223-route3';
-import { VIDEO_GUIDES } from '../data/videos.js?v=20261223-route3';
-import { mountOwnerGuard } from '../core/admin-guard.js?v=20261223-route3';
-import { getLang, t } from '../core/i18n.js?v=20261223-route3';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261223-terminal1';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261223-terminal1';
+import { spaceArt, gameArt } from '../core/art.js?v=20261223-terminal1';
+import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261223-terminal1';
+import { toast, copyText } from '../core/ui.js?v=20261223-terminal1';
+import { getLogos } from '../core/store.js?v=20261223-terminal1';
+import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261223-terminal1';
+import { VIDEO_GUIDES } from '../data/videos.js?v=20261223-terminal1';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261223-terminal1';
+import { getLang, t } from '../core/i18n.js?v=20261223-terminal1';
 
 // 실제 3D 캡처 썸네일 (없으면 기존 SVG 아트로 자동 폴백)
 const SPACE_IMG = {
@@ -139,7 +139,7 @@ root.innerHTML = `
         </a>
         <a class="top3-card top3-2" href="https://henry88587113-tech.github.io/malmun-3d-town/" target="_blank" rel="noopener noreferrer" data-top3="2" id="top3-malmun">
           <div class="top3-thumb">
-            <img src="./assets/hub/malmun.jpg?v=20261223-route3" alt="말문 월드 3D 카페 탈출" loading="lazy">
+            <img src="./assets/hub/malmun.jpg?v=20261223-terminal1" alt="말문 월드 3D 카페 탈출" loading="lazy">
             <span class="top3-hot">🔥 HOT</span>
             <span class="top3-rank" aria-label="TOP 2">2</span>
           </div>
@@ -152,7 +152,7 @@ root.innerHTML = `
         </a>
         <a class="top3-card top3-3" href="https://henry88587113-tech.github.io/ai-drive-3d/" target="_blank" rel="noopener noreferrer" data-top3="3" id="top3-aidrive">
           <div class="top3-thumb">
-            <img src="./assets/hub/aidrive.jpg?v=20261223-route3" alt="AI 드라이브 3D 도심 도로" loading="lazy">
+            <img src="./assets/hub/aidrive.jpg?v=20261223-terminal1" alt="AI 드라이브 3D 도심 도로" loading="lazy">
             <span class="top3-hot">🔥 HOT</span>
             <span class="top3-rank" aria-label="TOP 3">3</span>
           </div>
@@ -169,7 +169,7 @@ root.innerHTML = `
     <section class="section home-video-banner" id="home-videos">
       <div class="hvb-card">
         <a class="hvb-thumb" href="#/videos" id="home-videos-thumb" aria-label="영상 · 가이드 모음 보기">
-          <img src="./assets/videos/video-world-intro.jpg?v=20261223-route3" alt="PLAY ON 3D 영상 · 가이드 모음 대표 썸네일" loading="lazy">
+          <img src="./assets/videos/video-world-intro.jpg?v=20261223-terminal1" alt="PLAY ON 3D 영상 · 가이드 모음 대표 썸네일" loading="lazy">
           <span class="hvb-play" aria-hidden="true">▶</span>
           <span class="hvb-tag">🎬 ${VIDEO_GUIDES.length}편</span>
         </a>
@@ -252,7 +252,7 @@ root.innerHTML = `
         <article class="hub-card hub-card-more is-hot" data-cats="malmun">
           <a class="hub-card-link" href="https://henry88587113-tech.github.io/malmun-3d-town/" target="_blank" rel="noopener noreferrer">
             <div class="hub-thumb" data-hub="malmun" style="--c1:#8a4b1f;--c2:#f3b06a">
-              <img class="hub-img" src="./assets/hub/malmun.jpg?v=20261223-route3" alt="말문 월드 3D 카페 탈출" loading="lazy">
+              <img class="hub-img" src="./assets/hub/malmun.jpg?v=20261223-terminal1" alt="말문 월드 3D 카페 탈출" loading="lazy">
               <span class="hub-hot">🔥 HOT</span>
               <span class="hub-state live">🟢 LIVE</span>
               <div class="hub-thumb-title">말문 월드 · 카페 탈출</div>
@@ -268,7 +268,7 @@ root.innerHTML = `
         </article>
         <a class="hub-card is-hot" href="https://henry88587113-tech.github.io/ai-drive-3d/" target="_blank" rel="noopener noreferrer" data-cats="malmun younggo" id="hub-aidrive">
           <div class="hub-thumb" data-hub="aidrive" style="--c1:#1f7a4d;--c2:#b8f0c8">
-            <img class="hub-img" src="./assets/hub/aidrive.jpg?v=20261223-route3" alt="AI 드라이브 3D 도심 도로" loading="lazy">
+            <img class="hub-img" src="./assets/hub/aidrive.jpg?v=20261223-terminal1" alt="AI 드라이브 3D 도심 도로" loading="lazy">
             <span class="hub-hot">🔥 HOT</span>
             <span class="hub-state live">🟢 LIVE</span>
             <div class="hub-thumb-title">AI 드라이브 3D</div>
@@ -517,9 +517,9 @@ root.innerHTML = `
   const startHeroPreview = async () => {
     try {
       const [eng, wld, avt] = await Promise.all([
-        import('../three/engine.js?v=20261223-route3'),
-        import('../three/worlds.js?v=20261223-route3'),
-        import('../three/avatar.js?v=20261223-route3'),
+        import('../three/engine.js?v=20261223-terminal1'),
+        import('../three/worlds.js?v=20261223-terminal1'),
+        import('../three/avatar.js?v=20261223-terminal1'),
       ]);
       if (disposedHome) return;
       const canvas = root.querySelector('#hero-canvas');

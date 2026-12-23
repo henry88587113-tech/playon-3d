@@ -2,36 +2,38 @@
 // "당신은 어디서 출발하시겠습니까?" (인천공항 ✈️ · 제주도 🍊 · 부산 🌊)
 //   → 3개 구간: 이동 수단 → 관광지 → 미니게임(계단 오르기 · 방탈출 · 박 터뜨리기 · 장애물 · 달리기 · 계주) → 한국 상식 3문제 → [나가기 · 다음 관광지로] → …
 //   → 울릉도 → 독도 최종 행사장(3D: 메인 무대 + LED, 로고 자리, 집결 광장, 홍보관, 포토존, 인증서 발급소)
-import { THREE, createStage } from '../three/engine.js?v=20261223-route3';
-import { mountOwnerGuard } from '../core/admin-guard.js?v=20261223-route3';
-import { buildWorld } from '../three/worlds.js?v=20261223-route3';
-import { createAvatar } from '../three/avatar.js?v=20261223-route3';
-import { DOKDO_COURSES, COURSE_MAP, COUNTRIES, DOKDO_FACTS, LICENSE_INFO, DOKDO_ROOM_CODE } from '../data/dokdo-global.js?v=20261223-route3';
-import { BUILTIN_QUESTIONS, PLACE_LABEL } from '../data/questions.js?v=20261223-route3';
-import { GAME_MAP } from '../data/games.js?v=20261223-route3';
+import { THREE, createStage } from '../three/engine.js?v=20261223-terminal1';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261223-terminal1';
+import { buildWorld } from '../three/worlds.js?v=20261223-terminal1';
+import { createAvatar } from '../three/avatar.js?v=20261223-terminal1';
+import { DOKDO_COURSES, COURSE_MAP, COUNTRIES, DOKDO_FACTS, LICENSE_INFO, DOKDO_ROOM_CODE } from '../data/dokdo-global.js?v=20261223-terminal1';
+import { BUILTIN_QUESTIONS, PLACE_LABEL } from '../data/questions.js?v=20261223-terminal1';
+import { GAME_MAP } from '../data/games.js?v=20261223-terminal1';
 import {
   getProfile, getLogos, saveLogo, clearLogo, getDokdoPlayer, startDokdoCourse, recordDokdoMission,
   courseComplete, recordDokdoArrival, issueDokdoCertificate, recordGame, recordSession, recordVisit, getDokdoStats, getCustomQuestions,
-} from '../core/store.js?v=20261223-route3';
-import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261223-route3';
-import { toast, esc, openModal, closeModal, isModalOpen, fmtDate } from '../core/ui.js?v=20261223-route3';
-import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261223-route3';
-import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261223-route3';
-import { drawTaegeukgi } from '../core/flags.js?v=20261223-route3';
-import { createRun100 } from '../games/run100.js?v=20261223-route3';
-import { createHurdle } from '../games/hurdle.js?v=20261223-route3';
-import { createRelay } from '../games/relay.js?v=20261223-route3';
-import { createGourd } from '../games/gourd.js?v=20261223-route3';
-import { createEscape } from '../games/escape.js?v=20261223-route3';
-import { createCooking } from '../games/cooking.js?v=20261223-route3';
-import { createConvenience } from '../games/convenience.js?v=20261223-route3';
-import { createBasketball } from '../games/basketball.js?v=20261223-route3';
-import { createSoccer } from '../games/soccer.js?v=20261223-route3';
-import { createSwimming } from '../games/swimming.js?v=20261223-route3';
-import { createBowling } from '../games/bowling.js?v=20261223-route3';
-import { createClimb } from '../games/climb.js?v=20261223-route3';
-import { buildTravelScene } from '../three/landmarks.js?v=20261223-route3';
-import { t, tf } from '../core/i18n.js?v=20261223-route3';
+} from '../core/store.js?v=20261223-terminal1';
+import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261223-terminal1';
+import { toast, esc, openModal, closeModal, isModalOpen, fmtDate } from '../core/ui.js?v=20261223-terminal1';
+import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261223-terminal1';
+import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261223-terminal1';
+import { drawTaegeukgi } from '../core/flags.js?v=20261223-terminal1';
+import { createRun100 } from '../games/run100.js?v=20261223-terminal1';
+import { createHurdle } from '../games/hurdle.js?v=20261223-terminal1';
+import { createRelay } from '../games/relay.js?v=20261223-terminal1';
+import { createGourd } from '../games/gourd.js?v=20261223-terminal1';
+import { createEscape } from '../games/escape.js?v=20261223-terminal1';
+import { createCooking } from '../games/cooking.js?v=20261223-terminal1';
+import { createConvenience } from '../games/convenience.js?v=20261223-terminal1';
+import { createBasketball } from '../games/basketball.js?v=20261223-terminal1';
+import { createSoccer } from '../games/soccer.js?v=20261223-terminal1';
+import { createSwimming } from '../games/swimming.js?v=20261223-terminal1';
+import { createBowling } from '../games/bowling.js?v=20261223-terminal1';
+import { createClimb } from '../games/climb.js?v=20261223-terminal1';
+import { buildTravelScene } from '../three/landmarks.js?v=20261223-terminal1';
+import { buildIcnTerminal } from '../three/icn-escape.js?v=20261223-terminal1';
+import { ICN_DOORS, ICN_ZONES } from '../data/icn-escape.js?v=20261223-terminal1';
+import { t, tf } from '../core/i18n.js?v=20261223-terminal1';
 
 const GAME_FACTORY = { run100: createRun100, hurdle: createHurdle, relay: createRelay, gourd: createGourd, escape: createEscape, climb: createClimb, cooking: createCooking, convenience: createConvenience, basketball: createBasketball, soccer: createSoccer, swimming: createSwimming, bowling: createBowling };
 const countryOf = (code) => COUNTRIES.find((c) => c.code === code) || COUNTRIES[0];
@@ -95,6 +97,15 @@ export function mountDokdoGlobal(root, app) {
   const keys = new Set();
   const joy = { x: 0, y: 0, active: false };
   let jumpQueued = false;
+  // ✈️ 인천공항 터미널 실내 3D 방탈출 상태
+  let termWorld = null; let termAvatar = null; let termActive = false;
+  const termPos = { x: 0, z: 3.6, y: 0, vy: 0, facing: Math.PI, speed: 0 };
+  let termDoorIdx = 0; // 다음에 열 문 (0~4), 5면 문 5개 모두 통과 → 포털
+  const termOpened = [false, false, false, false, false];
+  let termNear = null; // { kind: 'door', idx } | { kind: 'portal' }
+  let termEnvSaved = null;
+  let termQuizBusy = false;
+  let termTicks = 0;
 
   root.innerHTML = `
   <div class="dg notranslate" translate="no" data-mode="select">
@@ -210,6 +221,20 @@ export function mountDokdoGlobal(root, app) {
       <div class="world-help-chip">🕹 WASD/방향키 · 조이스틱 이동 · 빛나는 장소에 다가가 누르면 체험이 열려요!</div>
     </div>
 
+    <!-- ✈️ 인천공항 터미널 실내 3D 방탈출 HUD -->
+    <div class="dg-venue-hud dg-term-hud" id="dg-term-hud" hidden>
+      <header class="dg-venue-top">
+        <button type="button" class="w-chip" id="dg-term-back">← 다른 출발지 고르기</button>
+        <div class="dg-venue-title" id="dg-term-title">✈️ 인천공항 터미널 실내 3D 방탈출</div>
+        <div class="dg-venue-right"><span class="w-chip" id="dg-term-player">🧑 ${esc(name)}</span></div>
+      </header>
+      <div class="dg-term-progress" id="dg-term-progress"></div>
+      <div class="dg-term-guide" id="dg-term-guide"></div>
+      <button type="button" class="dg-term-prompt" id="dg-term-prompt" hidden></button>
+      <div class="world-joy" id="dg-term-joy"><div class="joy-ring"><div class="joy-knob" id="dg-term-joy-knob"></div></div><span class="joy-hint">이동</span></div>
+      <div class="dg-term-legend">🕹 조이스틱 · WASD/방향키로 이동 · 빛나는 바닥 화살표를 따라가세요!</div>
+    </div>
+
     <input type="file" id="dg-logo-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
     <div class="world-fade" id="dg-fade"></div>
   </div>`;
@@ -229,6 +254,7 @@ export function mountDokdoGlobal(root, app) {
     $('#dg-select').hidden = m !== 'select';
     $('#dg-course').hidden = m !== 'course';
     $('#dg-venue-hud').hidden = m !== 'venue';
+    $('#dg-term-hud').hidden = m !== 'terminal';
     $('#dg-play-hud').hidden = m !== 'play';
     $('#dg-travel').hidden = m !== 'travel';
     $('#dg-scroll').style.display = m === 'select' || m === 'course' ? '' : 'none';
@@ -328,7 +354,9 @@ export function mountDokdoGlobal(root, app) {
     if (fresh) startDokdoCourse(profile0.pid, { name, country, course: c.id });
     currentCourse = c;
     if (fresh) {
-      // 출발지 3D 장면 (인천공항 · 제주 · 부산) → 바로 지금 할 미션 게임으로! (이미 다 했으면 코스 지도)
+      // ✈️ 인천공항 출발(A)은 '인천공항 터미널 실내 3D 방탈출'로 진입! (문 1~5 → 남산타워 실내관 포털 → 기존 A 코스)
+      if (c.id === 'A') { window.scrollTo(0, 0); enterTerminal(); return; }
+      // 출발지 3D 장면 (제주 · 부산) → 바로 지금 할 미션 게임으로! (이미 다 했으면 코스 지도)
       window.scrollTo(0, 0);
       showTravelScene(DEPART_KEY[c.id] || 'airport', {
         transport: `${c.emoji} ${t(c.name)}`, place: t('출발!'), ms: 2400,
@@ -447,6 +475,7 @@ export function mountDokdoGlobal(root, app) {
           try { game.update(dt, t, isQuizOpen()); } catch (e) { console.error(e); }
           updateJourneyFill();
         } else if (mode === 'venue' && venueWorld) venueUpdate(dt, t);
+        else if (mode === 'terminal' && termWorld) termUpdate(dt, t);
         else if (mode === 'travel' && travelWorld) {
           travelWorld.update(dt, t);
           const cam = stage.camera; const a = Math.sin(t * 0.16) * 0.45;
@@ -464,18 +493,19 @@ export function mountDokdoGlobal(root, app) {
     const inEscape = mode === 'play' && game && game.id === 'escape';
     if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
       if (mode === 'play' && !inEscape) return;
-      if (mode !== 'play' && mode !== 'venue') return;
+      if (mode !== 'play' && mode !== 'venue' && mode !== 'terminal') return;
       keys.add(e.code); e.preventDefault();
     } else if (e.code === 'Space') {
       if (mode === 'venue') { jumpQueued = true; e.preventDefault(); }
     } else if (e.code === 'KeyE' || e.code === 'Enter') {
       if (mode === 'venue') { venueInteract(); }
+      else if (mode === 'terminal') { termInteract(); }
     }
   };
   const onKeyUp = (e) => keys.delete(e.code);
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
-  const onResize = () => { if (stage && (mode === 'play' || mode === 'venue')) { try { stage.resize(); } catch (_) {} } };
+  const onResize = () => { if (stage && (mode === 'play' || mode === 'venue' || mode === 'terminal')) { try { stage.resize(); } catch (_) {} } };
   window.addEventListener('resize', onResize);
   let ro = null;
   if (typeof ResizeObserver !== 'undefined') { ro = new ResizeObserver(onResize); ro.observe(canvas.parentElement); }
@@ -507,6 +537,7 @@ export function mountDokdoGlobal(root, app) {
   }
   bindJoystick($('#dg-joy'), $('#dg-joy-knob'), { active: false });
   bindJoystick($('#dg-venue-joy'), $('#dg-venue-joy-knob'), { active: false });
+  bindJoystick($('#dg-term-joy'), $('#dg-term-joy-knob'), { active: false });
 
   // ---------------- 여행 HUD (현재 이동 수단 · 관광지 · 진행 바) ----------------
   function updateJourneyHeader() {
@@ -1010,6 +1041,290 @@ export function mountDokdoGlobal(root, app) {
     });
   }
 
+  // ========================================================================
+  // ✈️ 인천공항 터미널 실내 3D 방탈출 (인천공항 출발 코스 A의 첫 관문)
+  //   터미널 실내를 걸어 다니며 문 1~5(한국 상식 5문항)를 열고 → '남산타워 실내관' 포털 → 기존 A 코스!
+  // ========================================================================
+  const TERM_LETTERS = ['A', 'B', 'C', 'D'];
+
+  function termGuideHtml() {
+    if (termDoorIdx >= ICN_DOORS.length) return `🎉 ${esc(t('5개 문을 모두 통과했어요! 빛나는 포털로 가서 남산타워 실내관으로 이동하세요!'))}`;
+    const zn = ICN_ZONES[termDoorIdx];
+    return `📍 ${esc(t('지금 갈 곳:'))} <b>🚪 ${esc(t('문'))} ${termDoorIdx + 1} · ${esc(t(zn.name))}</b><br><span class="dg-term-sub">${esc(t('빛나는 바닥 화살표를 따라가세요!'))}</span>`;
+  }
+
+  function termRenderHud() {
+    const prog = $('#dg-term-progress');
+    if (prog) prog.innerHTML = ICN_DOORS.map((d, i) => {
+      const opened = termOpened[i]; const cur = i === termDoorIdx;
+      return `<span class="dg-term-step ${opened ? 'done' : ''} ${cur ? 'cur' : ''}"><span class="dgts-no">${opened ? '✅' : i + 1}</span><span class="dgts-tx">${esc(t('문'))} ${i + 1}</span></span>`;
+    }).join('<i class="dg-term-sep">›</i>');
+    const guide = $('#dg-term-guide');
+    if (guide) guide.innerHTML = termGuideHtml();
+    const pl = $('#dg-term-player');
+    const ct = countryOf(country);
+    if (pl) pl.textContent = `🧑 ${name} · ${ct.flag} ${t(ct.name)}`;
+    updateTermPrompt();
+  }
+
+  function termFindNear() {
+    if (!termWorld) return null;
+    if (termDoorIdx < ICN_DOORS.length) {
+      const zDoor = termWorld.doors[termDoorIdx].z;
+      if (termPos.z > zDoor && termPos.z < zDoor + 4.3 && Math.abs(termPos.x) < 3.7) return { kind: 'door', idx: termDoorIdx };
+    } else {
+      const p = termWorld.portal.pos;
+      if (Math.hypot(termPos.x - p.x, termPos.z - p.z) < 3.3) return { kind: 'portal' };
+    }
+    return null;
+  }
+
+  function updateTermPrompt() {
+    const pe = $('#dg-term-prompt'); if (!pe) return;
+    const near = termNear;
+    if (!near) { pe.hidden = true; return; }
+    pe.hidden = false;
+    if (near.kind === 'door') {
+      const zn = ICN_ZONES[near.idx];
+      pe.style.setProperty('--pc', zn.accent || '#2f7df6');
+      pe.innerHTML = `<span class="tp-main">${esc(t('🚪 문 열기 · 문제 풀기'))}</span><span class="tp-sub">${esc(t('문'))} ${near.idx + 1} / ${ICN_DOORS.length} · ${esc(t(zn.name))}</span>`;
+    } else {
+      pe.style.setProperty('--pc', '#12b7d6');
+      pe.innerHTML = `<span class="tp-main">${esc(t('🌀 남산타워 실내관으로 이동!'))}</span><span class="tp-sub">${esc(t('남산타워 실내관'))}</span>`;
+    }
+  }
+
+  function termDisposeWorld() {
+    if (termAvatar && stage) { try { stage.scene.remove(termAvatar.group); } catch (_) {} }
+    termAvatar = null;
+    if (termWorld && stage) { try { stage.scene.remove(termWorld.group); } catch (_) {} }
+    if (termWorld) { try { termWorld.dispose(); } catch (_) {} }
+    termWorld = null;
+  }
+
+  function enterTerminal() {
+    readParticipant();
+    const c = COURSE_MAP.A; if (!c) return;
+    currentCourse = c;
+    try { cancelQuiz(); } catch (_) {}
+    cleanupGame();
+    clearTimeout(travelTimer);
+    ensureStage();
+    clearTravelWorld();
+    termDisposeWorld();
+    if (venueWorld) { stage.scene.remove(venueWorld.group); if (venueWorld.sky) stage.scene.remove(venueWorld.sky); try { venueWorld.dispose(); } catch (_) {} venueWorld = null; }
+    if (venueAvatar) { stage.scene.remove(venueAvatar.group); venueAvatar = null; }
+    // 월드 + 아바타
+    termWorld = buildIcnTerminal();
+    stage.scene.add(termWorld.group);
+    const prof = getProfile();
+    termAvatar = createAvatar(prof.avatar, { name });
+    termAvatar.group.scale.setScalar(1.08);
+    stage.scene.add(termAvatar.group);
+    termPos.x = termWorld.spawn.x; termPos.z = termWorld.spawn.z; termPos.y = 0; termPos.vy = 0; termPos.facing = termWorld.spawn.ry; termPos.speed = 0;
+    termAvatar.group.position.set(termPos.x, 0, termPos.z);
+    termAvatar.group.rotation.y = termPos.facing;
+    termDoorIdx = 0; for (let i = 0; i < termOpened.length; i++) termOpened[i] = false;
+    termNear = null; termQuizBusy = false; termActive = true;
+    // 실내 조명으로 전환 (기존 조명 값은 저장했다가 나갈 때 복원)
+    termEnvSaved = { fog: stage.scene.fog, env: stage.scene.environment, hemi: stage.hemi.intensity, amb: stage.ambient.intensity, sun: stage.sun.intensity, sunCast: stage.sun.castShadow, shadowOn: stage.renderer.shadowMap.enabled };
+    stage.scene.fog = new THREE.Fog('#101b2e', 26, 90);
+    stage.scene.environment = termWorld.envMap;
+    stage.hemi.intensity = 0.8; stage.ambient.intensity = 0.5; stage.sun.intensity = 0.9;
+    stage.sun.castShadow = false; stage.renderer.shadowMap.enabled = false;
+    stage.sun.position.set(termPos.x + 7, 19, termPos.z + 9); stage.sun.target.position.set(termPos.x, 0, termPos.z - 4);
+    canvas.style.display = 'block';
+    const ttl = $('#dg-term-title');
+    if (ttl) ttl.innerHTML = `✈️ ${esc(t('인천공항 터미널 실내 3D 방탈출'))}`;
+    termRenderHud();
+    const cam = stage.camera;
+    cam.position.set(termPos.x * 0.55, 3.85, termPos.z + 8.6); cam.lookAt(termPos.x * 0.65, 1.75, termPos.z - 2);
+    setMode('terminal');
+    try { stage.resize(); } catch (_) {}
+    stage.start();
+    window.__termStage = stage; window.__termWorld = termWorld;
+    toast(t('✈️ 인천공항 터미널 실내 3D 방탈출에 입장했어요! 바닥 화살표를 따라가세요.'), 'ok', 3200);
+  }
+
+  function leaveTerminal(toSelect = true) {
+    termActive = false; termQuizBusy = false; termNear = null;
+    keys.clear(); joy.x = 0; joy.y = 0;
+    termDisposeWorld();
+    if (termEnvSaved && stage) {
+      stage.scene.fog = termEnvSaved.fog; stage.scene.environment = termEnvSaved.env;
+      stage.hemi.intensity = termEnvSaved.hemi; stage.ambient.intensity = termEnvSaved.amb; stage.sun.intensity = termEnvSaved.sun;
+      stage.sun.castShadow = termEnvSaved.sunCast; stage.renderer.shadowMap.enabled = termEnvSaved.shadowOn;
+      termEnvSaved = null;
+    }
+    try { stage?.stop(); } catch (_) {}
+    canvas.style.display = 'none';
+    if (toSelect) { setMode('select'); renderSelect(); window.scrollTo(0, 0); }
+  }
+
+  function resolveTermCollisions(nx, nz) {
+    const R = 0.62; const cols = termWorld.colliders || [];
+    for (const c of cols) {
+      if (c.doorIdx != null && termOpened[c.doorIdx]) continue;
+      if (c.r != null) { const dx = nx - c.x, dz = nz - c.z, d = Math.hypot(dx, dz), min = c.r + R; if (d < min && d > 0.0001) { nx = c.x + dx / d * min; nz = c.z + dz / d * min; } }
+      else if (c.hw != null) { const dx = nx - c.x, dz = nz - c.z, px = c.hw + R - Math.abs(dx), pz = c.hd + R - Math.abs(dz); if (px > 0 && pz > 0) { if (px < pz) nx = c.x + Math.sign(dx || 1) * (c.hw + R); else nz = c.z + Math.sign(dz || 1) * (c.hd + R); } }
+    }
+    return { x: nx, z: nz };
+  }
+
+  function termUpdate(dt, t) {
+    termTicks++;
+    if (!termWorld || !termAvatar) return;
+    if (termQuizBusy && !isModalOpen()) termQuizBusy = false;
+    const paused = isQuizOpen() || isModalOpen();
+    const mv = paused ? { mx: 0, mz: 0 } : getMove();
+    const moving = Math.hypot(mv.mx, mv.mz) > 0.08;
+    const SPEED = 5.6;
+    if (moving) {
+      let nx = termPos.x + mv.mx * SPEED * dt;
+      let nz = termPos.z - mv.mz * SPEED * dt;
+      const res = resolveTermCollisions(nx, nz); nx = res.x; nz = res.z;
+      const b = termWorld.bounds;
+      nx = Math.max(b.minX, Math.min(b.maxX, nx)); nz = Math.max(b.minZ, Math.min(b.maxZ, nz));
+      termPos.x = nx; termPos.z = nz;
+      const target = Math.atan2(mv.mx, -mv.mz);
+      let diff = target - termPos.facing; while (diff > Math.PI) diff -= Math.PI * 2; while (diff < -Math.PI) diff += Math.PI * 2;
+      termPos.facing += diff * Math.min(1, dt * 12);
+      termPos.speed = SPEED;
+    } else termPos.speed = 0;
+    termAvatar.group.position.set(termPos.x, 0, termPos.z);
+    termAvatar.group.rotation.y = termPos.facing;
+    termAvatar.update(dt, { speed: termPos.speed, grounded: true, t });
+    // 3인칭 추적 카메라 (복도 중앙을 따라 부드럽게)
+    const cam = stage.camera;
+    cam.position.x += (termPos.x * 0.55 - cam.position.x) * Math.min(1, dt * 5);
+    cam.position.y += (3.85 - cam.position.y) * Math.min(1, dt * 5);
+    cam.position.z += (termPos.z + 8.6 - cam.position.z) * Math.min(1, dt * 5);
+    cam.lookAt(termPos.x * 0.65, 1.75, termPos.z - 2.0);
+    // 플레이어 주변을 밝히는 실내 조명도 함께 따라옵니다.
+    if (termWorld.playerLight) termWorld.playerLight.position.set(termPos.x, 5.3, termPos.z - 1.2);
+    termWorld.update(dt, t);
+    if (!paused) {
+      const near = termFindNear();
+      const changed = (near && (!termNear || near.kind !== termNear.kind || near.idx !== termNear.idx)) || (!near && termNear);
+      if (changed) { termNear = near; updateTermPrompt(); }
+    }
+  }
+
+  function termInteract() {
+    if (mode !== 'terminal' || !termWorld || termQuizBusy) return;
+    if (isModalOpen() || isQuizOpen()) return;
+    const near = termNear || termFindNear();
+    if (!near) return;
+    unlockAudio();
+    if (near.kind === 'door') { try { sfx.click(); } catch (_) {} openTermQuestion(near.idx); }
+    else if (near.kind === 'portal') { try { sfx.go(); } catch (_) {} goPortal(); }
+  }
+
+  function openTermQuestion(idx) {
+    if (termQuizBusy || idx !== termDoorIdx || idx >= ICN_DOORS.length) return;
+    const d = ICN_DOORS[idx]; const zn = ICN_ZONES[idx];
+    termQuizBusy = true;
+    const html = `<div class="term-q notranslate" translate="no" data-door="${idx + 1}">
+      <div class="tq-top"><span class="tq-badge">🚪 ${esc(t('문'))} ${idx + 1} / ${ICN_DOORS.length} · ${esc(t(zn.name))}</span></div>
+      <h3 class="tq-question">Q. ${esc(t(d.q))}</h3>
+      <div class="tq-opts" role="group">
+        ${d.options.map((op, i) => `<button type="button" class="tq-opt" data-opt="${i}"><span class="tq-opt-no">${TERM_LETTERS[i]}</span><span class="tq-opt-text">${esc(t(op))}</span></button>`).join('')}
+      </div>
+      <div class="tq-result" id="tq-result" hidden></div>
+      <div class="tq-foot"><button type="button" class="tq-close" id="tq-close">${esc(t('닫기'))}</button></div>
+    </div>`;
+    openModal(html, { cls: 'modal-term-q' });
+    // 흐림(backdrop-filter)은 3D 화면 위에서 저사양 기기에 부담 → 이 모달에서는 끕니다
+    const bd = document.querySelector('#modal-root .modal-backdrop');
+    if (bd) { bd.style.backdropFilter = 'none'; bd.style.webkitBackdropFilter = 'none'; }
+    const modal = document.querySelector('.modal-term-q');
+    if (!modal) { termQuizBusy = false; return; }
+    const resEl = modal.querySelector('#tq-result');
+    const optBtns = Array.from(modal.querySelectorAll('.tq-opt'));
+    let solved = false;
+    modal.querySelector('#tq-close').addEventListener('click', () => { closeModal(); termQuizBusy = false; });
+    optBtns.forEach((btn) => btn.addEventListener('click', () => {
+      if (solved) return;
+      const pick = Number(btn.dataset.opt);
+      if (pick === d.answer) {
+        solved = true;
+        optBtns.forEach((b, i) => { b.disabled = true; if (i === d.answer) b.classList.add('correct'); });
+        try { sfx.correct(); } catch (_) {}
+        const wasLast = idx === ICN_DOORS.length - 1;
+        unlockTermDoor(idx);
+        resEl.hidden = false; resEl.className = 'tq-result ok';
+        resEl.innerHTML = `<div class="tq-res-head">🎉 ${esc(t('정답이에요! 문이 열렸어요.'))}</div>
+          <div class="tq-explain">${esc(t(d.explain))}</div>
+          <button type="button" class="btn btn-hero tq-next" id="tq-next">${esc(t(wasLast ? '🌀 남산타워 실내관으로 이동할 준비 완료!' : '🚪 문 열기 · 다음 구역으로 →'))}</button>`;
+        resEl.querySelector('#tq-next').addEventListener('click', () => {
+          closeModal(); termQuizBusy = false;
+          try { sfx.go(); } catch (_) {}
+          toast(t(wasLast ? '🎉 5개 문을 모두 통과했어요! 빛나는 포털로 가세요!' : '✨ 문이 열렸어요! 다음 구역으로 가세요!'), 'ok', 2600);
+        });
+      } else {
+        btn.classList.add('wrong'); btn.disabled = true;
+        try { sfx.wrong(); } catch (_) {}
+        resEl.hidden = false; resEl.className = 'tq-result bad';
+        resEl.innerHTML = `<div class="tq-res-head">❌ ${esc(t('아쉬워요! 다시 도전해 보세요.'))}</div>
+          <div class="tq-explain">${esc(t(d.explain))}</div>
+          <button type="button" class="btn btn-hero tq-retry" id="tq-retry">🔄 ${esc(t('다시 도전하기'))}</button>`;
+        resEl.querySelector('#tq-retry').addEventListener('click', () => {
+          resEl.hidden = true; resEl.innerHTML = '';
+          optBtns.forEach((b) => { b.disabled = false; b.classList.remove('wrong'); });
+        });
+      }
+    }));
+  }
+
+  function unlockTermDoor(idx) {
+    if (termOpened[idx]) return;
+    termOpened[idx] = true;
+    if (idx === termDoorIdx) termDoorIdx = idx + 1;
+    const dr = termWorld && termWorld.doors[idx];
+    if (dr) dr.unlock();
+    termNear = null;
+    termRenderHud();
+  }
+
+  // 5번 문 통과 → '남산타워 실내관으로 이동!' → 기존 인천 출발 코스(남산타워 A1 → 경복궁 A2 → 울릉도 A3 → 독도 행사장)
+  function goPortal() {
+    if (disposed) return;
+    const c = currentCourse || COURSE_MAP.A; currentCourse = c;
+    leaveTerminal(false);
+    const idx = currentSegmentIndex();
+    showTravelScene('seoulstation', {
+      transport: t('🚇 전철 타고'), place: t('🗼 서울 남산타워'), ms: 2200,
+      onDone: () => {
+        if (disposed) return;
+        const i2 = currentSegmentIndex();
+        if (i2 < c.missions.length) startMission(c.missions[i2].id);
+        else { renderCourse(); setMode('course'); window.scrollTo(0, 0); }
+      },
+    });
+    toast(t('🗼 남산타워 실내관으로 이동합니다!'), 'ok', 2400);
+  }
+
+  $('#dg-term-prompt').addEventListener('click', termInteract);
+  $('#dg-term-back').addEventListener('click', () => { try { sfx.click(); } catch (_) {} leaveTerminal(true); });
+  // 문·포털을 직접 눌러도 열림 (3D 클릭)
+  canvas.addEventListener('click', (e) => {
+    if (mode !== 'terminal' || !termWorld || isModalOpen() || isQuizOpen()) return;
+    const r = canvas.getBoundingClientRect();
+    const ndc = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    const rc = new THREE.Raycaster(); rc.setFromCamera(ndc, stage.camera);
+    const hits = rc.intersectObjects(termWorld.group.children, true);
+    for (const h of hits) {
+      let cur = h.object; let dIdx = null; let isPortal = false;
+      while (cur && cur !== termWorld.group) {
+        if (cur.userData && cur.userData.termDoorIdx != null) { dIdx = cur.userData.termDoorIdx; break; }
+        if (cur.userData && cur.userData.termPortal) { isPortal = true; break; }
+        cur = cur.parent;
+      }
+      if (dIdx != null && dIdx === termDoorIdx && Math.abs(termPos.z - termWorld.doors[dIdx].z) < 8) { termNear = { kind: 'door', idx: dIdx }; termInteract(); return; }
+      if (isPortal && termDoorIdx >= ICN_DOORS.length) { termNear = { kind: 'portal' }; termInteract(); return; }
+    }
+  });
+
   // ---------------- 이벤트 연결 ----------------
   $('#dg-photo-credit').addEventListener('click', openLicenseModal);
   $('#dg-license-btn').addEventListener('click', openLicenseModal);
@@ -1029,6 +1344,14 @@ export function mountDokdoGlobal(root, app) {
         gameProgress: game && game.getProgress ? +game.getProgress().toFixed(3) : 0,
         quiz: getQuizState(), player: p, arrived: !!(p && p.arrived), venue: !!(p && p.venue), cert: p ? p.cert : null,
         venuePos: { x: +venuePos.x.toFixed(2), z: +venuePos.z.toFixed(2) }, venueNear: venueNear ? venueNear.id : null,
+        terminal: termActive ? {
+          active: true, doorIdx: termDoorIdx, doorsOpened: termOpened.slice(),
+          near: termNear ? (termNear.kind + (termNear.idx != null ? (termNear.idx + 1) : '')) : null,
+          pos: { x: +termPos.x.toFixed(2), z: +termPos.z.toFixed(2) }, portalReady: termDoorIdx >= ICN_DOORS.length,
+          doorZ: termWorld ? termWorld.doors.map((d) => d.z) : [], bounds: termWorld ? termWorld.bounds : null,
+          doorsOpenT: termWorld ? termWorld.doors.map((d) => +d.openT.toFixed(2)) : [],
+          arrowSeg: termWorld ? termWorld.activeSegment : null, ticks: termTicks,
+        } : null,
         camera: stage ? { x: +stage.camera.position.x.toFixed(1), y: +stage.camera.position.y.toFixed(1), z: +stage.camera.position.z.toFixed(1), fov: Math.round(stage.camera.fov) } : null,
         bigSprites: venueWorld ? (() => { const out = []; const v = new THREE.Vector3(); venueWorld.group.traverse((o) => { if (o.isSprite) { o.getWorldPosition(v); const sx = o.scale.x; if (sx > 4) out.push({ x: +v.x.toFixed(1), y: +v.y.toFixed(1), z: +v.z.toFixed(1), sx: +sx.toFixed(1), sy: +o.scale.y.toFixed(1) }); } }); return out; })() : null,
       };
@@ -1043,6 +1366,11 @@ export function mountDokdoGlobal(root, app) {
       leaveVenue,
       venueInteract,
       teleportVenue: (x, z) => { venuePos.x = x; venuePos.z = z; },
+      enterTerminal: () => enterTerminal(),
+      terminalTeleport: (x, z) => { if (termWorld) { termPos.x = x; termPos.z = z; termNear = null; } },
+      terminalInteract: () => termInteract(),
+      terminalSolve: (i) => { if (termWorld && !termOpened[i]) unlockTermDoor(i); },
+      leaveTerminal: (toSelect) => leaveTerminal(toSelect !== false),
     },
   });
 
@@ -1058,6 +1386,8 @@ export function mountDokdoGlobal(root, app) {
     try { $('#dg-game-hud')._cleanup?.(); } catch (_) {}
     try { game?.dispose(); } catch (_) {}
     try { venueWorld?.dispose(); } catch (_) {}
+    termDisposeWorld();
+    if (stage && termEnvSaved) { try { stage.scene.fog = termEnvSaved.fog; stage.scene.environment = termEnvSaved.env; } catch (_) {} termEnvSaved = null; }
     clearTravelWorld();
     try { stage?.dispose(); } catch (_) {}
   };

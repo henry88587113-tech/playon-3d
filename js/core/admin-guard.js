@@ -10,8 +10,8 @@
  *   실제 학습 기록·대여 통계 같은 Firestore 데이터 보호는 Firestore 보안 규칙(예: 관리자 이메일만
  *   읽기/쓰기 허용)에서 계속 담당해야 합니다. 이 파일만으로는 서버 데이터를 지키는 보안 경계가 되지 않습니다.
  */
-import { getAuthUser, subscribeAuth } from './auth.js?v=20261223-route3';
-import { applyI18n } from './i18n.js?v=20261223-route3';
+import { getAuthUser, subscribeAuth } from './auth.js?v=20261223-terminal1';
+import { applyI18n } from './i18n.js?v=20261223-terminal1';
 
 /** 대표(성헌님) 전용 허용 이메일 목록 — 소문자·앞뒤 공백 제거 후 비교 */
 export const OWNER_EMAILS = Object.freeze([

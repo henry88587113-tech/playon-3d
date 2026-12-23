@@ -12445,3 +12445,411 @@ Object.assign(DICT, {
     "¡Recorre 4 zonas de exposición y gana un certificado de honor!"
   ]
 });
+
+/* ==== ✈️ 2026-12-23 인천공항 터미널 실내 3D 방탈출 (독도는 한글땅 1호) ==== */
+Object.assign(DICT, {
+  "✈️ 인천공항 터미널 실내 3D 방탈출": [
+    "✈️ Incheon Airport Terminal Indoor 3D Escape Room",
+    "✈️ 仁川空港ターミナル屋内3D脱出ゲーム",
+    "✈️ 仁川机场航站楼室内3D密室逃脱",
+    "✈️ Phòng thoát hiểm 3D trong nhà ga Sân bay Incheon",
+    "✈️ Ruang Pelarian 3D Dalam Ruangan Terminal Bandara Incheon",
+    "✈️ Escape Room 3D Interior de la Terminal del Aeropuerto de Incheon"
+  ],
+  "인천공항 터미널 실내 3D 방탈출": [
+    "Incheon Airport Terminal Indoor 3D Escape Room",
+    "仁川空港ターミナル屋内3D脱出ゲーム",
+    "仁川机场航站楼室内3D密室逃脱",
+    "Phòng thoát hiểm 3D trong nhà ga Sân bay Incheon",
+    "Ruang Pelarian 3D Dalam Ruangan Terminal Bandara Incheon",
+    "Escape Room 3D Interior de la Terminal del Aeropuerto de Incheon"
+  ],
+  "🚪 문 열기 · 문제 풀기": [
+    "🚪 Open door · Solve the quiz",
+    "🚪 ドアを開ける・問題を解く",
+    "🚪 开门 · 解题",
+    "🚪 Mở cửa · Giải câu đố",
+    "🚪 Buka pintu · Jawab kuis",
+    "🚪 Abrir puerta · Resolver el cuestionario"
+  ],
+  "🌀 남산타워 실내관으로 이동!": [
+    "🌀 Move to Namsan Tower Indoor Hall!",
+    "🌀 南山タワー屋内館へ移動！",
+    "🌀 前往南山塔室内馆！",
+    "🌀 Di chuyển đến Nhà trong Tháp Namsan!",
+    "🌀 Pindah ke Aula Indoor Menara Namsan!",
+    "🌀 ¡Ir al Pabellón Interior de la Torre Namsan!"
+  ],
+  "🌀 남산타워 실내관으로 이동할 준비 완료!": [
+    "🌀 Ready to move to Namsan Tower Indoor Hall!",
+    "🌀 南山タワー屋内館へ移動する準備完了！",
+    "🌀 已准备好前往南山塔室内馆！",
+    "🌀 Sẵn sàng di chuyển đến Nhà trong Tháp Namsan!",
+    "🌀 Siap pindah ke Aula Indoor Menara Namsan!",
+    "🌀 ¡Listo para ir al Pabellón Interior de la Torre Namsan!"
+  ],
+  "🚪 문 열기 · 다음 구역으로 →": [
+    "🚪 Open door · To next zone →",
+    "🚪 ドアを開ける・次のエリアへ →",
+    "🚪 开门 · 前往下一区域 →",
+    "🚪 Mở cửa · Sang khu vực tiếp theo →",
+    "🚪 Buka pintu · Ke zona berikutnya →",
+    "🚪 Abrir puerta · A la siguiente zona →"
+  ],
+  "정답이에요! 문이 열렸어요.": [
+    "Correct! The door has opened.",
+    "正解です！ドアが開きました。",
+    "回答正确！门已经打开了。",
+    "Chính xác! Cửa đã mở.",
+    "Benar! Pintunya sudah terbuka.",
+    "¡Correcto! La puerta se ha abierto."
+  ],
+  "아쉬워요! 다시 도전해 보세요.": [
+    "Not quite! Try again.",
+    "残念！もう一度挑戦してみましょう。",
+    "很可惜！请再试一次。",
+    "Tiếc quá! Hãy thử lại nhé.",
+    "Sayang sekali! Coba lagi.",
+    "¡Casi! Inténtalo de nuevo."
+  ],
+  "다시 도전하기": [
+    "Try again",
+    "もう一度挑戦",
+    "再试一次",
+    "Thử lại",
+    "Coba lagi",
+    "Intentar de nuevo"
+  ],
+  "지금 갈 곳:": [
+    "Go to:",
+    "今行く場所：",
+    "现在要去：",
+    "Đi đến:",
+    "Pergi ke:",
+    "Ve a:"
+  ],
+  "빛나는 바닥 화살표를 따라가세요!": [
+    "Follow the glowing arrows on the floor!",
+    "床の光る矢印をたどってください！",
+    "请跟着地板上发光的箭头走！",
+    "Hãy đi theo mũi tên phát sáng trên sàn!",
+    "Ikuti panah bercahaya di lantai!",
+    "¡Sigue las flechas luminosas del suelo!"
+  ],
+  "5개 문을 모두 통과했어요! 빛나는 포털로 가서 남산타워 실내관으로 이동하세요!": [
+    "You passed all 5 doors! Go to the glowing portal and move to Namsan Tower Indoor Hall!",
+    "5つのドアをすべて通過しました！光るポータルへ行き、南山タワー屋内館へ移動しましょう！",
+    "5扇门全部通过了！请走到发光的传送门，前往南山塔室内馆！",
+    "Bạn đã qua cả 5 cánh cửa! Hãy đến cổng phát sáng để di chuyển đến Nhà trong Tháp Namsan!",
+    "Anda melewati kelima pintu! Pergi ke portal bercahaya untuk menuju Aula Indoor Menara Namsan!",
+    "¡Superaste las 5 puertas! Ve al portal luminoso y trasládate al Pabellón Interior de la Torre Namsan."
+  ],
+  "✈️ 인천공항 터미널 실내 3D 방탈출에 입장했어요! 바닥 화살표를 따라가세요.": [
+    "✈️ You entered the Incheon Airport Terminal Indoor 3D Escape Room! Follow the floor arrows.",
+    "✈️ 仁川空港ターミナル屋内3D脱出ゲームに参加しました！床の矢印をたどってください。",
+    "✈️ 已进入仁川机场航站楼室内3D密室逃脱！请跟着地板箭头走。",
+    "✈️ Bạn đã vào Phòng thoát hiểm 3D trong nhà ga Sân bay Incheon! Hãy đi theo mũi tên trên sàn.",
+    "✈️ Anda masuk ke Ruang Pelarian 3D Dalam Ruangan Terminal Bandara Incheon! Ikuti panah di lantai.",
+    "✈️ ¡Has entrado en el Escape Room 3D Interior de la Terminal del Aeropuerto de Incheon! Sigue las flechas del suelo."
+  ],
+  "🎉 5개 문을 모두 통과했어요! 빛나는 포털로 가세요!": [
+    "🎉 You passed all 5 doors! Go to the glowing portal!",
+    "🎉 5つのドアをすべて通過しました！光るポータルへ行きましょう！",
+    "🎉 5扇门全部通过了！请前往发光的传送门！",
+    "🎉 Bạn đã qua cả 5 cánh cửa! Hãy đến cổng phát sáng!",
+    "🎉 Anda melewati kelima pintu! Pergi ke portal bercahaya!",
+    "🎉 ¡Superaste las 5 puertas! ¡Ve al portal luminoso!"
+  ],
+  "✨ 문이 열렸어요! 다음 구역으로 가세요!": [
+    "✨ The door is open! Go to the next zone!",
+    "✨ ドアが開きました！次のエリアへ進みましょう！",
+    "✨ 门打开了！请前往下一区域！",
+    "✨ Cửa đã mở! Hãy đến khu vực tiếp theo!",
+    "✨ Pintunya terbuka! Pergi ke zona berikutnya!",
+    "✨ ¡La puerta está abierta! ¡Pasa a la siguiente zona!"
+  ],
+  "🗼 남산타워 실내관으로 이동합니다!": [
+    "🗼 Moving to Namsan Tower Indoor Hall!",
+    "🗼 南山タワー屋内館へ移動します！",
+    "🗼 正在前往南山塔室内馆！",
+    "🗼 Đang di chuyển đến Nhà trong Tháp Namsan!",
+    "🗼 Pindah ke Aula Indoor Menara Namsan!",
+    "🗼 ¡Trasladándose al Pabellón Interior de la Torre Namsan!"
+  ],
+  "문": [
+    "Door",
+    "ドア",
+    "门",
+    "Cửa",
+    "Pintu",
+    "Puerta"
+  ],
+  "체크인 카운터": [
+    "Check-in Counters",
+    "チェックインカウンター",
+    "值机柜台",
+    "Quầy làm thủ tục",
+    "Konter Check-in",
+    "Mostradores de facturación"
+  ],
+  "출발 안내 전광판": [
+    "Departures Board",
+    "出発案内掲示板",
+    "出发信息大屏",
+    "Bảng thông tin khởi hành",
+    "Papan Keberangkatan",
+    "Pantalla de salidas"
+  ],
+  "보안 검색대": [
+    "Security Check",
+    "保安検査場",
+    "安检口",
+    "Khu vực kiểm tra an ninh",
+    "Pemeriksaan Keamanan",
+    "Control de seguridad"
+  ],
+  "안내 데스크 · 면세점": [
+    "Information · Duty Free",
+    "案内デスク・免税店",
+    "问询处 · 免税店",
+    "Quầy thông tin · Miễn thuế",
+    "Meja Informasi · Bebas Pajak",
+    "Información · Duty Free"
+  ],
+  "탑승구 Gate 1025 · 독도행": [
+    "Gate 1025 · To Dokdo",
+    "搭乗口 Gate 1025・独島行き",
+    "登机口 Gate 1025 · 独岛方向",
+    "Cổng Gate 1025 · Đi Dokdo",
+    "Gerbang Gate 1025 · Ke Dokdo",
+    "Puerta Gate 1025 · A Dokdo"
+  ],
+  "남산타워 실내관": [
+    "Namsan Tower Indoor Hall",
+    "南山タワー屋内館",
+    "南山塔室内馆",
+    "Nhà trong Tháp Namsan",
+    "Aula Indoor Menara Namsan",
+    "Pabellón Interior de la Torre Namsan"
+  ],
+  "인천공항에서 서울역까지 이어지는 공항철도의 영문 약자는 무엇일까요?": [
+    "What is the English abbreviation of the airport railroad connecting Incheon Airport to Seoul Station?",
+    "仁川空港とソウル駅を結ぶ空港鉄道の英語の略称は何でしょう？",
+    "连接仁川机场和首尔站的机场铁路，英文缩写是什么？",
+    "Tên viết tắt tiếng Anh của tuyến đường sắt sân bay nối Sân bay Incheon với Ga Seoul là gì?",
+    "Apa singkatan bahasa Inggris dari kereta bandara yang menghubungkan Bandara Incheon ke Stasiun Seoul?",
+    "¿Cuál es la abreviatura en inglés del ferrocarril del aeropuerto que une el Aeropuerto de Incheon con la Estación de Seúl?"
+  ],
+  "정답은 AREX예요. AREX는 인천공항과 서울역을 잇는 공항철도의 영문 약자로, 공항에서 서울로 가장 빠르게 들어가는 길이에요.": [
+    "The answer is AREX. AREX is the English abbreviation of the airport railroad linking Incheon Airport and Seoul Station — the fastest way from the airport into Seoul.",
+    "正解はAREXです。AREXは仁川空港とソウル駅を結ぶ空港鉄道の英語の略称で、空港からソウルへ最も早く入る道です。",
+    "正确答案是AREX。AREX是连接仁川机场和首尔站的机场铁路英文缩写，是从机场进入首尔最快的方式。",
+    "Đáp án là AREX. AREX là tên viết tắt tiếng Anh của tuyến đường sắt sân bay nối Sân bay Incheon và Ga Seoul — con đường nhanh nhất từ sân bay vào Seoul.",
+    "Jawabannya adalah AREX. AREX adalah singkatan bahasa Inggris kereta bandara yang menghubungkan Bandara Incheon dan Stasiun Seoul — cara tercepat masuk ke Seoul dari bandara.",
+    "La respuesta es AREX. AREX es la abreviatura en inglés del ferrocarril del aeropuerto que une el Aeropuerto de Incheon y la Estación de Seúl: la vía más rápida para entrar en Seúl desde el aeropuerto."
+  ],
+  "대한민국의 국화는 무엇일까요?": [
+    "What is the national flower of South Korea?",
+    "大韓民国の国花は何でしょう？",
+    "韩国的国花是什么？",
+    "Quốc hoa của Hàn Quốc là gì?",
+    "Apa bunga nasional Korea Selatan?",
+    "¿Cuál es la flor nacional de Corea del Sur?"
+  ],
+  "무궁화": [
+    "Mugunghwa (Rose of Sharon)",
+    "ムクゲ",
+    "木槿花",
+    "Hoa mugunghwa",
+    "Mugunghwa",
+    "Mugunghwa (rosa de Siria)"
+  ],
+  "진달래": [
+    "Azalea",
+    "ツツジ",
+    "杜鹃花",
+    "Hoa đỗ quyên",
+    "Azalea",
+    "Azalea"
+  ],
+  "벚꽃": [
+    "Cherry blossom",
+    "桜",
+    "樱花",
+    "Hoa anh đào",
+    "Bunga sakura",
+    "Flor de cerezo"
+  ],
+  "개나리": [
+    "Forsythia",
+    "レンギョウ",
+    "连翘",
+    "Hoa hoàng yến",
+    "Forsythia",
+    "Forsythia"
+  ],
+  "정답은 무궁화예요. 무궁화는 '끝없이 피고 진다'는 뜻을 가진 대한민국의 국화로, 나라를 상징하는 꽃이에요.": [
+    "The answer is Mugunghwa (Rose of Sharon). Its name means \"blooming endlessly,\" and it is the national flower symbolizing Korea.",
+    "正解はムクゲ（無窮花）です。「限りなく咲いては散る」という意味を持つ大韓民国の国花で、国を象徴する花です。",
+    "正确答案是木槿花（无穷花）。它的名字寓意“无穷无尽地开了又落”，是大韩民国的国花，象征国家。",
+    "Đáp án là hoa Mugunghwa (dâm bụt Hàn Quốc). Tên hoa có nghĩa \"nở rộ không ngừng\", là quốc hoa tượng trưng cho Hàn Quốc.",
+    "Jawabannya adalah Mugunghwa (bunga sepatu Korea). Namanya berarti \"berbunga tanpa henti\", dan merupakan bunga nasional lambang Korea.",
+    "La respuesta es Mugunghwa (rosa de Siria). Su nombre significa \"florece sin cesar\" y es la flor nacional que simboliza a Corea."
+  ],
+  "한글을 만든 조선의 왕은 누구일까요?": [
+    "Which Joseon king created Hangul?",
+    "ハングルを作った朝鮮の王は誰でしょう？",
+    "创造韩文的朝鲜国王是谁？",
+    "Vị vua Joseon nào đã tạo ra chữ Hangul?",
+    "Raja Joseon siapa yang menciptakan Hangul?",
+    "¿Qué rey de Joseon creó el Hangul?"
+  ],
+  "태조 이성계": [
+    "Taejo Yi Seong-gye",
+    "太祖 李成桂",
+    "太祖 李成桂",
+    "Vua Taejo Yi Seong-gye",
+    "Taejo Yi Seong-gye",
+    "Taejo Yi Seong-gye"
+  ],
+  "정조": [
+    "King Jeongjo",
+    "正祖",
+    "正祖",
+    "Vua Jeongjo",
+    "Raja Jeongjo",
+    "Rey Jeongjo"
+  ],
+  "세종대왕": [
+    "King Sejong the Great",
+    "世宗大王",
+    "世宗大王",
+    "Vua Sejong Đại đế",
+    "Raja Sejong Agung",
+    "El rey Sejong el Grande"
+  ],
+  "광개토대왕": [
+    "King Gwanggaeto the Great",
+    "広開土大王",
+    "广开土大王",
+    "Vua Gwanggaeto Đại đế",
+    "Raja Gwanggaeto Agung",
+    "El rey Gwanggaeto el Grande"
+  ],
+  "정답은 세종대왕이에요. 세종대왕은 백성이 쉽게 글을 읽을 수 있도록 훈민정음(한글)을 만들었어요. 한글이 반포된 날을 기념해 10월 9일은 한글날이에요.": [
+    "The answer is King Sejong the Great. He created Hunminjeongeum (Hangul) so that ordinary people could easily read and write. October 9, the day Hangul was proclaimed, is Hangul Day.",
+    "正解は世宗大王です。世宗大王は民が簡単に文字を読めるよう訓民正音（ハングル）を作りました。ハングルが公布された日を記念して、10月9日はハングルの日です。",
+    "正确答案是世宗大王。世宗大王为了让百姓能轻松读写，创造了训民正音（韩文）。为纪念韩文颁布的日子，10月9日是韩文节。",
+    "Đáp án là Vua Sejong Đại đế. Ông đã tạo ra Hunminjeongeum (Hangul) để người dân dễ dàng đọc viết. Ngày 9 tháng 10, ngày Hangul được ban hành, là Ngày Hangul.",
+    "Jawabannya adalah Raja Sejong Agung. Ia menciptakan Hunminjeongeum (Hangul) agar rakyat mudah membaca dan menulis. Tanggal 9 Oktober, hari diumumkannya Hangul, adalah Hari Hangul.",
+    "La respuesta es el rey Sejong el Grande. Creó el Hunminjeongeum (Hangul) para que el pueblo pudiera leer y escribir con facilidad. El 9 de octubre, día en que se proclamó el Hangul, es el Día del Hangul."
+  ],
+  "태극기 가운데 둥근 무늬(태극)에 쓰인 두 가지 색은 무엇일까요?": [
+    "What are the two colors used in the circular symbol (Taegeuk) at the center of the Korean flag?",
+    "太極旗の中央にある丸い模様（太極）に使われている二つの色は何でしょう？",
+    "太极旗中央圆形图案（太极）使用的两种颜色是什么？",
+    "Hai màu dùng trong hình tròn (Thái Cực) ở giữa lá cờ Hàn Quốc là gì?",
+    "Apa dua warna yang dipakai pada lambang bulat (Taegeuk) di tengah bendera Korea?",
+    "¿Cuáles son los dos colores del símbolo circular (Taegeuk) en el centro de la bandera de Corea?"
+  ],
+  "검정과 하양": [
+    "Black and white",
+    "黒と白",
+    "黑色和白色",
+    "Đen và trắng",
+    "Hitam dan putih",
+    "Negro y blanco"
+  ],
+  "빨강과 파랑": [
+    "Red and blue",
+    "赤と青",
+    "红色和蓝色",
+    "Đỏ và xanh dương",
+    "Merah dan biru",
+    "Rojo y azul"
+  ],
+  "노랑과 초록": [
+    "Yellow and green",
+    "黄と緑",
+    "黄色和绿色",
+    "Vàng và xanh lá",
+    "Kuning dan hijau",
+    "Amarillo y verde"
+  ],
+  "보라와 주황": [
+    "Purple and orange",
+    "紫とオレンジ",
+    "紫色和橙色",
+    "Tím và cam",
+    "Ungu dan oranye",
+    "Morado y naranja"
+  ],
+  "정답은 빨강과 파랑이에요. 태극기 가운데 태극 무늬의 빨강(위)과 파랑(아래)은 하늘과 땅의 조화를, 네 모서리의 검은 괘는 사계절과 방위를 나타내요.": [
+    "The answer is red and blue. In the Taegeuk symbol at the center of the flag, red (top) and blue (bottom) represent the harmony of heaven and earth, and the four black trigrams in the corners represent the seasons and directions.",
+    "正解は赤と青です。太極旗の中央の太極模様の赤（上）と青（下）は天と地の調和を、四隅の黒い卦は四季と方位を表します。",
+    "正确答案是红色和蓝色。太极旗中央太极图案的红色（上）和蓝色（下）代表天地的和谐，四角的黑色卦象代表四季和方位。",
+    "Đáp án là đỏ và xanh dương. Trong hình Thái Cực ở giữa cờ, đỏ (trên) và xanh (dưới) thể hiện sự hòa hợp giữa trời và đất; bốn quẻ đen ở bốn góc thể hiện bốn mùa và phương hướng.",
+    "Jawabannya adalah merah dan biru. Pada lambang Taegeuk di tengah bendera, merah (atas) dan biru (bawah) melambangkan keharmonisan langit dan bumi, sedangkan empat trigram hitam di sudut melambangkan musim dan arah.",
+    "La respuesta es rojo y azul. En el Taegeuk del centro de la bandera, el rojo (arriba) y el azul (abajo) representan la armonía entre el cielo y la tierra, y los cuatro trigramas negros de las esquinas representan las estaciones y los puntos cardinales."
+  ],
+  "서울의 중심을 가로질러 흐르는 큰 강의 이름은 무엇일까요?": [
+    "What is the name of the large river that flows through the center of Seoul?",
+    "ソウルの中心を流れる大きな川の名前は何でしょう？",
+    "流经首尔市中心的大河叫什么名字？",
+    "Tên con sông lớn chảy qua trung tâm Seoul là gì?",
+    "Apa nama sungai besar yang mengalir melalui pusat kota Seoul?",
+    "¿Cómo se llama el gran río que atraviesa el centro de Seúl?"
+  ],
+  "낙동강": [
+    "Nakdong River",
+    "洛東江",
+    "洛东江",
+    "Sông Nakdong",
+    "Sungai Nakdong",
+    "Río Nakdong"
+  ],
+  "영산강": [
+    "Yeongsan River",
+    "栄山江",
+    "荣山江",
+    "Sông Yeongsan",
+    "Sungai Yeongsan",
+    "Río Yeongsan"
+  ],
+  "금강": [
+    "Geum River",
+    "錦江",
+    "锦江",
+    "Sông Geum",
+    "Sungai Geum",
+    "Río Geum"
+  ],
+  "한강": [
+    "Han River",
+    "漢江",
+    "汉江",
+    "Sông Hàn",
+    "Sungai Han",
+    "Río Han"
+  ],
+  "정답은 한강이에요. 한강은 서울의 중심을 동에서 서로 흐르는 큰 강이에요. 강 북쪽에는 남산과 N서울타워가 자리하고 있지요.": [
+    "The answer is the Han River. The Han River flows from east to west through the center of Seoul. Namsan Mountain and N Seoul Tower stand north of the river.",
+    "正解は漢江です。漢江はソウルの中心を東から西へ流れる大きな川です。川の北側には南山とNソウルタワーがあります。",
+    "正确答案是汉江。汉江自东向西流经首尔市中心。汉江北岸坐落着南山和N首尔塔。",
+    "Đáp án là Sông Hàn. Sông Hàn chảy từ đông sang tây qua trung tâm Seoul. Phía bắc sông là núi Namsan và Tháp N Seoul.",
+    "Jawabannya adalah Sungai Han. Sungai Han mengalir dari timur ke barat melalui pusat kota Seoul. Di sebelah utara sungai berdiri Gunung Namsan dan Menara N Seoul.",
+    "La respuesta es el río Han. El río Han atraviesa Seúl de este a oeste. Al norte del río se encuentran el monte Namsan y la Torre N Seoul."
+  ]
+});
+
+/* ==== ✈️ 2026-12-23 인천공항 터미널 실내 3D 방탈출 — 하단 조작 안내 ==== */
+Object.assign(DICT, {
+  "🕹 조이스틱 · WASD/방향키로 이동 · 빛나는 바닥 화살표를 따라가세요!": [
+    "🕹 Move with the joystick or WASD/arrow keys · Follow the glowing arrows on the floor!",
+    "🕹 ジョイスティック・WASD/矢印キーで移動・床の光る矢印をたどってください！",
+    "🕹 用摇杆或 WASD/方向键移动 · 请跟着地板上发光的箭头走！",
+    "🕹 Di chuyển bằng cần điều khiển hoặc WASD/phím mũi tên · Hãy theo mũi tên phát sáng trên sàn!",
+    "🕹 Bergerak dengan joystick atau WASD/tombol panah · Ikuti panah bercahaya di lantai!",
+    "🕹 Muévete con el joystick o WASD/flechas · ¡Sigue las flechas luminosas del suelo!"
+  ]
+});
