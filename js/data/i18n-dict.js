@@ -13295,3 +13295,281 @@ Object.assign(DICT, {
     "Dokdo es tierra del Hangeul Final — Plaza del Escenario Principal del Patio de Dokdo"
   ]
 });
+
+
+
+/* ==== 🧭 3단계 통합 방 만들기 (2026-12-24 unified-room1) 추가 사전 ==== */
+Object.assign(DICT, {
+  "⚡ 3단계로 3D 방 만들기": [
+    "⚡ Build a 3D room in 3 steps",
+    "⚡ 3ステップで3Dルーム作成",
+    "⚡ 3步创建3D房间",
+    "⚡ Tạo phòng 3D trong 3 bước",
+    "⚡ Buat ruangan 3D dalam 3 langkah",
+    "⚡ Crea una sala 3D en 3 pasos"
+  ],
+  "① 언어 → ② 장소·종목 → ③ 인원·방식만 고르면 끝! 방 만들기만 누르면 4자리 코드·QR이 바로 나와요.": [
+    "Just pick ① Language → ② Place·Game → ③ Players·Mode — done! Tap Create Room and your 4-digit code & QR appear right away.",
+    "①言語 → ②場所・種目 → ③人数・方式を選ぶだけ！部屋作成を押すと4桁コード・QRがすぐに出ます。",
+    "只需选择 ①语言 → ②地点·项目 → ③人数·方式！点一下创建房间，4位代码和QR立刻出现。",
+    "Chỉ cần chọn ① Ngôn ngữ → ② Địa điểm·Trò chơi → ③ Số người·Cách chơi là xong! Nhấn Tạo phòng là mã 4 số và QR hiện ra ngay.",
+    "Cukup pilih ① Bahasa → ② Tempat·Permainan → ③ Jumlah pemain·Mode — selesai! Tekan Buat Ruangan dan kode 4 angka & QR langsung muncul.",
+    "¡Solo elige ① Idioma → ② Lugar·Juego → ③ Jugadores·Modo y listo! Pulsa Crear sala y tu código de 4 dígitos y QR aparecen al instante."
+  ],
+  "언어 선택": [
+    "Choose language",
+    "言語を選択",
+    "选择语言",
+    "Chọn ngôn ngữ",
+    "Pilih bahasa",
+    "Elige idioma"
+  ],
+  "장소·종목 선택": [
+    "Choose place & game",
+    "場所・種目を選択",
+    "选择地点·项目",
+    "Chọn địa điểm·trò chơi",
+    "Pilih tempat & permainan",
+    "Elige lugar y juego"
+  ],
+  "인원·방식 선택": [
+    "Choose players & mode",
+    "人数・方式を選択",
+    "选择人数·方式",
+    "Chọn số người·cách chơi",
+    "Pilih jumlah pemain & mode",
+    "Elige jugadores y modo"
+  ],
+  "한국어 3D 방탈출": [
+    "Korean 3D escape games",
+    "韓国語3D脱出ゲーム",
+    "韩语3D密室逃脱",
+    "Trò chơi giải đố 3D tiếng Hàn",
+    "Escape room 3D bahasa Korea",
+    "Escape 3D en coreano"
+  ],
+  "무대·독도·실시간 퀴즈": [
+    "Stage · Dokdo · live quiz",
+    "ステージ・独島・リアルタイムクイズ",
+    "舞台·独岛·实时问答",
+    "Sân khấu·Dokdo·quiz trực tiếp",
+    "Panggung·Dokdo·kuis langsung",
+    "Escenario · Dokdo · quiz en vivo"
+  ],
+  "예약·커트·샴푸·염색·계산 15문제": [
+    "Booking · cut · shampoo · dye · pay — 15 questions",
+    "予約・カット・シャンプー・カラー・会計 15問",
+    "预约·剪发·洗发·染发·结账 15题",
+    "Đặt lịch·cắt tóc·gội·nhuộm·thanh toán 15 câu",
+    "Pesan·potong·cuci·cat rambut·bayar 15 soal",
+    "Reserva · corte · lavado · tinte · pago — 15 preguntas"
+  ],
+  "자리 안내·주문·식사·계산 15문제": [
+    "Seating · order · eat · pay — 15 questions",
+    "席案内・注文・食事・会計 15問",
+    "领位·点餐·用餐·结账 15题",
+    "Xếp chỗ·gọi món·dùng bữa·thanh toán 15 câu",
+    "Tempat duduk·pesan·makan·bayar 15 soal",
+    "Asiento · pedido · comida · pago — 15 preguntas"
+  ],
+  "이 방에서 바로 5문항 실시간 퀴즈 대결": [
+    "Live 5-question quiz battle right in this room",
+    "この部屋ですぐ5問リアルタイムクイズ対決",
+    "在这个房间直接进行5题实时问答对决",
+    "Đấu quiz trực tiếp 5 câu ngay trong phòng này",
+    "Duel kuis langsung 5 soal di ruangan ini",
+    "Duelo de quiz en vivo de 5 preguntas en esta sala"
+  ],
+  "3D 방탈출": [
+    "3D Escape",
+    "3D脱出",
+    "3D密室逃脱",
+    "Giải đố 3D",
+    "Escape 3D",
+    "Escape 3D"
+  ],
+  "실시간 퀴즈": [
+    "Live quiz",
+    "リアルタイムクイズ",
+    "实时问答",
+    "Quiz trực tiếp",
+    "Kuis langsung",
+    "Quiz en vivo"
+  ],
+  "간편 실시간 퀴즈": [
+    "Quick Live Quiz",
+    "かんたんリアルタイムクイズ",
+    "快捷实时问答",
+    "Quiz trực tiếp nhanh",
+    "Kuis Langsung Cepat",
+    "Quiz rápido en vivo"
+  ],
+  "1:1 (2명)": [
+    "1:1 (2 players)",
+    "1:1（2人）",
+    "1:1（2人）",
+    "1:1 (2 người)",
+    "1:1 (2 pemain)",
+    "1:1 (2 jugadores)"
+  ],
+  "2:2 (4명)": [
+    "2:2 (4 players)",
+    "2:2（4人）",
+    "2:2（4人）",
+    "2:2 (4 người)",
+    "2:2 (4 pemain)",
+    "2:2 (4 jugadores)"
+  ],
+  "3:3 (6명)": [
+    "3:3 (6 players)",
+    "3:3（6人）",
+    "3:3（6人）",
+    "3:3 (6 người)",
+    "3:3 (6 pemain)",
+    "3:3 (6 jugadores)"
+  ],
+  "단체전 (최대 30명)": [
+    "Group battle (up to 30)",
+    "団体戦（最大30人）",
+    "团体赛（最多30人）",
+    "Đồng đội (tối đa 30 người)",
+    "Tim massal (hingga 30 orang)",
+    "Grupo (hasta 30 jugadores)"
+  ],
+  "2명이 한 팀 · 4명 대결": [
+    "2 per team · 4 players",
+    "2人で1チーム・4人対決",
+    "2人一队 · 4人对决",
+    "2 người một đội · 4 người đấu",
+    "2 orang satu tim · 4 pemain",
+    "2 por equipo · 4 jugadores"
+  ],
+  "최대 30명 한 무대 순위 경쟁": [
+    "Up to 30 on one stage, rank battle",
+    "最大30人が同じ舞台で順位争い",
+    "最多30人同台排名战",
+    "Tối đa 30 người tranh hạng trên một sân khấu",
+    "Hingga 30 orang berebut peringkat di satu panggung",
+    "Hasta 30 en un escenario, batalla por el ranking"
+  ],
+  "🤖 빈자리는 AI 봇으로 채우기": [
+    "🤖 Fill empty seats with AI bots",
+    "🤖 空き席はAIボットで埋める",
+    "🤖 空位用AI机器人补满",
+    "🤖 Lấp chỗ trống bằng bot AI",
+    "🤖 Isi kursi kosong dengan bot AI",
+    "🤖 Rellenar los huecos con bots de IA"
+  ],
+  "사람이 모자라도 AI 봇이 함께 풀어요 (대기실에서 바꿀 수 있어요)": [
+    "AI bots play along if players are short (you can change this in the lobby)",
+    "人が足りなくてもAIボットが一緒に解きます（待合室で変更できます）",
+    "人数不够时AI机器人会一起答题（可在等待室更改）",
+    "Thiếu người thì bot AI cùng giải (có thể đổi ở phòng chờ)",
+    "Jika pemain kurang, bot AI ikut menjawab (bisa diubah di ruang tunggu)",
+    "Si faltan jugadores, los bots de IA juegan contigo (puedes cambiarlo en la sala de espera)"
+  ],
+  "선택한 설정": [
+    "Your selection",
+    "選択した設定",
+    "已选设置",
+    "Thiết lập đã chọn",
+    "Pengaturan pilihan",
+    "Tu selección"
+  ],
+  "⚡ 이 설정으로 방 만들기": [
+    "⚡ Create room with these settings",
+    "⚡ この設定で部屋を作る",
+    "⚡ 用此设置创建房间",
+    "⚡ Tạo phòng với thiết lập này",
+    "⚡ Buat ruangan dengan pengaturan ini",
+    "⚡ Crear sala con esta configuración"
+  ],
+  "장소": [
+    "Venue",
+    "場所",
+    "地点",
+    "Địa điểm",
+    "Tempat",
+    "Lugar"
+  ],
+  "🚀 게임 입장 링크": [
+    "🚀 Game entry link",
+    "🚀 ゲーム入場リンク",
+    "🚀 游戏进入链接",
+    "🚀 Link vào game",
+    "🚀 Tautan masuk game",
+    "🚀 Enlace de entrada al juego"
+  ],
+  "📺 16:9 중계": [
+    "📺 16:9 broadcast",
+    "📺 16:9中継",
+    "📺 16:9 转播",
+    "📺 Phát trực tiếp 16:9",
+    "📺 Siaran 16:9",
+    "📺 Transmisión 16:9"
+  ],
+  "🚀 게임 시작 (선택한 3D 방탈출로 입장)": [
+    "🚀 Start game (enter the selected 3D escape)",
+    "🚀 ゲーム開始（選んだ3D脱出に入場）",
+    "🚀 开始游戏（进入所选3D密室逃脱）",
+    "🚀 Bắt đầu trò chơi (vào phòng giải đố 3D đã chọn)",
+    "🚀 Mulai game (masuk ke escape 3D pilihan)",
+    "🚀 Empezar juego (entrar al escape 3D elegido)"
+  ],
+  "🚀 3D 방탈출 입장": [
+    "🚀 Enter 3D escape",
+    "🚀 3D脱出に入場",
+    "🚀 进入3D密室逃脱",
+    "🚀 Vào phòng giải đố 3D",
+    "🚀 Masuk escape 3D",
+    "🚀 Entrar al escape 3D"
+  ],
+  "🚀 게임 시작을 누르면 선택한 3D 방탈출이 새 탭에서 열리고, 이 화면의 간편 실시간 퀴즈도 함께 시작돼요.": [
+    "When you tap Start game, the selected 3D escape opens in a new tab, and the Quick Live Quiz also starts on this screen.",
+    "「ゲーム開始」を押すと、選んだ3D脱出が新しいタブで開き、この画面のかんたんリアルタイムクイズも一緒に始まります。",
+    "点击开始游戏后，所选3D密室逃脱会在新标签页打开，本页面的快捷实时问答也会同时开始。",
+    "Khi nhấn Bắt đầu trò chơi, phòng giải đố 3D đã chọn sẽ mở ở tab mới và quiz trực tiếp nhanh trên màn hình này cũng bắt đầu.",
+    "Saat menekan Mulai game, escape 3D pilihan terbuka di tab baru dan Kuis Langsung Cepat di layar ini juga dimulai.",
+    "Al pulsar Empezar juego, el escape 3D elegido se abre en una pestaña nueva y el Quiz rápido en vivo también comienza en esta pantalla."
+  ],
+  "선택한 3D 방탈출이 새 탭에서 열렸어요! 이 화면의 간편 퀴즈도 함께 시작돼요.": [
+    "The selected 3D escape opened in a new tab! The quick quiz on this screen starts too.",
+    "選んだ3D脱出が新しいタブで開きました！この画面のかんたんクイズも一緒に始まります。",
+    "所选3D密室逃脱已在新标签页打开！本页面的快捷问答也同时开始。",
+    "Phòng giải đố 3D đã chọn đã mở ở tab mới! Quiz nhanh trên màn hình này cũng bắt đầu.",
+    "Escape 3D pilihan sudah terbuka di tab baru! Kuis cepat di layar ini juga dimulai.",
+    "¡El escape 3D elegido se abrió en una pestaña nueva! El quiz rápido de esta pantalla también comienza."
+  ],
+  "게임 입장 링크를 복사했어요! 📋": [
+    "Game entry link copied! 📋",
+    "ゲーム入場リンクをコピーしました！ 📋",
+    "游戏进入链接已复制！ 📋",
+    "Đã sao chép link vào game! 📋",
+    "Tautan masuk game disalin! 📋",
+    "¡Enlace de entrada al juego copiado! 📋"
+  ],
+  "16:9 중계 링크를 복사했어요! 📋": [
+    "16:9 broadcast link copied! 📋",
+    "16:9中継リンクをコピーしました！ 📋",
+    "16:9 转播链接已复制！ 📋",
+    "Đã sao chép link phát trực tiếp 16:9! 📋",
+    "Tautan siaran 16:9 disalin! 📋",
+    "¡Enlace de transmisión 16:9 copiado! 📋"
+  ],
+  "반 대항전 방이 만들어졌어요! QR로 친구를 초대해 보세요 🎉": [
+    "Class battle room created! Invite friends with the QR code 🎉",
+    "クラス対抗戦の部屋ができました！QRで友だちを招待しましょう 🎉",
+    "班级对抗赛房间已创建！用QR邀请朋友吧 🎉",
+    "Đã tạo phòng thi đấu lớp! Hãy mời bạn bè bằng mã QR 🎉",
+    "Ruangan pertandingan kelas dibuat! Undang teman dengan QR 🎉",
+    "¡Sala de duelo de clases creada! Invita a tus amigos con el QR 🎉"
+  ],
+  "방을 찾을 수 없어요. 다시 만들어 주세요.": [
+    "Room not found. Please create it again.",
+    "部屋が見つかりません。もう一度作ってください。",
+    "找不到房间，请重新创建。",
+    "Không tìm thấy phòng. Hãy tạo lại.",
+    "Ruangan tidak ditemukan. Silakan buat lagi.",
+    "No se encontró la sala. Créala de nuevo."
+  ]
+});

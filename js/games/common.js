@@ -1,6 +1,6 @@
 // PLAY ON 3D — 미니게임 공통 도우미 (트랙/잔디/아바타/원근 투영)
-import { THREE, toon, basicMat, canvasTex, makeLabelSprite, makeSky } from '../three/engine.js?v=20261223-playlist-hub1';
-import { createAvatar, AVATAR_COLORS } from '../three/avatar.js?v=20261223-playlist-hub1';
+import { THREE, toon, basicMat, canvasTex, makeLabelSprite, makeSky } from '../three/engine.js?v=20261224-unified-room1';
+import { createAvatar, AVATAR_COLORS } from '../three/avatar.js?v=20261224-unified-room1';
 
 export { THREE, toon, basicMat, canvasTex, makeLabelSprite };
 

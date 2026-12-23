@@ -43,7 +43,7 @@
  *   trackLiveActivity('game_complete');
  */
 
-import { captureFrom } from './from-tag.js?v=20261223-playlist-hub1';
+import { captureFrom } from './from-tag.js?v=20261224-unified-room1';
 
 const FB = {
   projectId: 'playon-academy',

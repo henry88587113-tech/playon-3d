@@ -135,7 +135,7 @@ function buildParticipants(modeId, seed) {
   }));
 }
 
-export function createTournament({ kind = 'class', mode = '3v3', space = 'dokdo', name = '' } = {}) {
+export function createTournament({ kind = 'class', mode = '3v3', space = 'dokdo', name = '', language = '', placeId = '', placeLabel = '', launchUrl = '' } = {}) {
   const m = TOURN_MODE_MAP[mode] ? mode : '3v3';
   const sp = TOURN_SPACE_MAP[space] ? space : 'dokdo';
   const seed = Math.floor(Math.random() * 1e9) + 7;
@@ -143,6 +143,8 @@ export function createTournament({ kind = 'class', mode = '3v3', space = 'dokdo'
     code: makeTournCode(),
     kind: kind === 'official' ? 'official' : 'class',
     mode: m, space: sp,
+    // 🧭 3단계 통합 방 만들기 미리보기 선택값 (2026-12-24 · 로컬 시연 방)
+    language: String(language || ''), placeId: String(placeId || ''), placeLabel: String(placeLabel || ''), launchUrl: String(launchUrl || ''),
     name: (name || '').trim().slice(0, 30) || '우리 반',
     createdAt: Date.now(), startedAt: 0, finishedAt: 0, status: 'ready', seed,
     durationMs: TOURN_MODE_MAP[m].durationMs,

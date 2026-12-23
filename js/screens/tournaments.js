@@ -7,24 +7,28 @@ import {
   TOURN_MODES, TOURN_SPACES, TOURN_MODE_MAP, TOURN_SPACE_MAP,
   createTournament, getTournament, listTournaments, getLastTournCode, setLastTournCode,
   startTournamentDemo, joinUrl, spaceName, teamName,
-} from '../core/tournament.js?v=20261223-playlist-hub1';
-import { qrSvg } from '../core/qr.js?v=20261223-playlist-hub1';
-import { toast, esc, copyText } from '../core/ui.js?v=20261223-playlist-hub1';
-import { applyI18n } from '../core/i18n.js?v=20261223-playlist-hub1';
+} from '../core/tournament.js?v=20261224-unified-room1';
+import { qrSvg } from '../core/qr.js?v=20261224-unified-room1';
+import { toast, esc, copyText } from '../core/ui.js?v=20261224-unified-room1';
+import { applyI18n } from '../core/i18n.js?v=20261224-unified-room1';
 import {
   initAuth, getAuthUser, subscribeAuth, signInEmail, signUpEmail, signInGoogle, signOutAuth, authErrorMessage, preloadGoogleSdk,
-} from '../core/auth.js?v=20261223-playlist-hub1';
-import { mountOwnerGuard } from '../core/admin-guard.js?v=20261223-playlist-hub1';
+} from '../core/auth.js?v=20261224-unified-room1';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261224-unified-room1';
 import {
   createRoom, joinRoom, leaveRoom, closeRoom, startRoom, restartRoom, finishRoom, getRoom,
-  createProgressWriter, subscribeRoom, computeRoomState, pickQuestions, roomInviteUrl,
+  createProgressWriter, subscribeRoom, computeRoomState, pickQuestions, roomInviteUrl, roomBroadcastUrl,
   normalizeCode, QUIZ_COUNT, POLL_MS,
   fillBotsWithAi, clearBots, commitBotProgress, roomTeamCount, roomMaxPlayers,
-} from '../core/live-room.js?v=20261223-playlist-hub1';
+} from '../core/live-room.js?v=20261224-unified-room1';
+import {
+  UR_LANGS, UR_LANG_IDS, UR_MODES, UR_MODE_IDS, UR_PLACES,
+  urPlacesFor, findUrLang, findUrPlace, findUrMode, placeMetaForRoom, roomLaunchUrl, absUrl,
+} from '../data/unified-rooms.js?v=20261224-unified-room1';
 import {
   MAX_TEAMS, MAX_TEAM_PLAYERS, BOT_FLUSH_MS, BOT_TICK_MS, teamNamesFor, teamNameAt, maxTeamsForMode,
   computeBotStates, diffBotPatches,
-} from '../core/bot-sim.js?v=20261223-playlist-hub1';
+} from '../core/bot-sim.js?v=20261224-unified-room1';
 
 const SPACE_LABEL = { dokdo: '독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };
 const SPACE_CHIP_LABEL = { dokdo: '🇰🇷 독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };
@@ -62,12 +66,21 @@ function clockText(ms) {
 export function mountTournaments(root, app) {
   const qs = app.getQuery ? app.getQuery() : {};
   const initialJoin = normalizeCode(qs.join || '');
+  // 🧭 3단계 통합 방 만들기 — 마지막 선택값(언어·장소·인원·AI 봇)을 기기에 기억해 두고 다음에 바로 이어서 씁니다.
+  let urPrefs = null;
+  try { urPrefs = JSON.parse(localStorage.getItem('p3d.unified.prefs.v1') || 'null'); } catch (_) { urPrefs = null; }
+  const urDefLang = urPrefs && UR_LANG_IDS.includes(urPrefs.language) ? urPrefs.language : 'ko';
+  const urDefPlace = urPrefs ? (urPlacesFor(urDefLang).find((p) => p.id === urPrefs.placeId) || urPlacesFor(urDefLang)[0]) : urPlacesFor(urDefLang)[0];
+  const urDefMode = urPrefs && UR_MODE_IDS.includes(urPrefs.mode) ? urPrefs.mode : '1v1';
   const state = {
     // 탭: 기본은 ⚡ 간편 실시간 대결 / ?tab=official · ?tab=class(혼자 시연) / 예전 ?room= 로컬 초대
     tab: qs.tab === 'official' ? 'official' : (qs.tab === 'class' || qs.room) ? 'class' : 'quick',
     oMode: '1v1', oSpace: 'dokdo',
     cMode: '3v3', cSpace: 'dokdo',
-    qMode: '1v1', qSpace: 'dokdo',
+    qMode: urDefMode, qSpace: (urDefPlace && urDefPlace.space) || 'dokdo',
+    // 3단계 통합 방 만들기 (① 언어 → ② 장소·종목 → ③ 인원·방식 + 빈자리 AI 봇)
+    uLang: urDefLang, uPlace: urDefPlace ? urDefPlace.id : 'ko-salon', uMode: urDefMode, uBots: !!(urPrefs && urPrefs.bots),
+    classUnified: false,
     localRoom: null,
     // 로그인
     authUser: getAuthUser(),
@@ -121,14 +134,21 @@ export function mountTournaments(root, app) {
   const chipSpaces = TOURN_SPACES.map((s) => `<button type="button" class="tn-chip${s.id === 'dokdo' ? ' on' : ''}" data-c-space="${s.id}" aria-pressed="${s.id === 'dokdo' ? 'true' : 'false'}">${SPACE_CHIP_LABEL[s.id]}</button>`).join('');
   const chipModes = TOURN_MODES.map((m) => `<button type="button" class="tn-chip${m.id === '3v3' ? ' on' : ''}" data-c-mode="${m.id}" aria-pressed="${m.id === '3v3' ? 'true' : 'false'}">${m.emoji} ${MODE_SHORT[m.id]}</button>`).join('');
 
-  const qkModes = TOURN_MODES.map((m) => `
-    <button type="button" class="qk-mode${m.id === '1v1' ? ' on' : ''}" data-qk-mode="${m.id}" aria-pressed="${m.id === '1v1' ? 'true' : 'false'}">
-      <span class="qk-mode-emoji">${QK_MODE_EMOJI[m.id] || m.emoji}</span>
-      <b>${m.id === '30' ? '최대 30명' : MODE_SHORT[m.id]}</b>
-      <small>${QK_MODE_SUB[m.id]}</small>
+  // 🔠 3단계 통합 방 만들기 — ① 언어 카드 ② 장소·종목(언어별 자동 필터) ③ 인원·방식
+  const urLangs = UR_LANGS.map((l) => `
+    <button type="button" class="ur-lang" data-ur-lang="${l.id}" aria-pressed="false">
+      <span class="ur-lang-ico${l.svg ? ' is-svg' : ''}" data-i18n-skip="1">${l.icon}</span>
+      <b class="ur-lang-name">${l.label}</b>
+      <small class="ur-lang-sub">${l.sub}</small>
       <span class="tn-check">✓</span>
     </button>`).join('');
-  const qkSpaces = TOURN_SPACES.map((s) => `<button type="button" class="tn-chip${s.id === 'dokdo' ? ' on' : ''}" data-qk-space="${s.id}" aria-pressed="${s.id === 'dokdo' ? 'true' : 'false'}">${SPACE_CHIP_LABEL[s.id]}</button>`).join('');
+  const urModes = UR_MODES.map((m) => `
+    <button type="button" class="ur-mode" data-ur-mode="${m.id}" aria-pressed="false">
+      <span class="ur-mode-ico" data-i18n-skip="1">${m.icon}</span>
+      <b class="ur-mode-title">${m.label}</b>
+      <small class="ur-mode-sub">${m.sub}</small>
+      <span class="tn-check">✓</span>
+    </button>`).join('');
 
   root.innerHTML = `
   <div class="tourn notranslate" translate="no" data-tab="${state.tab}">
@@ -215,25 +235,34 @@ export function mountTournaments(root, app) {
         </div>
 
         <div id="qk-entry">
-          <div class="tn-block qk-hero">
+          <div class="tn-block qk-hero ur-card" id="ur-card">
             <div class="tn-block-head">
-              <h2>⚡ 간편 실시간 대결</h2>
-              <p>① 이름 → ② 인원 → ③ 경기장을 고르고 <b>간편 방 만들기</b>만 누르면 끝! 4자리 코드나 QR을 친구에게 보여 주면 다른 폰·PC에서 바로 들어와요.</p>
+              <h2>⚡ 3단계로 3D 방 만들기</h2>
+              <p>① 언어 → ② 장소·종목 → ③ 인원·방식만 고르면 끝! 방 만들기만 누르면 4자리 코드·QR이 바로 나와요.</p>
             </div>
-            <div class="qk-steps">
-              <div class="tn-field">
-                <div class="tn-field-head"><span class="tn-step">①</span><label class="tn-label" for="qk-nick">내 이름 (닉네임)</label></div>
+            <div class="qk-steps ur-steps">
+              <section class="ur-step" data-ur-step="1">
+                <div class="tn-field-head"><span class="tn-step">①</span><span class="tn-label">언어 선택</span></div>
+                <div class="ur-langs" id="ur-langs">${urLangs}</div>
+              </section>
+              <section class="ur-step" data-ur-step="2">
+                <div class="tn-field-head"><span class="tn-step">②</span><span class="tn-label">장소·종목 선택</span></div>
+                <div class="ur-places" id="ur-places"></div>
+              </section>
+              <section class="ur-step" data-ur-step="3">
+                <div class="tn-field-head"><span class="tn-step">③</span><span class="tn-label">인원·방식 선택</span></div>
+                <div class="ur-modes" id="ur-modes">${urModes}</div>
+                <label class="ur-bots" for="ur-bots">
+                  <input type="checkbox" id="ur-bots">
+                  <span class="ur-bots-txt"><b>🤖 빈자리는 AI 봇으로 채우기</b><small>사람이 모자라도 AI 봇이 함께 풀어요 (대기실에서 바꿀 수 있어요)</small></span>
+                </label>
+              </section>
+              <div class="tn-field ur-name-field">
+                <div class="tn-field-head"><span class="tn-label" for="qk-nick">내 이름 (닉네임)</span></div>
                 <input type="text" id="qk-nick" class="tn-input" maxlength="20" placeholder="예: 민준" autocomplete="nickname">
               </div>
-              <div class="tn-field">
-                <div class="tn-field-head"><span class="tn-step">②</span><span class="tn-label">인원 선택</span></div>
-                <div class="qk-modes">${qkModes}</div>
-              </div>
-              <div class="tn-field">
-                <div class="tn-field-head"><span class="tn-step">③</span><span class="tn-label">경기장 선택</span></div>
-                <div class="qk-spaces" id="qk-spaces">${qkSpaces}</div>
-              </div>
-              <button type="button" class="btn btn-hero qk-create" id="qk-create">⚡ 간편 방 만들기</button>
+              <div class="ur-summary" id="ur-summary" aria-live="polite"></div>
+              <button type="button" class="btn btn-hero qk-create" id="qk-create">⚡ 이 설정으로 방 만들기</button>
               <p class="qk-entry-msg" id="qk-entry-msg" hidden></p>
             </div>
             <div class="qk-join">
@@ -335,6 +364,7 @@ export function mountTournaments(root, app) {
                 <span class="tn-code"><span class="tn-code-l">방 코드</span> <b id="tn-room-code">----</b></span>
                 <span class="tn-chip-static" id="tn-room-mode">3:3</span>
                 <span class="tn-chip-static" id="tn-room-space">독도</span>
+                <span class="qk-venue" id="tn-room-venue" hidden></span>
                 <span class="tn-demo-badge sm">🧪 단독·시연 모드</span>
               </div>
             </div>
@@ -347,8 +377,14 @@ export function mountTournaments(root, app) {
             <div class="tn-room-info">
               <label class="tn-label" for="tn-link">초대 링크</label>
               <div class="link-row"><input type="text" id="tn-link" readonly><button type="button" class="btn btn-copy" id="tn-copy">📋 복사</button></div>
+              <div id="tn-room-launch-wrap" hidden>
+                <label class="tn-label" for="tn-launch-url">🚀 게임 입장 링크</label>
+                <div class="link-row"><input type="text" id="tn-launch-url" readonly><button type="button" class="btn btn-copy" id="tn-copy-launch">📋 복사</button></div>
+              </div>
+              <label class="tn-label" for="tn-bcast-url">📺 16:9 중계</label>
+              <div class="link-row"><input type="text" id="tn-bcast-url" readonly><a class="btn btn-gold" id="tn-open-broadcast" href="#/broadcast">📺 16:9 중계 열기 →</a></div>
               <div class="tn-room-actions">
-                <a class="btn btn-gold" id="tn-open-broadcast" href="#/broadcast">📺 16:9 중계 열기 →</a>
+                <a class="btn btn-gold" id="tn-open-launch" target="_blank" rel="noopener" hidden>🚀 3D 방탈출 입장</a>
                 <button type="button" class="btn btn-hero" id="tn-start-demo">▶ 시연 경기 시작</button>
               </div>
               <p class="tn-room-note">이 모드는 한 기기에서만 움직이는 시연이에요. 친구 폰·PC와 진짜로 겨루려면 <b>⚡ 간편 실시간 대결</b> 탭에서 방을 만들어 주세요.</p>
@@ -386,7 +422,16 @@ export function mountTournaments(root, app) {
     } catch (_) {}
   }
   $$('.tn-tab').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tnTab)));
-  $('#qk-solo-btn').addEventListener('click', () => { setTab('class'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  // 👀 혼자 시연 미리보기: 로그인 없이도 지금 고른 3단계 설정(언어·장소·인원)으로 미리보기 방을 열어요.
+  $('#qk-solo-btn').addEventListener('click', () => {
+    state.classUnified = true;
+    const place = urSelectedPlace();
+    state.cMode = state.uMode;
+    state.cSpace = (place && place.space) || state.cSpace || 'dokdo';
+    syncClassForm();
+    setTab('class');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 
   // ============================================================ 탭 ② 공식 모드/경기장
   function syncOfficial() {
@@ -424,6 +469,29 @@ export function mountTournaments(root, app) {
     $('#tn-link').value = url;
     $('#tn-qr').innerHTML = qrSvg(url, { cell: 5, margin: 2 });
     $('#tn-open-broadcast').setAttribute('href', `#/broadcast?code=${room.code}`);
+    const bcastAbs = `${location.origin}${location.pathname}#/broadcast?code=${room.code}`;
+    if ($('#tn-bcast-url')) $('#tn-bcast-url').value = bcastAbs;
+    // 🧭 고른 장소 배지 + 게임 입장 링크 (3단계 통합 방 미리보기)
+    const meta = placeMetaForRoom(room);
+    const vb = $('#tn-room-venue');
+    if (vb) {
+      vb.hidden = !meta;
+      if (meta) {
+        vb.dataset.urPlace = meta.id || '';
+        vb.innerHTML = `<span class="qk-venue-ico" data-i18n-skip="1">${meta.icon}</span><span class="qk-venue-l">장소</span> <b class="qk-venue-name">${esc(meta.label)}</b>`;
+      }
+    }
+    const launchAbs = absUrl(roomLaunchUrl(room));
+    const lwrap = $('#tn-room-launch-wrap');
+    if (lwrap) lwrap.hidden = !launchAbs;
+    if (launchAbs) {
+      if ($('#tn-launch-url')) $('#tn-launch-url').value = launchAbs;
+      const openL = $('#tn-open-launch');
+      if (openL) { openL.hidden = false; openL.setAttribute('href', launchAbs); }
+    } else {
+      const openL = $('#tn-open-launch');
+      if (openL) openL.hidden = true;
+    }
     $('#tn-start-demo').dataset.code = room.code;
     $('#tn-start-demo').disabled = false;
     applyI18n($('#tn-room'));
@@ -451,7 +519,12 @@ export function mountTournaments(root, app) {
   }
 
   $('#tn-create').addEventListener('click', () => {
-    const room = createTournament({ kind: 'class', mode: state.cMode, space: state.cSpace, name: $('#tn-name').value });
+    const place = urSelectedPlace();
+    const extra = state.classUnified && place ? {
+      language: state.uLang, placeId: place.id, placeLabel: place.label, launchUrl: place.launchUrl || '',
+    } : {};
+    const space = state.classUnified && place && place.space ? place.space : state.cSpace;
+    const room = createTournament({ kind: 'class', mode: state.cMode, space, name: $('#tn-name').value, ...extra });
     showRoom(room);
     $('#tn-room').scrollIntoView({ behavior: 'smooth', block: 'start' });
     toast('반 대항전 방이 만들어졌어요! QR로 친구를 초대해 보세요 🎉', 'ok');
@@ -469,6 +542,11 @@ export function mountTournaments(root, app) {
     const url = $('#tn-link').value;
     await copyText(url);
     toast('초대 링크를 복사했어요! 📋', 'ok');
+  });
+  const tnCopyLaunch = $('#tn-copy-launch');
+  if (tnCopyLaunch) tnCopyLaunch.addEventListener('click', async () => {
+    await copyText($('#tn-launch-url').value);
+    toast('게임 입장 링크를 복사했어요! 📋', 'ok');
   });
 
   // ============================================================ 탭 ① ⚡ 간편 실시간 대결
@@ -510,12 +588,79 @@ export function mountTournaments(root, app) {
     applyI18n(box);
   }
 
-  function syncQuickForm() {
-    $$('[data-qk-mode]').forEach((b) => { const on = b.dataset.qkMode === state.qMode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-    $$('[data-qk-space]').forEach((b) => { const on = b.dataset.qkSpace === state.qSpace; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  // ---------- 🔠 3단계 통합 방 만들기 (① 언어 → ② 장소·종목 → ③ 인원·방식) ----------
+  function urSelectedLang() { return findUrLang(state.uLang); }
+  function urSelectedPlace() { return findUrPlace(state.uLang, state.uPlace); }
+  function urSelectedMode() { return findUrMode(state.uMode); }
+  function saveUrPrefs() {
+    try {
+      localStorage.setItem('p3d.unified.prefs.v1', JSON.stringify({
+        language: state.uLang, placeId: state.uPlace, mode: state.uMode, bots: !!state.uBots,
+      }));
+    } catch (_) {}
   }
-  $$('[data-qk-mode]').forEach((b) => b.addEventListener('click', () => { state.qMode = b.dataset.qkMode; syncQuickForm(); }));
-  $$('[data-qk-space]').forEach((b) => b.addEventListener('click', () => { state.qSpace = b.dataset.qkSpace; syncQuickForm(); }));
+  function renderUrLangs() {
+    $$('[data-ur-lang]').forEach((b) => {
+      const on = b.dataset.urLang === state.uLang;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function renderUrPlaces() {
+    const host = $('#ur-places');
+    if (!host) return;
+    const list = urPlacesFor(state.uLang);
+    if (!list.some((p) => p.id === state.uPlace)) state.uPlace = list[0].id;
+    host.innerHTML = list.map((p) => `
+      <button type="button" class="ur-place${p.id === state.uPlace ? ' on' : ''}" data-ur-place="${p.id}" aria-pressed="${p.id === state.uPlace ? 'true' : 'false'}">
+        <span class="ur-place-ico" data-i18n-skip="1">${p.icon}</span>
+        <span class="ur-place-txt"><b class="ur-place-name">${p.label}</b><small class="ur-place-desc">${p.desc}</small><em class="ur-place-tag">${p.tag}</em></span>
+        <span class="tn-check">✓</span>
+      </button>`).join('');
+    host.querySelectorAll('[data-ur-place]').forEach((b) => b.addEventListener('click', () => {
+      state.uPlace = b.dataset.urPlace;
+      renderUrPlaces(); renderUrSummary(); saveUrPrefs();
+    }));
+    applyI18n(host);
+  }
+  function renderUrModes() {
+    $$('[data-ur-mode]').forEach((b) => {
+      const on = b.dataset.urMode === state.uMode;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function renderUrSummary() {
+    const el = $('#ur-summary');
+    if (!el) return;
+    const l = urSelectedLang(); const p = urSelectedPlace(); const m = urSelectedMode();
+    el.innerHTML = `<span class="ur-sum-label">선택한 설정</span>
+      <span class="ur-sum-chip"><span class="ur-sum-ico" data-i18n-skip="1">${l.icon}</span><b>${l.label}</b></span>
+      <span class="ur-sum-arrow" data-i18n-skip="1">→</span>
+      <span class="ur-sum-chip"><span class="ur-sum-ico" data-i18n-skip="1">${p.icon}</span><b>${p.label}</b></span>
+      <span class="ur-sum-arrow" data-i18n-skip="1">→</span>
+      <span class="ur-sum-chip"><span class="ur-sum-ico" data-i18n-skip="1">${m.icon}</span><b>${m.label}</b></span>`;
+    applyI18n(el);
+  }
+  function syncQuickForm() {
+    state.qMode = state.uMode;
+    const place = urSelectedPlace();
+    state.qSpace = (place && place.space) || state.qSpace || 'dokdo';
+    renderUrLangs(); renderUrPlaces(); renderUrModes(); renderUrSummary();
+    const cb = $('#ur-bots'); if (cb) cb.checked = !!state.uBots;
+  }
+  $$('[data-ur-lang]').forEach((b) => b.addEventListener('click', () => {
+    state.uLang = b.dataset.urLang;
+    const list = urPlacesFor(state.uLang);
+    state.uPlace = list[0].id;
+    syncQuickForm(); saveUrPrefs();
+  }));
+  $$('[data-ur-mode]').forEach((b) => b.addEventListener('click', () => {
+    state.uMode = b.dataset.urMode;
+    syncQuickForm(); saveUrPrefs();
+  }));
+  $('#ur-bots').addEventListener('change', () => {
+    state.uBots = !!$('#ur-bots').checked;
+    saveUrPrefs();
+  });
 
   // ---------- 로그인 패널 ----------
   function syncEmailMode() {
@@ -632,6 +777,10 @@ export function mountTournaments(root, app) {
     hideLogin();
     if (p.type === 'create') {
       state.qMode = p.form.mode; state.qSpace = p.form.space;
+      if (p.form.language) state.uLang = p.form.language;
+      if (p.form.placeId) state.uPlace = p.form.placeId;
+      if (p.form.mode) state.uMode = p.form.mode;
+      state.uBots = !!p.form.bots;
       if (p.form.nickname) $('#qk-nick').value = p.form.nickname;
       syncQuickForm();
       executeCreate({ ...p.form, nickname: $('#qk-nick').value.trim() || p.form.nickname || defaultNick(getAuthUser()) });
@@ -645,8 +794,11 @@ export function mountTournaments(root, app) {
 
   // ---------- 방 만들기 / 입장 ----------
   function quickFormValues() {
+    const place = urSelectedPlace() || urPlacesFor(state.uLang)[0];
     return {
-      mode: state.qMode, space: state.qSpace,
+      mode: state.uMode, space: (place && place.space) || 'dokdo',
+      language: state.uLang, placeId: place ? place.id : '', placeLabel: place ? place.label : '', launchUrl: place ? (place.launchUrl || '') : '',
+      bots: !!state.uBots,
       nickname: ($('#qk-nick').value || '').trim().slice(0, 20) || defaultNick(getAuthUser()),
     };
   }
@@ -680,13 +832,30 @@ export function mountTournaments(root, app) {
     const btn = $('#qk-create');
     btn.disabled = true; btn.textContent = '방 만드는 중...'; applyI18n(btn);
     try {
-      const room = await createRoom({ mode: form.mode, space: form.space, user, nickname: form.nickname || defaultNick(user) });
+      let room = await createRoom({
+        mode: form.mode, space: form.space, user, nickname: form.nickname || defaultNick(user),
+        language: form.language, placeId: form.placeId, placeLabel: form.placeLabel, launchUrl: form.launchUrl,
+      });
+      // 🤖 빈자리 AI 봇으로 채우기 (선택) — 기존 간편 대결 봇 엔진 그대로
+      if (form.bots) {
+        try {
+          const res = await fillBotsWithAi(room.code, user.uid);
+          if (res && res.ok && res.room) room = res.room;
+        } catch (e) { console.warn('[ur] bot fill skipped', e && e.message); }
+      }
+      // 📦 이 기기에도 마지막 통합 방 기록 저장 (local + Firestore 둘 다)
+      try {
+        localStorage.setItem('p3d.unified.lastRoom.v1', JSON.stringify({
+          code: room.code, language: room.language, placeId: room.placeId, placeLabel: room.placeLabel,
+          launchUrl: room.launchUrl, mode: room.mode, maxPlayers: roomMaxPlayers(room), createdAt: Date.now(),
+        }));
+      } catch (_) {}
       enterRoom(room, 'host');
     } catch (e) {
       handleRoomError(e, { type: 'create', form });
     } finally {
       state.busy = false;
-      if (btn.isConnected) { btn.disabled = false; btn.textContent = '⚡ 간편 방 만들기'; applyI18n(btn); }
+      if (btn.isConnected) { btn.disabled = false; btn.textContent = '⚡ 이 설정으로 방 만들기'; applyI18n(btn); }
     }
   }
 
@@ -755,7 +924,7 @@ export function mountTournaments(root, app) {
     const seed = room.seed || 0;
     state.game = {
       seed,
-      questions: seed ? pickQuestions(seed, room.qCount || QUIZ_COUNT) : [],
+      questions: seed ? pickQuestions(seed, room.qCount || QUIZ_COUNT, room.language || 'ko') : [],
       answers: {},
       score: me ? me.score || 0 : 0,
       correct: me ? me.correct || 0 : 0,
@@ -977,6 +1146,13 @@ export function mountTournaments(root, app) {
     const room = state.room; if (!room) return;
     const btn = $('#qk-start'); if (!btn || btn.disabled) return;
     btn.disabled = true;
+    // 🚀 선택한 3D 방탈출 입장: 클릭 순간(사용자 제스처)에 바로 새 탭으로 엽니다.
+    //    ?room=XXXX&lang=..&mode=.. 를 붙여 두어 실시간 멀티 연동 준비 완료 · 단일 플레이도 그대로 동작.
+    const launchAbs = absUrl(roomLaunchUrl(room));
+    let venueWin = null;
+    if (launchAbs) {
+      try { venueWin = window.open(launchAbs, '_blank'); if (venueWin) { try { venueWin.opener = null; } catch (_) {} } } catch (_) {}
+    }
     try {
       const res = await startRoom(room.code, myUid());
       if (res.ok) {
@@ -986,16 +1162,20 @@ export function mountTournaments(root, app) {
         state.renderKey = ''; state.lastSig = '';
         renderRoom(true);
         startPolling(); // 종료 후 폴링이 멈춰 있었다면 다시 시작
+        if (launchAbs) toast('선택한 3D 방탈출이 새 탭에서 열렸어요! 이 화면의 간편 퀴즈도 함께 시작돼요.', 'ok');
       } else if (res.error === 'need-players') {
+        try { if (venueWin && !venueWin.closed) venueWin.close(); } catch (_) {}
         toast('최소 2명부터 시작할 수 있어요!', 'err');
         btn.disabled = false;
       } else if (res.error === 'already-started') {
         toast('이미 경기가 시작됐어요.', 'err');
       } else {
+        try { if (venueWin && !venueWin.closed) venueWin.close(); } catch (_) {}
         toast('게임을 시작하지 못했어요. 다시 시도해 주세요.', 'err');
         btn.disabled = false;
       }
     } catch (e) {
+      try { if (venueWin && !venueWin.closed) venueWin.close(); } catch (_) {}
       const msg = e && e.code === 'auth-required' ? '로그인이 필요해요. 다시 로그인해 주세요.' : e && e.code === 'not-host' ? '방장만 시작할 수 있어요.' : '게임을 시작하지 못했어요. 잠시 후 다시 시도해 주세요.';
       toast(msg, 'err');
       btn.disabled = false;
@@ -1285,12 +1465,31 @@ export function mountTournaments(root, app) {
     </div>`;
   }
 
+  // 🏷️ 대기실 장소 배지 + 입장 링크·16:9 중계 링크 줄
+  function venueBadgeHtml(room) {
+    const meta = placeMetaForRoom(room);
+    if (!meta) return '';
+    return `<span class="qk-venue" id="qk-venue" data-ur-place="${esc(meta.id)}"><span class="qk-venue-ico" data-i18n-skip="1">${meta.icon}</span><span class="qk-venue-l">장소</span> <b class="qk-venue-name">${esc(meta.label)}</b></span>`;
+  }
+  function roomLinksHtml(room) {
+    const launch = absUrl(roomLaunchUrl(room));
+    const bcast = roomBroadcastUrl(room.code);
+    return `<div class="qk-links" id="qk-links">
+      ${launch ? `<label class="tn-label" for="qk-launch-url">🚀 게임 입장 링크</label>
+      <div class="link-row qk-link-row"><input type="text" id="qk-launch-url" readonly value="${esc(launch)}"><button type="button" class="btn btn-copy" id="qk-copy-launch">📋 복사</button></div>` : ''}
+      <label class="tn-label" for="qk-broadcast-url">📺 16:9 중계</label>
+      <div class="link-row qk-link-row"><input type="text" id="qk-broadcast-url" readonly value="${esc(bcast)}"><a class="btn btn-gold" id="qk-broadcast" href="#/broadcast?code=${esc(room.code)}" target="_blank" rel="noopener">📺 16:9 중계 열기</a></div>
+    </div>`;
+  }
+
   function buildRoomHtml(room, st, phase, me) {
     const modeInfo = TOURN_MODE_MAP[room.mode] || TOURN_MODE_MAP['1v1'];
     const phaseBadge = phase === 'ready' ? '🕘 대기 중' : phase === 'finished' ? '🏁 종료' : '🟢 진행 중';
     const badgeCls = phase === 'ready' ? 'ready' : phase === 'finished' ? 'finished' : 'live';
     const invite = roomInviteUrl(room.code);
     const broadcast = `#/broadcast?code=${esc(room.code)}`;
+    const launchAbs = absUrl(roomLaunchUrl(room));
+    const startLabel = launchAbs ? '🚀 게임 시작 (선택한 3D 방탈출로 입장)' : '▶ 게임 시작!';
     let body = '';
 
     if (phase === 'ready') {
@@ -1304,15 +1503,16 @@ export function mountTournaments(root, app) {
             </div>
             <label class="tn-label" for="qk-link">초대 링크</label>
             <div class="link-row qk-link-row"><input type="text" id="qk-link" readonly value="${esc(invite)}"><button type="button" class="btn btn-copy" id="qk-copy">📋 링크 복사</button></div>
+            ${roomLinksHtml(room)}
           </div>
           <div class="qk-lobby-right">
             ${participantsHtml(room, st, me)}
             ${botBoxHtml(room)}
             <div class="qk-host-actions">
-              <a class="btn btn-gold" id="qk-broadcast" href="${broadcast}" target="_blank" rel="noopener">📺 16:9 중계 열기</a>
-              <button type="button" class="btn btn-hero" id="qk-start" ${canStart ? '' : 'disabled'}>▶ 게임 시작!</button>
+              <button type="button" class="btn btn-hero" id="qk-start" ${canStart ? '' : 'disabled'}>${startLabel}</button>
             </div>
             <p class="qk-hint">${canStart ? '준비됐으면 게임 시작을 눌러요! 모든 기기에 3초 카운트다운 뒤 같은 문제가 나와요.' : '친구가 코드나 QR로 들어오면 여기에 바로 보여요. 최소 2명부터 시작할 수 있어요.'}</p>
+            ${launchAbs ? '<p class="qk-hint qk-venue-note">🚀 게임 시작을 누르면 선택한 3D 방탈출이 새 탭에서 열리고, 이 화면의 간편 실시간 퀴즈도 함께 시작돼요.</p>' : ''}
           </div>
         </div>`;
       } else {
@@ -1325,6 +1525,7 @@ export function mountTournaments(root, app) {
           </div>
           <div class="qk-lobby-right">
             ${participantsHtml(room, st, me)}
+            ${roomLinksHtml(room)}
             <p class="qk-hint">최대 ${roomMaxPlayers(room)}명까지 들어올 수 있어요.</p>
           </div>
         </div>`;
@@ -1334,6 +1535,7 @@ export function mountTournaments(root, app) {
     } else {
       body = `<div class="qk-game-grid">
         <div class="qk-game-main">
+          ${launchAbs ? `<div class="qk-live-venue"><a class="btn btn-gold qk-venue-go" id="qk-open-venue" href="${esc(launchAbs)}" target="_blank" rel="noopener">🚀 3D 방탈출 입장</a></div>` : ''}
           <div class="qk-g-top">
             <span class="qk-g-prog" id="qk-g-prog">${phase === 'countdown' ? '<span>곧 시작!</span>' : `<span>문제</span> <b id="qk-g-idx">${st.qIndex + 1}</b> / <b id="qk-g-total">${st.qCount}</b>`}</span>
             <span class="qk-g-score"><span>내 점수</span> <b id="qk-score-num">${state.game ? state.game.score : 0}</b> <span>점</span></span>
@@ -1359,6 +1561,7 @@ export function mountTournaments(root, app) {
             <span class="tn-code"><span class="tn-code-l">방 코드</span> <b id="qk-room-code">${esc(room.code)}</b></span>
             <span class="tn-chip-static">${esc(MODE_LABEL[room.mode] || room.mode)}</span>
             <span class="tn-chip-static">${esc(spaceName(room.space, 'ko'))}</span>
+            ${venueBadgeHtml(room)}
             <span class="qk-badge ${badgeCls}">${phaseBadge}</span>
             ${state.role === 'host' ? '<span class="qk-role-tag">👑 방장</span>' : '<span class="qk-role-tag">🎮 참가자</span>'}
           </div>
@@ -1374,6 +1577,16 @@ export function mountTournaments(root, app) {
       const url = $('#qk-link') ? $('#qk-link').value : roomInviteUrl(state.code);
       await copyText(url);
       toast('초대 링크를 복사했어요! 📋', 'ok');
+    });
+    const copyLaunch = $('#qk-copy-launch');
+    if (copyLaunch) copyLaunch.addEventListener('click', async () => {
+      await copyText($('#qk-launch-url').value);
+      toast('게임 입장 링크를 복사했어요! 📋', 'ok');
+    });
+    const copyBcast = $('#qk-copy-broadcast');
+    if (copyBcast) copyBcast.addEventListener('click', async () => {
+      await copyText($('#qk-broadcast-url').value);
+      toast('16:9 중계 링크를 복사했어요! 📋', 'ok');
     });
     const startBtn = $('#qk-start');
     if (startBtn) startBtn.addEventListener('click', onStartGame);
@@ -1402,6 +1615,7 @@ export function mountTournaments(root, app) {
     const sig = [
       phase, st.qIndex, me, state.role,
       room.mode, roomTeamCount(room), (room.teamNames || []).join(','),
+      room.placeId || '', room.placeLabel || '', room.launchUrl || '', room.language || '',
       room.participants.map((p) => `${p.uid}:${p.team}`).join(','),
       room.participants.map((p) => p.name).join(','),
       answeredNow,
@@ -1533,8 +1747,10 @@ export function mountTournaments(root, app) {
   app.setDebug && app.setDebug({
     tournaments: () => ({
       tab: state.tab, oMode: state.oMode, oSpace: state.oSpace, cMode: state.cMode, cSpace: state.cSpace,
+      unified: { language: state.uLang, placeId: state.uPlace, mode: state.uMode, bots: !!state.uBots, placeLabel: (urSelectedPlace() || {}).label || '', classUnified: !!state.classUnified },
       room: state.room ? state.room.code : (state.localRoom ? state.localRoom.code : null),
       roomStatus: state.room ? state.room.status : (state.localRoom ? state.localRoom.status : null),
+      localRoom: state.localRoom ? (() => { const m = placeMetaForRoom(state.localRoom); return { code: state.localRoom.code, mode: state.localRoom.mode, space: state.localRoom.space, language: state.localRoom.language || '', placeId: state.localRoom.placeId || '', placeLabel: state.localRoom.placeLabel || '', launchUrl: state.localRoom.launchUrl || '', launchUrlWithParams: absUrl(roomLaunchUrl(state.localRoom)), venue: m ? { id: m.id, label: m.label, icon: m.icon } : null }; })() : null,
       quick: () => {
         const u = getAuthUser();
         const r = state.room;
@@ -1543,6 +1759,10 @@ export function mountTournaments(root, app) {
           loggedIn: !!u, uid: u ? u.uid : '', email: u ? u.email : '', displayName: u ? u.displayName : '',
           phase: state.phase, code: state.code, role: state.role,
           status: r ? r.status : null, mode: r ? r.mode : null, space: r ? r.space : null,
+          language: r ? (r.language || null) : null, placeId: r ? (r.placeId || null) : null,
+          placeLabel: r ? (r.placeLabel || null) : null, launchUrl: r ? (r.launchUrl || null) : null,
+          launchUrlWithParams: r ? absUrl(roomLaunchUrl(r)) : '',
+          venue: (() => { const m = r ? placeMetaForRoom(r) : null; return m ? { id: m.id, label: m.label, icon: m.icon, language: m.language } : null; })(),
           participants: r ? r.participants.map((p) => ({ uid: p.uid, name: p.name, team: p.team, bot: !!p.bot, score: p.score, correct: p.correct, answered: p.answered, progress: p.progress })) : [],
           hostUid: r ? r.hostUid : '',
           teamCount: r ? roomTeamCount(r) : 0,
@@ -1561,7 +1781,7 @@ export function mountTournaments(root, app) {
           myScore: state.game ? state.game.score : 0, myCorrect: state.game ? state.game.correct : 0, myAnswered: state.game ? state.game.answered : 0,
           answers: state.game ? state.game.answers : {},
           questions: state.game ? state.game.questions : [],
-          urls: state.code ? { invite: roomInviteUrl(state.code), broadcast: `#/broadcast?code=${state.code}` } : null,
+          urls: state.code ? { invite: roomInviteUrl(state.code), broadcast: `#/broadcast?code=${state.code}`, broadcastAbs: roomBroadcastUrl(state.code), launch: absUrl(roomLaunchUrl(state.room)) } : null,
           savedSession: readSession(),
         };
       },

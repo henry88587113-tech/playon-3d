@@ -12,12 +12,13 @@
  *    - 만료된 방은 새 방을 만들 때 조용히 정리합니다.
  * · Firebase SDK 없이 REST 로만 동작(추가 용량 0KB) · 모든 실패는 Error(code) 로만 던집니다.
  */
-import { TOURN_MODE_MAP } from './tournament.js?v=20261223-playlist-hub1';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261223-playlist-hub1';
-import { ensureFreshToken } from './auth.js?v=20261223-playlist-hub1';
+import { TOURN_MODE_MAP } from './tournament.js?v=20261224-unified-room1';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261224-unified-room1';
+import { QEN } from '../data/questions-en.js?v=20261224-unified-room1';
+import { ensureFreshToken } from './auth.js?v=20261224-unified-room1';
 import {
   MAX_TEAMS, MAX_TEAM_PLAYERS, teamNamesFor, makeBotParticipant, maxTeamsForMode,
-} from './bot-sim.js?v=20261223-playlist-hub1';
+} from './bot-sim.js?v=20261224-unified-room1';
 
 const FB = { projectId: 'playon-academy', apiKey: 'AIzaSyC9HzfiqS21HlJfK31lkr7YpIV4HLUTMqQ' };
 const DOCS = `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents`;
@@ -111,6 +112,11 @@ function decodeRoom(doc) {
     kind: f.kind || 'casual',
     mode: f.mode || '1v1',
     space: f.space || 'dokdo',
+    // 🧭 3단계 통합 방 만들기 선택값 (2026-12-24) — 언어 · 장소 · 입장 URL
+    language: f.language || '',
+    placeId: f.placeId || '',
+    placeLabel: f.placeLabel || '',
+    launchUrl: f.launchUrl || '',
     name: f.name || '',
     hostUid: f.hostUid || '',
     hostName: f.hostName || '',
@@ -297,7 +303,7 @@ function buildParticipant(user, nickname, team, now) {
   };
 }
 
-export async function createRoom({ mode = '1v1', space = 'dokdo', user, nickname = '' }) {
+export async function createRoom({ mode = '1v1', space = 'dokdo', user, nickname = '', language = '', placeId = '', placeLabel = '', launchUrl = '' }) {
   if (!user || !user.uid) throw new RoomError('auth-required');
   const token = await tokenOrThrow();
   const now = Date.now();
@@ -307,6 +313,10 @@ export async function createRoom({ mode = '1v1', space = 'dokdo', user, nickname
   const m = TOURN_MODE_MAP[mode] ? mode : '1v1';
   const mInfo = TOURN_MODE_MAP[m];
   const sp = ['dokdo', 'malmun', 'younggo', 'hangyeore', 'uiwang'].includes(space) ? space : 'dokdo';
+  const lg = ['ko', 'en', 'ev'].includes(language) ? language : 'ko';
+  const pid = String(placeId || '').slice(0, 40);
+  const plabel = String(placeLabel || '').slice(0, 60);
+  const lurl = String(launchUrl || '').slice(0, 300);
   const nick = String(nickname || '').trim().slice(0, 20) || defaultNickname(user);
 
   for (let attempt = 0; attempt < 12; attempt++) {
@@ -318,6 +328,7 @@ export async function createRoom({ mode = '1v1', space = 'dokdo', user, nickname
     } catch (_) { /* 읽기 실패 시 그대로 시도 */ }
     const room = {
       code, kind: 'casual', mode: m, space: sp,
+      language: lg, placeId: pid, placeLabel: plabel, launchUrl: lurl,
       name: `${TOURN_MODE_MAP[m].short} · ${nick}`,
       hostUid: user.uid, hostName: nick,
       createdAt: now, updatedAt: now, expiresAt: now + ROOM_TTL_MS,
@@ -978,14 +989,26 @@ function mulberry32(a) {
   };
 }
 
-export function pickQuestions(seed, count = QUIZ_COUNT) {
+export function pickQuestions(seed, count = QUIZ_COUNT, lang = 'ko') {
+  // 영어 방(language=en)은 영어 문제은행(QEN)으로 출제합니다. (JA·ZH·VI·ID·ES 도 영어 폴백 — 기존 퀴즈 엔진과 동일)
+  const wantEn = !!lang && lang !== 'ko' && lang !== 'ev';
+  const SUBJECT_EN = {
+    '한국 상식': 'Korean General Knowledge', '한국 역사': 'Korean History', '한국 문화': 'Korean Culture',
+    '한국어': 'Korean Language', '영어': 'English', '세계 상식': 'World Knowledge', '과학·수학': 'Science & Math',
+  };
   const pool = BUILTIN_QUESTIONS.filter((q) => q && q.q && q.answer && (
     (q.type === 'ox') || (q.type === 'mcq' && Array.isArray(q.options) && q.options.length >= 2)
-  )).map((q) => ({
-    id: q.id, subject: q.subject || '', q: q.q, type: q.type,
-    options: q.type === 'ox' ? ['O', 'X'] : q.options.slice(0, 4),
-    answer: String(q.answer),
-  }));
+  )).map((q) => {
+    let qq = q.q; let opts = q.type === 'ox' ? ['O', 'X'] : q.options.slice(0, 4); let ans = String(q.answer);
+    const subj = q.subject || '';
+    if (wantEn && QEN[q.id]) {
+      const en = QEN[q.id];
+      const txQ = en[0]; const txOpts = en[1]; const txAns = en[2];
+      if (txQ) qq = txQ;
+      if (q.type === 'mcq' && Array.isArray(txOpts) && txOpts.length >= 2) { opts = txOpts.slice(0, 4); ans = String(txAns); }
+    }
+    return { id: q.id, subject: wantEn ? (SUBJECT_EN[subj] || subj) : subj, q: qq, type: q.type, options: opts, answer: ans };
+  });
   const rnd = mulberry32(seed || 1);
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(rnd() * (i + 1));
