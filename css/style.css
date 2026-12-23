@@ -2942,3 +2942,37 @@ body.vmode-voice #toast-wrap { bottom: 120px; }
   .db-kpi-val { font-size: 16px; }
   .db-qr-box { width: 56px; height: 56px; }
 }
+
+/* ==========================================================================
+   2026-12-23 🎪 독도는 한글땅 5호(본선) — 독도 앞마당 메인 무대 광장 3D (실사 독도 파노라마 무대)
+   ========================================================================== */
+.dg[data-mode="stage"] #dg-canvas{display:block}
+.dg[data-mode="stage"]{overflow:hidden;height:100vh;height:100dvh}
+.dg-stage-direct{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin:16px 0 0;padding:14px 20px;border:3px solid #fff;border-radius:24px;background:linear-gradient(135deg,#0b2a5e,#14458c 55%,#0b6f86);color:#fff;font-family:inherit;cursor:pointer;text-align:left;box-shadow:0 16px 34px rgba(10,40,90,.28);transition:transform .15s,box-shadow .15s}
+.dg-stage-direct:hover,.dg-stage-direct:focus-visible{transform:translateY(-3px);box-shadow:0 22px 42px rgba(10,40,90,.34);outline:3px solid #ffd23c;outline-offset:2px}
+.dg-stage-direct:active{transform:scale(.99)}
+.dg-stage-direct .dgsd-flag{font-size:30px;line-height:1;flex:none}
+.dg-stage-direct .dgsd-copy{display:flex;flex-direction:column;gap:3px;min-width:0;text-align:left}
+.dg-stage-direct .dgsd-copy b{font-size:clamp(17px,2.2vw,22px);font-weight:900;letter-spacing:-.02em;line-height:1.2}
+.dg-stage-direct .dgsd-copy small{font-size:13px;font-weight:700;color:#cfe8ff;line-height:1.3}
+.dg-stage-direct .dgsd-go{margin-left:auto;flex:none;background:#ffd23c;color:#0b2a5e;font-weight:900;font-size:15px;padding:9px 16px;border-radius:999px;white-space:nowrap}
+.dg-stage-hud .dg-stage-timebtn{background:linear-gradient(135deg,#fff8e1,#fff);border:2px solid #ffd23c;color:#7a4b00;font-weight:900}
+.dg-stage-hud .dg-stage-timebtn[aria-pressed="true"]{background:linear-gradient(135deg,#3a2a66,#8a4a7a);border-color:#ffb26b;color:#fff3c4}
+.dg-stage-hud .dg-venue-top{z-index:27}
+.stage-badge-modal .cert-preview{max-width:min(420px,86vw)}
+@media (max-width:760px){
+  .dg-stage-hud #dg-stage-player{display:none}
+  .dg-stage-hud .dg-venue-right{gap:4px}
+  .dg-stage-hud .w-chip{padding:6px 10px;font-size:12.5px}
+  .dg-stage-direct{padding:12px 14px;gap:9px;border-radius:20px;margin-top:12px}
+  .dg-stage-direct .dgsd-flag{font-size:24px}
+  .dg-stage-direct .dgsd-copy small{font-size:11.5px}
+  .dg-stage-direct .dgsd-go{font-size:13px;padding:8px 12px}
+}
+.stage-badge-modal .cert-preview{margin:0 auto 10px}
+.stage-badge-modal .photo-actions .btn{flex:1 1 160px;min-width:0;font-size:15px;padding:12px 10px;white-space:normal;line-height:1.25}
+@media (max-width:480px){
+  .stage-badge-modal h2{font-size:21px}
+  .stage-badge-modal .photo-actions{flex-direction:column}
+  .stage-badge-modal .photo-actions .btn{width:100%}
+}

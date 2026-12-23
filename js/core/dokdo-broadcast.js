@@ -26,13 +26,22 @@ export const DOKDO_BC_COURSES = {
     sub: 'NAMSAN TOWER OBSERVATORY',
     img: './assets/hub/dokdo.jpg',
   },
+  stage: {
+    id: 'stage', no: 3, emoji: '🎪',
+    title: '독도는 한글땅 본선 · 독도 앞마당 메인 무대 광장',
+    short: '본선 · 메인 무대 광장',
+    tag: '독도는 한글땅 본선 · 독도 앞마당 메인 무대 광장',
+    sub: 'DOKDO FRONT YARD MAIN STAGE',
+    img: './assets/dokdo-stage/dokdo_panorama_sunset.jpg',
+  },
 };
 export const DOKDO_COURSE_IDS = Object.keys(DOKDO_BC_COURSES);
 
-/** '1' | '2' | 'icn' | 'namsan' | '' → 'icn' | 'namsan' */
+/** '1' | '2' | '3' | 'icn' | 'namsan' | 'stage' | '' → 'icn' | 'namsan' | 'stage' */
 export function normalizeCourse(v) {
   const s = String(v == null ? '' : v).trim().toLowerCase();
   if (s === 'namsan' || s === '2' || s === '2호') return 'namsan';
+  if (s === 'stage' || s === '3' || s === '3호' || s === 'mainstage' || s === 'plaza') return 'stage';
   return 'icn';
 }
 

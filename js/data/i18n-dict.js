@@ -13041,3 +13041,223 @@ Object.assign(DICT, {
     "🏯 ¡Nos dirigimos a la Sala interior del Palacio de Gyeongbokgung!"
   ]
 });
+
+/* ==== 🎪 2026-12-23 독도는 한글땅 5호(본선) — 독도 앞마당 메인 무대 광장 3D ==== */
+Object.assign(DICT, {
+  "독도 메인 무대 광장 바로 가기": [
+    "Go to Dokdo Main Stage Plaza",
+    "独島メインステージ広場へすぐ移動",
+    "直达独岛主舞台广场",
+    "Đến ngay Quảng trường Sân khấu chính Dokdo",
+    "Langsung ke Lapangan Panggung Utama Dokdo",
+    "Ir a la Plaza del Escenario Principal de Dokdo"
+  ],
+  "실사 독도 앞마당 · 본선 5문항 · 낮/노을 무대": [
+    "Real Dokdo front yard · 5 final questions · day/sunset stage",
+    "実写の独島前庭・決勝5問・昼／夕焼けステージ",
+    "实景独岛前院 · 决赛5题 · 白天/晚霞舞台",
+    "Sân trước Dokdo thực · 5 câu chung kết · sân khấu ngày/hoàng hôn",
+    "Halaman depan Dokdo nyata · 5 soal final · panggung siang/senja",
+    "Patio delantero real de Dokdo · 5 preguntas finales · escenario día/atardecer"
+  ],
+  "입장 →": [
+    "Enter →",
+    "入場 →",
+    "入场 →",
+    "Vào →",
+    "Masuk →",
+    "Entrar →"
+  ],
+  "🎪 독도 앞마당 메인 무대 광장": [
+    "🎪 Dokdo Front Yard Main Stage Plaza",
+    "🎪 独島 前庭メインステージ広場",
+    "🎪 独岛前院主舞台广场",
+    "🎪 Quảng trường Sân khấu chính Sân trước Dokdo",
+    "🎪 Lapangan Panggung Utama Halaman Depan Dokdo",
+    "🎪 Plaza del Escenario Principal del Patio de Dokdo"
+  ],
+  "독도 앞마당 메인 무대 광장": [
+    "Dokdo Front Yard Main Stage Plaza",
+    "独島 前庭メインステージ広場",
+    "独岛前院主舞台广场",
+    "Quảng trường Sân khấu chính Sân trước Dokdo",
+    "Lapangan Panggung Utama Halaman Depan Dokdo",
+    "Plaza del Escenario Principal del Patio de Dokdo"
+  ],
+  "☀️ 낮": [
+    "☀️ Day",
+    "☀️ 昼",
+    "☀️ 白天",
+    "☀️ Ngày",
+    "☀️ Siang",
+    "☀️ Día"
+  ],
+  "🌅 노을": [
+    "🌅 Sunset",
+    "🌅 夕焼け",
+    "🌅 晚霞",
+    "🌅 Hoàng hôn",
+    "🌅 Senja",
+    "🌅 Atardecer"
+  ],
+  "🎓 인증서": [
+    "🎓 Certificate",
+    "🎓 認定書",
+    "🎓 证书",
+    "🎓 Chứng nhận",
+    "🎓 Sertifikat",
+    "🎓 Certificado"
+  ],
+  "🎤 본선 문제 풀기": [
+    "🎤 Solve the Finals Question",
+    "🎤 決勝問題に挑戦",
+    "🎤 挑战决赛题目",
+    "🎤 Giải câu hỏi chung kết",
+    "🎤 Jawab soal final",
+    "🎤 Resolver la pregunta de la final"
+  ],
+  "🎪 독도 앞마당 메인 무대 광장에 입장했어요! 바닥 화살표를 따라가세요.": [
+    "🎪 You entered the Dokdo Front Yard Main Stage Plaza! Follow the arrows on the floor.",
+    "🎪 独島 前庭メインステージ広場に入場しました！床の矢印をたどってください。",
+    "🎪 已进入独岛前院主舞台广场！请跟着地板上的箭头走。",
+    "🎪 Bạn đã vào Quảng trường Sân khấu chính Sân trước Dokdo! Hãy theo mũi tên trên sàn.",
+    "🎪 Anda masuk ke Lapangan Panggung Utama Halaman Depan Dokdo! Ikuti panah di lantai.",
+    "🎪 ¡Has entrado en la Plaza del Escenario Principal del Patio de Dokdo! Sigue las flechas del suelo."
+  ],
+  "🎉 본선 5문항 완주! 노을 피날레가 시작됩니다!": [
+    "🎉 Final 5 questions complete! The sunset finale begins!",
+    "🎉 決勝5問コンプリート！夕焼けフィナーレが始まります！",
+    "🎉 决赛5题全部完成！晚霞终场开始！",
+    "🎉 Hoàn thành 5 câu chung kết! Màn hoàng hôn bắt đầu!",
+    "🎉 5 soal final selesai! Final senja dimulai!",
+    "🎉 ¡Completaste las 5 preguntas finales! ¡Empieza el gran final del atardecer!"
+  ],
+  "🎉 본선 5문항을 모두 통과했어요! 노을 피날레 무대가 완성되었어요!": [
+    "🎉 You passed all 5 final questions! The sunset finale stage is complete!",
+    "🎉 決勝5問をすべて通過しました！夕焼けフィナーレステージが完成しました！",
+    "🎉 你通过了全部5道决赛题！晚霞终场舞台已完成！",
+    "🎉 Bạn đã vượt qua cả 5 câu chung kết! Sân khấu hoàng hôn đã hoàn thành!",
+    "🎉 Anda melewati semua 5 soal final! Panggung final senja telah lengkap!",
+    "🎉 ¡Superaste las 5 preguntas finales! ¡El escenario del gran final al atardecer está completo!"
+  ],
+  "🌅 노을 피날레 시작!": [
+    "🌅 Start the sunset finale!",
+    "🌅 夕焼けフィナーレ開始！",
+    "🌅 开始晚霞终场！",
+    "🌅 Bắt đầu màn hoàng hôn!",
+    "🌅 Mulai final senja!",
+    "🌅 ¡Comenzar el gran final al atardecer!"
+  ],
+  "🚪 다음 포인트로 →": [
+    "🚪 Next point →",
+    "🚪 次のポイントへ →",
+    "🚪 前往下一个点位 →",
+    "🚪 Điểm tiếp theo →",
+    "🚪 Titik berikutnya →",
+    "🚪 Siguiente punto →"
+  ],
+  "✨ 정답이에요! 노을로 향하는 불빛 화살표를 따라가세요!": [
+    "✨ Correct! Follow the glowing arrows toward the sunset!",
+    "✨ 正解です！夕焼けへ向かう光の矢印をたどってください！",
+    "✨ 答对了！请跟着通往晚霞的发光箭头走！",
+    "✨ Chính xác! Hãy theo mũi tên phát sáng hướng về hoàng hôn!",
+    "✨ Benar! Ikuti panah bercahaya menuju senja!",
+    "✨ ¡Correcto! ¡Sigue las flechas luminosas hacia el atardecer!"
+  ],
+  "🌅 노을 모드로 전환했어요!": [
+    "🌅 Switched to sunset mode!",
+    "🌅 夕焼けモードに切り替えました！",
+    "🌅 已切换到晚霞模式！",
+    "🌅 Đã chuyển sang chế độ hoàng hôn!",
+    "🌅 Beralih ke mode senja!",
+    "🌅 ¡Cambiado al modo atardecer!"
+  ],
+  "☀️ 낮 모드로 전환했어요!": [
+    "☀️ Switched to day mode!",
+    "☀️ 昼モードに切り替えました！",
+    "☀️ 已切换到白天模式！",
+    "☀️ Đã chuyển sang chế độ ban ngày!",
+    "☀️ Beralih ke mode siang!",
+    "☀️ ¡Cambiado al modo día!"
+  ],
+  "🏅 독도는 한글땅 본선 완주 인증 배지": [
+    "🏅 Dokdo is Hangul Land Finals Completion Badge",
+    "🏅 独島はハングルの地 決勝完走認定バッジ",
+    "🏅 独岛是韩文之地 决赛完赛认证徽章",
+    "🏅 Huy hiệu hoàn thành vòng chung kết Dokdo là đất Hangul",
+    "🏅 Lencana Selesai Final Dokdo Tanah Hangul",
+    "🏅 Insignia de finalización de la final Dokdo es tierra del Hangeul"
+  ],
+  "5문항을 모두 맞혀 노을 피날레 무대를 완성했어요!": [
+    "You answered all 5 questions correctly and completed the sunset finale stage!",
+    "5問すべてに正解し、夕焼けフィナーレステージを完成させました！",
+    "你答对了全部5题，完成了晚霞终场舞台！",
+    "Bạn đã trả lời đúng cả 5 câu và hoàn thành sân khấu hoàng hôn!",
+    "Anda menjawab semua 5 soal dengan benar dan melengkapi panggung final senja!",
+    "¡Respondiste bien las 5 preguntas y completaste el escenario del gran final al atardecer!"
+  ],
+  "🖼 배지 이미지 저장(PNG)": [
+    "🖼 Save badge image (PNG)",
+    "🖼 バッジ画像を保存(PNG)",
+    "🖼 保存徽章图片(PNG)",
+    "🖼 Lưu ảnh huy hiệu (PNG)",
+    "🖼 Simpan gambar lencana (PNG)",
+    "🖼 Guardar imagen de la insignia (PNG)"
+  ],
+  "🏅 명예 방문 인증서 받기": [
+    "🏅 Get Honorary Visit Certificate",
+    "🏅 名誉訪問認証書を受け取る",
+    "🏅 领取名誉访问证书",
+    "🏅 Nhận Chứng nhận thăm danh dự",
+    "🏅 Ambil Sertifikat Kunjungan Kehormatan",
+    "🏅 Obtener el Certificado de Visita Honorífica"
+  ],
+  "배지 이미지를 저장했어요! 🏅": [
+    "Badge image saved! 🏅",
+    "バッジ画像を保存しました！🏅",
+    "已保存徽章图片！🏅",
+    "Đã lưu ảnh huy hiệu! 🏅",
+    "Gambar lencana disimpan! 🏅",
+    "¡Imagen de la insignia guardada! 🏅"
+  ],
+  "독도는 한글땅 본선 · 독도 앞마당 메인 무대 광장": [
+    "Dokdo is Hangul Land Finals · Dokdo Front Yard Main Stage Plaza",
+    "独島はハングルの地 決勝・独島 前庭メインステージ広場",
+    "独岛是韩文之地 决赛 · 独岛前院主舞台广场",
+    "Dokdo là đất Hangul Chung kết · Quảng trường Sân khấu chính Sân trước Dokdo",
+    "Dokdo Tanah Hangul Final · Lapangan Panggung Utama Halaman Depan Dokdo",
+    "Dokdo es tierra del Hangeul Final · Plaza del Escenario Principal del Patio de Dokdo"
+  ],
+  "🎪 본선 무대 광장": [
+    "🎪 Finals Main Stage Plaza",
+    "🎪 決勝メインステージ広場",
+    "🎪 决赛主舞台广场",
+    "🎪 Quảng trường sân khấu chính chung kết",
+    "🎪 Lapangan panggung utama final",
+    "🎪 Plaza del escenario principal de la final"
+  ],
+  "🎉 본선 5문항 완주! 노을 피날레 무대가 완성되었습니다!": [
+    "🎉 Final 5 questions complete! The sunset finale stage is ready!",
+    "🎉 決勝5問コンプリート！夕焼けフィナーレステージが完成しました！",
+    "🎉 决赛5题全部完成！晚霞终场舞台已完成！",
+    "🎉 Hoàn thành 5 câu chung kết! Sân khấu hoàng hôn đã hoàn tất!",
+    "🎉 5 soal final selesai! Panggung final senja telah siap!",
+    "🎉 ¡Completadas las 5 preguntas finales! ¡El escenario del gran final al atardecer está listo!"
+  ],
+  "🎉 5문항 완주! 독도 앞마당 메인 무대 피날레!": [
+    "🎉 All 5 questions complete! Dokdo Front Yard Main Stage finale!",
+    "🎉 5問完走！独島 前庭メインステージフィナーレ！",
+    "🎉 5题全部完成！独岛前院主舞台终场！",
+    "🎉 Hoàn thành 5 câu! Đêm chung kết Sân khấu chính Sân trước Dokdo!",
+    "🎉 5 soal selesai! Final Panggung Utama Halaman Depan Dokdo!",
+    "🎉 ¡5 preguntas completadas! ¡Gran final del Escenario Principal del Patio de Dokdo!"
+  ],
+  "독도는 한글땅 본선 — 독도 앞마당 메인 무대 광장": [
+    "Dokdo is Hangul Land Finals — Dokdo Front Yard Main Stage Plaza",
+    "独島はハングルの地 決勝 — 独島 前庭メインステージ広場",
+    "独岛是韩文之地 决赛 — 独岛前院主舞台广场",
+    "Dokdo là đất Hangul Chung kết — Quảng trường Sân khấu chính Sân trước Dokdo",
+    "Dokdo Tanah Hangul Final — Lapangan Panggung Utama Halaman Depan Dokdo",
+    "Dokdo es tierra del Hangeul Final — Plaza del Escenario Principal del Patio de Dokdo"
+  ]
+});

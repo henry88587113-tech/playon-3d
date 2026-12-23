@@ -1,10 +1,10 @@
 // PLAY ON 3D — 📊 내 학습 기록 (#/my) · 4개 사이트 공용 통합 학습 관리
 // 배틀링고 · 영고 · 말문클릭 · PLAY ON 3D 에서 플레이한 기록이 공용 키(이메일 해시/학습 코드)로 한곳에 모입니다.
-import { mountUnifiedHistory } from '../core/unified-history.js?v=20261223-admin-broadcast1';
-import { getLang, onLangChange, mountLangSwitch, applyI18n } from '../core/i18n.js?v=20261223-admin-broadcast1';
-import { mountInstallButtons } from '../core/pwa.js?v=20261223-admin-broadcast1';
-import { getRecords } from '../core/store.js?v=20261223-admin-broadcast1';
-import { mountOwnerGuard } from '../core/admin-guard.js?v=20261223-admin-broadcast1';
+import { mountUnifiedHistory } from '../core/unified-history.js?v=20261223-dokdostage1';
+import { getLang, onLangChange, mountLangSwitch, applyI18n } from '../core/i18n.js?v=20261223-dokdostage1';
+import { mountInstallButtons } from '../core/pwa.js?v=20261223-dokdostage1';
+import { getRecords } from '../core/store.js?v=20261223-dokdostage1';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261223-dokdostage1';
 
 // 이 기기(localStorage)의 PLAY ON 3D 실제 플레이 기록을 통합 기록 씨앗으로 변환
 function buildSeed() {

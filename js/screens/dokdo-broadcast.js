@@ -4,16 +4,17 @@
 // · 같은 브라우저 탭끼리 BroadcastChannel+localStorage 로 현재 진행 문(1~5)·점수·경과 시간·남은 문이 실시간 반영
 // · 🤖 AI 관전 시연·⏹ 리셋 버튼도 같은 채널로 publish (기존 1·2호 플레이 로직 무손상)
 // · ?course=icn | namsan (또는 1 | 2)
-import { ICN_DOORS, ICN_ZONES } from '../data/icn-escape.js?v=20261223-admin-broadcast1';
-import { NAMSAN_DOORS, NAMSAN_ZONES } from '../data/namsan-escape.js?v=20261223-admin-broadcast1';
-import { t, getLang, onLangChange } from '../core/i18n.js?v=20261223-admin-broadcast1';
-import { qrSvg } from '../core/qr.js?v=20261223-admin-broadcast1';
-import { ensureQr } from '../core/lazy-vendor.js?v=20261223-admin-broadcast1';
+import { ICN_DOORS, ICN_ZONES } from '../data/icn-escape.js?v=20261223-dokdostage1';
+import { NAMSAN_DOORS, NAMSAN_ZONES } from '../data/namsan-escape.js?v=20261223-dokdostage1';
+import { DOKDO_STAGE_ZONES, DOKDO_STAGE_QUESTIONS } from '../data/dokdo-stage.js?v=20261223-dokdostage1';
+import { t, getLang, onLangChange } from '../core/i18n.js?v=20261223-dokdostage1';
+import { qrSvg } from '../core/qr.js?v=20261223-dokdostage1';
+import { ensureQr } from '../core/lazy-vendor.js?v=20261223-dokdostage1';
 import {
   DOKDO_BC_COURSES, DOKDO_DOOR_TOTAL, DOKDO_POINTS_PER_DOOR,
   normalizeCourse, normalizeDokdoState, idleDokdoState,
   readDokdoState, publishDokdoState, subscribeDokdoBroadcast, isDokdoBroadcastLive,
-} from '../core/dokdo-broadcast.js?v=20261223-admin-broadcast1';
+} from '../core/dokdo-broadcast.js?v=20261223-dokdostage1';
 
 function locOf(o) {
   if (!o) return '';
@@ -22,6 +23,10 @@ function locOf(o) {
   return o[l] || o.ko || '';
 }
 function zoneOf(course, idx) {
+  if (course === 'stage') {
+    const z = DOKDO_STAGE_ZONES[idx] || {};
+    return { name: locOf(z.loc) || '', en: z.en || '', accent: z.accent || '#2f7df6' };
+  }
   if (course === 'namsan') {
     const z = NAMSAN_ZONES[idx] || {};
     return { name: locOf(z.loc) || z.name || '', en: z.en || '', accent: z.accent || '#2f7df6' };
@@ -31,6 +36,10 @@ function zoneOf(course, idx) {
 }
 function questionOf(course, idx) {
   if (idx == null || idx < 0 || idx >= DOKDO_DOOR_TOTAL) return '';
+  if (course === 'stage') {
+    const d = DOKDO_STAGE_QUESTIONS[idx];
+    return locOf(d && d.question);
+  }
   if (course === 'namsan') {
     const d = NAMSAN_DOORS[idx];
     return locOf(d && d.question);
@@ -56,8 +65,10 @@ export function mountDokdoBroadcast(root, app, query = {}) {
   let course = normalizeCourse(qs.course || qs.c || '');
   // ?course 가 없으면 살아 있는(최근) 상태가 있는 코스를 자동 선택
   if (!qs.course && !qs.c) {
-    const alt = course === 'icn' ? 'namsan' : 'icn';
-    if (!isDokdoBroadcastLive(readDokdoState(course)) && isDokdoBroadcastLive(readDokdoState(alt))) course = alt;
+    if (!isDokdoBroadcastLive(readDokdoState(course))) {
+      const liveAlt = Object.keys(DOKDO_BC_COURSES).find((c) => c !== course && isDokdoBroadcastLive(readDokdoState(c)));
+      if (liveAlt) course = liveAlt;
+    }
   }
 
   let view = readDokdoState(course) || idleDokdoState(course);
@@ -87,6 +98,8 @@ export function mountDokdoBroadcast(root, app, query = {}) {
           <button type="button" class="db-course-btn" data-course="icn" role="tab">✈️ 1호 인천공항</button>
           <i class="bd-sep"></i>
           <button type="button" class="db-course-btn" data-course="namsan" role="tab">🗼 2호 남산타워</button>
+          <i class="bd-sep"></i>
+          <button type="button" class="db-course-btn" data-course="stage" role="tab">🎪 본선 무대 광장</button>
         </div>
         <div class="bd-status">
           <span class="bd-demo-chip" id="db-source-chip">⏸ 대기 중</span>
@@ -216,9 +229,11 @@ export function mountDokdoBroadcast(root, app, query = {}) {
     // 문제(현재 문) — 완료 시 축하 문구
     let qText;
     if (passed >= DOKDO_DOOR_TOTAL) {
-      qText = course === 'namsan'
-        ? t('🎉 5개 문을 모두 통과했어요! 빛나는 포털로 가서 경복궁 궁궐 실내관으로 이동하세요!')
-        : `🎉 ${t('5개 문을 모두 통과했어요! 빛나는 포털로 가서 남산타워 실내관으로 이동하세요!')}`;
+      qText = course === 'stage'
+        ? t('🎉 본선 5문항 완주! 노을 피날레 무대가 완성되었습니다!')
+        : course === 'namsan'
+          ? t('🎉 5개 문을 모두 통과했어요! 빛나는 포털로 가서 경복궁 궁궐 실내관으로 이동하세요!')
+          : `🎉 ${t('5개 문을 모두 통과했어요! 빛나는 포털로 가서 남산타워 실내관으로 이동하세요!')}`;
     } else {
       qText = questionOf(course, curIdx);
     }
@@ -303,9 +318,11 @@ export function mountDokdoBroadcast(root, app, query = {}) {
     } else if (live) {
       caster = t('지금 문을 열기 위해 도전하고 있어요! 빛나는 바닥 화살표를 따라가는 중입니다.');
     } else if (done) {
-      caster = t(course === 'namsan'
-        ? '🎉 5개 문 완주! 경복궁 궁궐 실내관으로 이어집니다!'
-        : '🎉 5개 문 완주! 남산타워 실내관으로 이어집니다!');
+      caster = t(course === 'stage'
+        ? '🎉 5문항 완주! 독도 앞마당 메인 무대 피날레!'
+        : course === 'namsan'
+          ? '🎉 5개 문 완주! 경복궁 궁궐 실내관으로 이어집니다!'
+          : '🎉 5개 문 완주! 남산타워 실내관으로 이어집니다!');
     } else if (ended) {
       caster = t('경기가 끝났어요. 다음 도전을 기다리고 있어요!');
     } else {

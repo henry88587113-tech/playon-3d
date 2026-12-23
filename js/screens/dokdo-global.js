@@ -2,41 +2,43 @@
 // "당신은 어디서 출발하시겠습니까?" (인천공항 ✈️ · 제주도 🍊 · 부산 🌊)
 //   → 3개 구간: 이동 수단 → 관광지 → 미니게임(계단 오르기 · 방탈출 · 박 터뜨리기 · 장애물 · 달리기 · 계주) → 한국 상식 3문제 → [나가기 · 다음 관광지로] → …
 //   → 울릉도 → 독도 최종 행사장(3D: 메인 무대 + LED, 로고 자리, 집결 광장, 홍보관, 포토존, 인증서 발급소)
-import { THREE, createStage } from '../three/engine.js?v=20261223-admin-broadcast1';
-import { mountOwnerGuard } from '../core/admin-guard.js?v=20261223-admin-broadcast1';
-import { buildWorld } from '../three/worlds.js?v=20261223-admin-broadcast1';
-import { createAvatar } from '../three/avatar.js?v=20261223-admin-broadcast1';
-import { DOKDO_COURSES, COURSE_MAP, COUNTRIES, DOKDO_FACTS, LICENSE_INFO, DOKDO_ROOM_CODE } from '../data/dokdo-global.js?v=20261223-admin-broadcast1';
-import { BUILTIN_QUESTIONS, PLACE_LABEL } from '../data/questions.js?v=20261223-admin-broadcast1';
-import { GAME_MAP } from '../data/games.js?v=20261223-admin-broadcast1';
+import { THREE, createStage } from '../three/engine.js?v=20261223-dokdostage1';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261223-dokdostage1';
+import { buildWorld } from '../three/worlds.js?v=20261223-dokdostage1';
+import { createAvatar } from '../three/avatar.js?v=20261223-dokdostage1';
+import { DOKDO_COURSES, COURSE_MAP, COUNTRIES, DOKDO_FACTS, LICENSE_INFO, DOKDO_ROOM_CODE } from '../data/dokdo-global.js?v=20261223-dokdostage1';
+import { BUILTIN_QUESTIONS, PLACE_LABEL } from '../data/questions.js?v=20261223-dokdostage1';
+import { GAME_MAP } from '../data/games.js?v=20261223-dokdostage1';
 import {
   getProfile, getLogos, saveLogo, clearLogo, getDokdoPlayer, startDokdoCourse, recordDokdoMission,
   courseComplete, recordDokdoArrival, issueDokdoCertificate, recordGame, recordSession, recordVisit, getDokdoStats, getCustomQuestions,
-} from '../core/store.js?v=20261223-admin-broadcast1';
-import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261223-admin-broadcast1';
-import { toast, esc, openModal, closeModal, isModalOpen, fmtDate } from '../core/ui.js?v=20261223-admin-broadcast1';
-import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261223-admin-broadcast1';
-import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261223-admin-broadcast1';
-import { drawTaegeukgi } from '../core/flags.js?v=20261223-admin-broadcast1';
-import { createRun100 } from '../games/run100.js?v=20261223-admin-broadcast1';
-import { createHurdle } from '../games/hurdle.js?v=20261223-admin-broadcast1';
-import { createRelay } from '../games/relay.js?v=20261223-admin-broadcast1';
-import { createGourd } from '../games/gourd.js?v=20261223-admin-broadcast1';
-import { createEscape } from '../games/escape.js?v=20261223-admin-broadcast1';
-import { createCooking } from '../games/cooking.js?v=20261223-admin-broadcast1';
-import { createConvenience } from '../games/convenience.js?v=20261223-admin-broadcast1';
-import { createBasketball } from '../games/basketball.js?v=20261223-admin-broadcast1';
-import { createSoccer } from '../games/soccer.js?v=20261223-admin-broadcast1';
-import { createSwimming } from '../games/swimming.js?v=20261223-admin-broadcast1';
-import { createBowling } from '../games/bowling.js?v=20261223-admin-broadcast1';
-import { createClimb } from '../games/climb.js?v=20261223-admin-broadcast1';
-import { buildTravelScene } from '../three/landmarks.js?v=20261223-admin-broadcast1';
-import { buildIcnTerminal } from '../three/icn-escape.js?v=20261223-admin-broadcast1';
-import { ICN_DOORS, ICN_ZONES } from '../data/icn-escape.js?v=20261223-admin-broadcast1';
-import { buildNamsanTower } from '../three/namsan-escape.js?v=20261223-admin-broadcast1';
-import { NAMSAN_DOORS, NAMSAN_ZONES, NAMSAN_PORTAL } from '../data/namsan-escape.js?v=20261223-admin-broadcast1';
-import { t, tf, getLang } from '../core/i18n.js?v=20261223-admin-broadcast1';
-import { makePlayState, publishDokdoState } from '../core/dokdo-broadcast.js?v=20261223-admin-broadcast1';
+} from '../core/store.js?v=20261223-dokdostage1';
+import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261223-dokdostage1';
+import { toast, esc, openModal, closeModal, isModalOpen, fmtDate } from '../core/ui.js?v=20261223-dokdostage1';
+import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261223-dokdostage1';
+import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261223-dokdostage1';
+import { drawTaegeukgi } from '../core/flags.js?v=20261223-dokdostage1';
+import { createRun100 } from '../games/run100.js?v=20261223-dokdostage1';
+import { createHurdle } from '../games/hurdle.js?v=20261223-dokdostage1';
+import { createRelay } from '../games/relay.js?v=20261223-dokdostage1';
+import { createGourd } from '../games/gourd.js?v=20261223-dokdostage1';
+import { createEscape } from '../games/escape.js?v=20261223-dokdostage1';
+import { createCooking } from '../games/cooking.js?v=20261223-dokdostage1';
+import { createConvenience } from '../games/convenience.js?v=20261223-dokdostage1';
+import { createBasketball } from '../games/basketball.js?v=20261223-dokdostage1';
+import { createSoccer } from '../games/soccer.js?v=20261223-dokdostage1';
+import { createSwimming } from '../games/swimming.js?v=20261223-dokdostage1';
+import { createBowling } from '../games/bowling.js?v=20261223-dokdostage1';
+import { createClimb } from '../games/climb.js?v=20261223-dokdostage1';
+import { buildTravelScene } from '../three/landmarks.js?v=20261223-dokdostage1';
+import { buildIcnTerminal } from '../three/icn-escape.js?v=20261223-dokdostage1';
+import { ICN_DOORS, ICN_ZONES } from '../data/icn-escape.js?v=20261223-dokdostage1';
+import { buildNamsanTower } from '../three/namsan-escape.js?v=20261223-dokdostage1';
+import { NAMSAN_DOORS, NAMSAN_ZONES, NAMSAN_PORTAL } from '../data/namsan-escape.js?v=20261223-dokdostage1';
+import { buildDokdoStage } from '../three/dokdo-stage.js?v=20261223-dokdostage1';
+import { DOKDO_STAGE_ZONES, DOKDO_STAGE_QUESTIONS, DOKDO_STAGE_SPOTS } from '../data/dokdo-stage.js?v=20261223-dokdostage1';
+import { t, tf, getLang } from '../core/i18n.js?v=20261223-dokdostage1';
+import { makePlayState, publishDokdoState } from '../core/dokdo-broadcast.js?v=20261223-dokdostage1';
 
 const GAME_FACTORY = { run100: createRun100, hurdle: createHurdle, relay: createRelay, gourd: createGourd, escape: createEscape, climb: createClimb, cooking: createCooking, convenience: createConvenience, basketball: createBasketball, soccer: createSoccer, swimming: createSwimming, bowling: createBowling };
 const countryOf = (code) => COUNTRIES.find((c) => c.code === code) || COUNTRIES[0];
@@ -121,6 +123,16 @@ export function mountDokdoGlobal(root, app) {
   let namTicks = 0;
   let namOverview = false;
   let namStartedAt = 0; let namBeat = null; // 📺 16:9 중계 상태(2호)
+  // 🎪 독도는 한글땅 5호(본선) — 독도 앞마당 메인 무대 광장 3D 상태
+  let stgWorld = null; let stgAvatar = null; let stgActive = false;
+  const stgPos = { x: 0, z: 10.5, y: 0, vy: 0, facing: Math.PI, speed: 0 };
+  let stgSpotIdx = 0; // 다음에 풀 문제 포인트 (0~4), 5면 본선 5문항 완주 → 노을 피날레
+  const stgOpened = [false, false, false, false, false];
+  let stgNear = null; // { kind: 'quiz', idx }
+  let stgEnvSaved = null;
+  let stgQuizBusy = false;
+  let stgTicks = 0;
+  let stgStartedAt = 0; let stgBeat = null; // 📺 16:9 중계 상태(본선 무대 광장)
 
   root.innerHTML = `
   <div class="dg notranslate" translate="no" data-mode="select">
@@ -148,6 +160,11 @@ export function mountDokdoGlobal(root, app) {
           <h1 class="dg-pick-title">독도까지 어디로 가실 건가요?</h1>
           <p class="dg-pick-sub">출발지를 고르면 각 코스로 출발해요 · 마지막엔 울릉도 거쳐 독도 최종 행사장!</p>
           <div class="dg-pick-grid" id="dg-pick-grid"></div>
+          <button type="button" class="dg-stage-direct" id="dg-stage-direct">
+            <span class="dgsd-flag" aria-hidden="true">🇰🇷</span>
+            <span class="dgsd-copy"><b>독도 메인 무대 광장 바로 가기</b><small>실사 독도 앞마당 · 본선 5문항 · 낮/노을 무대</small></span>
+            <span class="dgsd-go">입장 →</span>
+          </button>
         </div>
 
         <!-- 부가 영역(의왕시 · 독도사랑회 로고 자리)은 출발 선택 3카드 아래로 — 삭제하지 않고 보존 -->
@@ -264,6 +281,24 @@ export function mountDokdoGlobal(root, app) {
       <div class="dg-term-legend">🕹 조이스틱 · WASD/방향키로 이동 · 빛나는 바닥 화살표를 따라가세요!</div>
     </div>
 
+    <!-- 🎪 독도는 한글땅 본선 — 독도 앞마당 메인 무대 광장 3D HUD -->
+    <div class="dg-venue-hud dg-term-hud dg-stage-hud" id="dg-stage-hud" hidden>
+      <header class="dg-venue-top">
+        <button type="button" class="w-chip" id="dg-stage-back">← 다른 출발지 고르기</button>
+        <div class="dg-venue-title" id="dg-stage-title">🎪 독도 앞마당 메인 무대 광장</div>
+        <div class="dg-venue-right">
+          <span class="w-chip" id="dg-stage-player">🧑 ${esc(name)}</span>
+          <button type="button" class="w-chip dg-stage-timebtn" id="dg-stage-time" aria-label="☀️ 낮 / 🌅 노을">☀️ 낮</button>
+          <button type="button" class="w-chip" id="dg-stage-cert">🎓 인증서</button>
+        </div>
+      </header>
+      <div class="dg-term-progress" id="dg-stage-progress"></div>
+      <div class="dg-term-guide" id="dg-stage-guide"></div>
+      <button type="button" class="dg-term-prompt" id="dg-stage-prompt" hidden></button>
+      <div class="world-joy" id="dg-stage-joy"><div class="joy-ring"><div class="joy-knob" id="dg-stage-joy-knob"></div></div><span class="joy-hint">이동</span></div>
+      <div class="dg-term-legend">🕹 조이스틱 · WASD/방향키로 이동 · 빛나는 바닥 화살표를 따라가세요!</div>
+    </div>
+
     <input type="file" id="dg-logo-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
     <div class="world-fade" id="dg-fade"></div>
   </div>`;
@@ -285,6 +320,7 @@ export function mountDokdoGlobal(root, app) {
     $('#dg-venue-hud').hidden = m !== 'venue';
     $('#dg-term-hud').hidden = m !== 'terminal';
     $('#dg-nam-hud').hidden = m !== 'namsan';
+    $('#dg-stage-hud').hidden = m !== 'stage';
     $('#dg-play-hud').hidden = m !== 'play';
     $('#dg-travel').hidden = m !== 'travel';
     $('#dg-scroll').style.display = m === 'select' || m === 'course' ? '' : 'none';
@@ -507,6 +543,7 @@ export function mountDokdoGlobal(root, app) {
         } else if (mode === 'venue' && venueWorld) venueUpdate(dt, t);
         else if (mode === 'terminal' && termWorld) termUpdate(dt, t);
         else if (mode === 'namsan' && namWorld) namsanUpdate(dt, t);
+        else if (mode === 'stage' && stgWorld) stageUpdate(dt, t);
         else if (mode === 'travel' && travelWorld) {
           travelWorld.update(dt, t);
           const cam = stage.camera; const a = Math.sin(t * 0.16) * 0.45;
@@ -524,7 +561,7 @@ export function mountDokdoGlobal(root, app) {
     const inEscape = mode === 'play' && game && game.id === 'escape';
     if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
       if (mode === 'play' && !inEscape) return;
-      if (mode !== 'play' && mode !== 'venue' && mode !== 'terminal' && mode !== 'namsan') return;
+      if (mode !== 'play' && mode !== 'venue' && mode !== 'terminal' && mode !== 'namsan' && mode !== 'stage') return;
       keys.add(e.code); e.preventDefault();
     } else if (e.code === 'Space') {
       if (mode === 'venue') { jumpQueued = true; e.preventDefault(); }
@@ -532,12 +569,13 @@ export function mountDokdoGlobal(root, app) {
       if (mode === 'venue') { venueInteract(); }
       else if (mode === 'terminal') { termInteract(); }
       else if (mode === 'namsan') { namsanInteract(); }
+      else if (mode === 'stage') { stageInteract(); }
     }
   };
   const onKeyUp = (e) => keys.delete(e.code);
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
-  const onResize = () => { if (stage && (mode === 'play' || mode === 'venue' || mode === 'terminal' || mode === 'namsan')) { try { stage.resize(); } catch (_) {} } };
+  const onResize = () => { if (stage && (mode === 'play' || mode === 'venue' || mode === 'terminal' || mode === 'namsan' || mode === 'stage')) { try { stage.resize(); } catch (_) {} } };
   window.addEventListener('resize', onResize);
   let ro = null;
   if (typeof ResizeObserver !== 'undefined') { ro = new ResizeObserver(onResize); ro.observe(canvas.parentElement); }
@@ -571,6 +609,7 @@ export function mountDokdoGlobal(root, app) {
   bindJoystick($('#dg-venue-joy'), $('#dg-venue-joy-knob'), { active: false });
   bindJoystick($('#dg-term-joy'), $('#dg-term-joy-knob'), { active: false });
   bindJoystick($('#dg-nam-joy'), $('#dg-nam-joy-knob'), { active: false });
+  bindJoystick($('#dg-stage-joy'), $('#dg-stage-joy-knob'), { active: false });
 
   // ---------------- 여행 HUD (현재 이동 수단 · 관광지 · 진행 바) ----------------
   function updateJourneyHeader() {
@@ -1689,14 +1728,361 @@ export function mountDokdoGlobal(root, app) {
     }
   });
 
+  // ========================================================================
+  // 🎪 독도는 한글땅 5호(본선) — 독도 앞마당 메인 무대 광장 3D
+  //   · 실사 독도 파노라마(낮/노을) 무대 광장에서 주요 포인트 5곳(Q1~Q5)의
+  //     독도 + 한국어 기초 5문항(7개국어)을 풀면 꽃가루·조명 폭죽 + 노을 피날레 + 완료 인증 배지!
+  // ========================================================================
+  const STG_LETTERS = ['A', 'B', 'C', 'D'];
+
+  // 📺 16:9 중계(#/dokdo-broadcast?course=stage) 실시간 연동
+  function pushStageBroadcast(status = 'live') {
+    try {
+      publishDokdoState(makePlayState({
+        course: 'stage', doorIdx: stgSpotIdx, opened: stgOpened,
+        startedAt: stgStartedAt || Date.now(), name: name || '명예 탐험가', status,
+      }));
+    } catch (_) {}
+  }
+  function startStageBeat() {
+    stopStageBeat();
+    stgBeat = setInterval(() => { if (stgActive && stgSpotIdx < DOKDO_STAGE_SPOTS.length) pushStageBroadcast('live'); }, 1000);
+  }
+  function stopStageBeat() { if (stgBeat) { clearInterval(stgBeat); stgBeat = null; } }
+
+  function stageRenderTimeBtn() {
+    const b = $('#dg-stage-time'); if (!b) return;
+    const sun = !!(stgWorld && stgWorld.isSunset);
+    b.textContent = sun ? t('🌅 노을') : t('☀️ 낮');
+    b.setAttribute('aria-pressed', sun ? 'true' : 'false');
+  }
+
+  function stageGuideHtml() {
+    if (stgSpotIdx >= DOKDO_STAGE_SPOTS.length) return esc(t('🎉 본선 5문항을 모두 통과했어요! 노을 피날레 무대가 완성되었어요!'));
+    const zn = DOKDO_STAGE_ZONES[stgSpotIdx];
+    return `📍 ${esc(t('지금 갈 곳:'))} <b>Q${stgSpotIdx + 1} · ${esc(locOf(zn.loc))}</b><br><span class="dg-term-sub">${esc(t('빛나는 바닥 화살표를 따라가세요!'))}</span>`;
+  }
+
+  function stageRenderHud() {
+    const prog = $('#dg-stage-progress');
+    if (prog) prog.innerHTML = DOKDO_STAGE_SPOTS.map((d, i) => {
+      const opened = stgOpened[i]; const cur = i === stgSpotIdx;
+      return `<span class="dg-term-step ${opened ? 'done' : ''} ${cur ? 'cur' : ''}"><span class="dgts-no">${opened ? '✅' : i + 1}</span><span class="dgts-tx">Q${i + 1}</span></span>`;
+    }).join('<i class="dg-term-sep">›</i>');
+    const guide = $('#dg-stage-guide');
+    if (guide) guide.innerHTML = stageGuideHtml();
+    const pl = $('#dg-stage-player');
+    const ct = countryOf(country);
+    if (pl) pl.textContent = `🧑 ${name} · ${ct.flag} ${t(ct.name)}`;
+    const ttl = $('#dg-stage-title');
+    if (ttl) ttl.innerHTML = `🎪 ${esc(t('독도 앞마당 메인 무대 광장'))}`;
+    stageRenderTimeBtn();
+    updateStagePrompt();
+  }
+
+  function stageFindNear() {
+    if (!stgWorld) return null;
+    if (stgSpotIdx < DOKDO_STAGE_SPOTS.length) {
+      const s = DOKDO_STAGE_SPOTS[stgSpotIdx];
+      if (Math.hypot(stgPos.x - s.x, stgPos.z - s.z) < (s.radius || 2.7)) return { kind: 'quiz', idx: stgSpotIdx };
+    }
+    return null;
+  }
+
+  function updateStagePrompt() {
+    const pe = $('#dg-stage-prompt'); if (!pe) return;
+    const guide = $('#dg-stage-guide');
+    const near = stgNear;
+    // 파란 [본선 문제 풀기] 버튼이 뜰 때는 검은 '지금 갈 곳' 배지를 자동 숨김 (겹침 0)
+    if (guide) guide.hidden = !!near;
+    if (!near) { pe.hidden = true; return; }
+    pe.hidden = false;
+    const zn = DOKDO_STAGE_ZONES[near.idx];
+    pe.style.setProperty('--pc', zn.accent || '#2f7df6');
+    pe.innerHTML = `<span class="tp-main">${esc(t('🎤 본선 문제 풀기'))}</span><span class="tp-sub">Q${near.idx + 1} / ${DOKDO_STAGE_SPOTS.length} · ${esc(locOf(zn.loc))}</span>`;
+  }
+
+  function stgDisposeWorld() {
+    if (stgAvatar && stage) { try { stage.scene.remove(stgAvatar.group); } catch (_) {} }
+    stgAvatar = null;
+    if (stgWorld && stage) { try { stage.scene.remove(stgWorld.group); } catch (_) {} }
+    if (stgWorld) { try { stgWorld.dispose(); } catch (_) {} }
+    stgWorld = null;
+    try { if (window.__stageWorld) delete window.__stageWorld; } catch (_) {}
+  }
+
+  function enterStage() {
+    readParticipant();
+    try { cancelQuiz(); } catch (_) {}
+    cleanupGame();
+    clearTimeout(travelTimer);
+    if (termActive || termWorld) { try { leaveTerminal(false); } catch (_) {} }
+    if (namActive || namWorld) { try { leaveNamsan(false); } catch (_) {} }
+    ensureStage();
+    clearTravelWorld();
+    stgDisposeWorld();
+    if (venueWorld) { stage.scene.remove(venueWorld.group); if (venueWorld.sky) stage.scene.remove(venueWorld.sky); try { venueWorld.dispose(); } catch (_) {} venueWorld = null; }
+    if (venueAvatar) { stage.scene.remove(venueAvatar.group); venueAvatar = null; }
+    // 월드 + 아바타
+    stgWorld = buildDokdoStage();
+    stage.scene.add(stgWorld.group);
+    const prof = getProfile();
+    stgAvatar = createAvatar(prof.avatar, { name });
+    stgAvatar.group.scale.setScalar(1.08);
+    stage.scene.add(stgAvatar.group);
+    stgPos.x = stgWorld.spawn.x; stgPos.z = stgWorld.spawn.z; stgPos.y = 0; stgPos.vy = 0; stgPos.facing = stgWorld.spawn.ry; stgPos.speed = 0;
+    stgAvatar.group.position.set(stgPos.x, 0, stgPos.z);
+    stgAvatar.group.rotation.y = stgPos.facing;
+    stgSpotIdx = 0; for (let i = 0; i < stgOpened.length; i++) stgOpened[i] = false;
+    stgNear = null; stgQuizBusy = false; stgActive = true;
+    stgStartedAt = Date.now(); pushStageBroadcast('live'); startStageBeat(); // 📺 16:9 중계 실시간 연동
+    // 야외 주광 조명으로 전환 (기존 조명 값은 저장했다가 나갈 때 복원)
+    stgEnvSaved = {
+      fog: stage.scene.fog, env: stage.scene.environment,
+      hemi: stage.hemi.intensity, hemiCol: stage.hemi.color.getHex(), amb: stage.ambient.intensity,
+      sun: stage.sun.intensity, sunCol: stage.sun.color.getHex(), sunCast: stage.sun.castShadow,
+      shadowOn: stage.renderer.shadowMap.enabled,
+    };
+    stage.sun.castShadow = false; stage.renderer.shadowMap.enabled = false;
+    stgWorld.setTimeMode(false, true);
+    stgWorld.applyToStage(stage, true);
+    canvas.style.display = 'block';
+    stageRenderHud();
+    const cam = stage.camera;
+    cam.position.set(stgPos.x * 0.55, 4.3, stgPos.z + 8.8);
+    cam.lookAt(stgPos.x * 0.6, 2.9, stgPos.z - 5.5);
+    setMode('stage');
+    try { stage.resize(); } catch (_) {}
+    stage.start();
+    window.__stageWorld = stgWorld; window.__stageStage = stage;
+    toast(t('🎪 독도 앞마당 메인 무대 광장에 입장했어요! 바닥 화살표를 따라가세요.'), 'ok', 3200);
+  }
+
+  function leaveStage(toSelect = true) {
+    stgActive = false; stgQuizBusy = false; stgNear = null;
+    stopStageBeat(); pushStageBroadcast('ended'); // 📺 16:9 중계 종료 반영
+    keys.clear(); joy.x = 0; joy.y = 0;
+    stgDisposeWorld();
+    if (stgEnvSaved && stage) {
+      stage.scene.fog = stgEnvSaved.fog; stage.scene.environment = stgEnvSaved.env;
+      stage.hemi.intensity = stgEnvSaved.hemi; stage.hemi.color.setHex(stgEnvSaved.hemiCol); stage.ambient.intensity = stgEnvSaved.amb;
+      stage.sun.intensity = stgEnvSaved.sun; stage.sun.color.setHex(stgEnvSaved.sunCol); stage.sun.castShadow = stgEnvSaved.sunCast;
+      stage.renderer.shadowMap.enabled = stgEnvSaved.shadowOn;
+      stgEnvSaved = null;
+    }
+    try { stage?.stop(); } catch (_) {}
+    canvas.style.display = 'none';
+    if (toSelect) { setMode('select'); renderSelect(); window.scrollTo(0, 0); }
+  }
+
+  function resolveStageCollisions(nx, nz) {
+    const R = 0.62; const cols = stgWorld.colliders || [];
+    for (const c of cols) {
+      if (c.r != null) { const dx = nx - c.x, dz = nz - c.z, d = Math.hypot(dx, dz), min = c.r + R; if (d < min && d > 0.0001) { nx = c.x + dx / d * min; nz = c.z + dz / d * min; } }
+      else if (c.hw != null) { const dx = nx - c.x, dz = nz - c.z, px = c.hw + R - Math.abs(dx), pz = c.hd + R - Math.abs(dz); if (px > 0 && pz > 0) { if (px < pz) nx = c.x + Math.sign(dx || 1) * (c.hw + R); else nz = c.z + Math.sign(dz || 1) * (c.hd + R); } }
+    }
+    return { x: nx, z: nz };
+  }
+
+  function stageUpdate(dt, t) {
+    stgTicks++;
+    if (!stgWorld || !stgAvatar) return;
+    if (stgQuizBusy && !isModalOpen()) stgQuizBusy = false;
+    const paused = isQuizOpen() || isModalOpen();
+    const mv = paused ? { mx: 0, mz: 0 } : getMove();
+    const moving = Math.hypot(mv.mx, mv.mz) > 0.08;
+    const SPEED = 6.2;
+    if (moving) {
+      let nx = stgPos.x + mv.mx * SPEED * dt;
+      let nz = stgPos.z - mv.mz * SPEED * dt;
+      const res = resolveStageCollisions(nx, nz); nx = res.x; nz = res.z;
+      const b = stgWorld.bounds;
+      nx = Math.max(b.minX, Math.min(b.maxX, nx)); nz = Math.max(b.minZ, Math.min(b.maxZ, nz));
+      stgPos.x = nx; stgPos.z = nz;
+      const target = Math.atan2(mv.mx, -mv.mz);
+      let diff = target - stgPos.facing; while (diff > Math.PI) diff -= Math.PI * 2; while (diff < -Math.PI) diff += Math.PI * 2;
+      stgPos.facing += diff * Math.min(1, dt * 12);
+      stgPos.speed = SPEED;
+    } else stgPos.speed = 0;
+    stgAvatar.group.position.set(stgPos.x, 0, stgPos.z);
+    stgAvatar.group.rotation.y = stgPos.facing;
+    stgAvatar.update(dt, { speed: stgPos.speed, grounded: true, t });
+    // 3인칭 광장 추적 카메라 (무대·파노라마·태극기가 한눈에)
+    const cam = stage.camera;
+    cam.position.x += (stgPos.x * 0.55 - cam.position.x) * Math.min(1, dt * 5);
+    cam.position.y += (4.3 - cam.position.y) * Math.min(1, dt * 5);
+    cam.position.z += (stgPos.z + 8.8 - cam.position.z) * Math.min(1, dt * 5);
+    cam.lookAt(stgPos.x * 0.6, 2.9, stgPos.z - 5.5);
+    stgWorld.update(dt, t, cam, stgPos.x, stgPos.z);
+    stgWorld.applyToStage(stage, false);
+    if (!paused) {
+      const near = stageFindNear();
+      const changed = (near && (!stgNear || near.kind !== stgNear.kind || near.idx !== stgNear.idx)) || (!near && stgNear);
+      if (changed) { stgNear = near; updateStagePrompt(); }
+    }
+  }
+
+  function stageInteract() {
+    if (mode !== 'stage' || !stgWorld || stgQuizBusy) return;
+    if (isModalOpen() || isQuizOpen()) return;
+    const near = stgNear || stageFindNear();
+    if (!near) return;
+    unlockAudio();
+    if (near.kind === 'quiz') { try { sfx.click(); } catch (_) {} openStageQuestion(near.idx); }
+  }
+
+  function openStageQuestion(idx) {
+    if (stgQuizBusy || idx !== stgSpotIdx || idx >= DOKDO_STAGE_QUESTIONS.length) return;
+    const d = DOKDO_STAGE_QUESTIONS[idx]; const zn = DOKDO_STAGE_ZONES[idx];
+    stgQuizBusy = true;
+    const html = `<div class="term-q notranslate" translate="no" data-spot="${idx + 1}">
+      <div class="tq-top"><span class="tq-badge">Q${idx + 1} / ${DOKDO_STAGE_QUESTIONS.length} · ${esc(locOf(zn.loc))}</span></div>
+      <h3 class="tq-question">Q. ${esc(locOf(d.question))}</h3>
+      <div class="tq-opts" role="group">
+        ${d.choices.map((op, i) => `<button type="button" class="tq-opt" data-opt="${i}"><span class="tq-opt-no">${STG_LETTERS[i]}</span><span class="tq-opt-text">${esc(locOf(op))}</span></button>`).join('')}
+      </div>
+      <div class="tq-result" id="tq-result" hidden></div>
+      <div class="tq-foot"><button type="button" class="tq-close" id="tq-close">${esc(t('닫기'))}</button></div>
+    </div>`;
+    openModal(html, { cls: 'modal-term-q' });
+    const bd = document.querySelector('#modal-root .modal-backdrop');
+    if (bd) { bd.style.backdropFilter = 'none'; bd.style.webkitBackdropFilter = 'none'; }
+    const modal = document.querySelector('.modal-term-q');
+    if (!modal) { stgQuizBusy = false; return; }
+    const resEl = modal.querySelector('#tq-result');
+    const optBtns = Array.from(modal.querySelectorAll('.tq-opt'));
+    let solved = false;
+    modal.querySelector('#tq-close').addEventListener('click', () => { closeModal(); stgQuizBusy = false; });
+    optBtns.forEach((btn) => btn.addEventListener('click', () => {
+      if (solved) return;
+      const pick = Number(btn.dataset.opt);
+      if (pick === d.answerIndex) {
+        solved = true;
+        optBtns.forEach((b, i) => { b.disabled = true; if (i === d.answerIndex) b.classList.add('correct'); });
+        try { sfx.correct(); } catch (_) {}
+        const wasLast = idx === DOKDO_STAGE_QUESTIONS.length - 1;
+        unlockStageSpot(idx);
+        resEl.hidden = false; resEl.className = 'tq-result ok';
+        resEl.innerHTML = `<div class="tq-res-head">🎉 ${esc(t('정답이에요! 문이 열렸어요.'))}</div>
+          <div class="tq-explain">${esc(locOf(d.explanation))}</div>
+          <button type="button" class="btn btn-hero tq-next" id="tq-next">${esc(t(wasLast ? '🌅 노을 피날레 시작!' : '🚪 다음 포인트로 →'))}</button>`;
+        resEl.querySelector('#tq-next').addEventListener('click', () => {
+          closeModal(); stgQuizBusy = false;
+          try { sfx.go(); } catch (_) {}
+          if (wasLast) startStageFinale();
+          else toast(t('✨ 정답이에요! 노을로 향하는 불빛 화살표를 따라가세요!'), 'ok', 2400);
+        });
+      } else {
+        btn.classList.add('wrong'); btn.disabled = true;
+        try { sfx.wrong(); } catch (_) {}
+        resEl.hidden = false; resEl.className = 'tq-result bad';
+        resEl.innerHTML = `<div class="tq-res-head">❌ ${esc(t('아쉬워요! 다시 도전해 보세요.'))}</div>
+          <div class="tq-explain">${esc(locOf(d.explanation))}</div>
+          <button type="button" class="btn btn-hero tq-retry" id="tq-retry">🔄 ${esc(t('다시 도전하기'))}</button>`;
+        resEl.querySelector('#tq-retry').addEventListener('click', () => {
+          resEl.hidden = true; resEl.innerHTML = '';
+          optBtns.forEach((b) => { b.disabled = false; b.classList.remove('wrong'); });
+        });
+      }
+    }));
+  }
+
+  function unlockStageSpot(idx) {
+    if (stgOpened[idx]) return;
+    stgOpened[idx] = true;
+    if (idx === stgSpotIdx) stgSpotIdx = idx + 1;
+    if (stgWorld) stgWorld.markSolved(idx);
+    stgNear = null;
+    stageRenderHud();
+    pushStageBroadcast('live'); // 📺 16:9 중계 — 진행률 즉시 반영
+  }
+
+  function drawStageBadge() {
+    const c = document.createElement('canvas'); c.width = 720; c.height = 720;
+    const g = c.getContext('2d');
+    g.clearRect(0, 0, 720, 720);
+    // 리본 (메달 뒤)
+    g.fillStyle = '#d32f2f'; g.beginPath(); g.moveTo(238, 90); g.lineTo(300, 250); g.lineTo(360, 200); g.lineTo(300, 58); g.closePath(); g.fill();
+    g.fillStyle = '#1a4fa0'; g.beginPath(); g.moveTo(482, 90); g.lineTo(420, 250); g.lineTo(360, 200); g.lineTo(420, 58); g.closePath(); g.fill();
+    // 금메달
+    const gr = g.createRadialGradient(360, 280, 40, 360, 360, 300);
+    gr.addColorStop(0, '#fff3b0'); gr.addColorStop(0.5, '#ffd23c'); gr.addColorStop(1, '#c98a00');
+    g.fillStyle = gr; g.beginPath(); g.arc(360, 360, 258, 0, Math.PI * 2); g.fill();
+    g.lineWidth = 14; g.strokeStyle = '#8a5a00'; g.stroke();
+    g.lineWidth = 6; g.strokeStyle = 'rgba(255,255,255,0.7)'; g.beginPath(); g.arc(360, 360, 234, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = '#0d2a5c'; g.beginPath(); g.arc(360, 360, 206, 0, Math.PI * 2); g.fill();
+    g.lineWidth = 8; g.strokeStyle = '#ffd23c'; g.beginPath(); g.arc(360, 360, 192, 0, Math.PI * 2); g.stroke();
+    drawTaegeukgi(g, 360, 256, 164);
+    g.fillStyle = '#ffd23c'; g.font = '900 110px "Pretendard","Noto Sans KR",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('5 / 5', 360, 390);
+    g.fillStyle = '#ffffff'; g.font = '900 35px "Pretendard","Noto Sans KR",sans-serif'; g.fillText('독도는 한글땅 본선 완주', 360, 482);
+    g.fillStyle = '#9be4ff'; g.font = '800 20px Arial,sans-serif'; g.fillText('DOKDO IS KOREAN LAND · FINALS', 360, 522);
+    g.fillStyle = '#12224e'; g.font = '900 40px "Pretendard","Noto Sans KR",sans-serif'; g.fillText(`${name} 님`, 360, 650);
+    g.fillStyle = '#4a5c86'; g.font = '700 24px "Pretendard","Noto Sans KR",sans-serif'; g.fillText(`${new Date().toLocaleDateString('ko-KR')} · 의왕시 × 의왕시 독도사랑회`, 360, 692);
+    return c;
+  }
+
+  function showStageBadgeModal() {
+    const dataUrl = drawStageBadge().toDataURL('image/png');
+    openModal(`<div class="cert-modal stage-badge-modal notranslate" translate="no">
+      <div class="cert-emoji">🏅</div>
+      <h2>${esc(t('🏅 독도는 한글땅 본선 완주 인증 배지'))}</h2>
+      <p class="cert-sub">${esc(t('5문항을 모두 맞혀 노을 피날레 무대를 완성했어요!'))}</p>
+      <img class="cert-preview" src="${dataUrl}" alt="Dokdo finals completion badge">
+      <div class="photo-actions">
+        <button type="button" class="btn btn-hero" id="stg-badge-save">${esc(t('🖼 배지 이미지 저장(PNG)'))}</button>
+        <button type="button" class="btn btn-white" id="stg-badge-cert">${esc(t('🏅 명예 방문 인증서 받기'))}</button>
+        <button type="button" class="btn btn-white" id="stg-badge-close">${esc(t('닫기'))}</button>
+      </div>
+    </div>`);
+    const bsave = document.querySelector('#stg-badge-save');
+    if (bsave) bsave.addEventListener('click', () => { downloadDataUrl(dataUrl, `독도는한글땅_본선완주배지_${name}.png`); toast(t('배지 이미지를 저장했어요! 🏅'), 'ok'); });
+    const bcert = document.querySelector('#stg-badge-cert');
+    if (bcert) bcert.addEventListener('click', () => { closeModal(); openCertificateFlow(); });
+    const bclose = document.querySelector('#stg-badge-close');
+    if (bclose) bclose.addEventListener('click', closeModal);
+  }
+
+  function startStageFinale() {
+    if (!stgWorld) return;
+    stgWorld.setTimeMode(true); // 🌅 노을 피날레로 전환
+    stgWorld.celebrate();
+    stageRenderHud();
+    try { recordDokdoMission(profile0.pid, { name, country, course: (currentCourse && currentCourse.id) || 'A', missionId: 'STAGE', gameId: 'dokdo-stage', success: true, correct: 5, asked: 5, score: 5 }); } catch (_) {}
+    try { recordDokdoArrival(profile0.pid, { venue: true }); } catch (_) {}
+    pushStageBroadcast('finished');
+    toast(t('🎉 본선 5문항 완주! 노을 피날레가 시작됩니다!'), 'ok', 3000);
+    setTimeout(() => { if (!disposed && mode === 'stage') showStageBadgeModal(); }, 1400);
+  }
+
+  function toggleStageTime() {
+    if (!stgWorld) return;
+    try { sfx.click(); } catch (_) {}
+    const next = !stgWorld.isSunset;
+    stgWorld.setTimeMode(next);
+    stageRenderTimeBtn();
+    toast(t(next ? '🌅 노을 모드로 전환했어요!' : '☀️ 낮 모드로 전환했어요!'), 'ok', 1600);
+  }
+
+  $('#dg-stage-prompt').addEventListener('click', stageInteract);
+  $('#dg-stage-back').addEventListener('click', () => { try { sfx.click(); } catch (_) {} leaveStage(true); });
+  $('#dg-stage-time').addEventListener('click', toggleStageTime);
+  $('#dg-stage-cert').addEventListener('click', openCertificateFlow);
+
   // ---------------- 이벤트 연결 ----------------
   $('#dg-photo-credit').addEventListener('click', openLicenseModal);
   $('#dg-license-btn').addEventListener('click', openLicenseModal);
   $('#dg-license-btn2').addEventListener('click', openLicenseModal);
   $('#dg-venue-direct').addEventListener('click', () => { readParticipant(); currentCourse = null; enterVenue('select'); });
+  $('#dg-stage-direct').addEventListener('click', () => { readParticipant(); unlockAudio(); try { sfx.click(); } catch (_) {} enterStage(); });
 
   renderSelect();
   setMode('select');
+  // ?view=stage (또는 ?stage=1) 로 바로 입장 — 행사날 참가자 1클룩 연결
+  try {
+    const q0 = (app && app.getQuery && app.getQuery()) || {};
+    if (q0.view === 'stage' || q0.stage === '1') setTimeout(() => { if (!disposed && mode === 'select') enterStage(); }, 80);
+  } catch (_) {}
 
   app.setDebug({
     dokdo: () => {
@@ -1727,6 +2113,18 @@ export function mountDokdoGlobal(root, app) {
           paths: namWorld ? namWorld.pathInfo : null,
           portalPos: namWorld ? namWorld.portal.pos : null,
           overview: namOverview,
+        } : null,
+        stage: stgActive ? {
+          active: true, spotIdx: stgSpotIdx, opened: stgOpened.slice(),
+          near: stgNear ? (stgNear.kind + (stgNear.idx != null ? (stgNear.idx + 1) : '')) : null,
+          pos: { x: +stgPos.x.toFixed(2), z: +stgPos.z.toFixed(2) },
+          spots: DOKDO_STAGE_SPOTS.map((s) => ({ x: s.x, z: s.z, r: s.radius })),
+          timeK: stgWorld ? +stgWorld.timeK.toFixed(3) : null,
+          sunset: stgWorld ? stgWorld.isSunset : null,
+          arrowSeg: stgWorld ? stgWorld.activeSegment : null,
+          paths: stgWorld ? stgWorld.pathInfo : null,
+          panorama: stgWorld ? stgWorld.panoramaStatus() : null,
+          ticks: stgTicks,
         } : null,
         camera: stage ? { x: +stage.camera.position.x.toFixed(1), y: +stage.camera.position.y.toFixed(1), z: +stage.camera.position.z.toFixed(1), fov: Math.round(stage.camera.fov) } : null,
         bigSprites: venueWorld ? (() => { const out = []; const v = new THREE.Vector3(); venueWorld.group.traverse((o) => { if (o.isSprite) { o.getWorldPosition(v); const sx = o.scale.x; if (sx > 4) out.push({ x: +v.x.toFixed(1), y: +v.y.toFixed(1), z: +v.z.toFixed(1), sx: +sx.toFixed(1), sy: +o.scale.y.toFixed(1) }); } }); return out; })() : null,
@@ -1759,6 +2157,15 @@ export function mountDokdoGlobal(root, app) {
         if (namOverview) { stage.camera.position.set(x, y, z); stage.camera.lookAt(tx, ty, tz); }
       },
       namsanViewCheck: () => (namWorld && stage) ? namWorld.checkViewBlockers(stage.camera, namPos.x, namPos.z) : null,
+      enterStage: () => enterStage(),
+      leaveStage: (toSelect) => leaveStage(toSelect !== false),
+      stageTeleport: (x, z) => { if (stgWorld) { stgPos.x = x; stgPos.z = z; stgNear = null; updateStagePrompt(); } },
+      stageInteract: () => stageInteract(),
+      stageSolve: (i) => { if (stgWorld && !stgOpened[i]) unlockStageSpot(i); },
+      stageTime: (sunset) => { if (stgWorld) { stgWorld.setTimeMode(!!sunset); stageRenderTimeBtn(); } },
+      stageFinale: () => startStageFinale(),
+      stageCelebrate: () => { if (stgWorld) stgWorld.celebrate(); },
+      stageBadge: () => showStageBadgeModal(),
     },
   });
 
@@ -1774,13 +2181,16 @@ export function mountDokdoGlobal(root, app) {
     try { $('#dg-game-hud')._cleanup?.(); } catch (_) {}
     try { game?.dispose(); } catch (_) {}
     try { venueWorld?.dispose(); } catch (_) {}
-    try { if (termActive) { stopTermBeat(); pushTermBroadcast('ended'); } if (namActive) { stopNamBeat(); pushNamBroadcast('ended'); } } catch (_) {}
-    stopTermBeat(); stopNamBeat();
+    try { if (termActive) { stopTermBeat(); pushTermBroadcast('ended'); } if (namActive) { stopNamBeat(); pushNamBroadcast('ended'); } if (stgActive) { stopStageBeat(); pushStageBroadcast('ended'); } } catch (_) {}
+    stopTermBeat(); stopNamBeat(); stopStageBeat();
     termDisposeWorld();
     if (stage && termEnvSaved) { try { stage.scene.fog = termEnvSaved.fog; stage.scene.environment = termEnvSaved.env; } catch (_) {} termEnvSaved = null; }
     namActive = false;
     try { namsanDisposeWorld(); } catch (_) {}
     if (stage && namEnvSaved) { try { stage.scene.fog = namEnvSaved.fog; stage.scene.environment = namEnvSaved.env; stage.hemi.intensity = namEnvSaved.hemi; stage.hemi.color.setHex(namEnvSaved.hemiCol); stage.ambient.intensity = namEnvSaved.amb; stage.sun.intensity = namEnvSaved.sun; stage.sun.color.setHex(namEnvSaved.sunCol); } catch (_) {} namEnvSaved = null; }
+    stgActive = false;
+    try { stgDisposeWorld(); } catch (_) {}
+    if (stage && stgEnvSaved) { try { stage.scene.fog = stgEnvSaved.fog; stage.scene.environment = stgEnvSaved.env; stage.hemi.intensity = stgEnvSaved.hemi; stage.hemi.color.setHex(stgEnvSaved.hemiCol); stage.ambient.intensity = stgEnvSaved.amb; stage.sun.intensity = stgEnvSaved.sun; stage.sun.color.setHex(stgEnvSaved.sunCol); } catch (_) {} stgEnvSaved = null; }
     clearTravelWorld();
     try { stage?.dispose(); } catch (_) {}
   };
