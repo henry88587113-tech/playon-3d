@@ -91,6 +91,10 @@ const HUB_TABS = [
   },
 ];
 
+// 🇺🇸 국기 인라인 SVG — Windows/Linux Chrome에서 🇺🇸 이모지가 'US' 문자로 보이는 문제 해결 (🇰🇷 태극기와 같은 방식)
+const US_FLAG_SVG = '<svg class="plh-usflag" viewBox="0 0 19 10" xmlns="http://www.w3.org/2000/svg" focusable="false"><rect width="19" height="10" fill="#fff"/><g fill="#d7353f"><rect y="0" width="19" height=".769"/><rect y="1.538" width="19" height=".769"/><rect y="3.077" width="19" height=".769"/><rect y="4.615" width="19" height=".769"/><rect y="6.154" width="19" height=".769"/><rect y="7.692" width="19" height=".769"/><rect y="9.231" width="19" height=".769"/></g><rect width="8.1" height="5.385" fill="#2b3f88"/><g fill="#fff"><circle cx="1.5" cy="1.1" r=".36"/><circle cx="2.7" cy="1.1" r=".36"/><circle cx="3.9" cy="1.1" r=".36"/><circle cx="5.1" cy="1.1" r=".36"/><circle cx="6.3" cy="1.1" r=".36"/><circle cx="2.1" cy="2.2" r=".36"/><circle cx="3.3" cy="2.2" r=".36"/><circle cx="4.5" cy="2.2" r=".36"/><circle cx="5.7" cy="2.2" r=".36"/><circle cx="1.5" cy="3.3" r=".36"/><circle cx="2.7" cy="3.3" r=".36"/><circle cx="3.9" cy="3.3" r=".36"/><circle cx="5.1" cy="3.3" r=".36"/><circle cx="6.3" cy="3.3" r=".36"/><circle cx="2.1" cy="4.4" r=".36"/><circle cx="3.3" cy="4.4" r=".36"/><circle cx="4.5" cy="4.4" r=".36"/><circle cx="5.7" cy="4.4" r=".36"/></g><rect width="19" height="10" fill="none" stroke="rgba(20,30,60,.18)" stroke-width=".5"/></svg>';
+const TAB_ICON = { ko: '🇰🇷', en: US_FLAG_SVG, ev: '🎉' };
+
 function chapterHtml(c) {
   const extAttr = c.ext ? ' target="_blank" rel="noopener noreferrer"' : '';
   if (c.duo) {
@@ -147,7 +151,7 @@ export function mountHome(root, app) {
       </section>
 
       <div class="plh-tabs" role="tablist" aria-label="카테고리">
-        ${HUB_TABS.map((tb) => `<button type="button" class="plh-tab${tb.id === activeTab ? ' is-on' : ''}" role="tab" id="plh-tab-${tb.id}" data-ptab="${tb.id}" aria-selected="${tb.id === activeTab ? 'true' : 'false'}" aria-controls="plh-panel-${tb.id}"><span class="plh-tab-ic" aria-hidden="true">${tb.id === 'ko' ? '🇰🇷' : tb.id === 'en' ? '🇺🇸' : '🎉'}</span><span class="plh-tab-tx">${tb.id === 'ko' ? '한국어' : tb.id === 'en' ? '영어' : '행사·대회'}</span></button>`).join('')}
+        ${HUB_TABS.map((tb) => `<button type="button" class="plh-tab${tb.id === activeTab ? ' is-on' : ''}" role="tab" id="plh-tab-${tb.id}" data-ptab="${tb.id}" aria-selected="${tb.id === activeTab ? 'true' : 'false'}" aria-controls="plh-panel-${tb.id}"><span class="plh-tab-ic" aria-hidden="true">${TAB_ICON[tb.id] || '🎉'}</span><span class="plh-tab-tx">${tb.id === 'ko' ? '한국어' : tb.id === 'en' ? '영어' : '행사·대회'}</span></button>`).join('')}
       </div>
 
       <div class="plh-panels">

@@ -2998,6 +2998,7 @@ body.vmode-voice #toast-wrap { bottom: 120px; }
 .plh-tab[data-ptab="ev"].is-on { background: linear-gradient(135deg, #ff8a3c, #f2603c); box-shadow: 0 10px 22px rgba(255, 120, 50, .34); }
 .plh-tab-ic { display: inline-flex; align-items: center; font-size: 1.12em; line-height: 1; }
 .plh-tab-ic .flag-inline { width: 1.2em; height: .8em; }
+.plh-tab-ic .plh-usflag { width: 1.25em; height: auto; display: block; border-radius: 2px; overflow: hidden; }
 
 .plh-panel { display: none; }
 .plh-panel.is-on { display: block; animation: plhFade .18s ease; }
