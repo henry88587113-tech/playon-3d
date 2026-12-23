@@ -5,14 +5,14 @@
 // · 종료 시 우승 시상식(1·2·3위 + 팡파레·컨페티)
 import {
   TOURN_MODE_MAP, TOURN_SPACE_MAP, getTournament, finishTournament, startTournamentDemo, simulate, casterLine, fmtRemain, makePreviewRoom, teamName,
-} from '../core/tournament.js?v=20261222-fromtag1';
-import { toast, esc } from '../core/ui.js?v=20261222-fromtag1';
-import { applyI18n, getLang, onLangChange, mountLangSwitch } from '../core/i18n.js?v=20261222-fromtag1';
-import { sfx, unlockAudio } from '../core/sfx.js?v=20261222-fromtag1';
-import { subscribeRoom, computeRoomState, roomMaxPlayers, POLL_MS } from '../core/live-room.js?v=20261222-fromtag1';
+} from '../core/tournament.js?v=20261223-hangul1';
+import { toast, esc } from '../core/ui.js?v=20261223-hangul1';
+import { applyI18n, getLang, onLangChange, mountLangSwitch } from '../core/i18n.js?v=20261223-hangul1';
+import { sfx, unlockAudio } from '../core/sfx.js?v=20261223-hangul1';
+import { subscribeRoom, computeRoomState, roomMaxPlayers, POLL_MS } from '../core/live-room.js?v=20261223-hangul1';
 
 const SPACE_LABEL = { dokdo: '독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };
-const SPACE_TAG = { dokdo: '독도 글로벌 체험관', malmun: '말문클릭 카페 탈출', younggo: '영고학원 3D 방탈출', hangyeore: '한겨레중 1~3층 반탈출', uiwang: '의왕시청소년수련관 3D' };
+const SPACE_TAG = { dokdo: '독도는 한글땅', malmun: '말문클릭 카페 탈출', younggo: '영고학원 3D 방탈출', hangyeore: '한겨레중 1~3층 반탈출', uiwang: '의왕시청소년수련관 3D' };
 const MODE_SHORT = { '1v1': '1:1', '2v2': '2:2', '3v3': '3:3', '30': '30명' };
 // 시연 미리보기 방 이름 (7개국어 — 무대 하단에 표시)
 const PREVIEW_NAMES = {

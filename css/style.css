@@ -773,7 +773,7 @@ button.w-chip{cursor:pointer}
 .rm-done-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 
 /* =========================================================
-   🇰🇷 독도 글로벌 체험관 (#/dokdo-global)
+   🇰🇷 독도는 한글땅 (#/dokdo-global)
    ========================================================= */
 .tag-teal{background:#0e8f7a;color:#fff}
 .btn-teal{background:linear-gradient(135deg,#0e8f7a,#22b8a0);color:#fff;box-shadow:0 12px 26px rgba(14,143,122,.34);font-size:17px;padding:15px 26px}
@@ -931,7 +931,7 @@ button.w-chip{cursor:pointer}
 .cert-ok{background:#e9faf1;border:1px solid #a8e8c8;border-radius:12px;padding:9px 12px;font-size:12.5px;color:#0d6b3c;font-weight:800;margin-bottom:12px}
 .cert-modal>.btn-hero{width:100%}
 
-/* 관리자 탭 + 독도 체험관 통계 */
+/* 관리자 탭 + 독도는 한글땅 통계 */
 .adm-tabs{display:flex;gap:6px;background:#fff;border-radius:16px;padding:6px;box-shadow:var(--shadow-s);margin-bottom:16px;flex-wrap:wrap}
 .adm-tab{flex:1;background:none;border:0;border-radius:12px;padding:11px 14px;font-weight:900;font-size:14.5px;color:var(--muted);white-space:nowrap}
 .adm-tab.on{background:linear-gradient(135deg,#4f7cff,#3aa2ff);color:#fff;box-shadow:0 6px 14px rgba(79,124,255,.3)}

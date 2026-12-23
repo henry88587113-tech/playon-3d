@@ -3,18 +3,18 @@
 //   로그아웃 상태 = 관리자 로그인 게이트, 다른 계정 = 접근 권한 없음 카드 (관리 데이터 0건 렌더).
 // · ⚠️ 화면 잠금은 클라이언트 UI 보호이며, 실제 Firestore 데이터 보호는 Firestore 보안 규칙이 담당합니다.
 // · 로그인 후: 실제 플레이 기록(이 기기 저장) + 데모 학생을 합쳐 핵심 지표 · 과목별 정답률 · 미션 상태 · 엑셀 다운로드를 제공
-import { buildAdminStats, studentTotals, missionStatus, GOAL, onStoreChange, resetRecords, getCustomQuestions, getRentalByCode, getDokdoStats, seedDemoSessions, clearDemoSessions, demoSummary, getVenueActivity } from '../core/store.js?v=20261222-fromtag1';
-import { DOKDO_COURSES, COURSE_MAP } from '../data/dokdo-global.js?v=20261222-fromtag1';
-import { GAME_MAP } from '../data/games.js?v=20261222-fromtag1';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261222-fromtag1';
-import { exportLearningReport } from '../core/excel.js?v=20261222-fromtag1';
-import { downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261222-fromtag1';
-import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261222-fromtag1';
-import { toast, esc, fmtTime, fmtDate } from '../core/ui.js?v=20261222-fromtag1';
-import { isOwnerUser } from '../core/admin-guard.js?v=20261222-fromtag1';
-import { getAuthUser, subscribeAuth, initAuth, signInEmail, signInGoogle, signOutAuth, authErrorMessage, preloadGoogleSdk } from '../core/auth.js?v=20261222-fromtag1';
-import { applyI18n, mountLangSwitch } from '../core/i18n.js?v=20261222-fromtag1';
-import { mountInstallButtons } from '../core/pwa.js?v=20261222-fromtag1';
+import { buildAdminStats, studentTotals, missionStatus, GOAL, onStoreChange, resetRecords, getCustomQuestions, getRentalByCode, getDokdoStats, seedDemoSessions, clearDemoSessions, demoSummary, getVenueActivity } from '../core/store.js?v=20261223-hangul1';
+import { DOKDO_COURSES, COURSE_MAP } from '../data/dokdo-global.js?v=20261223-hangul1';
+import { GAME_MAP } from '../data/games.js?v=20261223-hangul1';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261223-hangul1';
+import { exportLearningReport } from '../core/excel.js?v=20261223-hangul1';
+import { downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261223-hangul1';
+import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261223-hangul1';
+import { toast, esc, fmtTime, fmtDate } from '../core/ui.js?v=20261223-hangul1';
+import { isOwnerUser } from '../core/admin-guard.js?v=20261223-hangul1';
+import { getAuthUser, subscribeAuth, initAuth, signInEmail, signInGoogle, signOutAuth, authErrorMessage, preloadGoogleSdk } from '../core/auth.js?v=20261223-hangul1';
+import { applyI18n, mountLangSwitch } from '../core/i18n.js?v=20261223-hangul1';
+import { mountInstallButtons } from '../core/pwa.js?v=20261223-hangul1';
 
 const GAME_NAME = (id) => (GAME_MAP[id] ? `${GAME_MAP[id].emoji} ${GAME_MAP[id].name}` : id === 'dokdoQuiz' ? '🇰🇷 독도 골든벨' : id);
 
@@ -62,7 +62,7 @@ function mountDashboard(root, app, params = {}) {
 
       <div class="adm-tabs">
         <button type="button" class="adm-tab" data-adm-tab="study">📚 일반 학습 현황</button>
-        <button type="button" class="adm-tab" data-adm-tab="dokdo">🇰🇷 독도 글로벌 체험관</button>
+        <button type="button" class="adm-tab" data-adm-tab="dokdo">🇰🇷 독도는 한글땅</button>
       </div>
 
       <div id="adm-tab-study">
@@ -109,7 +109,7 @@ function mountDashboard(root, app, params = {}) {
       </div><!-- /adm-tab-study -->
 
       <div id="adm-tab-dokdo" hidden>
-        <div class="adm-notice dg-adm-notice">🇰🇷 <b>독도 글로벌 체험관 (의왕시 × 의왕시 독도사랑회)</b> 전용 통계예요. 3개 출발 코스(인천공항 · 제주 · 부산) 진행, 국가별 참여, 독도 도착·행사장 집결·인증서 발급 기록이 실제 플레이와 동시에 반영되며, 엑셀(.xlsx)에도 함께 담겨요.</div>
+        <div class="adm-notice dg-adm-notice">🇰🇷 <b>독도는 한글땅 (의왕시 × 의왕시 독도사랑회)</b> 전용 통계예요. 3개 출발 코스(인천공항 · 제주 · 부산) 진행, 국가별 참여, 독도 도착·행사장 집결·인증서 발급 기록이 실제 플레이와 동시에 반영되며, 엑셀(.xlsx)에도 함께 담겨요.</div>
         <section class="kpi-grid" id="dg-adm-kpis"></section>
         <div class="adm-cols">
           <section class="adm-card"><h3>🛫 출발 코스별 진행 현황</h3><div id="dg-adm-courses"></div></section>

@@ -2,8 +2,8 @@
 // 실제 플레이 기록·문제·방 설정을 브라우저 localStorage에 저장합니다.
 // 2차에서 서버(Firebase/Colyseus)로 옮길 수 있도록 데이터 접근을 이 파일 하나로 모았습니다.
 
-import { DOKDO_COURSES, COURSE_MAP, COUNTRIES } from '../data/dokdo-global.js?v=20261222-fromtag1';
-import { recordUnifiedSession, getStudentKey } from './unified-history.js?v=20261222-fromtag1';
+import { DOKDO_COURSES, COURSE_MAP, COUNTRIES } from '../data/dokdo-global.js?v=20261223-hangul1';
+import { recordUnifiedSession, getStudentKey } from './unified-history.js?v=20261223-hangul1';
 
 const K = {
   profile: 'p3d.profile.v1',
@@ -201,7 +201,7 @@ function seedRentals() {
   const now = Date.now();
   const seeds = [
     {
-      id: 'r_dokdo_global', slug: 'dokdo-global', org: '의왕시 × 의왕시 독도사랑회', name: '🇰🇷 독도 글로벌 체험관', owner: '의왕시 · 독도사랑회',
+      id: 'r_dokdo_global', slug: 'dokdo-global', org: '의왕시 × 의왕시 독도사랑회', name: '🇰🇷 독도는 한글땅', owner: '의왕시 · 독도사랑회',
       emoji: '🇰🇷', theme: '#0e8f7a', spaces: ['dokdovenue'], games: ['run100', 'hurdle', 'relay', 'gourd', 'escape'], quizCount: 3, code: 'DOKDOG',
       desc: '인천공항 · 제주 · 부산 3개 출발 코스에서 울릉도를 거쳐 독도 최종 행사장까지! 게임 미션을 깨고 명예 방문 인증서를 받아요.', special: true, badge: '대표 특별 공간', createdAt: now - 1000,
       logos: ['uiwang', 'dokdoLove'],
@@ -223,7 +223,7 @@ function seedRentals() {
   return seeds;
 }
 const DOKDO_GLOBAL_RENTAL = () => ({
-  id: 'r_dokdo_global', slug: 'dokdo-global', org: '의왕시 × 의왕시 독도사랑회', name: '🇰🇷 독도 글로벌 체험관', owner: '의왕시 · 독도사랑회',
+  id: 'r_dokdo_global', slug: 'dokdo-global', org: '의왕시 × 의왕시 독도사랑회', name: '🇰🇷 독도는 한글땅', owner: '의왕시 · 독도사랑회',
   emoji: '🇰🇷', theme: '#0e8f7a', spaces: ['dokdovenue'], games: ['run100', 'hurdle', 'relay', 'gourd', 'escape'], quizCount: 3, code: 'DOKDOG',
   desc: '인천공항 · 제주 · 부산 3개 출발 코스에서 울릉도를 거쳐 독도 최종 행사장까지! 게임 미션을 깨고 명예 방문 인증서를 받아요.', special: true, badge: '대표 특별 공간', createdAt: Date.now() - 1000,
   logos: ['uiwang', 'dokdoLove'],
@@ -236,7 +236,7 @@ export function getRentals() {
     write(K.rentals, seeded);
     return seeded;
   }
-  // 예전 목록에 '독도 글로벌 체험관'이 없으면 대표 특별 공간으로 맨 앞에 추가
+  // 예전 목록에 '독도는 한글땅'이 없으면 대표 특별 공간으로 맨 앞에 추가
   if (!r.some((x) => x.id === 'r_dokdo_global')) {
     r = [DOKDO_GLOBAL_RENTAL(), ...r];
     write(K.rentals, r);
@@ -309,7 +309,7 @@ export function saveLogo(key, dataUrl, fileName = '') {
 }
 export function clearLogo(key) { const cur = getLogos(); delete cur[key]; write(K.logos, cur); return cur; }
 
-// ---------------- 독도 글로벌 체험관 상태 (코스 · 미션 · 도착 · 행사장 · 인증서) ----------------
+// ---------------- 독도는 한글땅 상태 (코스 · 미션 · 도착 · 행사장 · 인증서) ----------------
 const EMPTY_DOKDO = () => ({ players: {} });
 export function getDokdoState() {
   const s = read(K.dokdo, null);
@@ -607,7 +607,7 @@ export function missionStatus(s) {
 // 라이브 8곳(독도·말문클릭·영고·한겨레중·의왕수련관·독도사랑회 의왕지회 전시관·AI 동물 헌터 3D·리얼 라이프 3D 마을) + localStorage로 새로 만든 대여방을 합쳐
 // 이 기기에 저장된 실제 기록과 샘플(데모) 세션을 대여점별로 비교합니다. (서버 DB 미연결 1차 버전)
 export const LIVE_VENUES = [
-  { id: 'dokdo-global', emoji: '🇰🇷', name: '독도 글로벌 체험관', org: '의왕시 × 의왕시 독도사랑회', codes: ['DOKDOG', 'DOKDO'] },
+  { id: 'dokdo-global', emoji: '🇰🇷', name: '독도는 한글땅', org: '의왕시 × 의왕시 독도사랑회', codes: ['DOKDOG', 'DOKDO'] },
   { id: 'malmun', emoji: '☕', name: '말문클릭 3D 카페', org: '코리언클릭 국제교육원', codes: ['MALMUN'] },
   { id: 'younggo', emoji: '🎓', name: '영고학원 3D', org: '영고학원', codes: ['YOUNGGO'] },
   { id: 'hangyeore', emoji: '🏫', name: '한겨레중학교 3D', org: '한겨레중학교', codes: ['HANGYEORE'] },

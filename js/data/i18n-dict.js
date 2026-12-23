@@ -353,13 +353,13 @@ export const DICT = {
 "Selesaikan misi mini game di <b>3 rute keberangkatan</b> — Bandara Incheon ✈️, Jeju 🏝️, Busan 🌊 — lewati Ulleungdo lalu terima sertifikat kunjungan kehormatan di lokasi akhir Dokdo!",
 "¡Supera las misiones en <b>3 rutas de salida</b> — Aeropuerto de Incheon ✈️, Jeju 🏝️, Busan 🌊 —, pasa por Ulleungdo y recibe tu certificado de visita honorífica en la sede final de Dokdo!"
 ],
-"🌏 독도 글로벌 체험관 입장 →": [
-"🌏 Enter Dokdo Global Pavilion →",
-"🌏 独島グローバル体験館へ →",
-"🌏 进入独岛全球体验馆 →",
-"🌏 Vào Nhà trải nghiệm Dokdo toàn cầu →",
-"🌏 Masuk Paviliun Global Dokdo →",
-"🌏 Entrar al Pabellón Global de Dokdo →"
+"🌏 독도는 한글땅 입장 →": [
+"🌏 Enter Dokdo is Hangul Land →",
+"🌏 独島はハングルの地へ →",
+"🌏 进入独岛是韩文之地 →",
+"🌏 Vào Dokdo là Đất Hangul →",
+"🌏 Masuk Dokdo adalah Tanah Hangul →",
+"🌏 Entrar a Dokdo es la Tierra del Hangul →"
 ],
 "🏢 대여 공간 전체 보기": [
 "🏢 View all rental spaces",
@@ -897,13 +897,13 @@ export const DICT = {
 "Game rekomendasi: ",
 "Juegos recomendados: "
 ],
-"🇰🇷 독도 글로벌 체험관": [
-"🇰🇷 Dokdo Global Pavilion",
-"🇰🇷 独島グローバル体験館",
-"🇰🇷 独岛全球体验馆",
-"🇰🇷 Nhà Dokdo Toàn cầu",
-"🇰🇷 Paviliun Global Dokdo",
-"🇰🇷 Pabellón Global Dokdo"
+"🇰🇷 독도는 한글땅": [
+"🇰🇷 Dokdo is Hangul Land",
+"🇰🇷 独島はハングルの地",
+"🇰🇷 独岛是韩文之地",
+"🇰🇷 Dokdo là Đất Hangul",
+"🇰🇷 Dokdo adalah Tanah Hangul",
+"🇰🇷 Dokdo es la Tierra del Hangul"
 ],
 "인천공항 · 제주도 · 부산, 당신이 출발하는 곳에서 여행이 시작돼요. 전철을 타고 남산타워에 오르고, 경복궁·성산일출봉·해운대를 거쳐 울릉도, 그리고 독도 최종 행사장에서 명예 방문 인증서를 받아요!": [
 "The journey begins where you depart: Incheon Airport, Jeju, or Busan. Ride the train up Namsan Tower, pass Gyeongbokgung · Seongsan Ilchulbong · Haeundae, reach Ulleungdo, and receive your honorary visit certificate at the Dokdo final venue!",
@@ -1017,13 +1017,13 @@ export const DICT = {
 "🏅 Lihat sertifikat saya",
 "🏅 Ver mi certificado"
 ],
-"🎫 모든 구간은 PLAY ON 3D의 공통 미니게임 엔진 + 공통 퀴즈 엔진(한국 상식·문화 문제)을 사용해요. 체험 기록은 #/admin → 독도 체험관 탭에서 실시간으로 확인되고 엑셀로도 받을 수 있어요.": [
-"🎫 Every leg uses PLAY ON 3D's shared mini-game engine and quiz engine (Korean culture & trivia questions). Your progress can be seen live in #/admin → Dokdo tab and exported to Excel.",
-"🎫 すべての区間はPLAY ON 3Dの共通ミニゲームエンジン＋共通クイズエンジン（韓国常識・文化問題）を使います。体験記録は #/admin → 独島体験館タブでリアルタイムに確認でき、Excelでも受け取れます。",
-"🎫 每一段都使用 PLAY ON 3D 的共用小游戏引擎和共用答题引擎（韩国常识·文化题）。体验记录可在 #/admin → 独岛体验馆标签实时查看，也可导出为 Excel。",
-"🎫 Mọi chặng đều dùng chung bộ máy mini game và bộ hỏi đáp của PLAY ON 3D (câu hỏi văn hóa · kiến thức Hàn Quốc). Tiến trình xem trực tiếp ở #/admin → thẻ Dokdo và xuất được ra Excel.",
-"🎫 Setiap tahap memakai mesin mini game dan mesin kuis bersama PLAY ON 3D (soal budaya & pengetahuan Korea). Catatan dapat dilihat langsung di #/admin → tab Dokdo dan diunduh ke Excel.",
-"🎫 Cada tramo usa el motor común de minijuegos y el motor de quiz de PLAY ON 3D (preguntas de cultura y conocimientos de Corea). El progreso se ve en vivo en #/admin → pestaña Dokdo y se puede exportar a Excel."
+"🎫 모든 구간은 PLAY ON 3D의 공통 미니게임 엔진 + 공통 퀴즈 엔진(한국 상식·문화 문제)을 사용해요. 체험 기록은 #/admin → 독도는 한글땅 탭에서 실시간으로 확인되고 엑셀로도 받을 수 있어요.": [
+"🎫 Every leg uses PLAY ON 3D's shared mini-game engine and quiz engine (Korean culture & trivia questions). Your progress can be seen live in #/admin → Dokdo is Hangul Land tab and exported to Excel.",
+"🎫 すべての区間はPLAY ON 3Dの共通ミニゲームエンジン＋共通クイズエンジン（韓国常識・文化問題）を使います。体験記録は #/admin → 独島はハングルの地タブでリアルタイムに確認でき、Excelでも受け取れます。",
+"🎫 每一段都使用 PLAY ON 3D 的共用小游戏引擎和共用答题引擎（韩国常识·文化题）。体验记录可在 #/admin → 独岛是韩文之地标签实时查看，也可导出为 Excel。",
+"🎫 Mọi chặng đều dùng chung bộ máy mini game và bộ hỏi đáp của PLAY ON 3D (câu hỏi văn hóa · kiến thức Hàn Quốc). Tiến trình xem trực tiếp ở #/admin → thẻ Dokdo là Đất Hangul và xuất được ra Excel.",
+"🎫 Setiap tahap memakai mesin mini game dan mesin kuis bersama PLAY ON 3D (soal budaya & pengetahuan Korea). Catatan dapat dilihat langsung di #/admin → tab Dokdo adalah Tanah Hangul dan diunduh ke Excel.",
+"🎫 Cada tramo usa el motor común de minijuegos y el motor de quiz de PLAY ON 3D (preguntas de cultura y conocimientos de Corea). El progreso se ve en vivo en #/admin → pestaña Dokdo es la Tierra del Hangul y se puede exportar a Excel."
 ],
 "A코스": [
 "Course A",
@@ -2033,13 +2033,13 @@ export const DICT = {
 "← Peta Rute",
 "← Mapa del recorrido"
 ],
-"🇰🇷 독도 글로벌 체험관 · 최종 행사장": [
-"🇰🇷 Dokdo Global Pavilion · Final Venue",
-"🇰🇷 独島グローバル体験館・最終会場",
-"🇰🇷 独岛全球体验馆 · 最终会场",
-"🇰🇷 Nhà trải nghiệm Dokdo toàn cầu · Hội trường cuối",
-"🇰🇷 Paviliun Global Dokdo · Lokasi Akhir",
-"🇰🇷 Pabellón Global de Dokdo · Sede final"
+"🇰🇷 독도는 한글땅 · 최종 행사장": [
+"🇰🇷 Dokdo is Hangul Land · Final Venue",
+"🇰🇷 独島はハングルの地・最終会場",
+"🇰🇷 独岛是韩文之地 · 最终会场",
+"🇰🇷 Dokdo là Đất Hangul · Hội trường cuối",
+"🇰🇷 Dokdo adalah Tanah Hangul · Lokasi Akhir",
+"🇰🇷 Dokdo es la Tierra del Hangul · Sede final"
 ],
 "🧑 ": [
 "🧑 ",
@@ -2185,13 +2185,13 @@ export const DICT = {
 " Buka<small>Dekati & tekan, atau E / klik</small>",
 " Abrir<small>Acércate y pulsa, o E / clic</small>"
 ],
-"독도 글로벌 체험관 홍보관에 오신 것을 환영합니다! 독도에 대해 알아 두면 좋은 이야기들이에요.": [
-"Welcome to the Dokdo Global Pavilion! Here are some great things to know about Dokdo.",
-"独島グローバル体験館の広報館へようこそ！独島について知っておくと良いお話です。",
-"欢迎来到独岛全球体验馆宣传馆！这里有一些关于独岛的有趣知识。",
-"Chào mừng đến Nhà trưng bày Dokdo toàn cầu! Đây là những điều hay bạn nên biết về Dokdo.",
-"Selamat datang di Paviliun Global Dokdo! Berikut hal-hal menarik yang perlu diketahui tentang Dokdo.",
-"¡Bienvenido al Pabellón Global de Dokdo! Estas son cosas interesantes que conviene saber sobre Dokdo."
+"독도는 한글땅 홍보관에 오신 것을 환영합니다! 독도에 대해 알아 두면 좋은 이야기들이에요.": [
+"Welcome to the Dokdo is Hangul Land pavilion! Here are some great things to know about Dokdo.",
+"独島はハングルの地の広報館へようこそ！独島について知っておくと良いお話です。",
+"欢迎来到独岛是韩文之地的宣传馆！这里有一些关于独岛的有趣知识。",
+"Chào mừng đến nhà trưng bày của Dokdo là Đất Hangul! Đây là những điều hay bạn nên biết về Dokdo.",
+"Selamat datang di paviliun Dokdo adalah Tanah Hangul! Berikut hal-hal menarik yang perlu diketahui tentang Dokdo.",
+"¡Bienvenido al pabellón Dokdo es la Tierra del Hangul! Estas son cosas interesantes que conviene saber sobre Dokdo."
 ],
 "위치": [
 "Location",
@@ -2273,13 +2273,13 @@ export const DICT = {
 "Pasukan Penjaga Dokdo, penjaga mercusuar, dan nelayan menjaga Dokdo setiap hari.",
 "La Guardia de Dokdo, los fareros y los pescadores protegen Dokdo cada día."
 ],
-"의왕시와 독도사랑회가 함께 독도의 가치를 알리고 글로벌 체험관을 운영합니다.": [
-"Uiwang City and the Dokdo Love Association spread the value of Dokdo together and run the Global Pavilion.",
-"義王市と独島愛会がともに独島の価値を伝え、グローバル体験館を運営しています。",
-"义王市与独岛之爱会共同宣传独岛的价值，运营全球体验馆。",
-"TP Uiwang và Hội Yêu Dokdo cùng lan tỏa giá trị Dokdo và vận hành Nhà trải nghiệm toàn cầu.",
-"Kota Uiwang dan Asosiasi Cinta Dokdo bersama menyebarkan nilai Dokdo dan mengelola Paviliun Global.",
-"La ciudad de Uiwang y la Asociación Amor a Dokdo difunden juntos el valor de Dokdo y gestionan el Pabellón Global."
+"의왕시와 독도사랑회가 함께 독도의 가치를 알리고 독도는 한글땅 체험관을 운영합니다.": [
+"Uiwang City and the Dokdo Love Association spread the value of Dokdo together and run the Dokdo is Hangul Land pavilion.",
+"義王市と独島愛会がともに独島の価値を伝え、独島はハングルの地体験館を運営しています。",
+"义王市与独岛之爱会共同宣传独岛的价值，运营独岛是韩文之地体验馆。",
+"TP Uiwang và Hội Yêu Dokdo cùng lan tỏa giá trị Dokdo và vận hành nhà trải nghiệm Dokdo là Đất Hangul.",
+"Kota Uiwang dan Asosiasi Cinta Dokdo bersama menyebarkan nilai Dokdo dan mengelola paviliun Dokdo adalah Tanah Hangul.",
+"La ciudad de Uiwang y la Asociación Amor a Dokdo difunden juntos el valor de Dokdo y gestionan el pabellón Dokdo es la Tierra del Hangul."
 ],
 "닫기": [
 "Close",
@@ -2377,13 +2377,13 @@ export const DICT = {
 "Mengerti",
 "Entendido"
 ],
-"독도 글로벌 체험관의 3D 지형·건물·캐릭터는 PLAY ON 3D가 직접 제작한 절차적 로우폴리 에셋이며, 외부 유료·무료 모델을 복제하지 않았습니다. 상업적 이용이 가능한 에셋만 사용합니다.": [
-"The 3D terrain, buildings and characters of the Dokdo Global Pavilion are procedural low-poly assets made by PLAY ON 3D itself; no paid or free external models were copied. Only assets cleared for commercial use are used.",
-"独島グローバル体験館の3D地形・建物・キャラクターはPLAY ON 3Dが自作したプロシージャル・ローポリ素材で、外部の有料・無料モデルは複製していません。商用利用可能な素材のみを使っています。",
-"独岛全球体验馆的3D地形、建筑和角色均为 PLAY ON 3D 自行制作的程序化低多边形素材，未复制任何外部付费或免费模型。仅使用可商用的素材。",
-"Địa hình, công trình và nhân vật 3D của Nhà trải nghiệm Dokdo toàn cầu là tài nguyên low-poly thủ tục do PLAY ON 3D tự làm; không sao chép mô hình bên ngoài. Chỉ dùng tài nguyên được phép thương mại.",
-"Medan 3D, bangunan, dan karakter Paviliun Global Dokdo adalah aset low-poly prosedural buatan PLAY ON 3D sendiri; tidak menyalin model eksternal berbayar maupun gratis. Hanya memakai aset yang boleh untuk komersial.",
-"El terreno, los edificios y los personajes 3D del Pabellón Global de Dokdo son recursos low-poly procedurales creados por PLAY ON 3D; no se copió ningún modelo externo. Solo se usan recursos aptos para uso comercial."
+"독도는 한글땅의 3D 지형·건물·캐릭터는 PLAY ON 3D가 직접 제작한 절차적 로우폴리 에셋이며, 외부 유료·무료 모델을 복제하지 않았습니다. 상업적 이용이 가능한 에셋만 사용합니다.": [
+"The 3D terrain, buildings and characters of Dokdo is Hangul Land are procedural low-poly assets made by PLAY ON 3D itself; no paid or free external models were copied. Only assets cleared for commercial use are used.",
+"独島はハングルの地の3D地形・建物・キャラクターはPLAY ON 3Dが自作したプロシージャル・ローポリ素材で、外部の有料・無料モデルは複製していません。商用利用可能な素材のみを使っています。",
+"独岛是韩文之地的3D地形、建筑和角色均为 PLAY ON 3D 自行制作的程序化低多边形素材，未复制任何外部付费或免费模型。仅使用可商用的素材。",
+"Địa hình, công trình và nhân vật 3D của nhà trải nghiệm Dokdo là Đất Hangul đều là tài nguyên low-poly thủ tục do PLAY ON 3D tự làm; không sao chép mô hình bên ngoài. Chỉ dùng tài nguyên được phép thương mại.",
+"Medan 3D, bangunan, dan karakter paviliun Dokdo adalah Tanah Hangul semuanya aset low-poly prosedural buatan PLAY ON 3D sendiri; tidak menyalin model eksternal berbayar maupun gratis. Hanya memakai aset yang boleh untuk komersial.",
+"En el pabellón Dokdo es la Tierra del Hangul, el terreno, los edificios y los personajes 3D son recursos low-poly procedurales creados por PLAY ON 3D; no se copió ningún modelo externo. Solo se usan recursos aptos para uso comercial."
 ],
 "에셋 / 도구": [
 "Asset / Tool",
@@ -3937,13 +3937,13 @@ export const DICT = {
 "Bank soal: 94 bawaan + 0 soal saya · PLAY ON 3D versi 1",
 "Banco de preguntas: 94 incluidas + 0 mías · PLAY ON 3D versión 1"
 ],
-"독도 글로벌 체험관 (의왕시 × 의왕시 독도사랑회)": [
-"Dokdo Global Pavilion (Uiwang City × Uiwang Dokdo Love Association)",
-"独島グローバル体験館（義王市×義王市独島愛会）",
-"独岛全球体验馆（义王市 × 义王市独岛之爱会）",
-"Nhà trải nghiệm Dokdo toàn cầu (TP Uiwang × Hội Yêu Dokdo Uiwang)",
-"Paviliun Global Dokdo (Kota Uiwang × Asosiasi Cinta Dokdo Uiwang)",
-"Pabellón Global de Dokdo (Ciudad de Uiwang × Asociación Amor a Dokdo de Uiwang)"
+"독도는 한글땅 (의왕시 × 의왕시 독도사랑회)": [
+"Dokdo is Hangul Land (Uiwang City × Uiwang Dokdo Love Association)",
+"独島はハングルの地（義王市×義王市独島愛会）",
+"独岛是韩文之地（义王市 × 义王市独岛之爱会）",
+"Dokdo là Đất Hangul (TP Uiwang × Hội Yêu Dokdo Uiwang)",
+"Dokdo adalah Tanah Hangul (Kota Uiwang × Asosiasi Cinta Dokdo Uiwang)",
+"Dokdo es la Tierra del Hangul (Ciudad de Uiwang × Asociación Amor a Dokdo de Uiwang)"
 ],
 "🛫 출발 코스별 진행 현황": [
 "🛫 Progress by departure course",
@@ -6473,13 +6473,13 @@ export const DICT = {
 "Semua",
 "Todos"
 ],
-"독도 체험관": [
-"Dokdo Experience Hall",
-"独島体験館",
-"独岛体验馆",
-"Phòng trải nghiệm Dokdo",
-"Aula Pengalaman Dokdo",
-"Sala de Experiencia Dokdo"
+"독도는 한글땅": [
+"Dokdo is Hangul Land",
+"独島はハングルの地",
+"独岛是韩文之地",
+"Dokdo là Đất Hangul",
+"Dokdo adalah Tanah Hangul",
+"Dokdo es la Tierra del Hangul"
 ],
 "말문클릭 카페": [
 "Malmun Click Cafe",
@@ -7601,13 +7601,13 @@ export const DICT = {
 "🏛️ Pusat Uiwang",
 "🏛️ Centro de Uiwang"
 ],
-"독도 글로벌 체험관": [
-"Dokdo Global Pavilion",
-"独島グローバル体験館",
-"独岛全球体验馆",
-"Nhà trải nghiệm toàn cầu Dokdo",
-"Paviliun Global Dokdo",
-"Pabellón Global de Dokdo"
+"독도는 한글땅": [
+"Dokdo is Hangul Land",
+"独島はハングルの地",
+"独岛是韩文之地",
+"Dokdo là Đất Hangul",
+"Dokdo adalah Tanah Hangul",
+"Dokdo es la Tierra del Hangul"
 ],
 "카페 탈출": [
 "Cafe Escape",
@@ -8361,13 +8361,13 @@ export const DICT = {
 "✅ Cukup unggah soal, 11 game otomatis memberi kuis",
 "✅ Sube las preguntas una vez y 11 juegos generan preguntas automáticamente"
 ],
-"독도 글로벌 체험관 3D": [
-"Dokdo Global Pavilion 3D",
-"独島グローバル体験館 3D",
-"独岛全球体验馆 3D",
-"Nhà trải nghiệm toàn cầu Dokdo 3D",
-"Paviliun Global Dokdo 3D",
-"Pabellón Global de Dokdo 3D"
+"독도는 한글땅 3D": [
+"Dokdo is Hangul Land 3D",
+"独島はハングルの地 3D",
+"独岛是韩文之地 3D",
+"Dokdo là Đất Hangul 3D",
+"Dokdo adalah Tanah Hangul 3D",
+"Dokdo es la Tierra del Hangul 3D"
 ],
 "지자체 · 행사": [
 "Local gov't · Event",
@@ -9369,13 +9369,13 @@ export const DICT = {
 "🚢 Pelabuhan Ulleungdo → Lokasi Dokdo",
 "🚢 Puerto de Ulleungdo → Sede de Dokdo"
 ],
-"독도 글로벌 체험관 (의왕시 × 의왕시 독도사랑회) 전용 통계예요. 3개 출발 코스(인천공항 · 제주 · 부산) 진행, 국가별 참여, 독도 도착·행사장 집결·인증서 발급 기록이 실제 플레이와 동시에 반영되며, 엑셀(.xlsx)에도 함께 담겨요.": [
-"<b>Dokdo Global Pavilion (Uiwang City × Uiwang Dokdo Love Association)</b> dedicated stats. The 3 departure courses (Incheon Airport · Jeju · Busan), participation by country, and Dokdo arrival · venue gathering · certificate issuance are reflected live with real play and included in the Excel (.xlsx) export.",
-"<b>独島グローバル体験館（義王市×義王市独島愛会）</b>専用の統計です。3つの出発コース（仁川空港・済州・釜山）の進行、国別参加、独島到着・会場集合・証書発行の記録が実際のプレイと同時に反映され、Excel（.xlsx）にも含まれます。",
-"<b>独岛全球体验馆（义王市 × 义王市独岛之爱会）</b>专用统计。3条出发路线（仁川机场 · 济州 · 釜山）进度、各国参与、独岛到达·会场集合·证书发放的记录与实际游玩同步反映，并包含在 Excel（.xlsx）中。",
-"<b>Thống kê riêng của Nhà trải nghiệm toàn cầu Dokdo (TP Uiwang × Hội Yêu Dokdo Uiwang)</b>. Tiến độ 3 lộ trình xuất phát (Sân bay Incheon · Jeju · Busan), tham gia theo quốc gia, đến Dokdo · tập trung hội trường · cấp chứng nhận được phản ánh đồng thời với lượt chơi thực và có trong tệp Excel (.xlsx).",
-"<b>Statistik khusus Paviliun Global Dokdo (Kota Uiwang × Asosiasi Cinta Dokdo Uiwang)</b>. Progres 3 rute keberangkatan (Bandara Incheon · Jeju · Busan), partisipasi per negara, tiba di Dokdo · berkumpul di lokasi · penerbitan sertifikat tercermin bersamaan dengan permainan nyata dan disertakan dalam Excel (.xlsx).",
-"<b>Estadísticas exclusivas del Pabellón Global de Dokdo (Ciudad de Uiwang × Asociación Amor a Dokdo de Uiwang)</b>. El avance de las 3 rutas de salida (Aeropuerto de Incheon · Jeju · Busan), la participación por país y los registros de llegada a Dokdo · encuentro en la sede · emisión de certificados se reflejan a la vez que el juego real y se incluyen en el Excel (.xlsx)."
+"독도는 한글땅 (의왕시 × 의왕시 독도사랑회) 전용 통계예요. 3개 출발 코스(인천공항 · 제주 · 부산) 진행, 국가별 참여, 독도 도착·행사장 집결·인증서 발급 기록이 실제 플레이와 동시에 반영되며, 엑셀(.xlsx)에도 함께 담겨요.": [
+"<b>Dokdo is Hangul Land (Uiwang City × Uiwang Dokdo Love Association)</b> dedicated stats. The 3 departure courses (Incheon Airport · Jeju · Busan), participation by country, and Dokdo arrival · venue gathering · certificate issuance are reflected live with real play and included in the Excel (.xlsx) export.",
+"<b>独島はハングルの地（義王市×義王市独島愛会）</b>専用の統計です。3つの出発コース（仁川空港・済州・釜山）の進行、国別参加、独島到着・会場集合・証書発行の記録が実際のプレイと同時に反映され、Excel（.xlsx）にも含まれます。",
+"<b>独岛是韩文之地（义王市 × 义王市独岛之爱会）</b>专用统计。3条出发路线（仁川机场 · 济州 · 釜山）进度、各国参与、独岛到达·会场集合·证书发放的记录与实际游玩同步反映，并包含在 Excel（.xlsx）中。",
+"<b>Thống kê riêng của Dokdo là Đất Hangul (TP Uiwang × Hội Yêu Dokdo Uiwang)</b>. Tiến độ 3 lộ trình xuất phát (Sân bay Incheon · Jeju · Busan), tham gia theo quốc gia, đến Dokdo · tập trung hội trường · cấp chứng nhận được phản ánh đồng thời với lượt chơi thực và có trong tệp Excel (.xlsx).",
+"<b>Statistik khusus Dokdo adalah Tanah Hangul (Kota Uiwang × Asosiasi Cinta Dokdo Uiwang)</b>. Progres 3 rute keberangkatan (Bandara Incheon · Jeju · Busan), partisipasi per negara, tiba di Dokdo · berkumpul di lokasi · penerbitan sertifikat tercermin bersamaan dengan permainan nyata dan disertakan dalam Excel (.xlsx).",
+"<b>Estadísticas exclusivas de Dokdo es la Tierra del Hangul (Ciudad de Uiwang × Asociación Amor a Dokdo de Uiwang)</b>. El avance de las 3 rutas de salida (Aeropuerto de Incheon · Jeju · Busan), la participación por país y los registros de llegada a Dokdo · encuentro en la sede · emisión de certificados se reflejan a la vez que el juego real y se incluyen en el Excel (.xlsx)."
 ],
 "🎤 말로 움직이기": ["🎤 Move by voice", "🎤 音声で動く", "🎤 语音移动", "🎤 Di chuyển bằng giọng nói", "🎤 Gerak dengan suara", "🎤 Moverse por voz"],
 "⌨️ 자판으로 움직이기": ["⌨️ Move by keyboard", "⌨️ キーボードで動く", "⌨️ 键盘移动", "⌨️ Di chuyển bằng bàn phím", "⌨️ Gerak dengan papan ketik", "⌨️ Moverse con teclado"],
@@ -12348,13 +12348,13 @@ Object.assign(DICT, {
 
 /* ==== 🗂️ 2026-12-21 PLAY ON 3D 메인에서 PLAYON KOREA WORLD(서울투어) 내리기 — 허브 7장 · TOP 3 교체(독도사랑회 3D 전시관) ==== */
 Object.assign(DICT, {
-  "이 페이지 하나만 열면 말문 월드 · AI 드라이브 3D · 독도 글로벌 체험관 · 영고 · 한겨레중 · 의왕수련관 · 독도사랑회 의왕지회 전시관 3D 체험관으로 바로 들어갈 수 있어요. 각 체험관에는 ← PLAY ON 3D 허브로 돌아가기 동선을 연결합니다.": [
-    "Open just this page to enter the <b>Malmun Click World · AI Drive 3D · Dokdo Global Pavilion · Younggo · Hangyeore Middle School · Uiwang Youth Center · Dokdo Love Association Uiwang Branch Exhibit</b> 3D pavilions. Each pavilion has a <b>← Back to PLAY ON 3D Hub</b> path.",
-    "このページ1つで<b>マルムンクリック・ワールド・AIドライブ3D・独島グローバル体験館・ヨンゴ・ハンギョレ中・義王修練館・独島愛会義王支部展示館</b>の3D体験館へすぐ入れます。各体験館には<b>← PLAY ON 3Dハブに戻る</b>動線をつなぎます。",
-    "打开这一页即可进入<b>Malmun Click 世界 · AI 驾驶 3D · 独岛全球体验馆 · 永高 · 韩民族中 · 义王修炼馆 · 独岛爱会义王支部展览馆</b> 3D 体验馆。每个体验馆都连上<b>← 返回 PLAY ON 3D 枢纽</b>的动线。",
-    "Mở trang này để vào ngay các nhà 3D <b>Thế giới Malmun Click · AI Drive 3D · Nhà trải nghiệm toàn cầu Dokdo · Younggo · THCS Hangyeore · Trung tâm Uiwang · Phòng trưng bày Chi hội Uiwang Hội Yêu Dokdo</b>. Mỗi nơi có đường dẫn <b>← Về trung tâm PLAY ON 3D</b>.",
-    "Buka halaman ini untuk langsung masuk paviliun 3D <b>Dunia Malmun Click · AI Drive 3D · Paviliun Global Dokdo · Younggo · SMP Hangyeore · Pusat Uiwang · Galeri Cabang Uiwang Perkumpulan Cinta Dokdo</b>. Setiap paviliun punya jalur <b>← Kembali ke Hub PLAY ON 3D</b>.",
-    "Abre esta página para entrar en los pabellones 3D <b>Mundo Malmun Click · AI Drive 3D · Pabellón Global de Dokdo · Younggo · Instituto Hangyeore · Centro de Uiwang · Exposición de la Sucursal Uiwang de la Asociación Amor por Dokdo</b>. Cada uno tiene <b>← Volver al Hub PLAY ON 3D</b>."
+  "이 페이지 하나만 열면 말문 월드 · AI 드라이브 3D · 독도는 한글땅 · 영고 · 한겨레중 · 의왕수련관 · 독도사랑회 의왕지회 전시관 3D 체험관으로 바로 들어갈 수 있어요. 각 체험관에는 ← PLAY ON 3D 허브로 돌아가기 동선을 연결합니다.": [
+    "Open just this page to enter the <b>Malmun Click World · AI Drive 3D · Dokdo is Hangul Land · Younggo · Hangyeore Middle School · Uiwang Youth Center · Dokdo Love Association Uiwang Branch Exhibit</b> 3D pavilions. Each pavilion has a <b>← Back to PLAY ON 3D Hub</b> path.",
+    "このページ1つで<b>マルムンクリック・ワールド・AIドライブ3D・独島はハングルの地・ヨンゴ・ハンギョレ中・義王修練館・独島愛会義王支部展示館</b>の3D体験館へすぐ入れます。各体験館には<b>← PLAY ON 3Dハブに戻る</b>動線をつなぎます。",
+    "打开这一页即可进入<b>Malmun Click 世界 · AI 驾驶 3D · 独岛是韩文之地 · 永高 · 韩民族中 · 义王修炼馆 · 独岛爱会义王支部展览馆</b> 3D 体验馆。每个体验馆都连上<b>← 返回 PLAY ON 3D 枢纽</b>的动线。",
+    "Mở trang này để vào ngay các nhà 3D <b>Thế giới Malmun Click · AI Drive 3D · Dokdo là Đất Hangul · Younggo · THCS Hangyeore · Trung tâm Uiwang · Phòng trưng bày Chi hội Uiwang Hội Yêu Dokdo</b>. Mỗi nơi có đường dẫn <b>← Về trung tâm PLAY ON 3D</b>.",
+    "Buka halaman ini untuk langsung masuk paviliun 3D <b>Dunia Malmun Click · AI Drive 3D · Dokdo adalah Tanah Hangul · Younggo · SMP Hangyeore · Pusat Uiwang · Galeri Cabang Uiwang Perkumpulan Cinta Dokdo</b>. Setiap paviliun punya jalur <b>← Kembali ke Hub PLAY ON 3D</b>.",
+    "Abre esta página para entrar en los pabellones 3D <b>Mundo Malmun Click · AI Drive 3D · Dokdo es la Tierra del Hangul · Younggo · Instituto Hangyeore · Centro de Uiwang · Exposición de la Sucursal Uiwang de la Asociación Amor por Dokdo</b>. Cada uno tiene <b>← Volver al Hub PLAY ON 3D</b>."
   ],
   "사진 출처 · 독도·말문클릭·독도사랑회 의왕지회 전시관·AI 드라이브 3D = 실제 3D 캡처 / 영고 = Wikimedia Commons CC0 (제작자: Wikideas1 · TheCatalyst31) / 의왕시청소년수련관·한겨레중학교 = 제공 사진": [
     "Photo credits · Dokdo, Malmun Click, Dokdo Love Association Uiwang Branch Exhibit and AI Drive 3D = real 3D captures / Younggo = Wikimedia Commons CC0 (by Wikideas1 · TheCatalyst31) / Uiwang Youth Center and Hangyeore Middle School = provided photos",

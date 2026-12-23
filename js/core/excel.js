@@ -1,9 +1,9 @@
 // PLAY ON 3D — 관리자 학습 결과 엑셀(.xlsx) 내보내기 (SheetJS, 로컬 번들)
-import { buildAdminStats, studentTotals, missionStatus, GOAL, getDokdoStats, getVenueActivity } from './store.js?v=20261222-fromtag1';
-import { SUBJECTS } from '../data/questions.js?v=20261222-fromtag1';
-import { COURSE_MAP, COUNTRIES } from '../data/dokdo-global.js?v=20261222-fromtag1';
-import { TYPE_LABEL } from './question-bank.js?v=20261222-fromtag1';
-import { ensureXlsx } from './lazy-vendor.js?v=20261222-fromtag1';
+import { buildAdminStats, studentTotals, missionStatus, GOAL, getDokdoStats, getVenueActivity } from './store.js?v=20261223-hangul1';
+import { SUBJECTS } from '../data/questions.js?v=20261223-hangul1';
+import { COURSE_MAP, COUNTRIES } from '../data/dokdo-global.js?v=20261223-hangul1';
+import { TYPE_LABEL } from './question-bank.js?v=20261223-hangul1';
+import { ensureXlsx } from './lazy-vendor.js?v=20261223-hangul1';
 
 function fmtDur(ms) {
   const min = Math.floor(ms / 60000);
@@ -115,12 +115,12 @@ export function buildWorkbook({ includeDemo = true, code = null, title = null } 
   const wrongRows = records.answers.filter((a) => !a.correct).slice().reverse().map((a) => [new Date(a.ts).toLocaleString('ko-KR'), a.name, a.subject, a.q, a.given, a.expected, a.explain]);
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['시각', '이름', '과목', '문제', '내 답', '정답', '해설'], ...wrongRows]), '오답노트');
 
-  // 6) 독도 글로벌 체험관 (의왕시 × 의왕시 독도사랑회)
+  // 6) 독도는 한글땅 (의왕시 × 의왕시 독도사랑회)
   const ds = getDokdoStats({ includeDemo });
   const dt = ds.totals;
   const cname = (code) => (COUNTRIES.find((c) => c.code === code) || { name: code || '-' }).name;
   const dokdoSummary = [
-    ['🇰🇷 독도 글로벌 체험관 — 운영 통계 (의왕시 × 의왕시 독도사랑회)'],
+    ['🇰🇷 독도는 한글땅 — 운영 통계 (의왕시 × 의왕시 독도사랑회)'],
     ['생성 시각', new Date().toLocaleString('ko-KR')],
     [],
     ['지표', '값'],
@@ -142,7 +142,7 @@ export function buildWorkbook({ includeDemo = true, code = null, title = null } 
   ];
   const wsDS = XLSX.utils.aoa_to_sheet(dokdoSummary);
   wsDS['!cols'] = [{ wch: 30 }, { wch: 16 }, { wch: 12 }, { wch: 14 }, { wch: 12 }, { wch: 12 }];
-  XLSX.utils.book_append_sheet(wb, wsDS, '독도체험관_요약');
+  XLSX.utils.book_append_sheet(wb, wsDS, '독도는한글땅_요약');
 
   const dHead = ['이름', '구분', '국가', '출발 코스', '미션 완료', '진행률(%)', '문제 정답률(%)', '독도 도착', '행사장 집결', '인증서 번호', '최근 활동'];
   const dRows = ds.players.map((p) => {
@@ -151,7 +151,7 @@ export function buildWorkbook({ includeDemo = true, code = null, title = null } 
   });
   const wsDP = XLSX.utils.aoa_to_sheet([dHead, ...dRows]);
   wsDP['!cols'] = dHead.map((h) => ({ wch: Math.min(22, Math.max(10, h.length + 6)) }));
-  XLSX.utils.book_append_sheet(wb, wsDP, '독도체험관_참가자');
+  XLSX.utils.book_append_sheet(wb, wsDP, '독도는한글땅_참가자');
 
   const mHead = ['시각', '이름', '출발 코스', '미션', '게임', '성공', '문제 정답/문항', '게임 점수'];
   const mRows = [];
@@ -160,7 +160,7 @@ export function buildWorkbook({ includeDemo = true, code = null, title = null } 
     const mi = c ? c.missions.find((x) => x.id === m.missionId) : null;
     mRows.push([new Date(m.ts).toLocaleString('ko-KR'), p.name, c ? c.id + '코스' : '-', mi ? mi.title : m.missionId, m.gameId, m.success ? '성공' : '도전', `${m.correct}/${m.asked}`, m.score]);
   }));
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([mHead, ...mRows]), '독도체험관_미션기록');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([mHead, ...mRows]), '독도는한글땅_미션기록');
 
   return wb;
 }

@@ -5,7 +5,7 @@
 
 export const REVIEW_VENUES = [
   { id: 'all', emoji: '💬', label: '전체' },
-  { id: 'dokdo', emoji: '🇰🇷', label: '독도 체험관' },
+  { id: 'dokdo', emoji: '🇰🇷', label: '독도는 한글땅' },
   { id: 'malmun', emoji: '☕', label: '말문클릭 카페' },
   { id: 'younggo', emoji: '🎓', label: '영고학원' },
   { id: 'hangyeore', emoji: '🏫', label: '한겨레중' },
@@ -21,7 +21,7 @@ export const REVIEW_KEYWORDS = [
 ];
 
 export const SAMPLE_REVIEWS = [
-  // ---- 독도 체험관 (7) ----
+  // ---- 독도는 한글땅 (7) ----
   { id: 's-dokdo-1', venue: 'dokdo', nick: '의왕맘', avatar: '👩', date: '25.12.12', role: '학부모', text: '아이가 독도 문제를 골든벨처럼 풀어서 끝까지 집중했어요.', kws: ['fun', 'mood'], demo: true },
   { id: 's-dokdo-2', venue: 'dokdo', nick: '해오름초 김선생', avatar: '👩‍🏫', date: '25.12.11', role: '초등 교사', text: '설치 없이 링크만 보내면 돼서 행사 준비가 5분 만에 끝났어요.', kws: ['easy', 'stats', 'mood'], demo: true },
   { id: 's-dokdo-3', venue: 'dokdo', nick: '독도지킴이', avatar: '🧑‍🎓', date: '25.12.10', role: '중학생', text: '인천공항 코스에서 울릉도 거쳐 독도까지 가는 게 진짜 여행 같아요.', kws: ['fun', 'easy'], demo: true },

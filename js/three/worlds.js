@@ -1,11 +1,11 @@
 // PLAY ON 3D — 절차적 카툰 로우폴리 3D 공간 6종 (학교·놀이공원·바닷가·부엌·회사·독도 행사 맵)
 // 외부 모델/CDN 없이 모든 에셋을 코드로 만들기 때문에 0원 · CORS 0 · 실패 0입니다.
-import { THREE, toon, basicMat, canvasTex, makeLabelSprite, makeSky, makeCloud, makeTree, makeFlower } from './engine.js?v=20261222-fromtag1';
-import { drawTaegeukgi } from '../core/flags.js?v=20261222-fromtag1';
-import { GAME_MAP } from '../data/games.js?v=20261222-fromtag1';
-import { BOOTH_SLOTS } from '../data/spaces.js?v=20261222-fromtag1';
-import { enhanceDokdoSea, enhanceDokdoVenue, makeDokdoIslets, makeWavingFlag, makeGullFlock } from './landmarks.js?v=20261222-fromtag1';
-import { t } from '../core/i18n.js?v=20261222-fromtag1';
+import { THREE, toon, basicMat, canvasTex, makeLabelSprite, makeSky, makeCloud, makeTree, makeFlower } from './engine.js?v=20261223-hangul1';
+import { drawTaegeukgi } from '../core/flags.js?v=20261223-hangul1';
+import { GAME_MAP } from '../data/games.js?v=20261223-hangul1';
+import { BOOTH_SLOTS } from '../data/spaces.js?v=20261223-hangul1';
+import { enhanceDokdoSea, enhanceDokdoVenue, makeDokdoIslets, makeWavingFlag, makeGullFlock } from './landmarks.js?v=20261223-hangul1';
+import { t } from '../core/i18n.js?v=20261223-hangul1';
 
 export const WORLD_BOUNDS = { minX: -12.3, maxX: 12.3, minZ: -11.2, maxZ: 11.2 };
 
@@ -890,7 +890,7 @@ export function buildBooth(gameId, slot, index = 0) {
 }
 
 // =====================================================================
-// 공간 7. 독도 글로벌 체험관 최종 행사장 (의왕시 × 의왕시 독도사랑회)
+// 공간 7. 독도는 한글땅 최종 행사장 (의왕시 × 의왕시 독도사랑회)
 //   - 대형 메인 무대 + LED 스크린, 로고 자리 2개(승인본 교체 슬롯)
 //   - 참가자 집결 광장, 독도 홍보관, 기념사진 포토존, 명예 방문 인증서 발급소
 // =====================================================================
@@ -993,7 +993,7 @@ function buildDokdoVenue(group, updaters, opts = {}) {
     lctx.fillStyle = '#ffe066'; lctx.textAlign = 'center'; lctx.textBaseline = 'middle';
     lctx.font = '900 74px "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
     // 🇰🇷 이모지 대신 캔버스에 직접 그린 태극기 + 제목
-    const ledTitle = '독도 글로벌 체험관';
+    const ledTitle = '독도는 한글땅';
     const ledTW = lctx.measureText(ledTitle).width;
     drawTaegeukgi(lctx, w / 2 - ledTW / 2 - 52, 106, 92);
     lctx.fillText(ledTitle, w / 2 + 54, 106);
@@ -1027,7 +1027,7 @@ function buildDokdoVenue(group, updaters, opts = {}) {
     const spkCone2 = cyl(0.34, 0.34, 0.32, 14, '#4f7cff', x, 1.8, z + 0.6); spkCone2.rotation.x = Math.PI / 2; stage.add(spkCone2);
   });
   // 상단 배너 (크기 제한 cap — 가까이 가도 화면을 가리지 않음)
-  const topBanner = makeLabelSprite(t('🇰🇷 독도 글로벌 체험관'), { bg: '#e8483c', color: '#ffffff', border: '#ffe066', fontSize: 72, scale: 1.15, cap: { maxH: 0.14, maxW: 0.52 } });
+  const topBanner = makeLabelSprite(t('🇰🇷 독도는 한글땅'), { bg: '#e8483c', color: '#ffffff', border: '#ffe066', fontSize: 72, scale: 1.15, cap: { maxH: 0.14, maxW: 0.52 } });
   topBanner.position.set(0, 10.3, 1.6); stage.add(topBanner);
   const subBanner = makeLabelSprite(t('의왕시 × 의왕시 독도사랑회'), { bg: '#ffffff', color: '#0e5a8a', border: '#5fe0ff', fontSize: 46, scale: 0.62, cap: { maxH: 0.075, maxW: 0.42 } });
   subBanner.position.set(0, 8.05, 2.7); stage.add(subBanner);
@@ -1107,7 +1107,7 @@ function buildDokdoVenue(group, updaters, opts = {}) {
 
   // ---- 참가자 집결 광장 장식: 입장 아치 · 태극기 · 깃발 줄 · 화분 · 벤치 ----
   // 입구 웰컴 사인 (작게, 왼쪽 뒤편)
-  const welcome = makeLabelSprite('🇰🇷 독도 글로벌 체험관에 오신 것을 환영합니다', { bg: '#ffffff', color: '#c8322a', border: '#ffd23c', fontSize: 44, scale: 0.62, cap: { maxH: 0.085, maxW: 0.56 } });
+  const welcome = makeLabelSprite('🇰🇷 독도는 한글땅에 오신 것을 환영합니다', { bg: '#ffffff', color: '#c8322a', border: '#ffd23c', fontSize: 44, scale: 0.62, cap: { maxH: 0.085, maxW: 0.56 } });
   welcome.position.set(-9.2, 4.6, 9.4); group.add(welcome);
   [[-11.4, -5.2], [11.4, -5.2], [-6.8, 9.2], [6.8, 9.2]].forEach(([x, z]) => group.add(flagPole(x, z)));
   // 현수막 기둥 사이 깃발 줄
@@ -1227,7 +1227,7 @@ export function buildWorld(spaceId, { installedGames = [], logos = {} } = {}) {
     : spaceId === 'dokdovenue' ? { minX: -12.6, maxX: 12.6, minZ: -5.8, maxZ: 12.2 }
     : { ...WORLD_BOUNDS };
 
-  // 게임 부스 자동 설치 (독도 글로벌 체험관은 미션으로 입장)
+  // 게임 부스 자동 설치 (독도는 한글땅은 미션으로 입장)
   const booths = [];
   const installed = spaceId === 'dokdovenue' ? [] : installedGames.filter((id) => GAME_MAP[id]);
   installed.forEach((gid, i) => {

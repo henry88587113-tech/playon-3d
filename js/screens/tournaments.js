@@ -7,28 +7,28 @@ import {
   TOURN_MODES, TOURN_SPACES, TOURN_MODE_MAP, TOURN_SPACE_MAP,
   createTournament, getTournament, listTournaments, getLastTournCode, setLastTournCode,
   startTournamentDemo, joinUrl, spaceName, teamName,
-} from '../core/tournament.js?v=20261222-fromtag1';
-import { qrSvg } from '../core/qr.js?v=20261222-fromtag1';
-import { toast, esc, copyText } from '../core/ui.js?v=20261222-fromtag1';
-import { applyI18n } from '../core/i18n.js?v=20261222-fromtag1';
+} from '../core/tournament.js?v=20261223-hangul1';
+import { qrSvg } from '../core/qr.js?v=20261223-hangul1';
+import { toast, esc, copyText } from '../core/ui.js?v=20261223-hangul1';
+import { applyI18n } from '../core/i18n.js?v=20261223-hangul1';
 import {
   initAuth, getAuthUser, subscribeAuth, signInEmail, signUpEmail, signInGoogle, signOutAuth, authErrorMessage, preloadGoogleSdk,
-} from '../core/auth.js?v=20261222-fromtag1';
-import { mountOwnerGuard } from '../core/admin-guard.js?v=20261222-fromtag1';
+} from '../core/auth.js?v=20261223-hangul1';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261223-hangul1';
 import {
   createRoom, joinRoom, leaveRoom, closeRoom, startRoom, restartRoom, finishRoom, getRoom,
   createProgressWriter, subscribeRoom, computeRoomState, pickQuestions, roomInviteUrl,
   normalizeCode, QUIZ_COUNT, POLL_MS,
   fillBotsWithAi, clearBots, commitBotProgress, roomTeamCount, roomMaxPlayers,
-} from '../core/live-room.js?v=20261222-fromtag1';
+} from '../core/live-room.js?v=20261223-hangul1';
 import {
   MAX_TEAMS, MAX_TEAM_PLAYERS, BOT_FLUSH_MS, BOT_TICK_MS, teamNamesFor, teamNameAt, maxTeamsForMode,
   computeBotStates, diffBotPatches,
-} from '../core/bot-sim.js?v=20261222-fromtag1';
+} from '../core/bot-sim.js?v=20261223-hangul1';
 
 const SPACE_LABEL = { dokdo: '독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };
 const SPACE_CHIP_LABEL = { dokdo: '🇰🇷 독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };
-const SPACE_SUB = { dokdo: '독도 글로벌 체험관', malmun: '카페 탈출', younggo: '영어 3D 방탈출', hangyeore: '1~3층 반탈출', uiwang: '청소년수련관' };
+const SPACE_SUB = { dokdo: '독도는 한글땅', malmun: '카페 탈출', younggo: '영어 3D 방탈출', hangyeore: '1~3층 반탈출', uiwang: '청소년수련관' };
 const MODE_SHORT = { '1v1': '1:1', '2v2': '2:2', '3v3': '3:3', '30': '30명' };
 const MODE_LABEL = { '1v1': '1:1 개인전', '2v2': '2:2 팀전', '3v3': '3:3 팀전', '30': '다수 단체전 (최대 30명)' };
 const MODE_DESC = { '1v1': '1명 대 1명 정면 승부', '2v2': '2명이 한 팀으로 협동', '3v3': '3명이 한 팀 · 6명 대결', '30': '최대 30명이 한 무대에서 순위 경쟁' };

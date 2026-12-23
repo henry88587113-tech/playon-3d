@@ -1,17 +1,17 @@
 // PLAY ON 3D — 대여 공간 (플레이온 가맹점 스타일: 기관 전용 상설 3D 공간 생성·입장·초대·통계)
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261222-fromtag1';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261222-fromtag1';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261222-fromtag1';
-import { spaceArt } from '../core/art.js?v=20261222-fromtag1';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261223-hangul1';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261223-hangul1';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261223-hangul1';
+import { spaceArt } from '../core/art.js?v=20261223-hangul1';
 import {
   getRentals, createRental, deleteRental, rentalInviteUrl, rentalSummary, suggestSlug, slugifyRental,
   RENTAL_EMOJIS, RENTAL_THEMES, getCustomQuestions, addCustomQuestions, getLogos, saveLogo, clearLogo,
-} from '../core/store.js?v=20261222-fromtag1';
-import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261222-fromtag1';
-import { qrSvg } from '../core/qr.js?v=20261222-fromtag1';
-import { toast, esc, openModal, closeModal, copyText } from '../core/ui.js?v=20261222-fromtag1';
-import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261222-fromtag1';
-import { mountOwnerGuard, syncOwnerGuard } from '../core/admin-guard.js?v=20261222-fromtag1';
+} from '../core/store.js?v=20261223-hangul1';
+import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261223-hangul1';
+import { qrSvg } from '../core/qr.js?v=20261223-hangul1';
+import { toast, esc, openModal, closeModal, copyText } from '../core/ui.js?v=20261223-hangul1';
+import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261223-hangul1';
+import { mountOwnerGuard, syncOwnerGuard } from '../core/admin-guard.js?v=20261223-hangul1';
 
 export function mountRentals(root, app) {
   let wiz = null; // 새 대여 공간 만들기 상태
@@ -61,7 +61,7 @@ export function mountRentals(root, app) {
       ${hubCatsHtml()}
       <div class="hub-grid">
         <a class="hub-card" href="#/dokdo-global" data-cats="school">
-          <div class="hub-thumb" style="--c1:#0e8f7a;--c2:#6fe0c8"><img class="hub-img" src="./assets/hub/dokdo.jpg" alt="독도 글로벌 체험관 3D" loading="lazy"><span class="hub-state live">🟢 LIVE</span><div class="hub-thumb-title">독도 글로벌 체험관</div></div>
+          <div class="hub-thumb" style="--c1:#0e8f7a;--c2:#6fe0c8"><img class="hub-img" src="./assets/hub/dokdo.jpg" alt="독도는 한글땅 3D" loading="lazy"><span class="hub-state live">🟢 LIVE</span><div class="hub-thumb-title">독도는 한글땅</div></div>
           <div class="hub-meta"><span class="hub-tag">지자체 · 행사</span><h3>의왕시 × 의왕시 독도사랑회</h3><div class="hub-foot"><span>이 사이트 안에서 운영 · #/admin 통계</span><span class="hub-go">입장하기 →</span></div></div>
         </a>
         <article class="hub-card hub-card-more" data-cats="malmun">
@@ -191,7 +191,7 @@ export function mountRentals(root, app) {
     if (!file || !logoTarget) return;
     if (file.size > 2 * 1024 * 1024) { toast('이미지는 2MB 이하로 올려 주세요', 'err'); return; }
     const fr = new FileReader();
-    fr.onload = () => { saveLogo(logoTarget, fr.result, file.name); toast('로고를 교체했어요! 🎉 — 독도 글로벌 체험관 3D 행사장에도 반영돼요', 'ok', 3200); renderList(); };
+    fr.onload = () => { saveLogo(logoTarget, fr.result, file.name); toast('로고를 교체했어요! 🎉 — 독도는 한글땅 3D 행사장에도 반영돼요', 'ok', 3200); renderList(); };
     fr.readAsDataURL(file);
   });
 

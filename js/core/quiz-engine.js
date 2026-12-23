@@ -1,12 +1,12 @@
 // PLAY ON 3D — 공통 교육 퀴즈 엔진 (5개 게임 모두 이 모달 하나를 재사용)
 // 객관식·OX·빈칸·단어배열을 지원하고, 문항별 정오와 유효 학습시간을 기록합니다.
-import { getActiveBank, TYPE_LABEL } from './question-bank.js?v=20261222-fromtag1';
-import { recordAnswer, normalizeText, uid } from './store.js?v=20261222-fromtag1';
-import { openModal, closeModal, esc, fmtTime } from './ui.js?v=20261222-fromtag1';
-import { sfx } from './sfx.js?v=20261222-fromtag1';
-import { isKo, t, tf, getLang } from './i18n.js?v=20261222-fromtag1';
-import { QEN } from '../data/questions-en.js?v=20261222-fromtag1';
-import { trackLiveActivity } from './live-activity-tracker.js?v=20261222-fromtag1';
+import { getActiveBank, TYPE_LABEL } from './question-bank.js?v=20261223-hangul1';
+import { recordAnswer, normalizeText, uid } from './store.js?v=20261223-hangul1';
+import { openModal, closeModal, esc, fmtTime } from './ui.js?v=20261223-hangul1';
+import { sfx } from './sfx.js?v=20261223-hangul1';
+import { isKo, t, tf, getLang } from './i18n.js?v=20261223-hangul1';
+import { QEN } from '../data/questions-en.js?v=20261223-hangul1';
+import { trackLiveActivity } from './live-activity-tracker.js?v=20261223-hangul1';
 
 function shuffle(arr) {
   const a = arr.slice();

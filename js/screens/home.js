@@ -1,14 +1,14 @@
 // PLAY ON 3D — 메인 랜딩(로비): ZEP 스타일 밝고 직관적인 3D 교육 게임 플랫폼 첫 화면
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261222-fromtag1';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261222-fromtag1';
-import { spaceArt, gameArt } from '../core/art.js?v=20261222-fromtag1';
-import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261222-fromtag1';
-import { toast, copyText } from '../core/ui.js?v=20261222-fromtag1';
-import { getLogos } from '../core/store.js?v=20261222-fromtag1';
-import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261222-fromtag1';
-import { VIDEO_GUIDES } from '../data/videos.js?v=20261222-fromtag1';
-import { mountOwnerGuard } from '../core/admin-guard.js?v=20261222-fromtag1';
-import { getLang, t } from '../core/i18n.js?v=20261222-fromtag1';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261223-hangul1';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261223-hangul1';
+import { spaceArt, gameArt } from '../core/art.js?v=20261223-hangul1';
+import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261223-hangul1';
+import { toast, copyText } from '../core/ui.js?v=20261223-hangul1';
+import { getLogos } from '../core/store.js?v=20261223-hangul1';
+import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261223-hangul1';
+import { VIDEO_GUIDES } from '../data/videos.js?v=20261223-hangul1';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261223-hangul1';
+import { getLang, t } from '../core/i18n.js?v=20261223-hangul1';
 
 // 실제 3D 캡처 썸네일 (없으면 기존 SVG 아트로 자동 폴백)
 const SPACE_IMG = {
@@ -55,7 +55,7 @@ function thumb(img, art, alt) { return img ? `<img class="card-img" src="${img}"
 
 export function mountHome(root, app) {
   const cleanups = [];
-    // 독도 글로벌 카드 로고: 로고가 올라와 있을 때만 공개 배너에 표시
+    // 독도는 한글땅 카드 로고: 로고가 올라와 있을 때만 공개 배너에 표시
   const _logos = getLogos();
   const gbLogosHtml = [['uiwang', '의왕시'], ['dokdoLove', '독도사랑회']]
     .filter(([k]) => _logos[k] && _logos[k].dataUrl)
@@ -139,7 +139,7 @@ root.innerHTML = `
         </a>
         <a class="top3-card top3-2" href="https://henry88587113-tech.github.io/malmun-3d-town/" target="_blank" rel="noopener noreferrer" data-top3="2" id="top3-malmun">
           <div class="top3-thumb">
-            <img src="./assets/hub/malmun.jpg?v=20261222-fromtag1" alt="말문 월드 3D 카페 탈출" loading="lazy">
+            <img src="./assets/hub/malmun.jpg?v=20261223-hangul1" alt="말문 월드 3D 카페 탈출" loading="lazy">
             <span class="top3-hot">🔥 HOT</span>
             <span class="top3-rank" aria-label="TOP 2">2</span>
           </div>
@@ -152,7 +152,7 @@ root.innerHTML = `
         </a>
         <a class="top3-card top3-3" href="https://henry88587113-tech.github.io/ai-drive-3d/" target="_blank" rel="noopener noreferrer" data-top3="3" id="top3-aidrive">
           <div class="top3-thumb">
-            <img src="./assets/hub/aidrive.jpg?v=20261222-fromtag1" alt="AI 드라이브 3D 도심 도로" loading="lazy">
+            <img src="./assets/hub/aidrive.jpg?v=20261223-hangul1" alt="AI 드라이브 3D 도심 도로" loading="lazy">
             <span class="top3-hot">🔥 HOT</span>
             <span class="top3-rank" aria-label="TOP 3">3</span>
           </div>
@@ -169,7 +169,7 @@ root.innerHTML = `
     <section class="section home-video-banner" id="home-videos">
       <div class="hvb-card">
         <a class="hvb-thumb" href="#/videos" id="home-videos-thumb" aria-label="영상 · 가이드 모음 보기">
-          <img src="./assets/videos/video-world-intro.jpg?v=20261222-fromtag1" alt="PLAY ON 3D 영상 · 가이드 모음 대표 썸네일" loading="lazy">
+          <img src="./assets/videos/video-world-intro.jpg?v=20261223-hangul1" alt="PLAY ON 3D 영상 · 가이드 모음 대표 썸네일" loading="lazy">
           <span class="hvb-play" aria-hidden="true">▶</span>
           <span class="hvb-tag">🎬 ${VIDEO_GUIDES.length}편</span>
         </a>
@@ -185,10 +185,10 @@ root.innerHTML = `
     <section class="global-banner" id="dokdo-global-banner">
       <div class="gb-text">
         <div class="tag-row"><span class="tag tag-teal">대표 특별 공간</span><span class="tag tag-yellow">의왕시 × 의왕시 독도사랑회</span></div>
-        <h2>🇰🇷 독도 글로벌 체험관</h2>
+        <h2>🇰🇷 독도는 한글땅</h2>
         <p>인천공항 ✈️ · 제주 🏝️ · 부산 🌊 <b>3개 출발 코스</b>에서 미니게임 미션을 깨고, 울릉도를 거쳐 <b>독도 최종 행사장</b>에서 명예 방문 인증서를 받아요!</p>
         <div class="hero-cta">
-          <a class="btn btn-teal" href="#/dokdo-global" id="home-global-enter">🌏 독도 글로벌 체험관 입장 →</a>
+          <a class="btn btn-teal" href="#/dokdo-global" id="home-global-enter">🌏 독도는 한글땅 입장 →</a>
           <a class="btn btn-white" href="#/rentals">🏢 대여 공간 전체 보기</a>
         </div>
         ${gbLogosHtml ? `<div class="gb-logos">${gbLogosHtml}</div>` : ''}
@@ -238,7 +238,7 @@ root.innerHTML = `
       <div class="section-head">
         <div>
           <h2>🌐 PLAY ON 3D 통합 허브 — 모든 3D 체험관 한 곳에서</h2>
-          <p>이 페이지 하나만 열면 <b>말문 월드 · AI 드라이브 3D · 독도 글로벌 체험관 · 영고 · 한겨레중 · 의왕수련관 · 독도사랑회 의왕지회 전시관</b> 3D 체험관으로 바로 들어갈 수 있어요. 각 체험관에는 <b>← PLAY ON 3D 허브로 돌아가기</b> 동선을 연결합니다.</p>
+          <p>이 페이지 하나만 열면 <b>말문 월드 · AI 드라이브 3D · 독도는 한글땅 · 영고 · 한겨레중 · 의왕수련관 · 독도사랑회 의왕지회 전시관</b> 3D 체험관으로 바로 들어갈 수 있어요. 각 체험관에는 <b>← PLAY ON 3D 허브로 돌아가기</b> 동선을 연결합니다.</p>
         </div>
         <div class="hub-head-actions">
           <span class="soft-badge">🟢 LIVE 7 · 전체 체험관 오픈!</span>
@@ -252,7 +252,7 @@ root.innerHTML = `
         <article class="hub-card hub-card-more is-hot" data-cats="malmun">
           <a class="hub-card-link" href="https://henry88587113-tech.github.io/malmun-3d-town/" target="_blank" rel="noopener noreferrer">
             <div class="hub-thumb" data-hub="malmun" style="--c1:#8a4b1f;--c2:#f3b06a">
-              <img class="hub-img" src="./assets/hub/malmun.jpg?v=20261222-fromtag1" alt="말문 월드 3D 카페 탈출" loading="lazy">
+              <img class="hub-img" src="./assets/hub/malmun.jpg?v=20261223-hangul1" alt="말문 월드 3D 카페 탈출" loading="lazy">
               <span class="hub-hot">🔥 HOT</span>
               <span class="hub-state live">🟢 LIVE</span>
               <div class="hub-thumb-title">말문 월드 · 카페 탈출</div>
@@ -268,7 +268,7 @@ root.innerHTML = `
         </article>
         <a class="hub-card is-hot" href="https://henry88587113-tech.github.io/ai-drive-3d/" target="_blank" rel="noopener noreferrer" data-cats="malmun younggo" id="hub-aidrive">
           <div class="hub-thumb" data-hub="aidrive" style="--c1:#1f7a4d;--c2:#b8f0c8">
-            <img class="hub-img" src="./assets/hub/aidrive.jpg?v=20261222-fromtag1" alt="AI 드라이브 3D 도심 도로" loading="lazy">
+            <img class="hub-img" src="./assets/hub/aidrive.jpg?v=20261223-hangul1" alt="AI 드라이브 3D 도심 도로" loading="lazy">
             <span class="hub-hot">🔥 HOT</span>
             <span class="hub-state live">🟢 LIVE</span>
             <div class="hub-thumb-title">AI 드라이브 3D</div>
@@ -282,9 +282,9 @@ root.innerHTML = `
         </a>
         <a class="hub-card" href="#/dokdo-global" data-cats="school">
           <div class="hub-thumb" data-hub="dokdo" style="--c1:#0e8f7a;--c2:#6fe0c8">
-            <img class="hub-img" src="./assets/hub/dokdo.jpg" alt="독도 글로벌 체험관 3D" loading="lazy">
+            <img class="hub-img" src="./assets/hub/dokdo.jpg" alt="독도는 한글땅 3D" loading="lazy">
             <span class="hub-state live">🟢 LIVE</span>
-            <div class="hub-thumb-title">독도 글로벌 체험관</div>
+            <div class="hub-thumb-title">독도는 한글땅</div>
           </div>
           <div class="hub-meta">
             <span class="hub-tag">지자체 · 행사</span>
@@ -365,7 +365,7 @@ root.innerHTML = `
           <a class="btn btn-white" href="#/create?space=dokdo">이 공간으로 방 만들기</a>
         </div>
       </div>
-      <div class="dokdo-art">${thumb(SPACE_IMG.dokdo, spaceArt('dokdo'), '독도 글로벌 체험관 3D')}<span class="live-pill">🟢 지금 입장 가능</span></div>
+      <div class="dokdo-art">${thumb(SPACE_IMG.dokdo, spaceArt('dokdo'), '독도는 한글땅 3D')}<span class="live-pill">🟢 지금 입장 가능</span></div>
     </section>
 
     <section class="section" id="spaces">
@@ -517,9 +517,9 @@ root.innerHTML = `
   const startHeroPreview = async () => {
     try {
       const [eng, wld, avt] = await Promise.all([
-        import('../three/engine.js?v=20261222-fromtag1'),
-        import('../three/worlds.js?v=20261222-fromtag1'),
-        import('../three/avatar.js?v=20261222-fromtag1'),
+        import('../three/engine.js?v=20261223-hangul1'),
+        import('../three/worlds.js?v=20261223-hangul1'),
+        import('../three/avatar.js?v=20261223-hangul1'),
       ]);
       if (disposedHome) return;
       const canvas = root.querySelector('#hero-canvas');

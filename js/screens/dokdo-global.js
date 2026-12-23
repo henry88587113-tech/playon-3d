@@ -1,37 +1,37 @@
-// PLAY ON 3D — 독도 글로벌 체험관 (의왕시 × 의왕시 독도사랑회)
+// PLAY ON 3D — 독도는 한글땅 (의왕시 × 의왕시 독도사랑회)
 // "당신은 어디서 출발하시겠습니까?" (인천공항 ✈️ · 제주도 🍊 · 부산 🌊)
 //   → 3개 구간: 이동 수단 → 관광지 → 미니게임(계단 오르기 · 방탈출 · 박 터뜨리기 · 장애물 · 달리기 · 계주) → 한국 상식 3문제 → [나가기 · 다음 관광지로] → …
 //   → 울릉도 → 독도 최종 행사장(3D: 메인 무대 + LED, 로고 자리, 집결 광장, 홍보관, 포토존, 인증서 발급소)
-import { THREE, createStage } from '../three/engine.js?v=20261222-fromtag1';
-import { mountOwnerGuard } from '../core/admin-guard.js?v=20261222-fromtag1';
-import { buildWorld } from '../three/worlds.js?v=20261222-fromtag1';
-import { createAvatar } from '../three/avatar.js?v=20261222-fromtag1';
-import { DOKDO_COURSES, COURSE_MAP, COUNTRIES, DOKDO_FACTS, LICENSE_INFO, DOKDO_ROOM_CODE } from '../data/dokdo-global.js?v=20261222-fromtag1';
-import { BUILTIN_QUESTIONS, PLACE_LABEL } from '../data/questions.js?v=20261222-fromtag1';
-import { GAME_MAP } from '../data/games.js?v=20261222-fromtag1';
+import { THREE, createStage } from '../three/engine.js?v=20261223-hangul1';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261223-hangul1';
+import { buildWorld } from '../three/worlds.js?v=20261223-hangul1';
+import { createAvatar } from '../three/avatar.js?v=20261223-hangul1';
+import { DOKDO_COURSES, COURSE_MAP, COUNTRIES, DOKDO_FACTS, LICENSE_INFO, DOKDO_ROOM_CODE } from '../data/dokdo-global.js?v=20261223-hangul1';
+import { BUILTIN_QUESTIONS, PLACE_LABEL } from '../data/questions.js?v=20261223-hangul1';
+import { GAME_MAP } from '../data/games.js?v=20261223-hangul1';
 import {
   getProfile, getLogos, saveLogo, clearLogo, getDokdoPlayer, startDokdoCourse, recordDokdoMission,
   courseComplete, recordDokdoArrival, issueDokdoCertificate, recordGame, recordSession, recordVisit, getDokdoStats, getCustomQuestions,
-} from '../core/store.js?v=20261222-fromtag1';
-import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261222-fromtag1';
-import { toast, esc, openModal, closeModal, isModalOpen, fmtDate } from '../core/ui.js?v=20261222-fromtag1';
-import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261222-fromtag1';
-import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261222-fromtag1';
-import { drawTaegeukgi } from '../core/flags.js?v=20261222-fromtag1';
-import { createRun100 } from '../games/run100.js?v=20261222-fromtag1';
-import { createHurdle } from '../games/hurdle.js?v=20261222-fromtag1';
-import { createRelay } from '../games/relay.js?v=20261222-fromtag1';
-import { createGourd } from '../games/gourd.js?v=20261222-fromtag1';
-import { createEscape } from '../games/escape.js?v=20261222-fromtag1';
-import { createCooking } from '../games/cooking.js?v=20261222-fromtag1';
-import { createConvenience } from '../games/convenience.js?v=20261222-fromtag1';
-import { createBasketball } from '../games/basketball.js?v=20261222-fromtag1';
-import { createSoccer } from '../games/soccer.js?v=20261222-fromtag1';
-import { createSwimming } from '../games/swimming.js?v=20261222-fromtag1';
-import { createBowling } from '../games/bowling.js?v=20261222-fromtag1';
-import { createClimb } from '../games/climb.js?v=20261222-fromtag1';
-import { buildTravelScene } from '../three/landmarks.js?v=20261222-fromtag1';
-import { t, tf } from '../core/i18n.js?v=20261222-fromtag1';
+} from '../core/store.js?v=20261223-hangul1';
+import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261223-hangul1';
+import { toast, esc, openModal, closeModal, isModalOpen, fmtDate } from '../core/ui.js?v=20261223-hangul1';
+import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261223-hangul1';
+import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261223-hangul1';
+import { drawTaegeukgi } from '../core/flags.js?v=20261223-hangul1';
+import { createRun100 } from '../games/run100.js?v=20261223-hangul1';
+import { createHurdle } from '../games/hurdle.js?v=20261223-hangul1';
+import { createRelay } from '../games/relay.js?v=20261223-hangul1';
+import { createGourd } from '../games/gourd.js?v=20261223-hangul1';
+import { createEscape } from '../games/escape.js?v=20261223-hangul1';
+import { createCooking } from '../games/cooking.js?v=20261223-hangul1';
+import { createConvenience } from '../games/convenience.js?v=20261223-hangul1';
+import { createBasketball } from '../games/basketball.js?v=20261223-hangul1';
+import { createSoccer } from '../games/soccer.js?v=20261223-hangul1';
+import { createSwimming } from '../games/swimming.js?v=20261223-hangul1';
+import { createBowling } from '../games/bowling.js?v=20261223-hangul1';
+import { createClimb } from '../games/climb.js?v=20261223-hangul1';
+import { buildTravelScene } from '../three/landmarks.js?v=20261223-hangul1';
+import { t, tf } from '../core/i18n.js?v=20261223-hangul1';
 
 const GAME_FACTORY = { run100: createRun100, hurdle: createHurdle, relay: createRelay, gourd: createGourd, escape: createEscape, climb: createClimb, cooking: createCooking, convenience: createConvenience, basketball: createBasketball, soccer: createSoccer, swimming: createSwimming, bowling: createBowling };
 const countryOf = (code) => COUNTRIES.find((c) => c.code === code) || COUNTRIES[0];
@@ -98,13 +98,13 @@ export function mountDokdoGlobal(root, app) {
 
   root.innerHTML = `
   <div class="dg notranslate" translate="no" data-mode="select">
-    <canvas id="dg-canvas" aria-label="독도 글로벌 체험관 3D"></canvas>
+    <canvas id="dg-canvas" aria-label="독도는 한글땅 3D"></canvas>
 
     <!-- 일반 스크롤 화면 (출발지 선택 · 코스 지도) -->
     <div class="dg-scroll" id="dg-scroll">
       <header class="nav dg-nav">
         <a class="brand" href="#/"><span class="brand-mark">🎮</span><span class="brand-name">PLAY ON <b>3D</b></span></a>
-        <div class="dg-nav-title"><span class="dg-nav-flag">🇰🇷</span> <span>독도 글로벌 체험관</span> <small>의왕시 × 의왕시 독도사랑회</small></div>
+        <div class="dg-nav-title"><span class="dg-nav-flag">🇰🇷</span> <span>독도는 한글땅</span> <small>의왕시 × 의왕시 독도사랑회</small></div>
         <div class="dg-nav-links">
           <button type="button" class="nav-link" id="dg-license-btn">📜 라이선스 · 출처</button>
           <a class="nav-link" href="#/rentals">🏢 대여 공간</a>
@@ -119,7 +119,7 @@ export function mountDokdoGlobal(root, app) {
         <div class="dg-hero">
           <div class="dg-hero-copy">
             <div class="tag-row"><span class="tag tag-red">대표 특별 공간</span><span class="tag tag-yellow">의왕시 × 의왕시 독도사랑회</span></div>
-            <h1>🇰🇷 독도 글로벌 체험관</h1>
+            <h1>🇰🇷 독도는 한글땅</h1>
             <p>인천공항 · 제주도 · 부산, <b>당신이 출발하는 곳</b>에서 여행이 시작돼요. 전철을 타고 남산타워에 오르고, 경복궁·성산일출봉·해운대를 거쳐 울릉도, 그리고 <b>독도 최종 행사장</b>에서 명예 방문 인증서를 받아요!</p>
             <div class="dg-logo-row" id="dg-logo-row-select"></div>
           </div>
@@ -151,7 +151,7 @@ export function mountDokdoGlobal(root, app) {
           <button type="button" class="btn btn-white" id="dg-license-btn2">📜 라이선스 · 출처 안내</button>
           <button type="button" class="btn btn-white" id="dg-my-cert" hidden>🏅 내 인증서 보기</button>
         </div>
-        <div class="dg-note">🎫 모든 구간은 PLAY ON 3D의 <b>공통 미니게임 엔진 + 공통 퀴즈 엔진</b>(한국 상식·문화 문제)을 사용해요. 체험 기록은 <b>#/admin → 독도 체험관 탭</b>에서 실시간으로 확인되고 엑셀로도 받을 수 있어요.</div>
+        <div class="dg-note">🎫 모든 구간은 PLAY ON 3D의 <b>공통 미니게임 엔진 + 공통 퀴즈 엔진</b>(한국 상식·문화 문제)을 사용해요. 체험 기록은 <b>#/admin → 독도는 한글땅 탭</b>에서 실시간으로 확인되고 엑셀로도 받을 수 있어요.</div>
       </section>
 
       <section id="dg-course" class="dg-page" hidden></section>
@@ -188,7 +188,7 @@ export function mountDokdoGlobal(root, app) {
     <div class="dg-venue-hud" id="dg-venue-hud" hidden>
       <header class="dg-venue-top">
         <button type="button" class="w-chip" id="dg-venue-back">← 코스 지도</button>
-        <div class="dg-venue-title">🇰🇷 독도 글로벌 체험관 · 최종 행사장</div>
+        <div class="dg-venue-title">🇰🇷 독도는 한글땅 · 최종 행사장</div>
         <div class="dg-venue-right">
           <span class="w-chip" id="dg-venue-player">🧑 ${esc(name)}</span>
           <button type="button" class="w-chip" id="dg-venue-cert">🎓 인증서 발급</button>
@@ -849,7 +849,7 @@ export function mountDokdoGlobal(root, app) {
   function openLicenseModal() {
     openModal(`<div class="license-modal notranslate" translate="no">
       <h3>📜 라이선스 · 출처 안내</h3>
-      <p class="lic-sub">독도 글로벌 체험관의 3D 지형·건물·캐릭터는 <b>PLAY ON 3D가 직접 제작한 절차적 로우폴리 에셋</b>이며, 외부 유료·무료 모델을 복제하지 않았습니다. 상업적 이용이 가능한 에셋만 사용합니다.</p>
+      <p class="lic-sub">독도는 한글땅의 3D 지형·건물·캐릭터는 <b>PLAY ON 3D가 직접 제작한 절차적 로우폴리 에셋</b>이며, 외부 유료·무료 모델을 복제하지 않았습니다. 상업적 이용이 가능한 에셋만 사용합니다.</p>
       <div class="table-scroll"><table class="lic-table"><thead><tr><th>에셋 / 도구</th><th>용도</th><th>라이선스 · 출처</th></tr></thead><tbody>
         ${LICENSE_INFO.map((l) => `<tr><td><b>${esc(l.name)}</b></td><td>${esc(l.use)}</td><td>${esc(l.source)}</td></tr>`).join('')}
       </tbody></table></div>
@@ -862,7 +862,7 @@ export function mountDokdoGlobal(root, app) {
   function openPrHallModal() {
     openModal(`<div class="prhall-modal notranslate" translate="no">
       <h3>🏛️ 독도 홍보관</h3>
-      <p class="lic-sub">독도 글로벌 체험관 홍보관에 오신 것을 환영합니다! 독도에 대해 알아 두면 좋은 이야기들이에요.</p>
+      <p class="lic-sub">독도는 한글땅 홍보관에 오신 것을 환영합니다! 독도에 대해 알아 두면 좋은 이야기들이에요.</p>
       <div class="pr-facts">${DOKDO_FACTS.map((f) => `<div class="pr-fact"><span class="prf-icon">${f.icon}</span><div><b>${esc(f.title)}</b><p>${esc(f.text)}</p></div></div>`).join('')}</div>
       <div class="prhall-logos">${logoMiniHtml()}</div>
       <button type="button" class="btn btn-hero" id="pr-close">닫기</button>
@@ -873,7 +873,7 @@ export function mountDokdoGlobal(root, app) {
   function openStageModal() {
     openModal(`<div class="stage-modal notranslate" translate="no">
       <h3>🎤 메인 무대 · LED 스크린</h3>
-      <div class="stage-led-preview"><b>🇰🇷 독도 글로벌 체험관</b><span>의왕시 × 의왕시 독도사랑회</span><small>인천공항 · 제주도 · 부산 3개 출발지 → 관광지 3곳 → 울릉도 → 독도 행사장</small></div>
+      <div class="stage-led-preview"><b>🇰🇷 독도는 한글땅</b><span>의왕시 × 의왕시 독도사랑회</span><small>인천공항 · 제주도 · 부산 3개 출발지 → 관광지 3곳 → 울릉도 → 독도 행사장</small></div>
       <p class="lic-sub">메인 무대 LED 스크린에는 행사 문구와 홍보 안내가 흐르고, 무대 양옆에는 <b>의왕시</b>와 <b>의왕시 독도사랑회</b> 로고 자리가 마련되어 있어요.</p>
       <div class="prhall-logos">${logoMiniHtml()}</div>
       <div class="stage-program">
@@ -903,7 +903,7 @@ export function mountDokdoGlobal(root, app) {
     ctx.lineWidth = 22; ctx.strokeStyle = '#ff5fa2'; ctx.strokeRect(26, 26, 908, 588);
     ctx.lineWidth = 8; ctx.strokeStyle = '#ffd23c'; ctx.strokeRect(44, 44, 872, 552);
     // 텍스트
-    fillTextWithFlag(ctx, '독도 글로벌 체험관', 480, 110, '900 54px "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif', '#ffffff', 52);
+    fillTextWithFlag(ctx, '독도는 한글땅', 480, 110, '900 54px "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif', '#ffffff', 52);
     ctx.font = '900 40px "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif'; ctx.fillStyle = '#fff6c9'; ctx.textAlign = 'center'; ctx.fillText('기념사진 포토존', 480, 162);
     ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(11,42,107,0.78)'; ctx.fillRect(60, 500, 840, 96);
     ctx.fillStyle = '#ffffff'; ctx.font = '800 32px "Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif';
@@ -919,14 +919,14 @@ export function mountDokdoGlobal(root, app) {
     const url = c.toDataURL('image/png');
     openModal(`<div class="photo-modal notranslate" translate="no">
       <h3>📸 기념사진 포토존 <small>찰칵!</small></h3>
-      <img class="photo-preview" src="${url}" alt="독도 글로벌 체험관 기념사진">
+      <img class="photo-preview" src="${url}" alt="독도는 한글땅 기념사진">
       <div class="photo-actions">
         <button type="button" class="btn btn-hero" id="photo-save">🖼 기념사진 저장(PNG)</button>
         <button type="button" class="btn btn-white" id="photo-close">닫기</button>
       </div>
       <div class="qr-note">기념사진 카드가 마음에 들면 저장해 보세요!</div>
     </div>`);
-    document.querySelector('#photo-save').addEventListener('click', () => { downloadDataUrl(url, `독도글로벌체험관_기념사진_${name}.png`); toast('기념사진을 저장했어요! 📸', 'ok'); });
+    document.querySelector('#photo-save').addEventListener('click', () => { downloadDataUrl(url, `독도는한글땅_기념사진_${name}.png`); toast('기념사진을 저장했어요! 📸', 'ok'); });
     document.querySelector('#photo-close').addEventListener('click', closeModal);
   }
 
@@ -939,7 +939,7 @@ export function mountDokdoGlobal(root, app) {
     ctx.lineWidth = 16; ctx.strokeStyle = '#0e8f7a'; ctx.strokeRect(24, 24, 1052, 712);
     ctx.lineWidth = 4; ctx.strokeStyle = '#ffd23c'; ctx.strokeRect(42, 42, 1016, 676);
     ctx.fillStyle = '#0e8f7a'; ctx.fillRect(0, 0, 1100, 90);
-    fillTextWithFlag(ctx, '독도 글로벌 체험관 · 의왕시 × 의왕시 독도사랑회', 550, 58, '900 38px "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif', '#ffffff', 38);
+    fillTextWithFlag(ctx, '독도는 한글땅 · 의왕시 × 의왕시 독도사랑회', 550, 58, '900 38px "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif', '#ffffff', 38);
     ctx.fillStyle = '#16224a'; ctx.textAlign = 'center'; ctx.font = '900 76px "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
     ctx.fillText('명예 방문 인증서', 550, 210);
     ctx.fillStyle = '#e8483c'; ctx.font = '900 30px "Pretendard","Noto Sans KR",sans-serif'; ctx.fillText('CERTIFICATE OF HONORARY VISIT', 550, 258);
@@ -949,7 +949,7 @@ export function mountDokdoGlobal(root, app) {
     else ctx.fillText(nm, 550, 372);
     ctx.fillStyle = '#3b4f85'; ctx.font = '700 30px "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
     ctx.fillText(`위 사람은 ${course ? course.id + '코스(' + course.short + ' 출발)' : ''} 구간 미션을 완주하고`, 550, 452);
-    ctx.fillText('독도 글로벌 체험관 독도 최종 행사장에 방문하였음을 증명합니다.', 550, 500);
+    ctx.fillText('독도는 한글땅 · 독도 최종 행사장에 방문하였음을 증명합니다.', 550, 500);
     ctx.fillStyle = '#0e7a68'; ctx.font = '800 28px "Pretendard","Noto Sans KR",sans-serif';
     ctx.fillText(`${new Date(cert.issuedAt).toLocaleDateString('ko-KR')} · 발급번호 ${cert.no}`, 550, 566);
     ctx.fillStyle = '#16224a'; ctx.font = '900 32px "Pretendard","Noto Sans KR",sans-serif';
@@ -974,7 +974,7 @@ export function mountDokdoGlobal(root, app) {
         <button type="button" class="btn btn-white" id="cert-close2">닫기</button>
       </div>
     </div>`);
-    document.querySelector('#cert-save').addEventListener('click', () => { downloadDataUrl(dataUrl, `독도글로벌체험관_명예방문인증서_${cert.name}.png`); toast('인증서 이미지를 저장했어요! 🏅', 'ok'); });
+    document.querySelector('#cert-save').addEventListener('click', () => { downloadDataUrl(dataUrl, `독도는한글땅_명예방문인증서_${cert.name}.png`); toast('인증서 이미지를 저장했어요! 🏅', 'ok'); });
     document.querySelector('#cert-close2').addEventListener('click', closeModal);
   }
 
