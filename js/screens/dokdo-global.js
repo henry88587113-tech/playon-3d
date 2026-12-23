@@ -2,36 +2,36 @@
 // "당신은 어디서 출발하시겠습니까?" (인천공항 ✈️ · 제주도 🍊 · 부산 🌊)
 //   → 3개 구간: 이동 수단 → 관광지 → 미니게임(계단 오르기 · 방탈출 · 박 터뜨리기 · 장애물 · 달리기 · 계주) → 한국 상식 3문제 → [나가기 · 다음 관광지로] → …
 //   → 울릉도 → 독도 최종 행사장(3D: 메인 무대 + LED, 로고 자리, 집결 광장, 홍보관, 포토존, 인증서 발급소)
-import { THREE, createStage } from '../three/engine.js?v=20261223-hangul1';
-import { mountOwnerGuard } from '../core/admin-guard.js?v=20261223-hangul1';
-import { buildWorld } from '../three/worlds.js?v=20261223-hangul1';
-import { createAvatar } from '../three/avatar.js?v=20261223-hangul1';
-import { DOKDO_COURSES, COURSE_MAP, COUNTRIES, DOKDO_FACTS, LICENSE_INFO, DOKDO_ROOM_CODE } from '../data/dokdo-global.js?v=20261223-hangul1';
-import { BUILTIN_QUESTIONS, PLACE_LABEL } from '../data/questions.js?v=20261223-hangul1';
-import { GAME_MAP } from '../data/games.js?v=20261223-hangul1';
+import { THREE, createStage } from '../three/engine.js?v=20261223-route3';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261223-route3';
+import { buildWorld } from '../three/worlds.js?v=20261223-route3';
+import { createAvatar } from '../three/avatar.js?v=20261223-route3';
+import { DOKDO_COURSES, COURSE_MAP, COUNTRIES, DOKDO_FACTS, LICENSE_INFO, DOKDO_ROOM_CODE } from '../data/dokdo-global.js?v=20261223-route3';
+import { BUILTIN_QUESTIONS, PLACE_LABEL } from '../data/questions.js?v=20261223-route3';
+import { GAME_MAP } from '../data/games.js?v=20261223-route3';
 import {
   getProfile, getLogos, saveLogo, clearLogo, getDokdoPlayer, startDokdoCourse, recordDokdoMission,
   courseComplete, recordDokdoArrival, issueDokdoCertificate, recordGame, recordSession, recordVisit, getDokdoStats, getCustomQuestions,
-} from '../core/store.js?v=20261223-hangul1';
-import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261223-hangul1';
-import { toast, esc, openModal, closeModal, isModalOpen, fmtDate } from '../core/ui.js?v=20261223-hangul1';
-import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261223-hangul1';
-import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261223-hangul1';
-import { drawTaegeukgi } from '../core/flags.js?v=20261223-hangul1';
-import { createRun100 } from '../games/run100.js?v=20261223-hangul1';
-import { createHurdle } from '../games/hurdle.js?v=20261223-hangul1';
-import { createRelay } from '../games/relay.js?v=20261223-hangul1';
-import { createGourd } from '../games/gourd.js?v=20261223-hangul1';
-import { createEscape } from '../games/escape.js?v=20261223-hangul1';
-import { createCooking } from '../games/cooking.js?v=20261223-hangul1';
-import { createConvenience } from '../games/convenience.js?v=20261223-hangul1';
-import { createBasketball } from '../games/basketball.js?v=20261223-hangul1';
-import { createSoccer } from '../games/soccer.js?v=20261223-hangul1';
-import { createSwimming } from '../games/swimming.js?v=20261223-hangul1';
-import { createBowling } from '../games/bowling.js?v=20261223-hangul1';
-import { createClimb } from '../games/climb.js?v=20261223-hangul1';
-import { buildTravelScene } from '../three/landmarks.js?v=20261223-hangul1';
-import { t, tf } from '../core/i18n.js?v=20261223-hangul1';
+} from '../core/store.js?v=20261223-route3';
+import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261223-route3';
+import { toast, esc, openModal, closeModal, isModalOpen, fmtDate } from '../core/ui.js?v=20261223-route3';
+import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261223-route3';
+import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261223-route3';
+import { drawTaegeukgi } from '../core/flags.js?v=20261223-route3';
+import { createRun100 } from '../games/run100.js?v=20261223-route3';
+import { createHurdle } from '../games/hurdle.js?v=20261223-route3';
+import { createRelay } from '../games/relay.js?v=20261223-route3';
+import { createGourd } from '../games/gourd.js?v=20261223-route3';
+import { createEscape } from '../games/escape.js?v=20261223-route3';
+import { createCooking } from '../games/cooking.js?v=20261223-route3';
+import { createConvenience } from '../games/convenience.js?v=20261223-route3';
+import { createBasketball } from '../games/basketball.js?v=20261223-route3';
+import { createSoccer } from '../games/soccer.js?v=20261223-route3';
+import { createSwimming } from '../games/swimming.js?v=20261223-route3';
+import { createBowling } from '../games/bowling.js?v=20261223-route3';
+import { createClimb } from '../games/climb.js?v=20261223-route3';
+import { buildTravelScene } from '../three/landmarks.js?v=20261223-route3';
+import { t, tf } from '../core/i18n.js?v=20261223-route3';
 
 const GAME_FACTORY = { run100: createRun100, hurdle: createHurdle, relay: createRelay, gourd: createGourd, escape: createEscape, climb: createClimb, cooking: createCooking, convenience: createConvenience, basketball: createBasketball, soccer: createSoccer, swimming: createSwimming, bowling: createBowling };
 const countryOf = (code) => COUNTRIES.find((c) => c.code === code) || COUNTRIES[0];
@@ -116,12 +116,30 @@ export function mountDokdoGlobal(root, app) {
       </header>
 
       <section id="dg-select" class="dg-page">
-        <div class="dg-hero">
+        <!-- 첫 화면(Above the fold): "독도까지 어디로 가실 건가요?" → 3개 출발 카드 (누르면 바로 그 코스 출발!) -->
+        <div class="dg-pick" id="dg-pick">
+          <span class="dg-pick-badge">🇰🇷 독도는 한글땅 · 예선 코스 선택</span>
+          <h1 class="dg-pick-title">독도까지 어디로 가실 건가요?</h1>
+          <p class="dg-pick-sub">출발지를 고르면 각 코스로 출발해요 · 마지막엔 울릉도 거쳐 독도 최종 행사장!</p>
+          <div class="dg-pick-grid" id="dg-pick-grid"></div>
+        </div>
+
+        <!-- 부가 영역(의왕시 · 독도사랑회 로고 자리)은 출발 선택 3카드 아래로 — 삭제하지 않고 보존 -->
+        <div class="dg-logo-row dg-logo-row-below" id="dg-logo-row-select"></div>
+
+        <div class="dg-enter-card" id="dg-enter-card">
+          <div class="dg-enter-fields">
+            <label><span>🙋 참가자 이름</span> <input type="text" id="dg-name" maxlength="16" value="${esc(name)}" placeholder="이름을 적어 주세요"></label>
+            <label><span>🌍 나라 선택</span> <select id="dg-country">${COUNTRIES.map((c) => `<option value="${c.code}" ${c.code === 'KR' ? 'selected' : ''}>${esc(c.name)} (${c.code})</option>`).join('')}</select></label>
+          </div>
+          <div class="dg-enter-note">✍️ 이름과 나라는 <b>명예 방문 인증서</b>와 체험 기록에 쓰여요!</div>
+        </div>
+
+        <div class="dg-hero dg-hero-below">
           <div class="dg-hero-copy">
             <div class="tag-row"><span class="tag tag-red">대표 특별 공간</span><span class="tag tag-yellow">의왕시 × 의왕시 독도사랑회</span></div>
-            <h1>🇰🇷 독도는 한글땅</h1>
+            <h2 class="dg-hero-h2">🇰🇷 독도는 한글땅</h2>
             <p>인천공항 · 제주도 · 부산, <b>당신이 출발하는 곳</b>에서 여행이 시작돼요. 전철을 타고 남산타워에 오르고, 경복궁·성산일출봉·해운대를 거쳐 울릉도, 그리고 <b>독도 최종 행사장</b>에서 명예 방문 인증서를 받아요!</p>
-            <div class="dg-logo-row" id="dg-logo-row-select"></div>
           </div>
           <div class="dg-hero-route">
             <div class="dgr-plane">🛫</div>
@@ -130,21 +148,6 @@ export function mountDokdoGlobal(root, app) {
             <div class="dgr-route-emojis">✈️ 🗼 🏯 🏝️ 🇰🇷</div>
           </div>
         </div>
-
-        <div class="dg-enter-card" id="dg-enter-card">
-          <div class="dg-enter-fields">
-            <label><span>🙋 참가자 이름</span> <input type="text" id="dg-name" maxlength="16" value="${esc(name)}" placeholder="이름을 적어 주세요"></label>
-            <label><span>🌍 나라 선택</span> <select id="dg-country">${COUNTRIES.map((c) => `<option value="${c.code}" ${c.code === 'KR' ? 'selected' : ''}>${esc(c.name)} (${c.code})</option>`).join('')}</select></label>
-          </div>
-          <button type="button" class="btn btn-hero dg-join-btn" id="dg-join-btn">🎉 참여하기</button>
-        </div>
-
-        <!-- 참여하기를 누르면 나타나는 출발지 선택 -->
-        <section id="dg-depart" class="dg-depart" hidden>
-          <h1 class="dg-depart-title">당신은 어디서 출발하시겠습니까?</h1>
-          <p class="dg-depart-sub">출발지를 고르면 <b>관광지 3곳</b>을 거쳐 울릉도, <b>독도 최종 행사장</b>까지 여행이 이어져요!</p>
-          <div class="dg-depart-grid" id="dg-depart-grid"></div>
-        </section>
 
         <div class="dg-quick-row">
           <button type="button" class="btn btn-white" id="dg-venue-direct">🇰🇷 독도 행사장 먼저 둘러보기</button>
@@ -230,7 +233,6 @@ export function mountDokdoGlobal(root, app) {
     $('#dg-travel').hidden = m !== 'travel';
     $('#dg-scroll').style.display = m === 'select' || m === 'course' ? '' : 'none';
     root.querySelector('.dg-nav').style.display = m === 'course' ? 'none' : '';
-    if (m !== 'select') { $('#dg-depart').hidden = true; }
   }
 
   function passwordlessRefreshPlayer() {
@@ -265,7 +267,7 @@ export function mountDokdoGlobal(root, app) {
     fr.readAsDataURL(file);
   });
 
-  // ---------------- 출발지 선택 화면 ----------------
+  // ---------------- 출발지 선택 화면 (첫 화면 = 질문 + 3개 출발 카드) ----------------
   function renderSelect() {
     const p = passwordlessRefreshPlayer();
     const cert = p && p.cert;
@@ -274,46 +276,41 @@ export function mountDokdoGlobal(root, app) {
     myCert.onclick = () => cert && showCertificateModal(cert, { justIssued: false });
     $('#dg-name').value = name;
     $('#dg-country').value = country;
+    departOpen = true;
     renderLogoSlots();
-    renderDepart();
+    renderPick();
   }
 
-  // "당신은 어디서 출발하시겠습니까?" 3개 큰 카드
-  function renderDepart() {
-    const grid = $('#dg-depart-grid');
+  // 코스 요약: 출발지를 뺀 관광지 → 울릉도 → 독도 (예: 남산타워 → 경복궁 광화문 → 울릉도 → 독도)
+  function routeSummary(c) {
+    return c.stops.slice(1).map((s) => (s.id === 'dokdo' ? '독도' : s.name)).join(' → ');
+  }
+
+  // "독도까지 어디로 가실 건가요?" — 3개 크고 누르기 쉬운 출발 카드 (누르면 바로 그 코스 출발!)
+  function renderPick() {
+    const grid = $('#dg-pick-grid');
     if (!grid) return;
-    grid.innerHTML = DOKDO_COURSES.map((c) => {
-      const steps = c.missions.map((m, i) => `
-        <div class="dgd-seg" style="--sc:${m.accent || c.color}">
-          <span class="dgd-seg-no">${i + 1}</span>
-          <div class="dgd-seg-body">
-            <div class="dgd-transport">${m.transport}</div>
-            <div class="dgd-place">${m.emoji} ${esc(m.place)}</div>
-            <div class="dgd-game">🎮 ${esc(m.gameName)}</div>
-          </div>
-        </div>`).join('<div class="dgd-seg-arrow">↓</div>');
-      return `<article class="dg-depart-card" data-course="${c.id}" style="--cc:${c.color}">
-        <div class="dgd-head">
-          <span class="dgd-emoji">${c.emoji}</span>
-          <div>
-            <span class="dg-course-badge">${c.id}코스</span>
-            <h2>${esc(c.name)}</h2>
-            <small>${esc(c.desc)}</small>
-          </div>
-        </div>
-        <div class="dgd-segs">${steps}</div>
-        <div class="dgd-final">🚢 울릉도 항구 → 🇰🇷 독도 행사장</div>
-        <button type="button" class="btn btn-course-start" data-start-course="${c.id}">🚀 ${esc(c.name)}으로 출발! <small>3구간 · 구간마다 문제 3개</small></button>
-      </article>`;
-    }).join('');
-    grid.querySelectorAll('[data-start-course]').forEach((b) => b.addEventListener('click', () => { unlockAudio(); try { sfx.click(); } catch (_) {} beginCourse(b.dataset.startCourse, true); }));
+    grid.innerHTML = DOKDO_COURSES.map((c) => `
+      <button type="button" class="dg-pick-card" data-start-course="${c.id}" style="--cc:${c.color}">
+        <span class="dgp-top">
+          <span class="dgp-emoji" aria-hidden="true">${c.emoji}</span>
+          <span class="dgp-body">
+            <span class="dgp-name" data-i18n-part="1">${esc(c.name)}</span>
+            <span class="dgp-route" data-i18n-part="1">${esc(routeSummary(c))}</span>
+          </span>
+        </span>
+        <span class="dgp-go" data-i18n-part="1">🚀 출발하기 →</span>
+      </button>`).join('');
+    grid.querySelectorAll('[data-start-course]').forEach((b) => b.addEventListener('click', () => {
+      unlockAudio(); try { sfx.click(); } catch (_) {}
+      beginCourse(b.dataset.startCourse, true);
+    }));
   }
 
   function openDepart() {
     readParticipant();
     departOpen = true;
-    $('#dg-depart').hidden = false;
-    $('#dg-depart').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    try { $('#dg-pick')?.scrollIntoView({ block: 'start' }); } catch (_) {}
     try { sfx.click(); } catch (_) {}
   }
 
@@ -331,11 +328,16 @@ export function mountDokdoGlobal(root, app) {
     if (fresh) startDokdoCourse(profile0.pid, { name, country, course: c.id });
     currentCourse = c;
     if (fresh) {
-      // 출발지 3D 장면 (인천공항 · 제주 · 부산) → 코스 지도
+      // 출발지 3D 장면 (인천공항 · 제주 · 부산) → 바로 지금 할 미션 게임으로! (이미 다 했으면 코스 지도)
       window.scrollTo(0, 0);
       showTravelScene(DEPART_KEY[c.id] || 'airport', {
-        transport: t(`${c.emoji} ${c.name}`), place: t('출발!'), ms: 2400,
-        onDone: () => { if (disposed) return; renderCourse(); setMode('course'); window.scrollTo(0, 0); },
+        transport: `${c.emoji} ${t(c.name)}`, place: t('출발!'), ms: 2400,
+        onDone: () => {
+          if (disposed) return;
+          const idx = currentSegmentIndex();
+          if (idx < c.missions.length) startMission(c.missions[idx].id);
+          else { renderCourse(); setMode('course'); window.scrollTo(0, 0); }
+        },
       });
       return;
     }
@@ -426,7 +428,7 @@ export function mountDokdoGlobal(root, app) {
       </div>
       ${!allDone ? `<div class="dg-note">💡 구간을 완료하면 <b>한국 상식 3문제</b>가 나와요. 세 구간을 모두 마치면 독도 행사장으로 출발!</div>` : ''}`;
 
-    $('#dgc-back').addEventListener('click', () => { readParticipant(); setMode('select'); renderSelect(); setTimeout(() => { $('#dg-depart').hidden = false; $('#dg-depart').scrollIntoView({ block: 'start' }); }, 30); });
+    $('#dgc-back').addEventListener('click', () => { readParticipant(); setMode('select'); renderSelect(); window.scrollTo(0, 0); });
     $('#dg-course').querySelectorAll('[data-start-mission]').forEach((b) => b.addEventListener('click', () => { unlockAudio(); startMission(b.dataset.startMission); }));
     const go = $('#dg-go-venue');
     if (go) go.addEventListener('click', () => enterVenue('course'));
@@ -1012,7 +1014,6 @@ export function mountDokdoGlobal(root, app) {
   $('#dg-photo-credit').addEventListener('click', openLicenseModal);
   $('#dg-license-btn').addEventListener('click', openLicenseModal);
   $('#dg-license-btn2').addEventListener('click', openLicenseModal);
-  $('#dg-join-btn').addEventListener('click', openDepart);
   $('#dg-venue-direct').addEventListener('click', () => { readParticipant(); currentCourse = null; enterVenue('select'); });
 
   renderSelect();

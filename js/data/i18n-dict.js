@@ -9530,7 +9530,79 @@ export const DICT = {
     "🎮 Đời thường · Động vật · Nhà mình · Lái xe 4 game →",
     "🎮 Keseharian · Hewan · Rumahku · Drive 4 game →",
     "🎮 Vida diaria · Animales · Mi casa · Conducción 4 juegos →"
-  ]
+  ],
+"🇰🇷 독도는 한글땅 · 예선 코스 선택": [
+"🇰🇷 Dokdo is Hangul Land · Choose Your Preliminary Course",
+"🇰🇷 独島はハングルの地 · 予選コース選択",
+"🇰🇷 独岛是韩文之地 · 预选路线选择",
+"🇰🇷 Dokdo là Đất Hangul · Chọn tuyến vòng loại",
+"🇰🇷 Dokdo adalah Tanah Hangul · Pilih Rute Penyisihan",
+"🇰🇷 Dokdo es la Tierra del Hangul · Elige tu ruta preliminar"
+],
+"독도는 한글땅 · 예선 코스 선택": [
+"🇰🇷 Dokdo is Hangul Land · Choose Your Preliminary Course",
+"🇰🇷 独島はハングルの地 · 予選コース選択",
+"🇰🇷 独岛是韩文之地 · 预选路线选择",
+"🇰🇷 Dokdo là Đất Hangul · Chọn tuyến vòng loại",
+"🇰🇷 Dokdo adalah Tanah Hangul · Pilih Rute Penyisihan",
+"🇰🇷 Dokdo es la Tierra del Hangul · Elige tu ruta preliminar"
+],
+"독도까지 어디로 가실 건가요?": [
+"Which route will you take to Dokdo?",
+"独島までどのルートで行きますか？",
+"您打算走哪条路线去独岛？",
+"Bạn sẽ đi theo tuyến nào đến Dokdo?",
+"Rute mana yang akan Anda pilih ke Dokdo?",
+"¿Por qué ruta irás a Dokdo?"
+],
+"출발지를 고르면 각 코스로 출발해요 · 마지막엔 울릉도 거쳐 독도 최종 행사장!": [
+"Pick a departure point and set off on your course · the last stop is Ulleungdo, then the Dokdo final venue!",
+"出発地を選んでコースに出発 · 最後は鬱陵島を経て独島最終会場へ！",
+"选择出发地就沿各路线出发 · 最后经郁陵岛到独岛最终会场！",
+"Chọn điểm xuất phát để lên đường theo tuyến · cuối cùng qua Ulleungdo đến hội trường cuối ở Dokdo!",
+"Pilih titik keberangkatan lalu berangkat · terakhir lewat Ulleungdo menuju lokasi akhir Dokdo!",
+"Elige el punto de salida y sal en tu ruta · ¡al final, por Ulleungdo hasta la sede final de Dokdo!"
+],
+"남산타워 → 경복궁 광화문 → 울릉도 → 독도": [
+"Namsan Tower → Gyeongbokgung Gwanghwamun → Ulleungdo → Dokdo",
+"南山タワー → 景福宮光化門 → 鬱陵島 → 独島",
+"南山塔 → 景福宫光化门 → 郁陵岛 → 独岛",
+"Tháp Namsan → Gyeongbokgung Gwanghwamun → Ulleungdo → Dokdo",
+"Menara Namsan → Gyeongbokgung Gwanghwamun → Ulleungdo → Dokdo",
+"Torre Namsan → Gyeongbokgung Gwanghwamun → Ulleungdo → Dokdo"
+],
+"성산일출봉 → 올레길·해변 → 울릉도 → 독도": [
+"Seongsan Ilchulbong → Olle Trail · Beach → Ulleungdo → Dokdo",
+"城山日出峰 → オルレ道・海辺 → 鬱陵島 → 独島",
+"城山日出峰 → 偶来小路·海边 → 郁陵岛 → 独岛",
+"Seongsan Ilchulbong → Đường Olle · Bãi biển → Ulleungdo → Dokdo",
+"Seongsan Ilchulbong → Jalur Olle · Pantai → Ulleungdo → Dokdo",
+"Seongsan Ilchulbong → Sendero Olle · Playa → Ulleungdo → Dokdo"
+],
+"해운대 해수욕장 → 감천문화마을 → 울릉도 → 독도": [
+"Haeundae Beach → Gamcheon Culture Village → Ulleungdo → Dokdo",
+"海雲台海水浴場 → 甘川文化村 → 鬱陵島 → 独島",
+"海云台海水浴场 → 甘川文化村 → 郁陵岛 → 独岛",
+"Bãi biển Haeundae → Làng văn hóa Gamcheon → Ulleungdo → Dokdo",
+"Pantai Haeundae → Desa Budaya Gamcheon → Ulleungdo → Dokdo",
+"Playa de Haeundae → Pueblo Cultural Gamcheon → Ulleungdo → Dokdo"
+],
+"🚀 출발하기 →": [
+"🚀 Depart →",
+"🚀 出発する →",
+"🚀 出发 →",
+"🚀 Xuất phát →",
+"🚀 Berangkat →",
+"🚀 Partir →"
+],
+"✍️ 이름과 나라는 명예 방문 인증서와 체험 기록에 쓰여요!": [
+"✍️ Your name and country appear on your honorary visit certificate and activity record!",
+"✍️ 名前と国は名誉訪問証書と体験記録に使われます！",
+"✍️ 姓名和国家会用在名誉访问证书和体验记录上！",
+"✍️ Tên và quốc gia của bạn được dùng cho chứng nhận danh dự và lịch sử trải nghiệm!",
+"✍️ Nama dan negara Anda dipakai untuk sertifikat kehormatan dan catatan pengalaman!",
+"✍️ ¡Tu nombre y país se usan en el certificado de visita honorífica y el registro de la experiencia!"
+]
 };
 
 // 숫자·날짜가 섞인 동적 문구 규칙 [정규식, [EN,JA,ZH,VI,ID,ES]] ($1·$2 = 캡처 그룹)

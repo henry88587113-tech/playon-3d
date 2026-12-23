@@ -43,7 +43,7 @@
  *   trackLiveActivity('game_complete');
  */
 
-import { captureFrom } from './from-tag.js?v=20261223-hangul1';
+import { captureFrom } from './from-tag.js?v=20261223-route3';
 
 const FB = {
   projectId: 'playon-academy',
