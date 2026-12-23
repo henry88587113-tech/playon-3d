@@ -12,12 +12,12 @@
  *    - 만료된 방은 새 방을 만들 때 조용히 정리합니다.
  * · Firebase SDK 없이 REST 로만 동작(추가 용량 0KB) · 모든 실패는 Error(code) 로만 던집니다.
  */
-import { TOURN_MODE_MAP } from './tournament.js?v=20261223-namsan1';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261223-namsan1';
-import { ensureFreshToken } from './auth.js?v=20261223-namsan1';
+import { TOURN_MODE_MAP } from './tournament.js?v=20261223-admin-broadcast1';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261223-admin-broadcast1';
+import { ensureFreshToken } from './auth.js?v=20261223-admin-broadcast1';
 import {
   MAX_TEAMS, MAX_TEAM_PLAYERS, teamNamesFor, makeBotParticipant, maxTeamsForMode,
-} from './bot-sim.js?v=20261223-namsan1';
+} from './bot-sim.js?v=20261223-admin-broadcast1';
 
 const FB = { projectId: 'playon-academy', apiKey: 'AIzaSyC9HzfiqS21HlJfK31lkr7YpIV4HLUTMqQ' };
 const DOCS = `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents`;
@@ -162,6 +162,36 @@ async function fetchRaw(code) {
 export async function getRoom(code) {
   const raw = await fetchRaw(code);
   return raw ? raw.room : null;
+}
+
+/** 진행 중·최근 간편 대결 방 목록 (읽기 공개 · 로그인 불필요 · 만료 전 방만, 최신 활동순 최대 limit개)
+ *  — 관리자 16:9 통합 중계 센터의 '진행 중/최근 방 목록'에서 사용 */
+export async function listActiveRooms(limit = 8) {
+  const now = Date.now();
+  const lim = Math.max(1, Math.min(MAX_ACTIVE_ROOMS, Number(limit) || 8));
+  const q = {
+    structuredQuery: {
+      from: [{ collectionId: ROOMS_COLLECTION }],
+      where: { fieldFilter: { field: { fieldPath: 'expiresAt' }, op: 'GREATER_THAN', value: { integerValue: String(now) } } },
+      limit: MAX_ACTIVE_ROOMS,
+    },
+  };
+  let rows;
+  try {
+    const res = await fetch(`${DOCS}:runQuery?key=${FB.apiKey}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(q), cache: 'no-store',
+    });
+    if (!res.ok) throw new RoomError('read-failed', `HTTP ${res.status}`);
+    rows = await res.json().catch(() => []);
+  } catch (e) {
+    throw e instanceof RoomError ? e : new RoomError('read-failed', (e && e.message) || 'network');
+  }
+  const rooms = (Array.isArray(rows) ? rows : [])
+    .filter((r) => r && r.document)
+    .map((r) => decodeRoom(r.document))
+    .filter((r) => r && r.expiresAt > now);
+  rooms.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+  return rooms.slice(0, lim);
 }
 
 async function tokenOrThrow() {

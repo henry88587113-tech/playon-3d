@@ -1,7 +1,7 @@
 // PLAY ON 3D — 무거운 벤더 스크립트(엑셀 882KB · QR 57KB)는 필요할 때만 불러옵니다.
 // · index.html 첫 로딩에서 빼서 첫 화면을 빠르게 열고, 실제로 엑셀/QR을 쓸 때만 내려받습니다.
 // · 한 번만 삽입하고(window 플래그로 확인) 실패 시 다음 호출에서 다시 시도할 수 있게 pending 을 비웁니다.
-const V = '20261223-namsan1';
+const V = '20261223-admin-broadcast1';
 const SRC = {
   xlsx: `./js/vendor/xlsx.full.min.js?v=${V}`,
   qr: `./js/vendor/qrcode.js?v=${V}`,

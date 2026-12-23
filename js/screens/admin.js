@@ -3,27 +3,33 @@
 //   로그아웃 상태 = 관리자 로그인 게이트, 다른 계정 = 접근 권한 없음 카드 (관리 데이터 0건 렌더).
 // · ⚠️ 화면 잠금은 클라이언트 UI 보호이며, 실제 Firestore 데이터 보호는 Firestore 보안 규칙이 담당합니다.
 // · 로그인 후: 실제 플레이 기록(이 기기 저장) + 데모 학생을 합쳐 핵심 지표 · 과목별 정답률 · 미션 상태 · 엑셀 다운로드를 제공
-import { buildAdminStats, studentTotals, missionStatus, GOAL, onStoreChange, resetRecords, getCustomQuestions, getRentalByCode, getDokdoStats, seedDemoSessions, clearDemoSessions, demoSummary, getVenueActivity } from '../core/store.js?v=20261223-namsan1';
-import { DOKDO_COURSES, COURSE_MAP } from '../data/dokdo-global.js?v=20261223-namsan1';
-import { GAME_MAP } from '../data/games.js?v=20261223-namsan1';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261223-namsan1';
-import { exportLearningReport } from '../core/excel.js?v=20261223-namsan1';
-import { downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261223-namsan1';
-import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261223-namsan1';
-import { toast, esc, fmtTime, fmtDate } from '../core/ui.js?v=20261223-namsan1';
-import { isOwnerUser } from '../core/admin-guard.js?v=20261223-namsan1';
-import { getAuthUser, subscribeAuth, initAuth, signInEmail, signInGoogle, signOutAuth, authErrorMessage, preloadGoogleSdk } from '../core/auth.js?v=20261223-namsan1';
-import { applyI18n, mountLangSwitch } from '../core/i18n.js?v=20261223-namsan1';
-import { mountInstallButtons } from '../core/pwa.js?v=20261223-namsan1';
+import { buildAdminStats, studentTotals, missionStatus, GOAL, onStoreChange, resetRecords, getCustomQuestions, getRentalByCode, getDokdoStats, seedDemoSessions, clearDemoSessions, demoSummary, getVenueActivity } from '../core/store.js?v=20261223-admin-broadcast1';
+import { DOKDO_COURSES, COURSE_MAP } from '../data/dokdo-global.js?v=20261223-admin-broadcast1';
+import { GAME_MAP } from '../data/games.js?v=20261223-admin-broadcast1';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261223-admin-broadcast1';
+import { exportLearningReport } from '../core/excel.js?v=20261223-admin-broadcast1';
+import { downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261223-admin-broadcast1';
+import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261223-admin-broadcast1';
+import { toast, esc, fmtTime, fmtDate, copyText } from '../core/ui.js?v=20261223-admin-broadcast1';
+import { isOwnerUser } from '../core/admin-guard.js?v=20261223-admin-broadcast1';
+import { getAuthUser, subscribeAuth, initAuth, signInEmail, signInGoogle, signOutAuth, authErrorMessage, preloadGoogleSdk } from '../core/auth.js?v=20261223-admin-broadcast1';
+import { applyI18n, mountLangSwitch, getLang, t } from '../core/i18n.js?v=20261223-admin-broadcast1';
+import { mountInstallButtons } from '../core/pwa.js?v=20261223-admin-broadcast1';
+import { listTournaments, TOURN_MODE_MAP, TOURN_SPACE_MAP, modeName, spaceName } from '../core/tournament.js?v=20261223-admin-broadcast1';
+import { listActiveRooms } from '../core/live-room.js?v=20261223-admin-broadcast1';
+import { qrSvg } from '../core/qr.js?v=20261223-admin-broadcast1';
+import { ensureQr } from '../core/lazy-vendor.js?v=20261223-admin-broadcast1';
+import { readDokdoStates, isDokdoBroadcastLive, subscribeDokdoBroadcast } from '../core/dokdo-broadcast.js?v=20261223-admin-broadcast1';
 
 const GAME_NAME = (id) => (GAME_MAP[id] ? `${GAME_MAP[id].emoji} ${GAME_MAP[id].name}` : id === 'dokdoQuiz' ? '🇰🇷 독도 골든벨' : id);
+const escAttr = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /** 대표 계정 확인 후에만 호출 — 기존 관리자 대시보드 전체를 그립니다 */
 function mountDashboard(root, app, params = {}) {
   const rentalCode = params.rental ? String(params.rental).toUpperCase() : null;
   const rental = rentalCode ? getRentalByCode(rentalCode) : null;
   let includeDemo = rental ? false : params.demo !== '0';
-  let tab = params.tab === 'dokdo' ? 'dokdo' : 'study';
+  let tab = params.tab === 'dokdo' ? 'dokdo' : params.tab === 'broadcast' ? 'broadcast' : 'study';
   let openPid = null;
   let rankTab = 'total';
   let offStore = null;
@@ -35,7 +41,7 @@ function mountDashboard(root, app, params = {}) {
     <header class="admin-nav">
       <a class="brand" href="#/"><span class="brand-mark">🎮</span><span class="brand-name">PLAY ON <b>3D</b></span></a>
       <div class="admin-nav-title">📊 공간 대여자 관리자 페이지</div>
-      <div class="admin-nav-links"><a href="#/create">＋ 방 만들기</a><a href="#/room/DOKDO">독도 행사 맵</a><a class="adm-home-link" id="adm-home-btn" href="#/">← 홈으로</a><button type="button" class="adm-logout-btn" id="adm-logout">로그아웃</button><span class="install-slot" data-install-slot></span>
+      <div class="admin-nav-links"><a href="#/create">＋ 방 만들기</a><a href="#/room/DOKDO">독도 행사 맵</a><a href="#/admin?tab=broadcast">📺 중계 센터</a><a class="adm-home-link" id="adm-home-btn" href="#/">← 홈으로</a><button type="button" class="adm-logout-btn" id="adm-logout">로그아웃</button><span class="install-slot" data-install-slot></span>
         <span class="lang-slot" data-lang-slot></span></div>
     </header>
 
@@ -63,6 +69,7 @@ function mountDashboard(root, app, params = {}) {
       <div class="adm-tabs">
         <button type="button" class="adm-tab" data-adm-tab="study">📚 일반 학습 현황</button>
         <button type="button" class="adm-tab" data-adm-tab="dokdo">🇰🇷 독도는 한글땅</button>
+        <button type="button" class="adm-tab" data-adm-tab="broadcast">📺 16:9 통합 중계 센터</button>
       </div>
 
       <div id="adm-tab-study">
@@ -118,6 +125,47 @@ function mountDashboard(root, app, params = {}) {
         <section class="adm-card">
           <div class="adm-card-head"><h3>🧑‍🤝‍🧑 체험관 참가자 현황</h3><span class="hint">실제 플레이 기록 + 데모 참가자 · 미션 완료 → 독도 도착 → 행사장 집결 → 인증서</span></div>
           <div class="table-scroll"><table class="adm-table" id="dg-adm-players"></table></div>
+        </section>
+      </div>
+
+      <div id="adm-tab-broadcast" hidden>
+        <div class="adm-notice bc-notice"><b>📺 16:9 통합 중계 센터</b> <span>배틀링고처럼 진행 중인 방을 한눈에 보고, 16:9 중계 화면을 미리보거나 새 탭으로 바로 열 수 있어요. 📱 관전 QR로 다른 기기에서도 바로 시청!</span></div>
+
+        <section class="adm-card bc-top-card">
+          <div class="adm-card-head"><h3>⚡ PLAY ON 3D 간편 대결 (1:1 · 2:2 · 3:3) — 16:9 중계</h3><span class="hint">방 코드를 입력하면 즉시 열리고, 진행 중/최근 방 목록과 연결돼요</span></div>
+          <form class="bc-code-form" id="bc-code-form" autocomplete="off">
+            <label class="bc-code-label" for="bc-code-input">방 코드</label>
+            <input id="bc-code-input" class="tn-input bc-code-input" inputmode="numeric" maxlength="4" placeholder="4자리 방 코드" aria-label="방 코드 4자리">
+            <button type="submit" class="btn btn-hero" id="bc-code-open">📺 16:9 중계 바로 열기</button>
+            <button type="button" class="btn btn-white" id="bc-refresh">🔄 새로고침</button>
+          </form>
+          <div class="bc-recent" id="bc-recent"></div>
+          <div class="bc-room-list" id="bc-room-list"></div>
+        </section>
+
+        <div class="bc-center-grid">
+          <section class="adm-card bc-preview-card">
+            <div class="adm-card-head"><h3>▶ 16:9 중계 화면 미리보기</h3><span class="hint" id="bc-preview-label">간편 대결 시연 미리보기</span></div>
+            <div class="bc-preview-frame" id="bc-preview-frame">
+              <div class="bc-preview-empty" id="bc-preview-empty">카드나 방 목록에서 <b>▶ 미리보기</b>를 누르면 여기에 16:9 중계 화면이 나타나요.</div>
+              <iframe id="bc-preview-iframe" title="16:9 중계 미리보기" hidden loading="lazy"></iframe>
+            </div>
+            <div class="bc-preview-actions">
+              <a class="btn btn-gold" id="bc-preview-open" href="#/broadcast" target="_blank" rel="noopener">📺 16:9 중계 열기</a>
+              <button type="button" class="btn btn-white" id="bc-preview-close">✕ 미리보기 닫기</button>
+            </div>
+          </section>
+          <section class="adm-card bc-qr-card">
+            <div class="adm-card-head"><h3>📱 관전 QR</h3></div>
+            <div class="bc-qr-box" id="bc-qr-box"></div>
+            <div class="bc-qr-url" id="bc-qr-url" data-i18n-skip="1"></div>
+            <button type="button" class="btn btn-white" id="bc-qr-copy">🔗 관전 링크 복사</button>
+          </section>
+        </div>
+
+        <section class="adm-card bc-cards-card">
+          <div class="adm-card-head"><h3>🎯 모든 3D 중계 화면 — 1클릭 바로가기</h3><span class="hint">LIVE 여부 · 📺 16:9 중계 열기(새 탭) · ▶ 미리보기 · 📱 QR</span></div>
+          <div class="bc-cards" id="bc-cards"></div>
         </section>
       </div>
     </main>
@@ -244,9 +292,12 @@ function mountDashboard(root, app, params = {}) {
   function render() {
     $('#adm-tab-study').hidden = tab !== 'study';
     $('#adm-tab-dokdo').hidden = tab !== 'dokdo';
+    const bcEl = $('#adm-tab-broadcast');
+    if (bcEl) bcEl.hidden = tab !== 'broadcast';
     root.querySelectorAll('.adm-tab').forEach((b) => b.classList.toggle('on', b.dataset.admTab === tab));
     renderVenues();
     if (tab === 'dokdo') renderDokdo();
+    if (tab === 'broadcast') ensureBroadcastCenter();
     const stats = buildAdminStats({ includeDemo, code: rentalCode });
     const k = computeKpis(stats);
     const rb = $('#adm-rental-banner');
@@ -395,9 +446,258 @@ function mountDashboard(root, app, params = {}) {
     render();
   });
 
+  /* ---------------------------------------------------------------------
+     📺 16:9 통합 중계 센터 — 배틀링고식 중계 허브 (관리자 대시보드 전용)
+     · 진행 중/최근 방 목록(Firestore 간편 대결 + 로컬 정식 토너먼트)
+     · 16:9 중계 화면 미리보기(iframe) · 새 탭 바로 열기 · 관전 QR
+     · 모든 3D 중계 화면 1클릭 바로가기 카드(외부 4곳 + 독도 1·2호 + 간편 대결)
+     --------------------------------------------------------------------- */
+  const BC_RECENT_KEY = 'p3d.admin.recentBroadcast.v1';
+  const BC_EXT_CHECK = {};
+  let bcInit = false;
+  let bcRooms = [];
+  let bcRoomsStatus = 'idle';
+  let bcRoomsErr = '';
+  let bcSelectedUrl = '#/broadcast';
+  let bcCheckTimer = null;
+  let bcCleanup = null;
+
+  function bcAbs(href) {
+    if (!href) return '';
+    if (/^https?:\/\//i.test(href)) return href;
+    if (String(href).startsWith('#')) return `${location.origin}${location.pathname}${href}`;
+    return new URL(href, location.href).href;
+  }
+  function bcCardList() {
+    return [
+      { id: 'quick', emoji: '⚡', title: 'PLAY ON 3D 간편 대결 (1:1·2:2·3:3)', sub: '1:1 · 2:2 · 3:3 · #/broadcast', href: '#/broadcast', kind: 'quick' },
+      { id: 'malmun-salon', emoji: '💇', title: '말문 월드 — 미용실 3D 미로', sub: 'malmun-3d-town · #/salon-broadcast', href: 'https://henry88587113-tech.github.io/malmun-3d-town/#/salon-broadcast', kind: 'ext' },
+      { id: 'malmun-rest', emoji: '🍽️', title: '말문 월드 — 식당 3D', sub: 'malmun-3d-town · #/restaurant-broadcast', href: 'https://henry88587113-tech.github.io/malmun-3d-town/#/restaurant-broadcast', kind: 'ext' },
+      { id: 'younggo-salon', emoji: '💇‍♂️', title: '영고학원 3D — 영어 헤어샵', sub: 'younggo-3d-escape · #/salon-broadcast', href: 'https://henry88587113-tech.github.io/younggo-3d-escape/#/salon-broadcast', kind: 'ext' },
+      { id: 'younggo-rest', emoji: '🍽️', title: '영고학원 3D — 영어 레스토랑', sub: 'younggo-3d-escape · #/restaurant-broadcast', href: 'https://henry88587113-tech.github.io/younggo-3d-escape/#/restaurant-broadcast', kind: 'ext' },
+      { id: 'dokdo-icn', emoji: '✈️', title: '독도는 한글땅 1호 — 인천공항', sub: '#/dokdo-broadcast?course=icn', href: '#/dokdo-broadcast?course=icn', kind: 'dokdo', course: 'icn' },
+      { id: 'dokdo-namsan', emoji: '🗼', title: '독도는 한글땅 2호 — 남산타워 미로', sub: '#/dokdo-broadcast?course=namsan', href: '#/dokdo-broadcast?course=namsan', kind: 'dokdo', course: 'namsan' },
+    ];
+  }
+  function bcRecent() {
+    try { const a = JSON.parse(localStorage.getItem(BC_RECENT_KEY) || '[]'); return Array.isArray(a) ? a.filter((c) => /^\d{4}$/.test(c)).slice(0, 8) : []; } catch (_) { return []; }
+  }
+  function bcAddRecent(code) {
+    const list = [code, ...bcRecent().filter((c) => c !== code)].slice(0, 8);
+    try { localStorage.setItem(BC_RECENT_KEY, JSON.stringify(list)); } catch (_) {}
+  }
+  function bcLiveOf(card) {
+    if (card.kind === 'dokdo') return isDokdoBroadcastLive(readDokdoStates()[card.course]) ? 'live' : 'ready';
+    if (card.kind === 'quick') return bcRooms.some((r) => r.source === 'quick' && r.status === 'live') ? 'live' : 'ready';
+    return BC_EXT_CHECK[card.id] || 'checking';
+  }
+  function bcBadgeHtml(state) {
+    if (state === 'live') return '<span class="bc-live-chip is-live">🟢 LIVE</span>';
+    if (state === 'down') return `<span class="bc-live-chip is-down">⚫ ${esc(t('연결 확인 필요'))}</span>`;
+    if (state === 'checking') return `<span class="bc-live-chip">⏳ ${esc(t('확인 중'))}</span>`;
+    return `<span class="bc-live-chip">⚪ ${esc(t('대기'))}</span>`;
+  }
+  function updateBcBadges() {
+    bcCardList().forEach((c) => {
+      const el = root.querySelector(`[data-bc-live="${c.id}"]`);
+      if (el) el.innerHTML = bcBadgeHtml(bcLiveOf(c));
+    });
+  }
+  function renderBcCards() {
+    const box = $('#bc-cards'); if (!box) return;
+    box.innerHTML = bcCardList().map((c) => `
+      <article class="bc-card" data-bc-id="${c.id}">
+        <div class="bc-card-top">
+          <span class="bc-card-emoji" aria-hidden="true">${c.emoji}</span>
+          <span class="bc-card-live" data-bc-live="${c.id}">${bcBadgeHtml(bcLiveOf(c))}</span>
+        </div>
+        <h4 class="bc-card-title">${esc(c.title)}</h4>
+        <p class="bc-card-sub" data-i18n-skip="1">${esc(c.sub)}</p>
+        <div class="bc-card-actions">
+          <a class="btn btn-gold bc-open-btn" href="${escAttr(c.href ? bcAbs(c.href) : '#')}" target="_blank" rel="noopener noreferrer" data-bc-open="${c.id}">📺 ${esc(t('16:9 중계 열기'))}</a>
+          <button type="button" class="btn-mini" data-bc-preview="${escAttr(c.href)}" data-bc-label="${escAttr(c.title)}">▶ ${esc(t('미리보기'))}</button>
+          <button type="button" class="btn-mini" data-bc-qr="${escAttr(c.href)}" data-bc-label="${escAttr(c.title)}">📱 ${esc(t('QR'))}</button>
+        </div>
+      </article>`).join('');
+    try { applyI18n(box); } catch (_) {}
+    // 외부 사이트 LIVE 여부 확인 (HTTP 200 · GitHub Pages CORS 허용) — 온디맨드 1회
+    bcCardList().filter((c) => c.kind === 'ext').forEach((c) => {
+      if (BC_EXT_CHECK[c.id]) return;
+      BC_EXT_CHECK[c.id] = 'checking';
+      fetch(bcAbs(c.href).split('#')[0], { cache: 'no-store' })
+        .then((r) => { BC_EXT_CHECK[c.id] = r.ok ? 'live' : 'down'; })
+        .catch(() => { BC_EXT_CHECK[c.id] = 'down'; })
+        .finally(() => { if (tab === 'broadcast') updateBcBadges(); });
+    });
+  }
+  function bcStatusChip(s) {
+    if (s === 'live') return '<span class="bc-room-chip is-live">● LIVE</span>';
+    if (s === 'ready') return '<span class="bc-room-chip is-ready">● READY</span>';
+    if (s === 'finished') return '<span class="bc-room-chip">END</span>';
+    return `<span class="bc-room-chip">${esc(String(s || '-'))}</span>`;
+  }
+  function bcAgo(ts) {
+    if (!ts) return '-';
+    const d = Math.max(0, Date.now() - ts);
+    const min = Math.floor(d / 60000);
+    const sp = getLang() === 'ko' ? '' : ' ';
+    if (min < 1) return t('방금');
+    if (min < 60) return `${min}${sp}${t('분 전')}`;
+    const hr = Math.floor(min / 60);
+    if (hr < 24) return `${hr}${sp}${t('시간 전')}`;
+    return `${Math.floor(hr / 24)}${sp}${t('일 전')}`;
+  }
+  function renderBcRooms() {
+    const box = $('#bc-room-list'); if (!box) return;
+    if (bcRoomsStatus === 'loading' && !bcRooms.length) { box.innerHTML = `<div class="empty-note">${esc(t('진행 중인 방을 불러오는 중…'))}</div>`; return; }
+    if (!bcRooms.length) { box.innerHTML = `<div class="empty-note">${esc(t('지금 진행 중인 간편 대결 방이 없어요. 방을 만들면 여기에 바로 나타나요.'))}</div>`; return; }
+    const rows = bcRooms.map((r) => {
+      const href = `#/broadcast?code=${encodeURIComponent(r.code)}`;
+      const mode = (TOURN_MODE_MAP[r.mode] && TOURN_MODE_MAP[r.mode].short) || r.mode || '-';
+      const sp = spaceName(r.space || 'dokdo', getLang());
+      const srcLabel = r.source === 'tourn' ? t('정식 토너먼트') : t('간편 대결');
+      return `<div class="bc-room-row" data-code="${esc(r.code)}">
+        ${bcStatusChip(r.status)}
+        <b class="bc-room-code">#${esc(r.code)}</b>
+        <span class="bc-room-meta">${esc(mode)} · ${esc(sp)} · ${r.participants}${esc(t('명'))}</span>
+        <span class="bc-room-src">${esc(srcLabel)}</span>
+        <span class="bc-room-time" data-i18n-skip="1">${esc(bcAgo(r.ts))}</span>
+        <span class="bc-room-actions">
+          <a class="btn-mini bc-room-open" href="${escAttr(bcAbs(href))}" target="_blank" rel="noopener">📺 ${esc(t('중계 열기'))}</a>
+          <button type="button" class="btn-mini" data-bc-preview="${escAttr(href)}" data-bc-label="#${escAttr(r.code)}">▶</button>
+          <button type="button" class="btn-mini" data-bc-qr="${escAttr(href)}" data-bc-label="#${escAttr(r.code)}">📱</button>
+        </span>
+      </div>`;
+    }).join('');
+    box.innerHTML = `<div class="bc-room-head"><b>${esc(t('진행 중 · 최근 방'))}</b><small>${esc(t('간편 대결(Firestore) + 정식 토너먼트(이 기기)'))}</small></div>` + rows
+      + (bcRoomsErr ? `<p class="bc-room-err">${esc(t('간편 대결 방 목록을 불러오지 못했어요 — 방 코드를 직접 입력해 방송을 열 수 있어요.'))}</p>` : '');
+  }
+  function renderBcRecent() {
+    const box = $('#bc-recent'); if (!box) return;
+    const list = bcRecent();
+    box.innerHTML = list.length
+      ? `<span class="bc-recent-label">${esc(t('최근 연 방 코드'))}</span>` + list.map((c) => `<button type="button" class="bc-recent-chip" data-bc-recent="${c}">#${c}</button>`).join('')
+      : '';
+  }
+  async function bcRenderQr(url) {
+    const box = $('#bc-qr-box'); if (!box) return;
+    const abs = bcAbs(url);
+    const urlEl = $('#bc-qr-url'); if (urlEl) urlEl.textContent = abs;
+    try {
+      await ensureQr();
+      if (!box.isConnected) return;
+      box.innerHTML = qrSvg(abs, { cell: 4, margin: 2 });
+    } catch (_) { box.innerHTML = '<span class="bc-qr-fallback">QR</span>'; }
+  }
+  function bcSelect(url, label, { preview = true } = {}) {
+    bcSelectedUrl = url;
+    const lab = $('#bc-preview-label'); if (lab) lab.textContent = label || '';
+    const abs = bcAbs(url);
+    const open = $('#bc-preview-open'); if (open) open.setAttribute('href', abs);
+    bcRenderQr(url);
+    if (preview) {
+      const frame = $('#bc-preview-frame');
+      const ifr = $('#bc-preview-iframe');
+      const empty = $('#bc-preview-empty');
+      if (ifr) { ifr.hidden = false; if (empty) empty.hidden = true; if (ifr.getAttribute('src') !== abs) ifr.setAttribute('src', abs); }
+      if (frame) frame.classList.add('is-live');
+    }
+  }
+  function bcClosePreview() {
+    const ifr = $('#bc-preview-iframe');
+    if (ifr) { ifr.hidden = true; ifr.removeAttribute('src'); }
+    const empty = $('#bc-preview-empty'); if (empty) empty.hidden = false;
+    const frame = $('#bc-preview-frame'); if (frame) frame.classList.remove('is-live');
+  }
+  async function loadBcRooms(manual = false) {
+    bcRoomsStatus = 'loading'; bcRoomsErr = '';
+    renderBcRooms();
+    let quick = [];
+    try { quick = await listActiveRooms(8); } catch (e) { bcRoomsErr = (e && e.message) || 'network'; }
+    if (!root.isConnected) return;
+    const quickRows = quick.map((r) => ({
+      source: 'quick', code: r.code, mode: r.mode, space: r.space, status: r.status,
+      participants: (r.participants || []).length, ts: r.updatedAt || r.createdAt || 0,
+    }));
+    const tournRows = listTournaments().slice(0, 6).map((r2) => ({
+      source: 'tourn', code: r2.code, mode: r2.mode, space: r2.space, status: r2.status,
+      participants: (r2.participants || []).length, ts: r2.createdAt || 0,
+    }));
+    const seen = new Set();
+    bcRooms = [...quickRows, ...tournRows].filter((r) => { if (!r.code || seen.has(r.code)) return false; seen.add(r.code); return true; });
+    const rank = (s) => (s === 'live' ? 0 : s === 'ready' ? 1 : 2);
+    bcRooms.sort((a, b) => (rank(a.status) - rank(b.status)) || (b.ts - a.ts));
+    bcRoomsStatus = 'done';
+    renderBcRooms();
+    updateBcBadges();
+    if (manual) toast(t('방 목록을 새로 불러왔어요.'), 'ok');
+  }
+  function ensureBroadcastCenter() {
+    if (bcInit) return;
+    bcInit = true;
+    renderBcCards();
+    renderBcRecent();
+    bcSelect('#/broadcast', t('간편 대결 시연 미리보기'), { preview: false });
+    loadBcRooms();
+    const form = $('#bc-code-form');
+    const input = $('#bc-code-input');
+    if (input) input.addEventListener('input', () => { input.value = input.value.replace(/\D/g, '').slice(0, 4); });
+    if (form) form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const code = (input.value || '').replace(/\D/g, '').slice(0, 4);
+      if (!/^\d{4}$/.test(code)) { toast(t('4자리 숫자 방 코드를 입력해 주세요'), 'err'); input.focus(); return; }
+      bcAddRecent(code); renderBcRecent();
+      const url = `#/broadcast?code=${code}`;
+      bcSelect(url, `#${code} · 16:9 LIVE`, { preview: true });
+      window.open(bcAbs(url), '_blank', 'noopener');
+      toast(t('📺 16:9 중계 화면을 새 탭에서 열어요!'), 'ok');
+    });
+    $('#bc-refresh')?.addEventListener('click', () => loadBcRooms(true));
+    $('#bc-preview-close')?.addEventListener('click', bcClosePreview);
+    $('#bc-qr-copy')?.addEventListener('click', async () => {
+      const url = ($('#bc-qr-url')?.textContent) || bcAbs(bcSelectedUrl);
+      await copyText(url);
+      toast(t('관전 링크를 복사했어요!'), 'ok');
+    });
+    const bcWrap = $('#adm-tab-broadcast');
+    bcWrap?.addEventListener('click', (e) => {
+      const prevBtn = e.target.closest('[data-bc-preview]');
+      if (prevBtn) {
+        const href = prevBtn.getAttribute('data-bc-preview');
+        const label = prevBtn.getAttribute('data-bc-label') || '';
+        bcSelect(href, label, { preview: true });
+        toast(t('16:9 중계 미리보기를 열었어요!'), 'ok');
+        return;
+      }
+      const qrBtn = e.target.closest('[data-bc-qr]');
+      if (qrBtn) {
+        bcSelect(qrBtn.getAttribute('data-bc-qr'), qrBtn.getAttribute('data-bc-label') || '', { preview: false });
+        $('#bc-qr-box')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      const rec = e.target.closest('[data-bc-recent]');
+      if (rec && input) { input.value = rec.getAttribute('data-bc-recent'); input.focus(); }
+    });
+    bcCheckTimer = setInterval(() => { if (tab === 'broadcast') updateBcBadges(); }, 4000);
+    const offBc = subscribeDokdoBroadcast(() => { if (tab === 'broadcast') updateBcBadges(); });
+    window.__admBroadcastDebug = () => ({
+      rooms: bcRooms, roomsStatus: bcRoomsStatus, roomsErr: bcRoomsErr,
+      selected: bcSelectedUrl,
+      previewSrc: $('#bc-preview-iframe')?.getAttribute('src') || '',
+      qrRendered: !!($('#bc-qr-box') && $('#bc-qr-box').querySelector('svg')),
+      cards: bcCardList().map((c) => ({ id: c.id, live: bcLiveOf(c), href: c.href })),
+      external: { ...BC_EXT_CHECK },
+    });
+    bcCleanup = () => {
+      if (bcCheckTimer) { clearInterval(bcCheckTimer); bcCheckTimer = null; }
+      try { offBc(); } catch (_) {}
+      if (typeof window !== 'undefined') { try { delete window.__admBroadcastDebug; } catch (_) { window.__admBroadcastDebug = null; } }
+    };
+  }
+
   render();
   offStore = onStoreChange(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(render); });
-  app.setDebug({ admin: () => ({ includeDemo, tab, kpi: JSON.parse(root.dataset.kpi || '{}'), venues: JSON.parse(root.dataset.venues || '{}') }) });
+  app.setDebug({ admin: () => ({ includeDemo, tab, kpi: JSON.parse(root.dataset.kpi || '{}'), venues: JSON.parse(root.dataset.venues || '{}'), broadcast: typeof window.__admBroadcastDebug === 'function' ? window.__admBroadcastDebug() : null }) });
   // 샘플 데이터 요약(국가·코스·평균 플레이·정답률) + 초기화
   function renderDemoStrip() {
     const box = document.getElementById('adm-demo-strip');
@@ -419,7 +719,7 @@ function mountDashboard(root, app, params = {}) {
     toast('샘플 데이터를 다시 채웠어요', 'ok');
     renderDemoStrip();
   });
-  return () => { if (offStore) offStore(); cancelAnimationFrame(raf); };
+  return () => { if (offStore) offStore(); cancelAnimationFrame(raf); if (bcCleanup) { try { bcCleanup(); } catch (_) {} bcCleanup = null; } };
 }
 
 /* =====================================================================
