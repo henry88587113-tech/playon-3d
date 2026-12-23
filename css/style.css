@@ -2722,7 +2722,7 @@ body.vmode-voice #toast-wrap { bottom: 120px; }
    2026-12-23 ✈️ 인천공항 터미널 실내 3D 방탈출 (독도는 한글땅 1호 · 인천공항 출발)
    ========================================================================== */
 .dg[data-mode="terminal"] #dg-canvas{display:block}
-.dg[data-mode="terminal"]{overflow:hidden;height:100vh}
+.dg[data-mode="terminal"]{overflow:hidden;height:100vh;height:100dvh}
 .dg-term-progress{position:absolute;left:50%;top:58px;transform:translateX(-50%);display:flex;align-items:center;gap:3px;background:rgba(8,20,42,.86);border:1px solid rgba(130,200,255,.35);border-radius:999px;padding:5px 9px;z-index:26;max-width:94vw}
 .dg-term-step{display:inline-flex;align-items:center;gap:4px;font-weight:900;font-size:12.5px;color:#cfe3ff;background:rgba(255,255,255,.10);border:2px solid rgba(255,255,255,.16);border-radius:999px;padding:3px 9px;white-space:nowrap}
 .dg-term-step .dgts-no{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 2px;border-radius:999px;background:rgba(255,255,255,.18);font-size:11px;font-style:normal}
@@ -2733,6 +2733,7 @@ body.vmode-voice #toast-wrap { bottom: 120px; }
 .dg-term-sep{font-style:normal;color:#7fa8e6;font-weight:900;font-size:15px}
 .dg-term-guide{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);background:rgba(6,18,40,.86);border:1px solid rgba(130,200,255,.28);color:#fff;font-weight:800;font-size:15px;border-radius:16px;padding:8px 18px;max-width:92vw;text-align:center;line-height:1.42;z-index:26;word-break:keep-all}
 .dg-term-guide b{color:#ffe066}
+.dg-term-guide[hidden]{display:none}
 .dg-term-prompt{position:absolute;left:50%;bottom:112px;transform:translateX(-50%);z-index:28;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:4px solid #fff;background:linear-gradient(135deg,#2370ee,#16b4e8);color:#fff;border-radius:28px;padding:14px 34px;font-family:inherit;font-weight:900;cursor:pointer;box-shadow:0 18px 42px rgba(6,30,90,.55),0 0 0 6px rgba(95,200,255,.22);animation:termBounce 1.05s ease-in-out infinite;max-width:94vw}
 .dg-term-prompt .tp-main{font-size:clamp(19px,2.4vw,24px);line-height:1.25;letter-spacing:-.01em;white-space:nowrap}
 .dg-term-prompt .tp-sub{font-size:13.5px;font-weight:800;opacity:.95;color:#d9f0ff}
@@ -2770,17 +2771,20 @@ body.vmode-voice #toast-wrap { bottom: 120px; }
 .tq-close{background:#eef2f9;border:none;border-radius:12px;padding:9px 16px;font-weight:800;font-size:14px;color:#41527a;cursor:pointer;font-family:inherit}
 
 @media (max-width:760px){
+  /* 2026-12-23 terminal2: 모바일에서는 제목 알약을 숨기고(진행 배지와 겹침 제거) 2줄 HUD로 정리 */
+  .dg-term-hud .dg-venue-title{display:none}
   .dg-term-progress{top:54px;padding:4px 6px;gap:2px}
   .dg-term-step{padding:2px 6px;font-size:11px}
   .dg-term-step .dgts-tx{display:none}
   .dg-term-step.cur .dgts-tx{display:inline}
   .dg-term-guide{bottom:258px;font-size:12.8px;padding:6px 10px;max-width:calc(100vw - 20px)}
   .dg-term-guide .dg-term-sub{display:none}
-  .dg-term-prompt{bottom:170px;padding:11px 18px;border-radius:24px}
+  .dg-term-prompt{bottom:186px;padding:11px 18px;border-radius:24px}
   .dg-term-prompt .tp-main{font-size:17.5px}
   .dg-term-prompt .tp-sub{font-size:12px}
   .dg-term-legend{display:none}
-  .dg-term-hud .world-joy{left:12px;bottom:20px}
+  /* 조이스틱 '이동' 글자가 폰 하단(주소창·홈 인디케이터)에 잘리지 않도록 여유 있게 올림 */
+  .dg-term-hud .world-joy{left:12px;bottom:calc(48px + env(safe-area-inset-bottom, 0px))}
   .modal-term-q{padding:16px 14px 14px}
   .tq-question{font-size:18.5px}
   .tq-opt{min-height:54px;font-size:16.5px;padding:9px 12px}

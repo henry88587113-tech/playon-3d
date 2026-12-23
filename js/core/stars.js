@@ -2,7 +2,7 @@
 // · 별 3개: [성공] + 완료 시간 · 게임 점수 · 퀴즈 정확도 기준 (난이도마다 기준이 달라요)
 // · 난이도: 쉬움 / 보통 / 어려움 — 게임 시작 전 게이트에서 선택, 게임별 마지막 선택을 기억합니다
 // · 최고 기록: 게임별 · 난이도별 최고 별/점수를 브라우저(localStorage)에 저장합니다 (0원 · 서버 없음)
-import { t } from './i18n.js?v=20261223-terminal1';
+import { t } from './i18n.js?v=20261223-terminal2';
 
 export const DIFFS = ['easy', 'normal', 'hard'];
 export const DIFF_KO = { easy: '쉬움', normal: '보통', hard: '어려움' };

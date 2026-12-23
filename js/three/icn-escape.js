@@ -4,9 +4,9 @@
 //   면세점·편의점 진열대, 여행 캐리어·벤치, 탑승구 Gate 1025 · 독도행, 남산타워 실내관 포털까지 절차적 생성.
 // · 문 1~5: 잠겨 있을 때는 두 짝 유리문이 닫혀 있고, unlock() 하면 부드럽게 양옆으로 열립니다.
 // · 바닥 불빛 화살표(빛나는 쉐브론)가 지금 가야 할 문까지의 길을 안내합니다.
-import { THREE, canvasTex, makeLabelSprite } from './engine.js?v=20261223-terminal1';
-import { t } from '../core/i18n.js?v=20261223-terminal1';
-import { ICN_HALL, ICN_ZONES, ICN_DOORS } from '../data/icn-escape.js?v=20261223-terminal1';
+import { THREE, canvasTex, makeLabelSprite } from './engine.js?v=20261223-terminal2';
+import { t } from '../core/i18n.js?v=20261223-terminal2';
+import { ICN_HALL, ICN_ZONES, ICN_DOORS } from '../data/icn-escape.js?v=20261223-terminal2';
 
 const FONT = '"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","NanumGothic",sans-serif';
 const FONT_EN = '"Pretendard","Helvetica Neue",Arial,"Noto Sans",sans-serif';
@@ -696,17 +696,18 @@ export function buildIcnTerminal() {
     fidsTex.needsUpdate = true;
   }
   drawFids(0);
+  // 2026-12-23 terminal2: 천장에 매달려 있던 대형 전광판이 3인칭 카메라와 아바타·문 사이를 가로막던 문제 수리
+  //   → 복도 중앙을 비우고 오른쪽 벽면(x=+9.72)에 벽걸이형으로 부착(복도와 문 전체가 항상 시원하게 보임)
   const fids = new THREE.Group();
-  fids.add(B(11.7, 3.75, 0.34, matDark, 0, 4.52, -0.16));
-  const fidsScreen = PL(11.25, 3.42, new THREE.MeshBasicMaterial({ map: fidsTex }), 0, 4.52, 0.025, { noCast: true });
+  fids.add(B(10.44, 3.36, 0.3, matDark, 0, 0, -0.16));
+  const fidsScreen = PL(10.2, 3.30, new THREE.MeshBasicMaterial({ map: fidsTex }), 0, 0, 0.02, { noCast: true });
   fids.add(fidsScreen);
-  // 지지 기둥 2개
-  [-5.85, 5.85].forEach((x) => fids.add(B(0.34, 2.9, 0.34, matSteelDark, x, 1.45, -0.16)));
-  fids.position.set(0, 0, -11.75);
-  root.add(fids);
   // 전광판 위/아래 LED 테두리 라인
-  root.add(B(11.9, 0.07, 0.4, basic('#38c8ff'), 0, 2.76, -11.9, { noCast: true }));
-  root.add(B(11.9, 0.07, 0.4, basic('#38c8ff'), 0, 6.28, -11.9, { noCast: true }));
+  fids.add(B(10.5, 0.06, 0.34, basic('#38c8ff'), 0, 1.72, 0.02, { noCast: true }));
+  fids.add(B(10.5, 0.06, 0.34, basic('#38c8ff'), 0, -1.72, 0.02, { noCast: true }));
+  fids.position.set(9.72, 3.55, -11.5);
+  fids.rotation.y = -Math.PI / 2; // 화면이 복도 중앙(-X)을 향하도록 오른쪽 벽에 부착
+  root.add(fids);
 
   // (b) 공항 대기 벤치 (4인석) — 좌우 4개
   function airportSeats(n = 4) {
@@ -744,7 +745,7 @@ export function buildIcnTerminal() {
   [-1.05, 1.05].forEach((x) => plane.add(CY(0.14, 0.14, 0.5, 10, matSteelDark, x, -0.18, -0.15, { rx: Math.PI / 2 })));
   plane.add(B(2.6, 0.02, 0.07, matPlaneBlue, 0, 0.06, -0.2));
   plane.add(CY(0.012, 0.012, 1.2, 5, matSteelDark, 0, 0.85, 0.1, { noCast: true }));
-  plane.position.set(-3.9, 5.0, -8.3); plane.rotation.y = 0.42; plane.scale.setScalar(0.82);
+  plane.position.set(-3.9, 5.5, -8.3); plane.rotation.y = 0.42; plane.scale.setScalar(0.82);
   root.add(plane);
 
   // (d) 공항 안내 토템 (오른쪽, 터미널 지도)
@@ -829,7 +830,8 @@ export function buildIcnTerminal() {
     root.add(g);
   }
   addPoster('namsan', -9.72, 3.25, -10.2, 2.5, 3.1, Math.PI / 2);
-  addPoster('hangang', 9.72, 3.25, -10.2, 2.5, 3.1, -Math.PI / 2);
+  // 한강 포스터는 벽걸이 전광판이 들어간 오른쪽 벽에서 왼쪽 벽 앞쪽(z=-14.6)으로 이동
+  addPoster('hangang', -9.72, 3.25, -14.6, 2.5, 3.1, Math.PI / 2);
 
   // (f) 매다는 사인 (탑승구 1025 →)
   hangingSign(signTex(['탑승구 Gate 1025  →', '독도행 To Dokdo']), 0, 5.72, -7.2, 4.8, 0.84);
@@ -860,7 +862,8 @@ export function buildIcnTerminal() {
     return g;
   }
   makeSecurityArch(-6.2, -21.0);
-  makeSecurityArch(0, -21.0, 1.9); // 중앙 아치: 좌우 두 줄 화살표(x=±1.35)가 그대로 통과하도록 넓게
+  // 2026-12-23 terminal2: 복도 한가운데 아치(x=0)는 3인칭 카메라와 아바타 사이를 가로질러(상단 크로스바·표시창·간판이 아바타 머리를 가림)
+  //   좌우 검색대 아치 2대만 유지 — 가운데 불빛 화살표 통로(x=±1.35) 시야가 100% 열려 있습니다.
   makeSecurityArch(6.2, -21.0);
 
   // 바닥 노란/검정 안전 스트라이프 (아치 앞)
@@ -1320,8 +1323,7 @@ export function buildIcnTerminal() {
   boxCol(-7.2, 0.5, 0.9, 4.5);       // 체크인 카운터 3개
   boxCol(7.85, 2.1, 0.55, 3.1);      // 셀프 체크인 키오스크
   boxCol(5.1, 3.3, 0.85, 1.3);       // 카트 + 캐리어
-  // 구역 2
-  colliders.push({ x: -5.85, z: -11.9, r: 0.45 }, { x: 5.85, z: -11.9, r: 0.45 }); // FIDS 기둥
+  // 구역 2 (전광판을 오른쪽 벽면으로 옮겨 기둥 충돌체 없음)
   [[-6.6, -9.2], [-6.6, -14.6], [6.6, -9.2], [6.6, -14.6]].forEach(([x, z]) => boxCol(x, z, 0.52, 1.5));
   boxCol(4.7, -15.2, 0.5, 0.35);     // 안내 토템
   // 구역 3
@@ -1369,7 +1371,7 @@ export function buildIcnTerminal() {
       if (bag.position.z < -1.2) bag.position.z = 2.5;
     });
     // 매달린 비행기 살랑살랑
-    plane.position.y = 5.0 + Math.sin(time * 0.9) * 0.07;
+    plane.position.y = 5.5 + Math.sin(time * 0.9) * 0.07;
     plane.rotation.z = Math.sin(time * 0.7) * 0.05;
 
     // FIDS 전광판 갱신 (약 8fps)

@@ -2,38 +2,38 @@
 // "당신은 어디서 출발하시겠습니까?" (인천공항 ✈️ · 제주도 🍊 · 부산 🌊)
 //   → 3개 구간: 이동 수단 → 관광지 → 미니게임(계단 오르기 · 방탈출 · 박 터뜨리기 · 장애물 · 달리기 · 계주) → 한국 상식 3문제 → [나가기 · 다음 관광지로] → …
 //   → 울릉도 → 독도 최종 행사장(3D: 메인 무대 + LED, 로고 자리, 집결 광장, 홍보관, 포토존, 인증서 발급소)
-import { THREE, createStage } from '../three/engine.js?v=20261223-terminal1';
-import { mountOwnerGuard } from '../core/admin-guard.js?v=20261223-terminal1';
-import { buildWorld } from '../three/worlds.js?v=20261223-terminal1';
-import { createAvatar } from '../three/avatar.js?v=20261223-terminal1';
-import { DOKDO_COURSES, COURSE_MAP, COUNTRIES, DOKDO_FACTS, LICENSE_INFO, DOKDO_ROOM_CODE } from '../data/dokdo-global.js?v=20261223-terminal1';
-import { BUILTIN_QUESTIONS, PLACE_LABEL } from '../data/questions.js?v=20261223-terminal1';
-import { GAME_MAP } from '../data/games.js?v=20261223-terminal1';
+import { THREE, createStage } from '../three/engine.js?v=20261223-terminal2';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261223-terminal2';
+import { buildWorld } from '../three/worlds.js?v=20261223-terminal2';
+import { createAvatar } from '../three/avatar.js?v=20261223-terminal2';
+import { DOKDO_COURSES, COURSE_MAP, COUNTRIES, DOKDO_FACTS, LICENSE_INFO, DOKDO_ROOM_CODE } from '../data/dokdo-global.js?v=20261223-terminal2';
+import { BUILTIN_QUESTIONS, PLACE_LABEL } from '../data/questions.js?v=20261223-terminal2';
+import { GAME_MAP } from '../data/games.js?v=20261223-terminal2';
 import {
   getProfile, getLogos, saveLogo, clearLogo, getDokdoPlayer, startDokdoCourse, recordDokdoMission,
   courseComplete, recordDokdoArrival, issueDokdoCertificate, recordGame, recordSession, recordVisit, getDokdoStats, getCustomQuestions,
-} from '../core/store.js?v=20261223-terminal1';
-import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261223-terminal1';
-import { toast, esc, openModal, closeModal, isModalOpen, fmtDate } from '../core/ui.js?v=20261223-terminal1';
-import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261223-terminal1';
-import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261223-terminal1';
-import { drawTaegeukgi } from '../core/flags.js?v=20261223-terminal1';
-import { createRun100 } from '../games/run100.js?v=20261223-terminal1';
-import { createHurdle } from '../games/hurdle.js?v=20261223-terminal1';
-import { createRelay } from '../games/relay.js?v=20261223-terminal1';
-import { createGourd } from '../games/gourd.js?v=20261223-terminal1';
-import { createEscape } from '../games/escape.js?v=20261223-terminal1';
-import { createCooking } from '../games/cooking.js?v=20261223-terminal1';
-import { createConvenience } from '../games/convenience.js?v=20261223-terminal1';
-import { createBasketball } from '../games/basketball.js?v=20261223-terminal1';
-import { createSoccer } from '../games/soccer.js?v=20261223-terminal1';
-import { createSwimming } from '../games/swimming.js?v=20261223-terminal1';
-import { createBowling } from '../games/bowling.js?v=20261223-terminal1';
-import { createClimb } from '../games/climb.js?v=20261223-terminal1';
-import { buildTravelScene } from '../three/landmarks.js?v=20261223-terminal1';
-import { buildIcnTerminal } from '../three/icn-escape.js?v=20261223-terminal1';
-import { ICN_DOORS, ICN_ZONES } from '../data/icn-escape.js?v=20261223-terminal1';
-import { t, tf } from '../core/i18n.js?v=20261223-terminal1';
+} from '../core/store.js?v=20261223-terminal2';
+import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261223-terminal2';
+import { toast, esc, openModal, closeModal, isModalOpen, fmtDate } from '../core/ui.js?v=20261223-terminal2';
+import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261223-terminal2';
+import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261223-terminal2';
+import { drawTaegeukgi } from '../core/flags.js?v=20261223-terminal2';
+import { createRun100 } from '../games/run100.js?v=20261223-terminal2';
+import { createHurdle } from '../games/hurdle.js?v=20261223-terminal2';
+import { createRelay } from '../games/relay.js?v=20261223-terminal2';
+import { createGourd } from '../games/gourd.js?v=20261223-terminal2';
+import { createEscape } from '../games/escape.js?v=20261223-terminal2';
+import { createCooking } from '../games/cooking.js?v=20261223-terminal2';
+import { createConvenience } from '../games/convenience.js?v=20261223-terminal2';
+import { createBasketball } from '../games/basketball.js?v=20261223-terminal2';
+import { createSoccer } from '../games/soccer.js?v=20261223-terminal2';
+import { createSwimming } from '../games/swimming.js?v=20261223-terminal2';
+import { createBowling } from '../games/bowling.js?v=20261223-terminal2';
+import { createClimb } from '../games/climb.js?v=20261223-terminal2';
+import { buildTravelScene } from '../three/landmarks.js?v=20261223-terminal2';
+import { buildIcnTerminal } from '../three/icn-escape.js?v=20261223-terminal2';
+import { ICN_DOORS, ICN_ZONES } from '../data/icn-escape.js?v=20261223-terminal2';
+import { t, tf } from '../core/i18n.js?v=20261223-terminal2';
 
 const GAME_FACTORY = { run100: createRun100, hurdle: createHurdle, relay: createRelay, gourd: createGourd, escape: createEscape, climb: createClimb, cooking: createCooking, convenience: createConvenience, basketball: createBasketball, soccer: createSoccer, swimming: createSwimming, bowling: createBowling };
 const countryOf = (code) => COUNTRIES.find((c) => c.code === code) || COUNTRIES[0];
@@ -1081,7 +1081,11 @@ export function mountDokdoGlobal(root, app) {
 
   function updateTermPrompt() {
     const pe = $('#dg-term-prompt'); if (!pe) return;
+    const guide = $('#dg-term-guide');
     const near = termNear;
+    // 2026-12-23 terminal2: 파란 [문 열기 · 문제 풀기] / [포털] 버튼이 떠 있을 때는 검은 '지금 갈 곳' 안내를 자동으로 숨겨
+    //   두 배지가 서로 겹치거나 아바타를 가리지 않게 한다 (버튼이 사라지면 안내가 다시 보임)
+    if (guide) guide.hidden = !!near;
     if (!near) { pe.hidden = true; return; }
     pe.hidden = false;
     if (near.kind === 'door') {
@@ -1200,6 +1204,8 @@ export function mountDokdoGlobal(root, app) {
     cam.position.y += (3.85 - cam.position.y) * Math.min(1, dt * 5);
     cam.position.z += (termPos.z + 8.6 - cam.position.z) * Math.min(1, dt * 5);
     cam.lookAt(termPos.x * 0.65, 1.75, termPos.z - 2.0);
+    // 문 상태등 발광 헤일로(스프라이트)가 카메라 바로 앞을 지날 때 화면을 가리지 않도록 가까우면 숨깁니다.
+    if (termWorld.doors) termWorld.doors.forEach((d) => { if (d.halo) d.halo.visible = Math.abs(cam.position.z - d.halo.position.z) > 2.2; });
     // 플레이어 주변을 밝히는 실내 조명도 함께 따라옵니다.
     if (termWorld.playerLight) termWorld.playerLight.position.set(termPos.x, 5.3, termPos.z - 1.2);
     termWorld.update(dt, t);
