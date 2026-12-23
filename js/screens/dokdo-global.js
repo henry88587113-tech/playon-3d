@@ -2,38 +2,40 @@
 // "당신은 어디서 출발하시겠습니까?" (인천공항 ✈️ · 제주도 🍊 · 부산 🌊)
 //   → 3개 구간: 이동 수단 → 관광지 → 미니게임(계단 오르기 · 방탈출 · 박 터뜨리기 · 장애물 · 달리기 · 계주) → 한국 상식 3문제 → [나가기 · 다음 관광지로] → …
 //   → 울릉도 → 독도 최종 행사장(3D: 메인 무대 + LED, 로고 자리, 집결 광장, 홍보관, 포토존, 인증서 발급소)
-import { THREE, createStage } from '../three/engine.js?v=20261223-terminal2';
-import { mountOwnerGuard } from '../core/admin-guard.js?v=20261223-terminal2';
-import { buildWorld } from '../three/worlds.js?v=20261223-terminal2';
-import { createAvatar } from '../three/avatar.js?v=20261223-terminal2';
-import { DOKDO_COURSES, COURSE_MAP, COUNTRIES, DOKDO_FACTS, LICENSE_INFO, DOKDO_ROOM_CODE } from '../data/dokdo-global.js?v=20261223-terminal2';
-import { BUILTIN_QUESTIONS, PLACE_LABEL } from '../data/questions.js?v=20261223-terminal2';
-import { GAME_MAP } from '../data/games.js?v=20261223-terminal2';
+import { THREE, createStage } from '../three/engine.js?v=20261223-namsan1';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261223-namsan1';
+import { buildWorld } from '../three/worlds.js?v=20261223-namsan1';
+import { createAvatar } from '../three/avatar.js?v=20261223-namsan1';
+import { DOKDO_COURSES, COURSE_MAP, COUNTRIES, DOKDO_FACTS, LICENSE_INFO, DOKDO_ROOM_CODE } from '../data/dokdo-global.js?v=20261223-namsan1';
+import { BUILTIN_QUESTIONS, PLACE_LABEL } from '../data/questions.js?v=20261223-namsan1';
+import { GAME_MAP } from '../data/games.js?v=20261223-namsan1';
 import {
   getProfile, getLogos, saveLogo, clearLogo, getDokdoPlayer, startDokdoCourse, recordDokdoMission,
   courseComplete, recordDokdoArrival, issueDokdoCertificate, recordGame, recordSession, recordVisit, getDokdoStats, getCustomQuestions,
-} from '../core/store.js?v=20261223-terminal2';
-import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261223-terminal2';
-import { toast, esc, openModal, closeModal, isModalOpen, fmtDate } from '../core/ui.js?v=20261223-terminal2';
-import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261223-terminal2';
-import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261223-terminal2';
-import { drawTaegeukgi } from '../core/flags.js?v=20261223-terminal2';
-import { createRun100 } from '../games/run100.js?v=20261223-terminal2';
-import { createHurdle } from '../games/hurdle.js?v=20261223-terminal2';
-import { createRelay } from '../games/relay.js?v=20261223-terminal2';
-import { createGourd } from '../games/gourd.js?v=20261223-terminal2';
-import { createEscape } from '../games/escape.js?v=20261223-terminal2';
-import { createCooking } from '../games/cooking.js?v=20261223-terminal2';
-import { createConvenience } from '../games/convenience.js?v=20261223-terminal2';
-import { createBasketball } from '../games/basketball.js?v=20261223-terminal2';
-import { createSoccer } from '../games/soccer.js?v=20261223-terminal2';
-import { createSwimming } from '../games/swimming.js?v=20261223-terminal2';
-import { createBowling } from '../games/bowling.js?v=20261223-terminal2';
-import { createClimb } from '../games/climb.js?v=20261223-terminal2';
-import { buildTravelScene } from '../three/landmarks.js?v=20261223-terminal2';
-import { buildIcnTerminal } from '../three/icn-escape.js?v=20261223-terminal2';
-import { ICN_DOORS, ICN_ZONES } from '../data/icn-escape.js?v=20261223-terminal2';
-import { t, tf } from '../core/i18n.js?v=20261223-terminal2';
+} from '../core/store.js?v=20261223-namsan1';
+import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261223-namsan1';
+import { toast, esc, openModal, closeModal, isModalOpen, fmtDate } from '../core/ui.js?v=20261223-namsan1';
+import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261223-namsan1';
+import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261223-namsan1';
+import { drawTaegeukgi } from '../core/flags.js?v=20261223-namsan1';
+import { createRun100 } from '../games/run100.js?v=20261223-namsan1';
+import { createHurdle } from '../games/hurdle.js?v=20261223-namsan1';
+import { createRelay } from '../games/relay.js?v=20261223-namsan1';
+import { createGourd } from '../games/gourd.js?v=20261223-namsan1';
+import { createEscape } from '../games/escape.js?v=20261223-namsan1';
+import { createCooking } from '../games/cooking.js?v=20261223-namsan1';
+import { createConvenience } from '../games/convenience.js?v=20261223-namsan1';
+import { createBasketball } from '../games/basketball.js?v=20261223-namsan1';
+import { createSoccer } from '../games/soccer.js?v=20261223-namsan1';
+import { createSwimming } from '../games/swimming.js?v=20261223-namsan1';
+import { createBowling } from '../games/bowling.js?v=20261223-namsan1';
+import { createClimb } from '../games/climb.js?v=20261223-namsan1';
+import { buildTravelScene } from '../three/landmarks.js?v=20261223-namsan1';
+import { buildIcnTerminal } from '../three/icn-escape.js?v=20261223-namsan1';
+import { ICN_DOORS, ICN_ZONES } from '../data/icn-escape.js?v=20261223-namsan1';
+import { buildNamsanTower } from '../three/namsan-escape.js?v=20261223-namsan1';
+import { NAMSAN_DOORS, NAMSAN_ZONES, NAMSAN_PORTAL } from '../data/namsan-escape.js?v=20261223-namsan1';
+import { t, tf, getLang } from '../core/i18n.js?v=20261223-namsan1';
 
 const GAME_FACTORY = { run100: createRun100, hurdle: createHurdle, relay: createRelay, gourd: createGourd, escape: createEscape, climb: createClimb, cooking: createCooking, convenience: createConvenience, basketball: createBasketball, soccer: createSoccer, swimming: createSwimming, bowling: createBowling };
 const countryOf = (code) => COUNTRIES.find((c) => c.code === code) || COUNTRIES[0];
@@ -106,6 +108,16 @@ export function mountDokdoGlobal(root, app) {
   let termEnvSaved = null;
   let termQuizBusy = false;
   let termTicks = 0;
+  // 🗼 남산타워 전망대 실내 미로형 3D 방탈출(2호) 상태
+  let namWorld = null; let namAvatar = null; let namActive = false;
+  const namPos = { x: 0, z: 3.6, y: 0, vy: 0, facing: Math.PI, speed: 0 };
+  let namDoorIdx = 0; // 다음에 열 문 (0~4), 5면 문 5개 모두 통과 → 경복궁 포털
+  const namOpened = [false, false, false, false, false];
+  let namNear = null; // { kind: 'door', idx } | { kind: 'portal' }
+  let namEnvSaved = null;
+  let namQuizBusy = false;
+  let namTicks = 0;
+  let namOverview = false;
 
   root.innerHTML = `
   <div class="dg notranslate" translate="no" data-mode="select">
@@ -235,6 +247,20 @@ export function mountDokdoGlobal(root, app) {
       <div class="dg-term-legend">🕹 조이스틱 · WASD/방향키로 이동 · 빛나는 바닥 화살표를 따라가세요!</div>
     </div>
 
+    <!-- 🗼 남산타워 전망대 실내 미로형 3D 방탈출 HUD (2호) -->
+    <div class="dg-venue-hud dg-term-hud" id="dg-nam-hud" hidden>
+      <header class="dg-venue-top">
+        <button type="button" class="w-chip" id="dg-nam-back">← 다른 출발지 고르기</button>
+        <div class="dg-venue-title" id="dg-nam-title">🗼 남산타워 전망대 실내 3D 방탈출</div>
+        <div class="dg-venue-right"><span class="w-chip" id="dg-nam-player">🧑 ${esc(name)}</span></div>
+      </header>
+      <div class="dg-term-progress" id="dg-nam-progress"></div>
+      <div class="dg-term-guide" id="dg-nam-guide"></div>
+      <button type="button" class="dg-term-prompt" id="dg-nam-prompt" hidden></button>
+      <div class="world-joy" id="dg-nam-joy"><div class="joy-ring"><div class="joy-knob" id="dg-nam-joy-knob"></div></div><span class="joy-hint">이동</span></div>
+      <div class="dg-term-legend">🕹 조이스틱 · WASD/방향키로 이동 · 빛나는 바닥 화살표를 따라가세요!</div>
+    </div>
+
     <input type="file" id="dg-logo-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
     <div class="world-fade" id="dg-fade"></div>
   </div>`;
@@ -255,6 +281,7 @@ export function mountDokdoGlobal(root, app) {
     $('#dg-course').hidden = m !== 'course';
     $('#dg-venue-hud').hidden = m !== 'venue';
     $('#dg-term-hud').hidden = m !== 'terminal';
+    $('#dg-nam-hud').hidden = m !== 'namsan';
     $('#dg-play-hud').hidden = m !== 'play';
     $('#dg-travel').hidden = m !== 'travel';
     $('#dg-scroll').style.display = m === 'select' || m === 'course' ? '' : 'none';
@@ -476,6 +503,7 @@ export function mountDokdoGlobal(root, app) {
           updateJourneyFill();
         } else if (mode === 'venue' && venueWorld) venueUpdate(dt, t);
         else if (mode === 'terminal' && termWorld) termUpdate(dt, t);
+        else if (mode === 'namsan' && namWorld) namsanUpdate(dt, t);
         else if (mode === 'travel' && travelWorld) {
           travelWorld.update(dt, t);
           const cam = stage.camera; const a = Math.sin(t * 0.16) * 0.45;
@@ -493,19 +521,20 @@ export function mountDokdoGlobal(root, app) {
     const inEscape = mode === 'play' && game && game.id === 'escape';
     if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
       if (mode === 'play' && !inEscape) return;
-      if (mode !== 'play' && mode !== 'venue' && mode !== 'terminal') return;
+      if (mode !== 'play' && mode !== 'venue' && mode !== 'terminal' && mode !== 'namsan') return;
       keys.add(e.code); e.preventDefault();
     } else if (e.code === 'Space') {
       if (mode === 'venue') { jumpQueued = true; e.preventDefault(); }
     } else if (e.code === 'KeyE' || e.code === 'Enter') {
       if (mode === 'venue') { venueInteract(); }
       else if (mode === 'terminal') { termInteract(); }
+      else if (mode === 'namsan') { namsanInteract(); }
     }
   };
   const onKeyUp = (e) => keys.delete(e.code);
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
-  const onResize = () => { if (stage && (mode === 'play' || mode === 'venue' || mode === 'terminal')) { try { stage.resize(); } catch (_) {} } };
+  const onResize = () => { if (stage && (mode === 'play' || mode === 'venue' || mode === 'terminal' || mode === 'namsan')) { try { stage.resize(); } catch (_) {} } };
   window.addEventListener('resize', onResize);
   let ro = null;
   if (typeof ResizeObserver !== 'undefined') { ro = new ResizeObserver(onResize); ro.observe(canvas.parentElement); }
@@ -538,6 +567,7 @@ export function mountDokdoGlobal(root, app) {
   bindJoystick($('#dg-joy'), $('#dg-joy-knob'), { active: false });
   bindJoystick($('#dg-venue-joy'), $('#dg-venue-joy-knob'), { active: false });
   bindJoystick($('#dg-term-joy'), $('#dg-term-joy-knob'), { active: false });
+  bindJoystick($('#dg-nam-joy'), $('#dg-nam-joy-knob'), { active: false });
 
   // ---------------- 여행 HUD (현재 이동 수단 · 관광지 · 진행 바) ----------------
   function updateJourneyHeader() {
@@ -1292,22 +1322,12 @@ export function mountDokdoGlobal(root, app) {
     termRenderHud();
   }
 
-  // 5번 문 통과 → '남산타워 실내관으로 이동!' → 기존 인천 출발 코스(남산타워 A1 → 경복궁 A2 → 울릉도 A3 → 독도 행사장)
+  // 1호 문 5 통과 → '🌀 남산타워 실내관으로 이동!' → 새 2호 '남산타워 전망대 실내 미로형 3D 방탈출관' 입구로 바로 진입!
   function goPortal() {
     if (disposed) return;
     const c = currentCourse || COURSE_MAP.A; currentCourse = c;
     leaveTerminal(false);
-    const idx = currentSegmentIndex();
-    showTravelScene('seoulstation', {
-      transport: t('🚇 전철 타고'), place: t('🗼 서울 남산타워'), ms: 2200,
-      onDone: () => {
-        if (disposed) return;
-        const i2 = currentSegmentIndex();
-        if (i2 < c.missions.length) startMission(c.missions[i2].id);
-        else { renderCourse(); setMode('course'); window.scrollTo(0, 0); }
-      },
-    });
-    toast(t('🗼 남산타워 실내관으로 이동합니다!'), 'ok', 2400);
+    enterNamsan();
   }
 
   $('#dg-term-prompt').addEventListener('click', termInteract);
@@ -1328,6 +1348,307 @@ export function mountDokdoGlobal(root, app) {
       }
       if (dIdx != null && dIdx === termDoorIdx && Math.abs(termPos.z - termWorld.doors[dIdx].z) < 8) { termNear = { kind: 'door', idx: dIdx }; termInteract(); return; }
       if (isPortal && termDoorIdx >= ICN_DOORS.length) { termNear = { kind: 'portal' }; termInteract(); return; }
+    }
+  });
+
+  // ========================================================================
+  // 🗼 독도는 한글땅 2호 — 남산타워 전망대 실내 미로형 3D 방탈출
+  //   미로(벽·코너·테마 벽지)를 걸어 다니며 문 1~5(한국 상식 5문항)를 열고
+  //   → '🌀 경복궁 궁궐 실내관으로 이동!' 포털 → 지금은 기존 인천 코스 다음 단계(A1 등)로 이어집니다.
+  // ========================================================================
+  const NAM_LETTERS = ['A', 'B', 'C', 'D'];
+  const locOf = (o) => { if (!o) return ''; if (typeof o === 'string') return o; const lg = getLang(); return o[lg] || o.ko || ''; };
+
+  function namsanGuideHtml() {
+    if (namDoorIdx >= NAMSAN_DOORS.length) return esc(t('🎉 5개 문을 모두 통과했어요! 빛나는 포털로 가서 경복궁 궁궐 실내관으로 이동하세요!'));
+    const zn = NAMSAN_ZONES[namDoorIdx];
+    return `📍 ${esc(t('지금 갈 곳:'))} <b>🚪 ${esc(t('문'))} ${namDoorIdx + 1} · ${esc(t(zn.name))}</b><br><span class="dg-term-sub">${esc(t('빛나는 바닥 화살표를 따라가세요!'))}</span>`;
+  }
+
+  function namsanRenderHud() {
+    const prog = $('#dg-nam-progress');
+    if (prog) prog.innerHTML = NAMSAN_DOORS.map((d, i) => {
+      const opened = namOpened[i]; const cur = i === namDoorIdx;
+      return `<span class="dg-term-step ${opened ? 'done' : ''} ${cur ? 'cur' : ''}"><span class="dgts-no">${opened ? '✅' : i + 1}</span><span class="dgts-tx">${esc(t('문'))} ${i + 1}</span></span>`;
+    }).join('<i class="dg-term-sep">›</i>');
+    const guide = $('#dg-nam-guide');
+    if (guide) guide.innerHTML = namsanGuideHtml();
+    const pl = $('#dg-nam-player');
+    const ct = countryOf(country);
+    if (pl) pl.textContent = `🧑 ${name} · ${ct.flag} ${t(ct.name)}`;
+    updateNamsanPrompt();
+  }
+
+  function namsanFindNear() {
+    if (!namWorld) return null;
+    if (namDoorIdx < NAMSAN_DOORS.length) {
+      const zDoor = namWorld.doors[namDoorIdx].z;
+      if (namPos.z > zDoor && namPos.z < zDoor + 2.6 && Math.abs(namPos.x) < 3.3) return { kind: 'door', idx: namDoorIdx };
+    } else {
+      const p = namWorld.portal.pos;
+      if (Math.hypot(namPos.x - p.x, namPos.z - p.z) < 3.2) return { kind: 'portal' };
+    }
+    return null;
+  }
+
+  function updateNamsanPrompt() {
+    const pe = $('#dg-nam-prompt'); if (!pe) return;
+    const guide = $('#dg-nam-guide');
+    const near = namNear;
+    // 파란 [문 열기 · 문제 풀기] / [포털] 버튼이 떠 있을 때는 검은 '지금 갈 곳' 안내를 자동으로 숨겨요
+    if (guide) guide.hidden = !!near;
+    if (!near) { pe.hidden = true; return; }
+    pe.hidden = false;
+    if (near.kind === 'door') {
+      const zn = NAMSAN_ZONES[near.idx];
+      pe.style.setProperty('--pc', zn.accent || '#2f7df6');
+      pe.innerHTML = `<span class="tp-main">${esc(t('🚪 문 열기 · 문제 풀기'))}</span><span class="tp-sub">${esc(t('문'))} ${near.idx + 1} / ${NAMSAN_DOORS.length} · ${esc(t(zn.name))}</span>`;
+    } else {
+      pe.style.setProperty('--pc', '#12b7d6');
+      pe.innerHTML = `<span class="tp-main">${esc(t('🌀 경복궁 궁궐 실내관으로 이동!'))}</span><span class="tp-sub">${esc(t('경복궁 궁궐 실내관'))}</span>`;
+    }
+  }
+
+  function namsanDisposeWorld() {
+    if (namAvatar && stage) { try { stage.scene.remove(namAvatar.group); } catch (_) {} }
+    namAvatar = null;
+    if (namWorld && stage) { try { stage.scene.remove(namWorld.group); } catch (_) {} }
+    if (namWorld) { try { namWorld.dispose(); } catch (_) {} }
+    namWorld = null;
+  }
+
+  function enterNamsan() {
+    readParticipant();
+    const c = COURSE_MAP.A; if (!c) return;
+    currentCourse = c;
+    try { cancelQuiz(); } catch (_) {}
+    cleanupGame();
+    clearTimeout(travelTimer);
+    // 1호 터미널 월드가 남아 있으면 정리 (직접 진입 디버그에서도 안전)
+    if (termActive || termWorld) { try { leaveTerminal(false); } catch (_) {} }
+    ensureStage();
+    clearTravelWorld();
+    namsanDisposeWorld();
+    if (venueWorld) { stage.scene.remove(venueWorld.group); if (venueWorld.sky) stage.scene.remove(venueWorld.sky); try { venueWorld.dispose(); } catch (_) {} venueWorld = null; }
+    if (venueAvatar) { stage.scene.remove(venueAvatar.group); venueAvatar = null; }
+    // 월드 + 아바타
+    namWorld = buildNamsanTower();
+    stage.scene.add(namWorld.group);
+    const prof = getProfile();
+    namAvatar = createAvatar(prof.avatar, { name });
+    namAvatar.group.scale.setScalar(1.08);
+    stage.scene.add(namAvatar.group);
+    namPos.x = namWorld.spawn.x; namPos.z = namWorld.spawn.z; namPos.y = 0; namPos.vy = 0; namPos.facing = namWorld.spawn.ry; namPos.speed = 0;
+    namAvatar.group.position.set(namPos.x, 0, namPos.z);
+    namAvatar.group.rotation.y = namPos.facing;
+    namDoorIdx = 0; for (let i = 0; i < namOpened.length; i++) namOpened[i] = false;
+    namNear = null; namQuizBusy = false; namActive = true; namOverview = false;
+    // 밤 야경 실내 조명으로 전환 (기존 조명 값은 저장했다가 나갈 때 복원)
+    namEnvSaved = {
+      fog: stage.scene.fog, env: stage.scene.environment,
+      hemi: stage.hemi.intensity, hemiCol: stage.hemi.color.getHex(), amb: stage.ambient.intensity,
+      sun: stage.sun.intensity, sunCol: stage.sun.color.getHex(), sunCast: stage.sun.castShadow,
+      shadowOn: stage.renderer.shadowMap.enabled,
+    };
+    stage.scene.fog = new THREE.Fog('#0a1226', 22, 80);
+    stage.scene.environment = namWorld.envMap;
+    stage.hemi.color.set('#cfe0ff'); stage.hemi.intensity = 0.72;
+    stage.ambient.intensity = 0.52;
+    stage.sun.color.set('#bcd2ff'); stage.sun.intensity = 0.78;
+    stage.sun.castShadow = false; stage.renderer.shadowMap.enabled = false;
+    stage.sun.position.set(namPos.x + 6, 18, namPos.z + 8); stage.sun.target.position.set(namPos.x, 0, namPos.z - 4);
+    canvas.style.display = 'block';
+    const ttl = $('#dg-nam-title');
+    if (ttl) ttl.innerHTML = `🗼 ${esc(t('남산타워 전망대 실내 3D 방탈출'))}`;
+    namsanRenderHud();
+    const cam = stage.camera;
+    cam.position.set(namPos.x, 3.7, namPos.z + 5.6); cam.lookAt(namPos.x, 2.05, namPos.z - 3.2);
+    setMode('namsan');
+    try { stage.resize(); } catch (_) {}
+    stage.start();
+    window.__namStage = stage; window.__namWorld = namWorld;
+    toast(t('🗼 남산타워 전망대 실내 3D 방탈출에 입장했어요! 바닥 화살표를 따라가세요.'), 'ok', 3200);
+  }
+
+  function leaveNamsan(toSelect = true) {
+    namActive = false; namQuizBusy = false; namNear = null; namOverview = false;
+    keys.clear(); joy.x = 0; joy.y = 0;
+    namsanDisposeWorld();
+    if (namEnvSaved && stage) {
+      stage.scene.fog = namEnvSaved.fog; stage.scene.environment = namEnvSaved.env;
+      stage.hemi.intensity = namEnvSaved.hemi; stage.hemi.color.setHex(namEnvSaved.hemiCol); stage.ambient.intensity = namEnvSaved.amb;
+      stage.sun.intensity = namEnvSaved.sun; stage.sun.color.setHex(namEnvSaved.sunCol); stage.sun.castShadow = namEnvSaved.sunCast;
+      stage.renderer.shadowMap.enabled = namEnvSaved.shadowOn;
+      namEnvSaved = null;
+    }
+    try { stage?.stop(); } catch (_) {}
+    canvas.style.display = 'none';
+    if (toSelect) { setMode('select'); renderSelect(); window.scrollTo(0, 0); }
+  }
+
+  function resolveNamsanCollisions(nx, nz) {
+    const R = 0.62; const cols = namWorld.colliders || [];
+    for (const c of cols) {
+      if (c.doorIdx != null && namOpened[c.doorIdx]) continue;
+      if (c.r != null) { const dx = nx - c.x, dz = nz - c.z, d = Math.hypot(dx, dz), min = c.r + R; if (d < min && d > 0.0001) { nx = c.x + dx / d * min; nz = c.z + dz / d * min; } }
+      else if (c.hw != null) { const dx = nx - c.x, dz = nz - c.z, px = c.hw + R - Math.abs(dx), pz = c.hd + R - Math.abs(dz); if (px > 0 && pz > 0) { if (px < pz) nx = c.x + Math.sign(dx || 1) * (c.hw + R); else nz = c.z + Math.sign(dz || 1) * (c.hd + R); } }
+    }
+    return { x: nx, z: nz };
+  }
+
+  function namsanUpdate(dt, t) {
+    namTicks++;
+    if (!namWorld || !namAvatar) return;
+    if (namQuizBusy && !isModalOpen()) namQuizBusy = false;
+    const paused = isQuizOpen() || isModalOpen();
+    const mv = paused ? { mx: 0, mz: 0 } : getMove();
+    const moving = Math.hypot(mv.mx, mv.mz) > 0.08;
+    const SPEED = 5.6;
+    if (moving) {
+      let nx = namPos.x + mv.mx * SPEED * dt;
+      let nz = namPos.z - mv.mz * SPEED * dt;
+      const res = resolveNamsanCollisions(nx, nz); nx = res.x; nz = res.z;
+      const b = namWorld.bounds;
+      nx = Math.max(b.minX, Math.min(b.maxX, nx)); nz = Math.max(b.minZ, Math.min(b.maxZ, nz));
+      namPos.x = nx; namPos.z = nz;
+      const target = Math.atan2(mv.mx, -mv.mz);
+      let diff = target - namPos.facing; while (diff > Math.PI) diff -= Math.PI * 2; while (diff < -Math.PI) diff += Math.PI * 2;
+      namPos.facing += diff * Math.min(1, dt * 12);
+      namPos.speed = SPEED;
+    } else namPos.speed = 0;
+    namAvatar.group.position.set(namPos.x, 0, namPos.z);
+    namAvatar.group.rotation.y = namPos.facing;
+    namAvatar.update(dt, { speed: namPos.speed, grounded: true, t });
+    // 3인칭 추적 카메라 (미로 파티션을 넘어 보는 높이·거리)
+    const cam = stage.camera;
+    if (!namOverview) {
+      cam.position.x += (namPos.x - cam.position.x) * Math.min(1, dt * 5.5);
+      cam.position.y += (3.7 - cam.position.y) * Math.min(1, dt * 5);
+      cam.position.z += (namPos.z + 5.6 - cam.position.z) * Math.min(1, dt * 5);
+      cam.lookAt(namPos.x, 2.05, namPos.z - 3.2);
+    }
+    if (namWorld.playerLight) namWorld.playerLight.position.set(namPos.x, 4.4, namPos.z - 0.8);
+    namWorld.update(dt, t, stage.camera, namPos.x, namPos.z);
+    // 문 상태등 헤일로가 카메라 바로 앞을 지날 때 화면을 가리지 않도록 가까우면 숨깁니다
+    if (namWorld.doors) namWorld.doors.forEach((d) => { if (d.halo) d.halo.visible = Math.abs(cam.position.z - d.halo.position.z) > 2.4; });
+    if (!paused && !namOverview) {
+      const near = namsanFindNear();
+      const changed = (near && (!namNear || near.kind !== namNear.kind || near.idx !== namNear.idx)) || (!near && namNear);
+      if (changed) { namNear = near; updateNamsanPrompt(); }
+    }
+  }
+
+  function namsanInteract() {
+    if (mode !== 'namsan' || !namWorld || namQuizBusy) return;
+    if (isModalOpen() || isQuizOpen()) return;
+    const near = namNear || namsanFindNear();
+    if (!near) return;
+    unlockAudio();
+    if (near.kind === 'door') { try { sfx.click(); } catch (_) {} openNamsanQuestion(near.idx); }
+    else if (near.kind === 'portal') { try { sfx.go(); } catch (_) {} namsanGoPortal(); }
+  }
+
+  function openNamsanQuestion(idx) {
+    if (namQuizBusy || idx !== namDoorIdx || idx >= NAMSAN_DOORS.length) return;
+    const d = NAMSAN_DOORS[idx]; const zn = NAMSAN_ZONES[idx];
+    namQuizBusy = true;
+    const html = `<div class="term-q notranslate" translate="no" data-door="${idx + 1}">
+      <div class="tq-top"><span class="tq-badge">🚪 ${esc(t('문'))} ${idx + 1} / ${NAMSAN_DOORS.length} · ${esc(t(zn.name))}</span></div>
+      <h3 class="tq-question">Q. ${esc(locOf(d.question))}</h3>
+      <div class="tq-opts" role="group">
+        ${d.choices.map((op, i) => `<button type="button" class="tq-opt" data-opt="${i}"><span class="tq-opt-no">${NAM_LETTERS[i]}</span><span class="tq-opt-text">${esc(locOf(op))}</span></button>`).join('')}
+      </div>
+      <div class="tq-result" id="tq-result" hidden></div>
+      <div class="tq-foot"><button type="button" class="tq-close" id="tq-close">${esc(t('닫기'))}</button></div>
+    </div>`;
+    openModal(html, { cls: 'modal-term-q' });
+    // 흐림(backdrop-filter)은 3D 화면 위에서 저사양 기기에 부담 → 이 모달에서는 끕니다
+    const bd = document.querySelector('#modal-root .modal-backdrop');
+    if (bd) { bd.style.backdropFilter = 'none'; bd.style.webkitBackdropFilter = 'none'; }
+    const modal = document.querySelector('.modal-term-q');
+    if (!modal) { namQuizBusy = false; return; }
+    const resEl = modal.querySelector('#tq-result');
+    const optBtns = Array.from(modal.querySelectorAll('.tq-opt'));
+    let solved = false;
+    modal.querySelector('#tq-close').addEventListener('click', () => { closeModal(); namQuizBusy = false; });
+    optBtns.forEach((btn) => btn.addEventListener('click', () => {
+      if (solved) return;
+      const pick = Number(btn.dataset.opt);
+      if (pick === d.answerIndex) {
+        solved = true;
+        optBtns.forEach((b, i) => { b.disabled = true; if (i === d.answerIndex) b.classList.add('correct'); });
+        try { sfx.correct(); } catch (_) {}
+        const wasLast = idx === NAMSAN_DOORS.length - 1;
+        unlockNamsanDoor(idx);
+        resEl.hidden = false; resEl.className = 'tq-result ok';
+        resEl.innerHTML = `<div class="tq-res-head">🎉 ${esc(t('정답이에요! 문이 열렸어요.'))}</div>
+          <div class="tq-explain">${esc(locOf(d.explanation))}</div>
+          <button type="button" class="btn btn-hero tq-next" id="tq-next">${esc(t(wasLast ? '🌀 경복궁 궁궐 실내관으로 이동할 준비 완료!' : '🚪 문 열기 · 다음 구역으로 →'))}</button>`;
+        resEl.querySelector('#tq-next').addEventListener('click', () => {
+          closeModal(); namQuizBusy = false;
+          try { sfx.go(); } catch (_) {}
+          toast(t(wasLast ? '🎉 5개 문을 모두 통과했어요! 빛나는 포털로 가세요!' : '✨ 문이 열렸어요! 다음 구역으로 가세요!'), 'ok', 2600);
+        });
+      } else {
+        btn.classList.add('wrong'); btn.disabled = true;
+        try { sfx.wrong(); } catch (_) {}
+        resEl.hidden = false; resEl.className = 'tq-result bad';
+        resEl.innerHTML = `<div class="tq-res-head">❌ ${esc(t('아쉬워요! 다시 도전해 보세요.'))}</div>
+          <div class="tq-explain">${esc(locOf(d.explanation))}</div>
+          <button type="button" class="btn btn-hero tq-retry" id="tq-retry">🔄 ${esc(t('다시 도전하기'))}</button>`;
+        resEl.querySelector('#tq-retry').addEventListener('click', () => {
+          resEl.hidden = true; resEl.innerHTML = '';
+          optBtns.forEach((b) => { b.disabled = false; b.classList.remove('wrong'); });
+        });
+      }
+    }));
+  }
+
+  function unlockNamsanDoor(idx) {
+    if (namOpened[idx]) return;
+    namOpened[idx] = true;
+    if (idx === namDoorIdx) namDoorIdx = idx + 1;
+    const dr = namWorld && namWorld.doors[idx];
+    if (dr) dr.unlock();
+    namNear = null;
+    namsanRenderHud();
+  }
+
+  // 2호 문 5 통과 → '🌀 경복궁 궁궐 실내관으로 이동!' → 지금은 기존 인천 출발 코스의 다음 단계(A1 남산 → A2 경복궁 → 울릉도 → 독도 행사장)로 이어져 완주가 막히지 않습니다.
+  function namsanGoPortal() {
+    if (disposed) return;
+    const c = currentCourse || COURSE_MAP.A; currentCourse = c;
+    try { recordDokdoMission(profile0.pid, { name, country, course: c.id, missionId: 'N2', gameId: 'namsan-escape', success: true, correct: 5, asked: 5, score: 5 }); } catch (_) {}
+    leaveNamsan(false);
+    showTravelScene('seoulstation', {
+      transport: t('🚇 전철 타고'), place: t('🏯 경복궁 광화문'), ms: 2200,
+      onDone: () => {
+        if (disposed) return;
+        const i2 = currentSegmentIndex();
+        if (i2 < c.missions.length) startMission(c.missions[i2].id);
+        else { renderCourse(); setMode('course'); window.scrollTo(0, 0); }
+      },
+    });
+    toast(t('🏯 경복궁 궁궐 실내관으로 이동합니다!'), 'ok', 2400);
+  }
+
+  $('#dg-nam-prompt').addEventListener('click', namsanInteract);
+  $('#dg-nam-back').addEventListener('click', () => { try { sfx.click(); } catch (_) {} leaveNamsan(true); });
+  canvas.addEventListener('click', (e) => {
+    if (mode !== 'namsan' || !namWorld || isModalOpen() || isQuizOpen()) return;
+    const r = canvas.getBoundingClientRect();
+    const ndc = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    const rc = new THREE.Raycaster(); rc.setFromCamera(ndc, stage.camera);
+    const hits = rc.intersectObjects(namWorld.group.children, true);
+    for (const h of hits) {
+      let cur = h.object; let dIdx = null; let isPortal = false;
+      while (cur && cur !== namWorld.group) {
+        if (cur.userData && cur.userData.namDoorIdx != null) { dIdx = cur.userData.namDoorIdx; break; }
+        if (cur.userData && cur.userData.namPortal) { isPortal = true; break; }
+        cur = cur.parent;
+      }
+      if (dIdx != null && dIdx === namDoorIdx && Math.abs(namPos.z - namWorld.doors[dIdx].z) < 8 && Math.abs(namPos.x) < 4.2) { namNear = { kind: 'door', idx: dIdx }; namsanInteract(); return; }
+      if (isPortal && namDoorIdx >= NAMSAN_DOORS.length) { namNear = { kind: 'portal' }; namsanInteract(); return; }
     }
   });
 
@@ -1358,6 +1679,18 @@ export function mountDokdoGlobal(root, app) {
           doorsOpenT: termWorld ? termWorld.doors.map((d) => +d.openT.toFixed(2)) : [],
           arrowSeg: termWorld ? termWorld.activeSegment : null, ticks: termTicks,
         } : null,
+        namsan: namActive ? {
+          active: true, doorIdx: namDoorIdx, doorsOpened: namOpened.slice(),
+          near: namNear ? (namNear.kind + (namNear.idx != null ? (namNear.idx + 1) : '')) : null,
+          pos: { x: +namPos.x.toFixed(2), z: +namPos.z.toFixed(2) }, portalReady: namDoorIdx >= NAMSAN_DOORS.length,
+          doorZ: namWorld ? namWorld.doors.map((d) => d.z) : [], bounds: namWorld ? namWorld.bounds : null,
+          doorsOpenT: namWorld ? namWorld.doors.map((d) => +d.openT.toFixed(2)) : [],
+          arrowSeg: namWorld ? namWorld.activeSegment : null, ticks: namTicks,
+          viewBlock: namWorld ? namWorld.viewBlockInfo : null,
+          paths: namWorld ? namWorld.pathInfo : null,
+          portalPos: namWorld ? namWorld.portal.pos : null,
+          overview: namOverview,
+        } : null,
         camera: stage ? { x: +stage.camera.position.x.toFixed(1), y: +stage.camera.position.y.toFixed(1), z: +stage.camera.position.z.toFixed(1), fov: Math.round(stage.camera.fov) } : null,
         bigSprites: venueWorld ? (() => { const out = []; const v = new THREE.Vector3(); venueWorld.group.traverse((o) => { if (o.isSprite) { o.getWorldPosition(v); const sx = o.scale.x; if (sx > 4) out.push({ x: +v.x.toFixed(1), y: +v.y.toFixed(1), z: +v.z.toFixed(1), sx: +sx.toFixed(1), sy: +o.scale.y.toFixed(1) }); } }); return out; })() : null,
       };
@@ -1377,6 +1710,18 @@ export function mountDokdoGlobal(root, app) {
       terminalInteract: () => termInteract(),
       terminalSolve: (i) => { if (termWorld && !termOpened[i]) unlockTermDoor(i); },
       leaveTerminal: (toSelect) => leaveTerminal(toSelect !== false),
+      enterNamsan: () => enterNamsan(),
+      namsanTeleport: (x, z) => { if (namWorld) { namPos.x = x; namPos.z = z; namNear = null; updateNamsanPrompt(); } },
+      namsanInteract: () => namsanInteract(),
+      namsanSolve: (i) => { if (namWorld && !namOpened[i]) unlockNamsanDoor(i); },
+      leaveNamsan: (toSelect) => leaveNamsan(toSelect !== false),
+      namsanOverview: (x, y, z, tx, ty, tz) => {
+        if (!namWorld || !stage) return;
+        namOverview = !!(x != null);
+        namWorld.setOverview(namOverview);
+        if (namOverview) { stage.camera.position.set(x, y, z); stage.camera.lookAt(tx, ty, tz); }
+      },
+      namsanViewCheck: () => (namWorld && stage) ? namWorld.checkViewBlockers(stage.camera, namPos.x, namPos.z) : null,
     },
   });
 
@@ -1394,6 +1739,9 @@ export function mountDokdoGlobal(root, app) {
     try { venueWorld?.dispose(); } catch (_) {}
     termDisposeWorld();
     if (stage && termEnvSaved) { try { stage.scene.fog = termEnvSaved.fog; stage.scene.environment = termEnvSaved.env; } catch (_) {} termEnvSaved = null; }
+    namActive = false;
+    try { namsanDisposeWorld(); } catch (_) {}
+    if (stage && namEnvSaved) { try { stage.scene.fog = namEnvSaved.fog; stage.scene.environment = namEnvSaved.env; stage.hemi.intensity = namEnvSaved.hemi; stage.hemi.color.setHex(namEnvSaved.hemiCol); stage.ambient.intensity = namEnvSaved.amb; stage.sun.intensity = namEnvSaved.sun; stage.sun.color.setHex(namEnvSaved.sunCol); } catch (_) {} namEnvSaved = null; }
     clearTravelWorld();
     try { stage?.dispose(); } catch (_) {}
   };

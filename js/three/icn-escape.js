@@ -4,9 +4,9 @@
 //   면세점·편의점 진열대, 여행 캐리어·벤치, 탑승구 Gate 1025 · 독도행, 남산타워 실내관 포털까지 절차적 생성.
 // · 문 1~5: 잠겨 있을 때는 두 짝 유리문이 닫혀 있고, unlock() 하면 부드럽게 양옆으로 열립니다.
 // · 바닥 불빛 화살표(빛나는 쉐브론)가 지금 가야 할 문까지의 길을 안내합니다.
-import { THREE, canvasTex, makeLabelSprite } from './engine.js?v=20261223-terminal2';
-import { t } from '../core/i18n.js?v=20261223-terminal2';
-import { ICN_HALL, ICN_ZONES, ICN_DOORS } from '../data/icn-escape.js?v=20261223-terminal2';
+import { THREE, canvasTex, makeLabelSprite } from './engine.js?v=20261223-namsan1';
+import { t } from '../core/i18n.js?v=20261223-namsan1';
+import { ICN_HALL, ICN_ZONES, ICN_DOORS } from '../data/icn-escape.js?v=20261223-namsan1';
 
 const FONT = '"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","NanumGothic",sans-serif';
 const FONT_EN = '"Pretendard","Helvetica Neue",Arial,"Noto Sans",sans-serif';

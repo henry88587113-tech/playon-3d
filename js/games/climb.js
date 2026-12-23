@@ -1,12 +1,12 @@
 // GAME 06. 계단·산 오르기 — 남산 계단 빨리 올라가기 / 성산일출봉 오르기
 // 진짜 계단(20단)을 연타(+점프)로 올라가 정상(남산 N서울타워 / 성산일출봉 분화구)에 도착 → 한국 상식 3문제 → 결과
-import { THREE, toon, basicMat, canvasTex, makeAvatar, makeConfetti, makeLabelSprite } from './common.js?v=20261223-terminal2';
-import { t as tr, tf } from '../core/i18n.js?v=20261223-terminal2';
-import { makeSky, makeCloud } from '../three/engine.js?v=20261223-terminal2';
-import { gateHtml, createGate } from './gate.js?v=20261223-terminal2';
-import { sfx, unlockAudio } from '../core/sfx.js?v=20261223-terminal2';
-import { drawTaegeukgi } from '../core/flags.js?v=20261223-terminal2';
-import { buildNamsanTower, enhanceNamsan, enhanceSeongsan } from '../three/landmarks.js?v=20261223-terminal2';
+import { THREE, toon, basicMat, canvasTex, makeAvatar, makeConfetti, makeLabelSprite } from './common.js?v=20261223-namsan1';
+import { t as tr, tf } from '../core/i18n.js?v=20261223-namsan1';
+import { makeSky, makeCloud } from '../three/engine.js?v=20261223-namsan1';
+import { gateHtml, createGate } from './gate.js?v=20261223-namsan1';
+import { sfx, unlockAudio } from '../core/sfx.js?v=20261223-namsan1';
+import { drawTaegeukgi } from '../core/flags.js?v=20261223-namsan1';
+import { buildNamsanTower, enhanceNamsan, enhanceSeongsan } from '../three/landmarks.js?v=20261223-namsan1';
 
 const THEMES = {
   namsan: {

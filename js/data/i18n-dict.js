@@ -12853,3 +12853,111 @@ Object.assign(DICT, {
     "🕹 Muévete con el joystick o WASD/flechas · ¡Sigue las flechas luminosas del suelo!"
   ]
 });
+
+/* ==== 🗼 2026-12-23 남산타워 전망대 실내 미로형 3D 방탈출 (독도는 한글땅 2호) ==== */
+Object.assign(DICT, {
+  "🗼 남산타워 전망대 실내 3D 방탈출": [
+    "🗼 Namsan Tower Observatory Indoor 3D Escape Room",
+    "🗼 南山タワー展望台 屋内3D脱出ゲーム",
+    "🗼 南山塔观景台室内3D密室逃脱",
+    "🗼 Phòng thoát hiểm 3D trong nhà Đài quan sát Tháp Namsan",
+    "🗼 Ruang Pelarian 3D Dalam Ruangan Observatorium Menara Namsan",
+    "🗼 Escape Room 3D Interior del Observatorio de la Torre Namsan"
+  ],
+  "남산타워 전망대 실내 3D 방탈출": [
+    "Namsan Tower Observatory Indoor 3D Escape Room",
+    "南山タワー展望台 屋内3D脱出ゲーム",
+    "南山塔观景台室内3D密室逃脱",
+    "Phòng thoát hiểm 3D trong nhà Đài quan sát Tháp Namsan",
+    "Ruang Pelarian 3D Dalam Ruangan Observatorium Menara Namsan",
+    "Escape Room 3D Interior del Observatorio de la Torre Namsan"
+  ],
+  "🌀 경복궁 궁궐 실내관으로 이동!": [
+    "🌀 Move on to Gyeongbokgung Palace Indoor Hall!",
+    "🌀 景福宮 宮殿 屋内ホールへ移動！",
+    "🌀 前往景福宫宫殿室内馆！",
+    "🌀 Di chuyển đến Phòng trong Cung điện Gyeongbokgung!",
+    "🌀 Menuju Aula Dalam Istana Gyeongbokgung!",
+    "🌀 ¡Pasa a la Sala interior del Palacio de Gyeongbokgung!"
+  ],
+  "🌀 경복궁 궁궐 실내관으로 이동할 준비 완료!": [
+    "🌀 Ready to move to the Gyeongbokgung Palace Indoor Hall!",
+    "🌀 景福宮 宮殿 屋内ホールへ移動する準備完了！",
+    "🌀 已准备好前往景福宫宫殿室内馆！",
+    "🌀 Sẵn sàng di chuyển đến Phòng trong Cung điện Gyeongbokgung!",
+    "🌀 Siap pindah ke Aula Dalam Istana Gyeongbokgung!",
+    "🌀 ¡Listo para ir a la Sala interior del Palacio de Gyeongbokgung!"
+  ],
+  "경복궁 궁궐 실내관": [
+    "Gyeongbokgung Palace Indoor Hall",
+    "景福宮 宮殿 屋内ホール",
+    "景福宫宫殿室内馆",
+    "Phòng trong Cung điện Gyeongbokgung",
+    "Aula Dalam Istana Gyeongbokgung",
+    "Sala interior del Palacio de Gyeongbokgung"
+  ],
+  "전망대 안내 데스크": [
+    "Observatory Info Desk",
+    "展望台案内デスク",
+    "观景台问询台",
+    "Quầy thông tin đài quan sát",
+    "Meja Informasi Observasi",
+    "Mostrador de información del observatorio"
+  ],
+  "통유리 서울 야경 파노라마": [
+    "Seoul Night Panorama",
+    "ソウル夜景パノラマ",
+    "首尔夜景全景",
+    "Toàn cảnh đêm Seoul",
+    "Panorama Malam Seoul",
+    "Panorámica nocturna de Seúl"
+  ],
+  "사랑의 자물쇠 벽": [
+    "Love Lock Wall",
+    "愛の南京錠の壁",
+    "爱情锁墙",
+    "Tường ổ khóa tình yêu",
+    "Dinding Gembok Cinta",
+    "Muro de los candados del amor"
+  ],
+  "고배율 망원경 전망대": [
+    "Telescope Viewing Deck",
+    "望遠鏡展望デッキ",
+    "望远镜观景台",
+    "Đài ngắm bằng kính viễn vọng",
+    "Dek Pandang Teleskop",
+    "Mirador de telescopios"
+  ],
+  "기념품 매대 · 타워숍": [
+    "Gift Shop · Tower Shop",
+    "お土産売場・タワーショップ",
+    "纪念品柜台·塔楼商店",
+    "Quầy quà lưu niệm · Cửa hàng Tháp",
+    "Meja Suvenir · Toko Menara",
+    "Mostrador de recuerdos · Tienda de la Torre"
+  ],
+  "🎉 5개 문을 모두 통과했어요! 빛나는 포털로 가서 경복궁 궁궐 실내관으로 이동하세요!": [
+    "🎉 You passed all 5 doors! Go to the glowing portal and move on to the Gyeongbokgung Palace Indoor Hall!",
+    "🎉 5つのドアをすべて通過しました！光るポータルへ行き、景福宮 宮殿 屋内ホールへ移動しましょう！",
+    "🎉 你通过了全部5扇门！前往发光的传送门，前往景福宫宫殿室内馆吧！",
+    "🎉 Bạn đã qua cả 5 cánh cửa! Hãy đến cổng phát sáng để di chuyển đến Phòng trong Cung điện Gyeongbokgung!",
+    "🎉 Anda melewati semua 5 pintu! Pergi ke portal bercahaya dan menuju Aula Dalam Istana Gyeongbokgung!",
+    "🎉 ¡Superaste las 5 puertas! ¡Ve al portal luminoso y pasa a la Sala interior del Palacio de Gyeongbokgung!"
+  ],
+  "🗼 남산타워 전망대 실내 3D 방탈출에 입장했어요! 바닥 화살표를 따라가세요.": [
+    "🗼 You entered the Namsan Tower Observatory Indoor 3D Escape Room! Follow the arrows on the floor.",
+    "🗼 南山タワー展望台 屋内3D脱出ゲームに入場しました！床の矢印をたどってください。",
+    "🗼 已进入南山塔观景台室内3D密室逃脱！请跟着地板上的箭头走。",
+    "🗼 Bạn đã vào Phòng thoát hiểm 3D trong nhà Đài quan sát Tháp Namsan! Hãy theo mũi tên trên sàn.",
+    "🗼 Anda masuk ke Ruang Pelarian 3D Dalam Ruangan Observatorium Menara Namsan! Ikuti panah di lantai.",
+    "🗼 ¡Has entrado en el Escape Room 3D Interior del Observatorio de la Torre Namsan! Sigue las flechas del suelo."
+  ],
+  "🏯 경복궁 궁궐 실내관으로 이동합니다!": [
+    "🏯 Moving on to the Gyeongbokgung Palace Indoor Hall!",
+    "🏯 景福宮 宮殿 屋内ホールへ移動します！",
+    "🏯 正在前往景福宫宫殿室内馆！",
+    "🏯 Đang di chuyển đến Phòng trong Cung điện Gyeongbokgung!",
+    "🏯 Menuju Aula Dalam Istana Gyeongbokgung!",
+    "🏯 ¡Nos dirigimos a la Sala interior del Palacio de Gyeongbokgung!"
+  ]
+});
