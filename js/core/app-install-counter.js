@@ -30,7 +30,7 @@
  *   installAppInstallCounter({ site: 'playon3d', site_label: 'PLAY ON 3D' });
  */
 
-import { captureFrom } from './from-tag.js?v=20261223-dokdostage1';
+import { captureFrom } from './from-tag.js?v=20261223-playlist-hub1';
 
 const FB = {
   projectId: 'playon-academy',

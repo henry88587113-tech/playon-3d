@@ -3,23 +3,23 @@
 //   로그아웃 상태 = 관리자 로그인 게이트, 다른 계정 = 접근 권한 없음 카드 (관리 데이터 0건 렌더).
 // · ⚠️ 화면 잠금은 클라이언트 UI 보호이며, 실제 Firestore 데이터 보호는 Firestore 보안 규칙이 담당합니다.
 // · 로그인 후: 실제 플레이 기록(이 기기 저장) + 데모 학생을 합쳐 핵심 지표 · 과목별 정답률 · 미션 상태 · 엑셀 다운로드를 제공
-import { buildAdminStats, studentTotals, missionStatus, GOAL, onStoreChange, resetRecords, getCustomQuestions, getRentalByCode, getDokdoStats, seedDemoSessions, clearDemoSessions, demoSummary, getVenueActivity } from '../core/store.js?v=20261223-dokdostage1';
-import { DOKDO_COURSES, COURSE_MAP } from '../data/dokdo-global.js?v=20261223-dokdostage1';
-import { GAME_MAP } from '../data/games.js?v=20261223-dokdostage1';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261223-dokdostage1';
-import { exportLearningReport } from '../core/excel.js?v=20261223-dokdostage1';
-import { downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261223-dokdostage1';
-import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261223-dokdostage1';
-import { toast, esc, fmtTime, fmtDate, copyText } from '../core/ui.js?v=20261223-dokdostage1';
-import { isOwnerUser } from '../core/admin-guard.js?v=20261223-dokdostage1';
-import { getAuthUser, subscribeAuth, initAuth, signInEmail, signInGoogle, signOutAuth, authErrorMessage, preloadGoogleSdk } from '../core/auth.js?v=20261223-dokdostage1';
-import { applyI18n, mountLangSwitch, getLang, t } from '../core/i18n.js?v=20261223-dokdostage1';
-import { mountInstallButtons } from '../core/pwa.js?v=20261223-dokdostage1';
-import { listTournaments, TOURN_MODE_MAP, TOURN_SPACE_MAP, modeName, spaceName } from '../core/tournament.js?v=20261223-dokdostage1';
-import { listActiveRooms } from '../core/live-room.js?v=20261223-dokdostage1';
-import { qrSvg } from '../core/qr.js?v=20261223-dokdostage1';
-import { ensureQr } from '../core/lazy-vendor.js?v=20261223-dokdostage1';
-import { readDokdoStates, isDokdoBroadcastLive, subscribeDokdoBroadcast } from '../core/dokdo-broadcast.js?v=20261223-dokdostage1';
+import { buildAdminStats, studentTotals, missionStatus, GOAL, onStoreChange, resetRecords, getCustomQuestions, getRentalByCode, getDokdoStats, seedDemoSessions, clearDemoSessions, demoSummary, getVenueActivity } from '../core/store.js?v=20261223-playlist-hub1';
+import { DOKDO_COURSES, COURSE_MAP } from '../data/dokdo-global.js?v=20261223-playlist-hub1';
+import { GAME_MAP } from '../data/games.js?v=20261223-playlist-hub1';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261223-playlist-hub1';
+import { exportLearningReport } from '../core/excel.js?v=20261223-playlist-hub1';
+import { downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261223-playlist-hub1';
+import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261223-playlist-hub1';
+import { toast, esc, fmtTime, fmtDate, copyText } from '../core/ui.js?v=20261223-playlist-hub1';
+import { isOwnerUser } from '../core/admin-guard.js?v=20261223-playlist-hub1';
+import { getAuthUser, subscribeAuth, initAuth, signInEmail, signInGoogle, signOutAuth, authErrorMessage, preloadGoogleSdk } from '../core/auth.js?v=20261223-playlist-hub1';
+import { applyI18n, mountLangSwitch, getLang, t } from '../core/i18n.js?v=20261223-playlist-hub1';
+import { mountInstallButtons } from '../core/pwa.js?v=20261223-playlist-hub1';
+import { listTournaments, TOURN_MODE_MAP, TOURN_SPACE_MAP, modeName, spaceName } from '../core/tournament.js?v=20261223-playlist-hub1';
+import { listActiveRooms } from '../core/live-room.js?v=20261223-playlist-hub1';
+import { qrSvg } from '../core/qr.js?v=20261223-playlist-hub1';
+import { ensureQr } from '../core/lazy-vendor.js?v=20261223-playlist-hub1';
+import { readDokdoStates, isDokdoBroadcastLive, subscribeDokdoBroadcast } from '../core/dokdo-broadcast.js?v=20261223-playlist-hub1';
 
 const GAME_NAME = (id) => (GAME_MAP[id] ? `${GAME_MAP[id].emoji} ${GAME_MAP[id].name}` : id === 'dokdoQuiz' ? '🇰🇷 독도 골든벨' : id);
 const escAttr = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
