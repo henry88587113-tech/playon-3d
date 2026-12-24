@@ -13,7 +13,7 @@ export function isDictReady() { return dictReady; }
 export function ensureI18nDict() {
   if (dictReady) return Promise.resolve();
   if (dictPromise) return dictPromise;
-  dictPromise = import('../data/i18n-dict.js?v=20261224-unified-room1').then((m) => {
+  dictPromise = import('../data/i18n-dict.js?v=20261224-room-thumbs1').then((m) => {
     DICT = m.DICT || {};
     DYN_RULES = m.DYN_RULES || [];
     PHRASE_EXTRA = m.PHRASE_EXTRA || [];

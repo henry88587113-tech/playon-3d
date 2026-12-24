@@ -7,28 +7,28 @@ import {
   TOURN_MODES, TOURN_SPACES, TOURN_MODE_MAP, TOURN_SPACE_MAP,
   createTournament, getTournament, listTournaments, getLastTournCode, setLastTournCode,
   startTournamentDemo, joinUrl, spaceName, teamName,
-} from '../core/tournament.js?v=20261224-unified-room1';
-import { qrSvg } from '../core/qr.js?v=20261224-unified-room1';
-import { toast, esc, copyText } from '../core/ui.js?v=20261224-unified-room1';
-import { applyI18n } from '../core/i18n.js?v=20261224-unified-room1';
+} from '../core/tournament.js?v=20261224-room-thumbs1';
+import { qrSvg } from '../core/qr.js?v=20261224-room-thumbs1';
+import { toast, esc, copyText } from '../core/ui.js?v=20261224-room-thumbs1';
+import { applyI18n } from '../core/i18n.js?v=20261224-room-thumbs1';
 import {
   initAuth, getAuthUser, subscribeAuth, signInEmail, signUpEmail, signInGoogle, signOutAuth, authErrorMessage, preloadGoogleSdk,
-} from '../core/auth.js?v=20261224-unified-room1';
-import { mountOwnerGuard } from '../core/admin-guard.js?v=20261224-unified-room1';
+} from '../core/auth.js?v=20261224-room-thumbs1';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261224-room-thumbs1';
 import {
   createRoom, joinRoom, leaveRoom, closeRoom, startRoom, restartRoom, finishRoom, getRoom,
   createProgressWriter, subscribeRoom, computeRoomState, pickQuestions, roomInviteUrl, roomBroadcastUrl,
   normalizeCode, QUIZ_COUNT, POLL_MS,
   fillBotsWithAi, clearBots, commitBotProgress, roomTeamCount, roomMaxPlayers,
-} from '../core/live-room.js?v=20261224-unified-room1';
+} from '../core/live-room.js?v=20261224-room-thumbs1';
 import {
   UR_LANGS, UR_LANG_IDS, UR_MODES, UR_MODE_IDS, UR_PLACES,
   urPlacesFor, findUrLang, findUrPlace, findUrMode, placeMetaForRoom, roomLaunchUrl, absUrl,
-} from '../data/unified-rooms.js?v=20261224-unified-room1';
+} from '../data/unified-rooms.js?v=20261224-room-thumbs1';
 import {
   MAX_TEAMS, MAX_TEAM_PLAYERS, BOT_FLUSH_MS, BOT_TICK_MS, teamNamesFor, teamNameAt, maxTeamsForMode,
   computeBotStates, diffBotPatches,
-} from '../core/bot-sim.js?v=20261224-unified-room1';
+} from '../core/bot-sim.js?v=20261224-room-thumbs1';
 
 const SPACE_LABEL = { dokdo: '독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };
 const SPACE_CHIP_LABEL = { dokdo: '🇰🇷 독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };
@@ -610,9 +610,11 @@ export function mountTournaments(root, app) {
     if (!host) return;
     const list = urPlacesFor(state.uLang);
     if (!list.some((p) => p.id === state.uPlace)) state.uPlace = list[0].id;
+    host.dataset.count = String(list.length);
+    // 실제 3D 화면 썸네일(assets/room-thumbs/*.webp) — 데스크톱은 16:9 큰 카드, 모바일은 68px 정사각 썸네일
     host.innerHTML = list.map((p) => `
       <button type="button" class="ur-place${p.id === state.uPlace ? ' on' : ''}" data-ur-place="${p.id}" aria-pressed="${p.id === state.uPlace ? 'true' : 'false'}">
-        <span class="ur-place-ico" data-i18n-skip="1">${p.icon}</span>
+        <span class="ur-place-thumb" data-i18n-skip="1"><img class="ur-place-img" src="${p.thumb}" alt="" width="800" height="450" loading="eager" decoding="async"${p.thumbPos ? ` style="object-position:${p.thumbPos}"` : ''}></span>
         <span class="ur-place-txt"><b class="ur-place-name">${p.label}</b><small class="ur-place-desc">${p.desc}</small><em class="ur-place-tag">${p.tag}</em></span>
         <span class="tn-check">✓</span>
       </button>`).join('');

@@ -2,43 +2,43 @@
 // "당신은 어디서 출발하시겠습니까?" (인천공항 ✈️ · 제주도 🍊 · 부산 🌊)
 //   → 3개 구간: 이동 수단 → 관광지 → 미니게임(계단 오르기 · 방탈출 · 박 터뜨리기 · 장애물 · 달리기 · 계주) → 한국 상식 3문제 → [나가기 · 다음 관광지로] → …
 //   → 울릉도 → 독도 최종 행사장(3D: 메인 무대 + LED, 로고 자리, 집결 광장, 홍보관, 포토존, 인증서 발급소)
-import { THREE, createStage } from '../three/engine.js?v=20261224-unified-room1';
-import { mountOwnerGuard } from '../core/admin-guard.js?v=20261224-unified-room1';
-import { buildWorld } from '../three/worlds.js?v=20261224-unified-room1';
-import { createAvatar } from '../three/avatar.js?v=20261224-unified-room1';
-import { DOKDO_COURSES, COURSE_MAP, COUNTRIES, DOKDO_FACTS, LICENSE_INFO, DOKDO_ROOM_CODE } from '../data/dokdo-global.js?v=20261224-unified-room1';
-import { BUILTIN_QUESTIONS, PLACE_LABEL } from '../data/questions.js?v=20261224-unified-room1';
-import { GAME_MAP } from '../data/games.js?v=20261224-unified-room1';
+import { THREE, createStage } from '../three/engine.js?v=20261224-room-thumbs1';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261224-room-thumbs1';
+import { buildWorld } from '../three/worlds.js?v=20261224-room-thumbs1';
+import { createAvatar } from '../three/avatar.js?v=20261224-room-thumbs1';
+import { DOKDO_COURSES, COURSE_MAP, COUNTRIES, DOKDO_FACTS, LICENSE_INFO, DOKDO_ROOM_CODE } from '../data/dokdo-global.js?v=20261224-room-thumbs1';
+import { BUILTIN_QUESTIONS, PLACE_LABEL } from '../data/questions.js?v=20261224-room-thumbs1';
+import { GAME_MAP } from '../data/games.js?v=20261224-room-thumbs1';
 import {
   getProfile, getLogos, saveLogo, clearLogo, getDokdoPlayer, startDokdoCourse, recordDokdoMission,
   courseComplete, recordDokdoArrival, issueDokdoCertificate, recordGame, recordSession, recordVisit, getDokdoStats, getCustomQuestions,
-} from '../core/store.js?v=20261224-unified-room1';
-import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261224-unified-room1';
-import { toast, esc, openModal, closeModal, isModalOpen, fmtDate } from '../core/ui.js?v=20261224-unified-room1';
-import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261224-unified-room1';
-import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261224-unified-room1';
-import { drawTaegeukgi } from '../core/flags.js?v=20261224-unified-room1';
-import { createRun100 } from '../games/run100.js?v=20261224-unified-room1';
-import { createHurdle } from '../games/hurdle.js?v=20261224-unified-room1';
-import { createRelay } from '../games/relay.js?v=20261224-unified-room1';
-import { createGourd } from '../games/gourd.js?v=20261224-unified-room1';
-import { createEscape } from '../games/escape.js?v=20261224-unified-room1';
-import { createCooking } from '../games/cooking.js?v=20261224-unified-room1';
-import { createConvenience } from '../games/convenience.js?v=20261224-unified-room1';
-import { createBasketball } from '../games/basketball.js?v=20261224-unified-room1';
-import { createSoccer } from '../games/soccer.js?v=20261224-unified-room1';
-import { createSwimming } from '../games/swimming.js?v=20261224-unified-room1';
-import { createBowling } from '../games/bowling.js?v=20261224-unified-room1';
-import { createClimb } from '../games/climb.js?v=20261224-unified-room1';
-import { buildTravelScene } from '../three/landmarks.js?v=20261224-unified-room1';
-import { buildIcnTerminal } from '../three/icn-escape.js?v=20261224-unified-room1';
-import { ICN_DOORS, ICN_ZONES } from '../data/icn-escape.js?v=20261224-unified-room1';
-import { buildNamsanTower } from '../three/namsan-escape.js?v=20261224-unified-room1';
-import { NAMSAN_DOORS, NAMSAN_ZONES, NAMSAN_PORTAL } from '../data/namsan-escape.js?v=20261224-unified-room1';
-import { buildDokdoStage } from '../three/dokdo-stage.js?v=20261224-unified-room1';
-import { DOKDO_STAGE_ZONES, DOKDO_STAGE_QUESTIONS, DOKDO_STAGE_SPOTS } from '../data/dokdo-stage.js?v=20261224-unified-room1';
-import { t, tf, getLang } from '../core/i18n.js?v=20261224-unified-room1';
-import { makePlayState, publishDokdoState } from '../core/dokdo-broadcast.js?v=20261224-unified-room1';
+} from '../core/store.js?v=20261224-room-thumbs1';
+import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261224-room-thumbs1';
+import { toast, esc, openModal, closeModal, isModalOpen, fmtDate } from '../core/ui.js?v=20261224-room-thumbs1';
+import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261224-room-thumbs1';
+import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261224-room-thumbs1';
+import { drawTaegeukgi } from '../core/flags.js?v=20261224-room-thumbs1';
+import { createRun100 } from '../games/run100.js?v=20261224-room-thumbs1';
+import { createHurdle } from '../games/hurdle.js?v=20261224-room-thumbs1';
+import { createRelay } from '../games/relay.js?v=20261224-room-thumbs1';
+import { createGourd } from '../games/gourd.js?v=20261224-room-thumbs1';
+import { createEscape } from '../games/escape.js?v=20261224-room-thumbs1';
+import { createCooking } from '../games/cooking.js?v=20261224-room-thumbs1';
+import { createConvenience } from '../games/convenience.js?v=20261224-room-thumbs1';
+import { createBasketball } from '../games/basketball.js?v=20261224-room-thumbs1';
+import { createSoccer } from '../games/soccer.js?v=20261224-room-thumbs1';
+import { createSwimming } from '../games/swimming.js?v=20261224-room-thumbs1';
+import { createBowling } from '../games/bowling.js?v=20261224-room-thumbs1';
+import { createClimb } from '../games/climb.js?v=20261224-room-thumbs1';
+import { buildTravelScene } from '../three/landmarks.js?v=20261224-room-thumbs1';
+import { buildIcnTerminal } from '../three/icn-escape.js?v=20261224-room-thumbs1';
+import { ICN_DOORS, ICN_ZONES } from '../data/icn-escape.js?v=20261224-room-thumbs1';
+import { buildNamsanTower } from '../three/namsan-escape.js?v=20261224-room-thumbs1';
+import { NAMSAN_DOORS, NAMSAN_ZONES, NAMSAN_PORTAL } from '../data/namsan-escape.js?v=20261224-room-thumbs1';
+import { buildDokdoStage } from '../three/dokdo-stage.js?v=20261224-room-thumbs1';
+import { DOKDO_STAGE_ZONES, DOKDO_STAGE_QUESTIONS, DOKDO_STAGE_SPOTS } from '../data/dokdo-stage.js?v=20261224-room-thumbs1';
+import { t, tf, getLang } from '../core/i18n.js?v=20261224-room-thumbs1';
+import { makePlayState, publishDokdoState } from '../core/dokdo-broadcast.js?v=20261224-room-thumbs1';
 
 const GAME_FACTORY = { run100: createRun100, hurdle: createHurdle, relay: createRelay, gourd: createGourd, escape: createEscape, climb: createClimb, cooking: createCooking, convenience: createConvenience, basketball: createBasketball, soccer: createSoccer, swimming: createSwimming, bowling: createBowling };
 const countryOf = (code) => COUNTRIES.find((c) => c.code === code) || COUNTRIES[0];

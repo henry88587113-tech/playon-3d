@@ -3,6 +3,8 @@
 // · 1학년도 누르는 3단계: 큰 카드 3개(언어) → 언어에 맞는 장소·종목 카드 → 인원·방식 카드(빈자리 AI 봇 토글).
 // · 외부 3D 방탈출(말문 월드 · 영고학원 3D · 독도는 한글땅)은 launchUrl 로 연결하고,
 //   playon-3d 안의 간편 실시간 퀴즈는 room.language(ko / en)에 맞춰 문제은행을 고릅니다.
+// · thumb: 실제 서비스 중인 3D 화면을 Playwright로 캡처해 800×450 WebP(카드당 20~40KB)로 저장한 assets/room-thumbs/*.webp (AI 일러스트 아님)
+// · thumbPos: 모바일 정사각 썸네일(object-fit: cover)에서 가운데 보여 줄 가로 위치 (기본 50% 50%)
 // · 여기 값은 화면 표시용 '한국어 원문'이며 js/data/i18n-dict.js 사전으로 7개국어 번역됩니다.
 
 // 🇺🇸 국기 인라인 SVG — Windows/Linux Chrome에서 🇺🇸 이모지가 'US' 문자로 보이는 문제 해결 (홈 재생목록 탭과 같은 방식)
@@ -26,20 +28,20 @@ const YOUNGGO = 'https://henry88587113-tech.github.io/younggo-3d-escape/';
 
 export const UR_PLACES = {
   ko: [
-    { id: 'ko-salon', icon: '💇', label: '미용실 3D 미로', desc: '예약·커트·샴푸·염색·계산 15문제', tag: '3D 방탈출', launchUrl: `${MALMUN}#/salon`, space: 'malmun' },
-    { id: 'ko-restaurant', icon: '🍽️', label: '식당 3D', desc: '자리 안내·주문·식사·계산 15문제', tag: '3D 방탈출', launchUrl: `${MALMUN}#/restaurant`, space: 'malmun' },
-    { id: 'ko-topik', icon: '🏛️', label: 'TOPIK 실전 시험장 3D', desc: 'TOPIK I·II 실전 15문제 — 예상 급수까지', tag: '3D 방탈출', launchUrl: `${MALMUN}#/topik`, space: 'malmun' },
-    { id: 'ko-speak', icon: '🗣️', label: '한영 입트임', desc: '한국어·영어 말하기를 한 번에', tag: '3D 방탈출', launchUrl: `${MALMUN}#/speak`, space: 'malmun' },
+    { id: 'ko-salon', icon: '💇', label: '미용실 3D 미로', desc: '예약·커트·샴푸·염색·계산 15문제', tag: '3D 방탈출', launchUrl: `${MALMUN}#/salon`, space: 'malmun', thumb: './assets/room-thumbs/ko-salon.webp' },
+    { id: 'ko-restaurant', icon: '🍽️', label: '식당 3D', desc: '자리 안내·주문·식사·계산 15문제', tag: '3D 방탈출', launchUrl: `${MALMUN}#/restaurant`, space: 'malmun', thumb: './assets/room-thumbs/ko-restaurant.webp' },
+    { id: 'ko-topik', icon: '🏛️', label: 'TOPIK 실전 시험장 3D', desc: 'TOPIK I·II 실전 15문제 — 예상 급수까지', tag: '3D 방탈출', launchUrl: `${MALMUN}#/topik`, space: 'malmun', thumb: './assets/room-thumbs/ko-topik.webp' },
+    { id: 'ko-speak', icon: '🗣️', label: '한영 입트임', desc: '한국어·영어 말하기를 한 번에', tag: '3D 방탈출', launchUrl: `${MALMUN}#/speak`, space: 'malmun', thumb: './assets/room-thumbs/ko-speak.webp' },
   ],
   en: [
-    { id: 'en-salon', icon: '💇', label: '영어 헤어샵 3D 미로', desc: '영어로 예약·상담·계산 — 헤어샵 방탈출', tag: '3D 방탈출', launchUrl: `${YOUNGGO}#/salon`, space: 'younggo' },
-    { id: 'en-restaurant', icon: '🍽️', label: '영어 레스토랑 3D', desc: '영어로 주문하고 계산 — 식당 방탈출', tag: '3D 방탈출', launchUrl: `${YOUNGGO}#/restaurant`, space: 'younggo' },
-    { id: 'en-speak', icon: '🗣️', label: '한영 입트임', desc: '영어 말하기를 한 번에', tag: '3D 방탈출', launchUrl: `${YOUNGGO}#/speak`, space: 'younggo' },
+    { id: 'en-salon', icon: '💇', label: '영어 헤어샵 3D 미로', desc: '영어로 예약·상담·계산 — 헤어샵 방탈출', tag: '3D 방탈출', launchUrl: `${YOUNGGO}#/salon`, space: 'younggo', thumb: './assets/room-thumbs/en-salon.webp' },
+    { id: 'en-restaurant', icon: '🍽️', label: '영어 레스토랑 3D', desc: '영어로 주문하고 계산 — 식당 방탈출', tag: '3D 방탈출', launchUrl: `${YOUNGGO}#/restaurant`, space: 'younggo', thumb: './assets/room-thumbs/en-restaurant.webp' },
+    { id: 'en-speak', icon: '🗣️', label: '한영 입트임', desc: '영어 말하기를 한 번에', tag: '3D 방탈출', launchUrl: `${YOUNGGO}#/speak`, space: 'younggo', thumb: './assets/room-thumbs/en-speak.webp', thumbPos: '28% 50%' },
   ],
   ev: [
-    { id: 'ev-stage', icon: '🎪', label: '독도 앞마당 메인 무대 광장', desc: '본선 5문항 — 꽃가루·조명 폭죽 피날레', tag: '3D 방탈출', launchUrl: '#/dokdo-global?view=stage', space: 'dokdo' },
-    { id: 'ev-dokdo', icon: '🇰🇷', label: '독도는 한글땅', desc: '인천·제주·부산 3출발 & 남산타워 미로', tag: '3D 방탈출', launchUrl: '#/dokdo-global', space: 'dokdo' },
-    { id: 'ev-quiz', icon: '⚡', label: '간편 실시간 퀴즈', desc: '이 방에서 바로 5문항 실시간 퀴즈 대결', tag: '실시간 퀴즈', launchUrl: '', space: 'dokdo' },
+    { id: 'ev-stage', icon: '🎪', label: '독도 앞마당 메인 무대 광장', desc: '본선 5문항 — 꽃가루·조명 폭죽 피날레', tag: '3D 방탈출', launchUrl: '#/dokdo-global?view=stage', space: 'dokdo', thumb: './assets/room-thumbs/ev-stage.webp' },
+    { id: 'ev-dokdo', icon: '🇰🇷', label: '독도는 한글땅', desc: '인천·제주·부산 3출발 & 남산타워 미로', tag: '3D 방탈출', launchUrl: '#/dokdo-global', space: 'dokdo', thumb: './assets/room-thumbs/ev-dokdo.webp' },
+    { id: 'ev-quiz', icon: '⚡', label: '간편 실시간 퀴즈', desc: '이 방에서 바로 5문항 실시간 퀴즈 대결', tag: '실시간 퀴즈', launchUrl: '', space: 'dokdo', thumb: './assets/room-thumbs/ev-quiz.webp' },
   ],
 };
 

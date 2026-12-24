@@ -3082,18 +3082,28 @@ a.plh-go:focus-visible { outline: 3px solid #ffd23c; outline-offset: 2px; }
 .ur-lang-sub { font-size: 11.5px; color: #6a7899; font-weight: 700; line-height: 1.3; word-break: keep-all; }
 .ur-lang .tn-check { top: 7px; right: 7px; width: 20px; height: 20px; font-size: 11px; }
 .ur-lang.on .tn-check { background: #2d55c8; border-color: #2d55c8; color: #fff; }
-.ur-places { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
-.ur-place { position: relative; display: flex; align-items: center; gap: 10px; text-align: left; background: #fff; border: 2px solid #e0eaff; border-radius: 16px; padding: 11px 34px 11px 11px; cursor: pointer; transition: all .15s; min-width: 0; }
-.ur-place:hover { border-color: #aac4ff; transform: translateY(-2px); }
-.ur-place.on { background: linear-gradient(150deg, #fff9e6, #fff); border-color: #e9c35a; box-shadow: 0 10px 22px rgba(201, 162, 80, .18); }
-.ur-place-ico { flex: none; width: 40px; height: 40px; border-radius: 12px; background: #eef4ff; display: grid; place-items: center; font-size: 22px; }
-.ur-place-ico .flag-inline { width: 24px; height: auto; }
-.ur-place-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
-.ur-place-name { font-size: 14.5px; color: #1f2f5c; font-weight: 900; line-height: 1.3; overflow-wrap: anywhere; }
-.ur-place-desc { font-size: 11.5px; color: #6a7899; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
-.ur-place-tag { align-self: flex-start; font-style: normal; font-size: 10px; font-weight: 800; color: #2d55c8; background: #eaf1ff; border-radius: 999px; padding: 2px 7px; white-space: nowrap; }
-.ur-place .tn-check { top: 10px; right: 10px; width: 20px; height: 20px; font-size: 11px; }
+/* ② 장소·종목 — 실제 3D 화면 썸네일 카드 (2026-12-24 room-thumbs1)
+   · 데스크톱(≥768px): 넷플릭스/로블록스형 16:9 큰 카드 (3개 언어별 3열 · 한국어 4곳은 2×2)
+   · 모바일(<768px): 지금처럼 누르기 쉬운 세로 1열 리스트 + 왼쪽 68px 정사각 썸네일
+   · 비선택 카드도 썸네일은 선명하게 유지 — 선택된 카드만 금색 테두리·체크 배지·살짝 밝은 배경 */
+.ur-places { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.ur-places[data-count="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 860px; margin: 0 auto; }
+.ur-place { position: relative; display: flex; flex-direction: column; align-items: stretch; text-align: left; background: #fff; border: 2px solid #e0eaff; border-radius: 18px; padding: 8px 8px 10px; cursor: pointer; transition: transform .15s, border-color .15s, box-shadow .18s; min-width: 0; overflow: hidden; }
+.ur-place:hover { border-color: #aac4ff; transform: translateY(-2px); box-shadow: 0 12px 24px rgba(35, 60, 120, .12); }
+.ur-place.on { background: linear-gradient(160deg, #fff9e6, #fff); border-color: #e9c35a; box-shadow: 0 12px 26px rgba(201, 162, 80, .22); }
+.ur-place-thumb { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #eef4ff; }
+.ur-place-img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; opacity: 1; filter: none; transition: transform .25s; }
+.ur-place:hover .ur-place-img { transform: scale(1.03); }
+.ur-place.on .ur-place-thumb::after { content: ''; position: absolute; inset: 0; border-radius: 12px; box-shadow: inset 0 0 0 3px rgba(233, 195, 90, .95); pointer-events: none; }
+.ur-place-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 8px 4px 0; }
+.ur-place-name { font-size: 17px; color: #1f2f5c; font-weight: 900; line-height: 1.3; overflow-wrap: anywhere; }
+.ur-place-desc { font-size: 13px; color: #6a7899; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+.ur-place-tag { align-self: flex-start; font-style: normal; font-size: 10.5px; font-weight: 800; color: #2d55c8; background: #eaf1ff; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.ur-place .tn-check { top: 16px; right: 16px; width: 24px; height: 24px; font-size: 13px; box-shadow: 0 2px 8px rgba(10, 20, 50, .28); }
 .ur-place.on .tn-check { background: #2d55c8; border-color: #2d55c8; color: #fff; }
+@media (max-width: 900px) {
+  .ur-places, .ur-places[data-count="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .ur-modes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .ur-mode { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; background: #fff; border: 2px solid #e0eaff; border-radius: 16px; padding: 12px 8px 10px; cursor: pointer; transition: all .15s; min-width: 0; }
 .ur-mode:hover { border-color: #aac4ff; transform: translateY(-2px); }
@@ -3129,16 +3139,28 @@ a.plh-go:focus-visible { outline: 3px solid #ffd23c; outline-offset: 2px; }
 .qk-live-venue { display: flex; justify-content: flex-end; margin-bottom: 8px; }
 .qk-venue-go { font-size: 13px; padding: 9px 14px; white-space: normal; text-align: center; }
 
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .ur-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ur-lang-sub { display: none; }
   .ur-step { padding: 12px 12px; }
+  /* 📱 모바일: 세로 1열 리스트 + 왼쪽 68px 정사각 3D 썸네일 */
+  .ur-places, .ur-places[data-count="4"] { grid-template-columns: 1fr; gap: 10px; }
+  .ur-place { flex-direction: row; align-items: center; gap: 12px; border-radius: 16px; padding: 10px 36px 10px 10px; }
+  .ur-place:hover { transform: none; }
+  .ur-place-thumb { flex: none; width: 68px; height: 68px; aspect-ratio: auto; border-radius: 12px; }
+  .ur-place:hover .ur-place-img { transform: none; }
+  .ur-place.on .ur-place-thumb::after { box-shadow: inset 0 0 0 2px rgba(233, 195, 90, .95); }
+  .ur-place-txt { flex: 1; gap: 3px; padding: 0; }
+  .ur-place-name { font-size: 15px; }
+  .ur-place-desc { font-size: 12px; }
+  .ur-place .tn-check { top: 50%; right: 12px; width: 22px; height: 22px; margin-top: -11px; font-size: 12px; box-shadow: none; }
 }
 @media (max-width: 420px) {
   .ur-lang-name { font-size: 13.5px; }
   .ur-lang { padding: 12px 4px 10px; }
   .ur-mode-title { font-size: 13.5px; }
-  .ur-place { padding: 10px 30px 10px 10px; }
+  .ur-place { padding: 9px 34px 9px 9px; }
+  .ur-place-thumb { width: 64px; height: 64px; }
   .ur-summary { padding: 8px 10px; }
   .qk-venue { font-size: 12px; padding: 4px 9px; }
   .qk-links .qk-link-row { flex-wrap: wrap; }
