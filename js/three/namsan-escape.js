@@ -6,9 +6,9 @@
 //     lobby  = 남산 노을·벚꽃 + 한국 관광 포스터 패턴
 // · 바닥 불빛 화살표는 미로 코너를 따라 BFS로 계산한 경로(문 1→2→3→4→5→경복궁 포털)를 꺾여서 안내합니다.
 // · 3인칭 카메라 시야를 가로막는 벽은 '컷어웨이'로 자동으로 낮아져(낮은 턱만 남김) 아바타·화살표가 항상 보입니다.
-import { THREE, canvasTex, makeLabelSprite } from './engine.js?v=20261224-room-thumbs1';
-import { t } from '../core/i18n.js?v=20261224-room-thumbs1';
-import { NAMSAN_HALL, NAMSAN_ZONES, NAMSAN_DOORS, NAMSAN_WALLS, NAMSAN_PORTAL, NAMSAN_GOALS, NAMSAN_WALLPAPER } from '../data/namsan-escape.js?v=20261224-room-thumbs1';
+import { THREE, canvasTex, makeLabelSprite } from './engine.js?v=20261224-userblock1';
+import { t } from '../core/i18n.js?v=20261224-userblock1';
+import { NAMSAN_HALL, NAMSAN_ZONES, NAMSAN_DOORS, NAMSAN_WALLS, NAMSAN_PORTAL, NAMSAN_GOALS, NAMSAN_WALLPAPER } from '../data/namsan-escape.js?v=20261224-userblock1';
 
 const FONT = '"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","NanumGothic",sans-serif';
 const FONT_EN = '"Pretendard","Helvetica Neue",Arial,"Noto Sans",sans-serif';

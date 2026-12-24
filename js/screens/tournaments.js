@@ -7,28 +7,37 @@ import {
   TOURN_MODES, TOURN_SPACES, TOURN_MODE_MAP, TOURN_SPACE_MAP,
   createTournament, getTournament, listTournaments, getLastTournCode, setLastTournCode,
   startTournamentDemo, joinUrl, spaceName, teamName,
-} from '../core/tournament.js?v=20261224-room-thumbs1';
-import { qrSvg } from '../core/qr.js?v=20261224-room-thumbs1';
-import { toast, esc, copyText } from '../core/ui.js?v=20261224-room-thumbs1';
-import { applyI18n } from '../core/i18n.js?v=20261224-room-thumbs1';
+} from '../core/tournament.js?v=20261224-userblock1';
+import { qrSvg } from '../core/qr.js?v=20261224-userblock1';
+
+/* 🚨 조용한 사용자 막힘 신고 — 관제탑 「사용자 실시간 막힘」 카드(runtime_errors category:'user_block' · 개인정보 0) */
+function reportBlock(action, code, message) {
+  try {
+    if (typeof window !== 'undefined' && typeof window.bmnReportUserBlock === 'function') {
+      window.bmnReportUserBlock({ action: action, code: code || '', message: message || '' });
+    }
+  } catch (_) {}
+}
+import { toast, esc, copyText } from '../core/ui.js?v=20261224-userblock1';
+import { applyI18n } from '../core/i18n.js?v=20261224-userblock1';
 import {
   initAuth, getAuthUser, subscribeAuth, signInEmail, signUpEmail, signInGoogle, signOutAuth, authErrorMessage, preloadGoogleSdk,
-} from '../core/auth.js?v=20261224-room-thumbs1';
-import { mountOwnerGuard } from '../core/admin-guard.js?v=20261224-room-thumbs1';
+} from '../core/auth.js?v=20261224-userblock1';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261224-userblock1';
 import {
   createRoom, joinRoom, leaveRoom, closeRoom, startRoom, restartRoom, finishRoom, getRoom,
   createProgressWriter, subscribeRoom, computeRoomState, pickQuestions, roomInviteUrl, roomBroadcastUrl,
   normalizeCode, QUIZ_COUNT, POLL_MS,
   fillBotsWithAi, clearBots, commitBotProgress, roomTeamCount, roomMaxPlayers,
-} from '../core/live-room.js?v=20261224-room-thumbs1';
+} from '../core/live-room.js?v=20261224-userblock1';
 import {
   UR_LANGS, UR_LANG_IDS, UR_MODES, UR_MODE_IDS, UR_PLACES,
   urPlacesFor, findUrLang, findUrPlace, findUrMode, placeMetaForRoom, roomLaunchUrl, absUrl,
-} from '../data/unified-rooms.js?v=20261224-room-thumbs1';
+} from '../data/unified-rooms.js?v=20261224-userblock1';
 import {
   MAX_TEAMS, MAX_TEAM_PLAYERS, BOT_FLUSH_MS, BOT_TICK_MS, teamNamesFor, teamNameAt, maxTeamsForMode,
   computeBotStates, diffBotPatches,
-} from '../core/bot-sim.js?v=20261224-room-thumbs1';
+} from '../core/bot-sim.js?v=20261224-userblock1';
 
 const SPACE_LABEL = { dokdo: '독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };
 const SPACE_CHIP_LABEL = { dokdo: '🇰🇷 독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };
@@ -712,6 +721,7 @@ export function mountTournaments(root, app) {
       if (!state.pending) hideLogin();
     } catch (e) {
       setLoginErr(authErrorMessage(e));
+      reportBlock(state.emailMode === 'signup' ? 'signup' : 'login', (e && e.code) || 'login-failed', authErrorMessage(e));
     } finally {
       btn.disabled = false;
       btn.textContent = state.emailMode === 'signup' ? '회원가입' : '로그인';
@@ -736,6 +746,7 @@ export function mountTournaments(root, app) {
       }
     } catch (e) {
       setLoginErr(authErrorMessage(e));
+      reportBlock('login', (e && e.code) || 'google-failed', authErrorMessage(e));
     } finally {
       btn.disabled = false;
     }
@@ -822,6 +833,9 @@ export function mountTournaments(root, app) {
       conflict: '다른 친구가 동시에 눌렀어요. 다시 한 번 눌러 주세요.',
     };
     const msg = map[code] || (pending && pending.type === 'join' ? '방에 들어가지 못했어요. 다시 시도해 주세요.' : '방을 만들지 못했어요. 잠시 후 다시 시도해 주세요.');
+    const pForm = pending && pending.form;
+    const modeTag = pForm && pForm.mode ? (' · ' + pForm.mode + (pForm.language ? '/' + pForm.language : '')) : '';
+    reportBlock(pending && pending.type === 'join' ? 'room_join' : 'room_create', code || 'room-error', (pending && pending.type === 'join' ? '4자리 코드 입장' : '통합 방 만들기' + modeTag) + ' 실패: ' + msg);
     if (pending && pending.type === 'join') setJoinMsg(msg); else setEntryMsg(msg);
     toast(msg, 'err');
   }
@@ -890,6 +904,7 @@ export function mountTournaments(root, app) {
         };
         const msg = msgMap[res.error] || '방에 들어가지 못했어요. 다시 시도해 주세요.';
         if (res.error === 'auth-required') { state.pending = { type: 'join', code, nickname }; showLogin('join'); return; }
+        reportBlock('room_join', res.error || 'join-failed', '4자리 코드 입장 실패: ' + msg);
         setJoinMsg(msg);
         toast(msg, 'err');
       }
@@ -945,6 +960,7 @@ export function mountTournaments(root, app) {
       if (state.writer) { try { state.writer.stop(); } catch (_) {} }
       const w = createProgressWriter(state.code, uid, {
         onError: (e) => {
+          reportBlock('score_save', (e && e.code) || 'progress-save-failed', (e && e.message) || '점수·진행 저장 실패');
           if (e && e.code === 'auth-required') { state.pending = { type: 'resume', code: state.code }; showLogin('resume', { scroll: false }); }
         },
       });
@@ -1140,6 +1156,7 @@ export function mountTournaments(root, app) {
       enterRoom(room, room.hostUid === myUid() ? 'host' : 'player');
     } catch (e) {
       setEntryMsg('방 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.');
+      reportBlock('room_join', (e && e.code) || 'resume-failed', (e && e.message) || '이어서 하던 방 불러오기 실패');
     }
   }
 
@@ -1173,12 +1190,14 @@ export function mountTournaments(root, app) {
         toast('이미 경기가 시작됐어요.', 'err');
       } else {
         try { if (venueWin && !venueWin.closed) venueWin.close(); } catch (_) {}
+        reportBlock('game_start', res.error || 'start-failed', '게임 시작 실패 (' + (room.mode || '') + '): ' + (res.error || 'unknown'));
         toast('게임을 시작하지 못했어요. 다시 시도해 주세요.', 'err');
         btn.disabled = false;
       }
     } catch (e) {
       try { if (venueWin && !venueWin.closed) venueWin.close(); } catch (_) {}
       const msg = e && e.code === 'auth-required' ? '로그인이 필요해요. 다시 로그인해 주세요.' : e && e.code === 'not-host' ? '방장만 시작할 수 있어요.' : '게임을 시작하지 못했어요. 잠시 후 다시 시도해 주세요.';
+      reportBlock('game_start', (e && e.code) || 'start-error', '게임 시작 오류 (' + (room.mode || '') + '): ' + msg);
       toast(msg, 'err');
       btn.disabled = false;
       if (e && e.code === 'auth-required') { state.pending = { type: 'resume', code: room.code }; showLogin('resume'); }

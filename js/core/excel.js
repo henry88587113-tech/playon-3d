@@ -1,9 +1,9 @@
 // PLAY ON 3D — 관리자 학습 결과 엑셀(.xlsx) 내보내기 (SheetJS, 로컬 번들)
-import { buildAdminStats, studentTotals, missionStatus, GOAL, getDokdoStats, getVenueActivity } from './store.js?v=20261224-room-thumbs1';
-import { SUBJECTS } from '../data/questions.js?v=20261224-room-thumbs1';
-import { COURSE_MAP, COUNTRIES } from '../data/dokdo-global.js?v=20261224-room-thumbs1';
-import { TYPE_LABEL } from './question-bank.js?v=20261224-room-thumbs1';
-import { ensureXlsx } from './lazy-vendor.js?v=20261224-room-thumbs1';
+import { buildAdminStats, studentTotals, missionStatus, GOAL, getDokdoStats, getVenueActivity } from './store.js?v=20261224-userblock1';
+import { SUBJECTS } from '../data/questions.js?v=20261224-userblock1';
+import { COURSE_MAP, COUNTRIES } from '../data/dokdo-global.js?v=20261224-userblock1';
+import { TYPE_LABEL } from './question-bank.js?v=20261224-userblock1';
+import { ensureXlsx } from './lazy-vendor.js?v=20261224-userblock1';
 
 function fmtDur(ms) {
   const min = Math.floor(ms / 60000);

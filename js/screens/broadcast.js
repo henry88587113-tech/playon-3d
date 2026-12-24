@@ -5,11 +5,20 @@
 // · 종료 시 우승 시상식(1·2·3위 + 팡파레·컨페티)
 import {
   TOURN_MODE_MAP, TOURN_SPACE_MAP, getTournament, finishTournament, startTournamentDemo, simulate, casterLine, fmtRemain, makePreviewRoom, teamName,
-} from '../core/tournament.js?v=20261224-room-thumbs1';
-import { toast, esc } from '../core/ui.js?v=20261224-room-thumbs1';
-import { applyI18n, getLang, onLangChange, mountLangSwitch } from '../core/i18n.js?v=20261224-room-thumbs1';
-import { sfx, unlockAudio } from '../core/sfx.js?v=20261224-room-thumbs1';
-import { subscribeRoom, computeRoomState, roomMaxPlayers, POLL_MS } from '../core/live-room.js?v=20261224-room-thumbs1';
+} from '../core/tournament.js?v=20261224-userblock1';
+import { toast, esc } from '../core/ui.js?v=20261224-userblock1';
+import { applyI18n, getLang, onLangChange, mountLangSwitch } from '../core/i18n.js?v=20261224-userblock1';
+import { sfx, unlockAudio } from '../core/sfx.js?v=20261224-userblock1';
+import { subscribeRoom, computeRoomState, roomMaxPlayers, POLL_MS } from '../core/live-room.js?v=20261224-userblock1';
+
+/* 🚨 조용한 사용자 막힘 신고 — 관제탑 「사용자 실시간 막힘」 카드(개인정보 0) */
+function reportBlock(action, code, message) {
+  try {
+    if (typeof window !== 'undefined' && typeof window.bmnReportUserBlock === 'function') {
+      window.bmnReportUserBlock({ action: action, code: code || '', message: message || '' });
+    }
+  } catch (_) {}
+}
 
 const SPACE_LABEL = { dokdo: '독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };
 const SPACE_TAG = { dokdo: '독도는 한글땅', malmun: '말문클릭 카페 탈출', younggo: '영고학원 3D 방탈출', hangyeore: '한겨레중 1~3층 반탈출', uiwang: '의왕시청소년수련관 3D' };
@@ -954,8 +963,12 @@ function mountCloudBroadcast(root, app, code) {
   renderLoading();
   poll = subscribeRoom(code, (next, err) => {
     if (disposed) return;
-    if (err) return;
+    if (err) {
+      reportBlock('broadcast', (err && err.code) || 'broadcast-poll-failed', '16:9 중계 방 조회 실패: ' + ((err && err.message) || 'network'));
+      return;
+    }
     if (!next) {
+      reportBlock('broadcast', built ? 'room-closed' : 'not-found', built ? '16:9 중계 — 방이 닫혔어요' : '16:9 중계 — 방을 찾지 못했어요 (코드 ' + code + ')');
       if (built) { renderMissing('방이 닫혔어요'); built = false; }
       else renderMissing();
       clearInterval(timer); timer = null;

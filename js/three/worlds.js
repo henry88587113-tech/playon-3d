@@ -1,11 +1,11 @@
 // PLAY ON 3D — 절차적 카툰 로우폴리 3D 공간 6종 (학교·놀이공원·바닷가·부엌·회사·독도 행사 맵)
 // 외부 모델/CDN 없이 모든 에셋을 코드로 만들기 때문에 0원 · CORS 0 · 실패 0입니다.
-import { THREE, toon, basicMat, canvasTex, makeLabelSprite, makeSky, makeCloud, makeTree, makeFlower } from './engine.js?v=20261224-room-thumbs1';
-import { drawTaegeukgi } from '../core/flags.js?v=20261224-room-thumbs1';
-import { GAME_MAP } from '../data/games.js?v=20261224-room-thumbs1';
-import { BOOTH_SLOTS } from '../data/spaces.js?v=20261224-room-thumbs1';
-import { enhanceDokdoSea, enhanceDokdoVenue, makeDokdoIslets, makeWavingFlag, makeGullFlock } from './landmarks.js?v=20261224-room-thumbs1';
-import { t } from '../core/i18n.js?v=20261224-room-thumbs1';
+import { THREE, toon, basicMat, canvasTex, makeLabelSprite, makeSky, makeCloud, makeTree, makeFlower } from './engine.js?v=20261224-userblock1';
+import { drawTaegeukgi } from '../core/flags.js?v=20261224-userblock1';
+import { GAME_MAP } from '../data/games.js?v=20261224-userblock1';
+import { BOOTH_SLOTS } from '../data/spaces.js?v=20261224-userblock1';
+import { enhanceDokdoSea, enhanceDokdoVenue, makeDokdoIslets, makeWavingFlag, makeGullFlock } from './landmarks.js?v=20261224-userblock1';
+import { t } from '../core/i18n.js?v=20261224-userblock1';
 
 export const WORLD_BOUNDS = { minX: -12.3, maxX: 12.3, minZ: -11.2, maxZ: 11.2 };
 

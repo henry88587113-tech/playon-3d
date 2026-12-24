@@ -252,12 +252,86 @@
     } catch (e) { /* noop */ }
   });
 
+  /* ── 🚨 사용자 실시간 막힘(조용한 실패) 신고 ────────────────────────
+   * 방/문 문제 시작·저장·음성 실패처럼 빨간 오류 창 없이 조용히 막히는 사용자 실패를
+   * runtime_errors 에 category:'user_block' 1줄로 보낸다 → 관제탑 맨 위 「🚨 사용자 실시간 막힘」 카드.
+   *  · 개인정보 0(이메일·토큰·비번 지움) · 같은 실패 30초 1건 · QA·localhost 제외 · 실패해도 게임 영향 없음 */
+  var BLOCK_DEDUPE_MS = 30 * 1000;
+  var BLOCK_MAX_PER_SESSION = 15;
+  var blockSentAt = {};
+  var blockSentCount = 0;
+  var BLOCK_EXCLUDE_UA = /HeadlessChrome|Playwright|Puppeteer|bot|crawler|spider/i;
+  var BLOCK_EXCLUDE_URL = /(?:^|[?&#])(?:qa|e2e|robot|exclude|me)=1(?:&|$)/i;
+
+  function isQaOrLocal() {
+    if (isLocal()) return true;
+    try { if (BLOCK_EXCLUDE_URL.test(String(location.search || '') + '&' + String(location.hash || ''))) return true; } catch (e) { /* noop */ }
+    try {
+      if (navigator.webdriver === true) return true;
+      if (BLOCK_EXCLUDE_UA.test(String(navigator.userAgent || ''))) return true;
+    } catch (e) { /* noop */ }
+    try { if (localStorage.getItem('bmn_exclude_visit') === '1') return true; } catch (e) { /* noop */ }
+    return false;
+  }
+
+  function scrubPii(text) {
+    var s = String(text || '');
+    s = s.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '(이메일)');
+    s = s.replace(/Bearer\s+[A-Za-z0-9._~+/=-]+/gi, 'Bearer (토큰)');
+    s = s.replace(/eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{5,}/g, '(토큰)');
+    s = s.replace(/(password|passwd|pwd|token|secret|idToken|refreshToken)\s*[=:]\s*\S+/gi, '$1=(가림)');
+    return s;
+  }
+
+  function isMobileDevice() {
+    try {
+      var ua = String(navigator.userAgent || '');
+      if (/iPad|iPhone|iPod|Android|Mobile/i.test(ua)) return true;
+      if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width: 820px)').matches) return true;
+    } catch (e) { /* noop */ }
+    return false;
+  }
+
+  /** reportUserBlock({ action: 'room_join'|'game_start'|'score_save'|'door'|'voice'|'mic', code, message }) */
+  function reportUserBlock(opts) {
+    opts = opts || {};
+    try {
+      if (isQaOrLocal()) return Promise.resolve({ ok: false, skipped: 'qa-or-local' });
+      var act = String(opts.action || 'unknown').slice(0, 40);
+      var cd = String(opts.code || '').slice(0, 80);
+      var msg = scrubPii(String(opts.message || '')).slice(0, 400);
+      var key = act + '|' + cd + '|' + msg.slice(0, 120);
+      var now = Date.now();
+      if (now - (blockSentAt[key] || 0) < BLOCK_DEDUPE_MS) return Promise.resolve({ ok: false, skipped: 'duplicate' });
+      if (blockSentCount >= BLOCK_MAX_PER_SESSION) return Promise.resolve({ ok: false, skipped: 'limit' });
+      blockSentAt[key] = now;
+      blockSentCount += 1;
+      return writeDoc('runtime_errors', {
+        site: site,
+        site_label: siteLabel,
+        category: 'user_block',
+        action: act,
+        code: cd,
+        device: isMobileDevice() ? 'mobile' : 'pc',
+        message: msg || (act + ' 실패'),
+        route: routeOf(),
+        source: 'user_block',
+        ts: nowIso(),
+        ua: String(navigator.userAgent || '').slice(0, 300),
+        status: 'new'
+      });
+    } catch (e) {
+      return Promise.resolve({ ok: false, error: String((e && e.message) || e) });
+    }
+  }
+
   var api = {
     site: site,
     site_label: siteLabel,
     maxPerSession: MAX_PER_SESSION,
     isLocal: isLocal,
     report: function (message, stack, source) { return reportRuntimeError(message, stack, source || 'manual'); },
+    reportUserBlock: function (opts) { return reportUserBlock(opts); },
     reportRuntimeError: function (opts) {
       opts = opts || {};
       return reportRuntimeError(opts.message, opts.stack, opts.source || 'manual');
@@ -269,5 +343,6 @@
   };
   window.BMNErrorReporter = api;
   window.bmnReportError = function (message) { return reportRuntimeError(message, '', 'manual'); };
+  window.bmnReportUserBlock = function (opts) { return reportUserBlock(opts); };
   window.__bmn3dErrorReporter = api;
 })();

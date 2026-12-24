@@ -4,17 +4,17 @@
 // · 같은 브라우저 탭끼리 BroadcastChannel+localStorage 로 현재 진행 문(1~5)·점수·경과 시간·남은 문이 실시간 반영
 // · 🤖 AI 관전 시연·⏹ 리셋 버튼도 같은 채널로 publish (기존 1·2호 플레이 로직 무손상)
 // · ?course=icn | namsan (또는 1 | 2)
-import { ICN_DOORS, ICN_ZONES } from '../data/icn-escape.js?v=20261224-room-thumbs1';
-import { NAMSAN_DOORS, NAMSAN_ZONES } from '../data/namsan-escape.js?v=20261224-room-thumbs1';
-import { DOKDO_STAGE_ZONES, DOKDO_STAGE_QUESTIONS } from '../data/dokdo-stage.js?v=20261224-room-thumbs1';
-import { t, getLang, onLangChange } from '../core/i18n.js?v=20261224-room-thumbs1';
-import { qrSvg } from '../core/qr.js?v=20261224-room-thumbs1';
-import { ensureQr } from '../core/lazy-vendor.js?v=20261224-room-thumbs1';
+import { ICN_DOORS, ICN_ZONES } from '../data/icn-escape.js?v=20261224-userblock1';
+import { NAMSAN_DOORS, NAMSAN_ZONES } from '../data/namsan-escape.js?v=20261224-userblock1';
+import { DOKDO_STAGE_ZONES, DOKDO_STAGE_QUESTIONS } from '../data/dokdo-stage.js?v=20261224-userblock1';
+import { t, getLang, onLangChange } from '../core/i18n.js?v=20261224-userblock1';
+import { qrSvg } from '../core/qr.js?v=20261224-userblock1';
+import { ensureQr } from '../core/lazy-vendor.js?v=20261224-userblock1';
 import {
   DOKDO_BC_COURSES, DOKDO_DOOR_TOTAL, DOKDO_POINTS_PER_DOOR,
   normalizeCourse, normalizeDokdoState, idleDokdoState,
   readDokdoState, publishDokdoState, subscribeDokdoBroadcast, isDokdoBroadcastLive,
-} from '../core/dokdo-broadcast.js?v=20261224-room-thumbs1';
+} from '../core/dokdo-broadcast.js?v=20261224-userblock1';
 
 function locOf(o) {
   if (!o) return '';
