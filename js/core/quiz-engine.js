@@ -1,12 +1,13 @@
 // PLAY ON 3D — 공통 교육 퀴즈 엔진 (5개 게임 모두 이 모달 하나를 재사용)
 // 객관식·OX·빈칸·단어배열을 지원하고, 문항별 정오와 유효 학습시간을 기록합니다.
-import { getActiveBank, TYPE_LABEL } from './question-bank.js?v=20261224-room-cta1';
-import { recordAnswer, normalizeText, uid } from './store.js?v=20261224-room-cta1';
-import { openModal, closeModal, esc, fmtTime } from './ui.js?v=20261224-room-cta1';
-import { sfx } from './sfx.js?v=20261224-room-cta1';
-import { isKo, t, tf, getLang } from './i18n.js?v=20261224-room-cta1';
-import { QEN } from '../data/questions-en.js?v=20261224-room-cta1';
-import { trackLiveActivity } from './live-activity-tracker.js?v=20261224-room-cta1';
+import { getActiveBank, TYPE_LABEL } from './question-bank.js?v=20261224-shuffle1';
+import { recordAnswer, normalizeText, uid } from './store.js?v=20261224-shuffle1';
+import { openModal, closeModal, esc, fmtTime } from './ui.js?v=20261224-shuffle1';
+import { sfx } from './sfx.js?v=20261224-shuffle1';
+import { isKo, t, tf, getLang } from './i18n.js?v=20261224-shuffle1';
+import { QEN } from '../data/questions-en.js?v=20261224-shuffle1';
+import { spreadChoiceOptions } from './choice-spread.js?v=20261224-shuffle1';
+import { trackLiveActivity } from './live-activity-tracker.js?v=20261224-shuffle1';
 
 function shuffle(arr) {
   const a = arr.slice();
@@ -32,8 +33,10 @@ export function pickQuestions(count, bank = null) {
     if (used.has(q.id)) continue;
     picked.push(q); used.add(q.id);
   }
-  // 보기 순서 섞기 (정답이 항상 1번 보기에 오지 않도록 · 정답은 그대로 하나)
-  return picked.map((q) => localizeQuestion(q.type === 'mcq' && Array.isArray(q.options) ? { ...q, options: shuffle(q.options.slice()) } : q));
+  // 🎲 셔플 순서 수정(2026-12-24): 예전에는 먼저 보기를 섞은 뒤 localizeQuestion 이 QEN 원문 보기로 덮어써서
+  //    비한국어(EN·JA·ZH·VI·ID·ES)에서 셔플이 무효(정답 ① 89.9%)였다.
+  //    → 먼저 번역(localizeQuestion)한 뒤, 보기를 섞고 정답 위치를 균등 배치한다(정답은 문자열 그대로).
+  return spreadChoiceOptions(picked.map((q) => localizeQuestion(q)), Math.random);
 }
 
 // 내장 문제를 현재 언어로 번역합니다. (영어 번역 + JA·ZH·VI·ID·ES는 영어로 폴백)

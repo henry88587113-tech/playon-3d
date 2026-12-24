@@ -12,13 +12,14 @@
  *    - 만료된 방은 새 방을 만들 때 조용히 정리합니다.
  * · Firebase SDK 없이 REST 로만 동작(추가 용량 0KB) · 모든 실패는 Error(code) 로만 던집니다.
  */
-import { TOURN_MODE_MAP } from './tournament.js?v=20261224-room-cta1';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261224-room-cta1';
-import { QEN } from '../data/questions-en.js?v=20261224-room-cta1';
-import { ensureFreshToken } from './auth.js?v=20261224-room-cta1';
+import { TOURN_MODE_MAP } from './tournament.js?v=20261224-shuffle1';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261224-shuffle1';
+import { QEN } from '../data/questions-en.js?v=20261224-shuffle1';
+import { ensureFreshToken } from './auth.js?v=20261224-shuffle1';
+import { spreadChoiceOptions } from './choice-spread.js?v=20261224-shuffle1';
 import {
   MAX_TEAMS, MAX_TEAM_PLAYERS, teamNamesFor, makeBotParticipant, maxTeamsForMode,
-} from './bot-sim.js?v=20261224-room-cta1';
+} from './bot-sim.js?v=20261224-shuffle1';
 
 const FB = { projectId: 'playon-academy', apiKey: 'AIzaSyC9HzfiqS21HlJfK31lkr7YpIV4HLUTMqQ' };
 const DOCS = `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents`;
@@ -1014,7 +1015,10 @@ export function pickQuestions(seed, count = QUIZ_COUNT, lang = 'ko') {
     const j = Math.floor(rnd() * (i + 1));
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
-  return pool.slice(0, Math.max(1, Math.min(count || QUIZ_COUNT, pool.length)));
+  const picked = pool.slice(0, Math.max(1, Math.min(count || QUIZ_COUNT, pool.length)));
+  // 🎲 보기 셔플(2026-12-24): 예전에는 문제 순서만 seed 셔플되고 보기는 은행 순서(정답 ① 89.9%) 그대로였다.
+  //    같은 방 seed → 모든 참가자·기기가 똑같은 보기 순서(균형 배치 · 정답은 문자열 그대로).
+  return spreadChoiceOptions(picked, rnd);
 }
 
 export function roomInviteUrl(code) {
