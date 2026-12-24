@@ -13573,3 +13573,23 @@ Object.assign(DICT, {
     "No se encontró la sala. Créala de nuevo."
   ]
 });
+
+/* ==== ⚔️ 2026-12-24 room-cta1 메인 허브 '친구랑 방 만들기' 전면 CTA 추가 사전 ==== */
+Object.assign(DICT, {
+  "⚔️ 친구랑 방 만들기 (1:1 · 2:2 · 3:3 · 30명)": [
+    "⚔️ Create Battle Room (1:1 · 2:2 · 3:3 · 30P)",
+    "⚔️ 友だちとバトルルーム作成 (1:1 · 2:2 · 3:3 · 30人)",
+    "⚔️ 和朋友创建对战房间 (1:1 · 2:2 · 3:3 · 30人)",
+    "⚔️ Tạo phòng đấu với bạn bè (1:1 · 2:2 · 3:3 · 30 người)",
+    "⚔️ Buat Ruang Pertandingan (1:1 · 2:2 · 3:3 · 30 pemain)",
+    "⚔️ Crear sala de batalla con amigos (1:1 · 2:2 · 3:3 · 30 pers.)"
+  ],
+  "4자리 코드·QR": [
+    "4-digit code · QR",
+    "4桁コード・QR",
+    "4位代码 · QR",
+    "Mã 4 số · QR",
+    "Kode 4 digit · QR",
+    "Código de 4 dígitos · QR"
+  ]
+});

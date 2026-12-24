@@ -3,14 +3,14 @@
 //   유튜브에 재생목록이 있듯이 · 한국어, 영어, 행사 이렇게 나누고 그 카테고리에 맞게 넣어놓고 정리하면 찾아보기 쉽고 편하잖아"
 // · 최상단에 큰 3개 카테고리 탭 → 탭마다 번호(01·02·…) + 제목 + 1줄 설명 + [바로 들어가기 →] 챕터 카드만 보이게 정리.
 // · 공간 템플릿·미니게임·학습 효과·리뷰·전체 체험관 사진 카드·이용 방법은 아래 [더 보기] 접힘 영역에 그대로 보존.
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261224-userblock1';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261224-userblock1';
-import { spaceArt, gameArt } from '../core/art.js?v=20261224-userblock1';
-import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261224-userblock1';
-import { toast, copyText } from '../core/ui.js?v=20261224-userblock1';
-import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261224-userblock1';
-import { mountOwnerGuard } from '../core/admin-guard.js?v=20261224-userblock1';
-import { getLang, t } from '../core/i18n.js?v=20261224-userblock1';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261224-room-cta1';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261224-room-cta1';
+import { spaceArt, gameArt } from '../core/art.js?v=20261224-room-cta1';
+import { reviewsSectionHtml, mountReviews } from './reviews.js?v=20261224-room-cta1';
+import { toast, copyText } from '../core/ui.js?v=20261224-room-cta1';
+import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261224-room-cta1';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261224-room-cta1';
+import { getLang, t } from '../core/i18n.js?v=20261224-room-cta1';
 
 // 실제 3D 캡처 썸네일 (없으면 기존 SVG 아트로 자동 폴백)
 const SPACE_IMG = {
@@ -154,6 +154,15 @@ export function mountHome(root, app) {
         ${HUB_TABS.map((tb) => `<button type="button" class="plh-tab${tb.id === activeTab ? ' is-on' : ''}" role="tab" id="plh-tab-${tb.id}" data-ptab="${tb.id}" aria-selected="${tb.id === activeTab ? 'true' : 'false'}" aria-controls="plh-panel-${tb.id}"><span class="plh-tab-ic" aria-hidden="true">${TAB_ICON[tb.id] || '🎉'}</span><span class="plh-tab-tx">${tb.id === 'ko' ? '한국어' : tb.id === 'en' ? '영어' : '행사·대회'}</span></button>`).join('')}
       </div>
 
+      <!-- ⚔️ 2026-12-24 room-cta1 — 모바일 첫 화면 '친구랑 방 만들기' 전면 CTA (탭 바로 아래 · 모든 탭 공통 노출 → #/tournaments?tab=quick) -->
+      <a class="plh-battle-cta" href="#/tournaments?tab=quick" id="plh-room-cta">
+        <span class="plh-bcta-tx">
+          <span class="plh-bcta-title">⚔️ 친구랑 방 만들기 (1:1 · 2:2 · 3:3 · 30명)</span>
+          <span class="plh-bcta-sub">4자리 코드·QR</span>
+        </span>
+        <span class="plh-bcta-go" aria-hidden="true">→</span>
+      </a>
+
       <div class="plh-panels">
         ${HUB_TABS.map((tb) => `
         <section class="plh-panel${tb.id === activeTab ? ' is-on' : ''}" id="plh-panel-${tb.id}" role="tabpanel" aria-labelledby="plh-tab-${tb.id}" data-ppanel="${tb.id}">
@@ -194,7 +203,7 @@ export function mountHome(root, app) {
             <article class="hub-card hub-card-more is-hot" data-cats="malmun">
               <a class="hub-card-link" href="https://henry88587113-tech.github.io/malmun-3d-town/" target="_blank" rel="noopener noreferrer">
                 <div class="hub-thumb" data-hub="malmun" style="--c1:#8a4b1f;--c2:#f3b06a">
-                  <img class="hub-img" src="./assets/hub/malmun.jpg?v=20261224-userblock1" alt="말문 월드 3D 카페 탈출" loading="lazy">
+                  <img class="hub-img" src="./assets/hub/malmun.jpg?v=20261224-room-cta1" alt="말문 월드 3D 카페 탈출" loading="lazy">
                   <span class="hub-hot">🔥 HOT</span>
                   <span class="hub-state live">🟢 LIVE</span>
                   <div class="hub-thumb-title">말문 월드 · 카페 탈출</div>
@@ -210,7 +219,7 @@ export function mountHome(root, app) {
             </article>
             <a class="hub-card is-hot" href="https://henry88587113-tech.github.io/ai-drive-3d/" target="_blank" rel="noopener noreferrer" data-cats="malmun younggo" id="hub-aidrive">
               <div class="hub-thumb" data-hub="aidrive" style="--c1:#1f7a4d;--c2:#b8f0c8">
-                <img class="hub-img" src="./assets/hub/aidrive.jpg?v=20261224-userblock1" alt="AI 드라이브 3D 도심 도로" loading="lazy">
+                <img class="hub-img" src="./assets/hub/aidrive.jpg?v=20261224-room-cta1" alt="AI 드라이브 3D 도심 도로" loading="lazy">
                 <span class="hub-hot">🔥 HOT</span>
                 <span class="hub-state live">🟢 LIVE</span>
                 <div class="hub-thumb-title">AI 드라이브 3D</div>

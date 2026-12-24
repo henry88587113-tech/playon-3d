@@ -3031,6 +3031,26 @@ a.plh-go:focus-visible { outline: 3px solid #ffd23c; outline-offset: 2px; }
 .plh-qbtn-main { background: linear-gradient(135deg, #4f7cff, #3aa2ff); border-color: #3f6ef5; color: #fff; box-shadow: 0 8px 18px rgba(79, 124, 255, .30); }
 .plh-qbtn-main:hover { background: linear-gradient(135deg, #3f6ef5, #2f8ff5); border-color: #2f6ee5; color: #fff; }
 
+/* ⚔️ 2026-12-24 room-cta1 — 모바일 첫 화면 '친구랑 방 만들기' 전면 CTA (3카테고리 탭 바로 아래 · 모든 탭 공통) */
+.plh-battle-cta { position: relative; display: flex; align-items: center; gap: 10px; margin: 10px 0 0; padding: 11px 12px 11px 16px; border-radius: 22px; border: 2px solid rgba(255, 255, 255, .55); background: linear-gradient(135deg, #4b2be0 0%, #7c3aed 46%, #c026d3 100%); color: #fff; text-decoration: none; box-shadow: 0 12px 26px rgba(104, 58, 230, .34); overflow: hidden; transition: transform .12s, box-shadow .16s, filter .15s; }
+.plh-battle-cta::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 46%; background: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0)); pointer-events: none; }
+.plh-battle-cta::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .28) 50%, transparent 62%); transform: translateX(-110%); animation: plhCtaShine 4.2s ease-in-out infinite; pointer-events: none; }
+@keyframes plhCtaShine { 0%, 58% { transform: translateX(-110%); } 88%, 100% { transform: translateX(110%); } }
+.plh-battle-cta:hover { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 16px 30px rgba(104, 58, 230, .42); }
+.plh-battle-cta:active { transform: scale(.99); }
+.plh-battle-cta:focus-visible { outline: 3px solid #ffd23c; outline-offset: 2px; }
+.plh-bcta-tx { position: relative; z-index: 1; flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+.plh-bcta-title { font-weight: 900; font-size: clamp(15.5px, 2.2vw, 19px); letter-spacing: -.025em; line-height: 1.25; color: #fff; text-shadow: 0 1px 2px rgba(30, 10, 80, .28); word-break: keep-all; text-wrap: balance; }
+.plh-bcta-sub { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; background: rgba(255, 233, 168, .24); border: 1px solid rgba(255, 233, 168, .6); color: #fff3c4; font-weight: 800; font-size: 12px; line-height: 1.3; letter-spacing: -.01em; white-space: nowrap; }
+.plh-bcta-go { position: relative; z-index: 1; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 999px; background: #fff; color: #5a2bd8; font-weight: 900; font-size: 20px; line-height: 1; box-shadow: 0 6px 14px rgba(30, 10, 80, .3); }
+@media (min-width: 768px) {
+  .plh-battle-cta { margin-top: 12px; padding: 9px 12px 9px 18px; border-radius: 999px; }
+  .plh-bcta-tx { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 5px 12px; }
+  .plh-bcta-title { font-size: 18px; }
+  .plh-bcta-sub { padding: 4px 10px; font-size: 12.5px; }
+  .plh-bcta-go { width: 36px; height: 36px; font-size: 18px; }
+}
+
 .plh-more { max-width: 1240px; width: calc(100% - 32px); margin: 10px auto 28px; background: #fff; border: 2px solid #e3ecff; border-radius: 24px; box-shadow: 0 10px 24px rgba(35, 60, 120, .08); overflow: hidden; }
 .plh-more > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 20px; font-weight: 900; font-size: 15px; color: #1f2f5c; cursor: pointer; list-style: none; }
 .plh-more > summary::-webkit-details-marker { display: none; }
@@ -3047,6 +3067,10 @@ a.plh-go:focus-visible { outline: 3px solid #ffd23c; outline-offset: 2px; }
   .plh-sub { font-size: 13px; }
   .plh-tabs { gap: 6px; padding: 5px; border-radius: 22px; }
   .plh-tab { min-height: 50px; border-radius: 17px; font-size: 14px; gap: 4px; }
+  .plh-battle-cta { margin-top: 8px; padding: 10px 10px 10px 13px; border-radius: 20px; gap: 8px; }
+  .plh-bcta-title { font-size: 15.5px; }
+  .plh-bcta-sub { font-size: 11.5px; padding: 2px 9px; }
+  .plh-bcta-go { width: 38px; height: 38px; font-size: 18px; }
   .plh-list { gap: 8px; margin-top: 10px; }
   .plh-chapter { padding: 11px 12px; border-radius: 18px; gap: 8px 10px; }
   .plh-no { width: 40px; height: 40px; border-radius: 13px; font-size: 15px; }
