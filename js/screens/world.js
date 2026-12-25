@@ -1,39 +1,40 @@
 // PLAY ON 3D — 3D 게임 월드 화면 (공간 이동 · 아바타 이동 · 자동 설치 게임 부스 · 아바타/랭킹 · 독도 골든벨)
-import { THREE, createStage } from '../three/engine.js?v=20261224-shuffle1';
-import { buildWorld } from '../three/worlds.js?v=20261224-shuffle1';
-import { createAvatar, AVATAR_COLORS, HAIR_STYLES, OUTFIT_STYLES } from '../three/avatar.js?v=20261224-shuffle1';
-import { SPACE_MAP } from '../data/spaces.js?v=20261224-shuffle1';
-import { GAME_MAP } from '../data/games.js?v=20261224-shuffle1';
+import { THREE, createStage } from '../three/engine.js?v=20261226-tutorial1';
+import { buildWorld } from '../three/worlds.js?v=20261226-tutorial1';
+import { createAvatar, AVATAR_COLORS, HAIR_STYLES, OUTFIT_STYLES } from '../three/avatar.js?v=20261226-tutorial1';
+import { SPACE_MAP } from '../data/spaces.js?v=20261226-tutorial1';
+import { GAME_MAP } from '../data/games.js?v=20261226-tutorial1';
 import {
   roomFromInvite, getRoom, saveRoom, DOKDO_PRESET, getProfile, saveProfile,
   recordVisit, recordGame, recordSession, getRecords, getRentalBySlug,
-} from '../core/store.js?v=20261224-shuffle1';
-import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261224-shuffle1';
-import { trackLiveActivity } from '../core/live-activity-tracker.js?v=20261224-shuffle1';
-import { mountOwnerGuard } from '../core/admin-guard.js?v=20261224-shuffle1';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261224-shuffle1';
-import { t, applyI18n, getLang } from '../core/i18n.js?v=20261224-shuffle1';
-import { mountModeToggle, getControlMode } from '../core/control-mode.js?v=20261224-shuffle1';
-import { createActionQueue } from '../core/action-queue.js?v=20261224-shuffle1';
-import { speechSupported, createRecognizer, parseCommandChain, SPEECH_LANG } from '../core/voice.js?v=20261224-shuffle1';
-import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261224-shuffle1';
-import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261224-shuffle1';
-import { toast, esc, openModal, closeModal, isModalOpen, fmtTime, copyText } from '../core/ui.js?v=20261224-shuffle1';
-import { isWebGLError, reportWebGLError, showWebGLFallback } from '../core/webgl-fallback.js?v=20261224-shuffle1';
-import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261224-shuffle1';
-import { inviteUrl, roomLinkPayload } from '../core/store.js?v=20261224-shuffle1';
-import { qrSvg } from '../core/qr.js?v=20261224-shuffle1';
-import { createRun100 } from '../games/run100.js?v=20261224-shuffle1';
-import { createHurdle } from '../games/hurdle.js?v=20261224-shuffle1';
-import { createRelay } from '../games/relay.js?v=20261224-shuffle1';
-import { createGourd } from '../games/gourd.js?v=20261224-shuffle1';
-import { createEscape } from '../games/escape.js?v=20261224-shuffle1';
-import { createCooking } from '../games/cooking.js?v=20261224-shuffle1';
-import { createConvenience } from '../games/convenience.js?v=20261224-shuffle1';
-import { createBasketball } from '../games/basketball.js?v=20261224-shuffle1';
-import { createSoccer } from '../games/soccer.js?v=20261224-shuffle1';
-import { createSwimming } from '../games/swimming.js?v=20261224-shuffle1';
-import { createBowling } from '../games/bowling.js?v=20261224-shuffle1';
+} from '../core/store.js?v=20261226-tutorial1';
+import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261226-tutorial1';
+import { trackLiveActivity } from '../core/live-activity-tracker.js?v=20261226-tutorial1';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261226-tutorial1';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261226-tutorial1';
+import { t, applyI18n, getLang } from '../core/i18n.js?v=20261226-tutorial1';
+import { mountModeToggle, getControlMode } from '../core/control-mode.js?v=20261226-tutorial1';
+import { createActionQueue } from '../core/action-queue.js?v=20261226-tutorial1';
+import { speechSupported, createRecognizer, parseCommandChain, SPEECH_LANG } from '../core/voice.js?v=20261226-tutorial1';
+import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261226-tutorial1';
+import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261226-tutorial1';
+import { toast, esc, openModal, closeModal, isModalOpen, fmtTime, copyText } from '../core/ui.js?v=20261226-tutorial1';
+import { isWebGLError, reportWebGLError, showWebGLFallback } from '../core/webgl-fallback.js?v=20261226-tutorial1';
+import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261226-tutorial1';
+import { inviteUrl, roomLinkPayload } from '../core/store.js?v=20261226-tutorial1';
+import { qrSvg } from '../core/qr.js?v=20261226-tutorial1';
+import * as tutorial from '../core/tutorial-overlay.js?v=20261226-tutorial1';
+import { createRun100 } from '../games/run100.js?v=20261226-tutorial1';
+import { createHurdle } from '../games/hurdle.js?v=20261226-tutorial1';
+import { createRelay } from '../games/relay.js?v=20261226-tutorial1';
+import { createGourd } from '../games/gourd.js?v=20261226-tutorial1';
+import { createEscape } from '../games/escape.js?v=20261226-tutorial1';
+import { createCooking } from '../games/cooking.js?v=20261226-tutorial1';
+import { createConvenience } from '../games/convenience.js?v=20261226-tutorial1';
+import { createBasketball } from '../games/basketball.js?v=20261226-tutorial1';
+import { createSoccer } from '../games/soccer.js?v=20261226-tutorial1';
+import { createSwimming } from '../games/swimming.js?v=20261226-tutorial1';
+import { createBowling } from '../games/bowling.js?v=20261226-tutorial1';
 
 const GAME_FACTORY = { run100: createRun100, hurdle: createHurdle, relay: createRelay, gourd: createGourd, escape: createEscape, cooking: createCooking, convenience: createConvenience, basketball: createBasketball, soccer: createSoccer, swimming: createSwimming, bowling: createBowling };
 
@@ -631,7 +632,7 @@ export function mountWorld(root, app, params = {}) {
       scene: stage.scene, camera: stage.camera, canvas,
       avatarConfig: getProfile().avatar, avatarName: getProfile().name,
       quizCount: room.quizCount,
-      isPaused: () => isQuizOpen(),
+      isPaused: () => isQuizOpen() || tutorial.isTutorialOpen(),
       getMove: () => getWorldMove(),
       askQuiz: async (count, intro) => {
         const res = await openQuiz({
@@ -658,10 +659,20 @@ export function mountWorld(root, app, params = {}) {
     stage.camera.position.set(0, 4.8, 8.5);
     stage.camera.lookAt(0, 1.5, -4);
     canvas.dataset.game = gameId;
+    // 🎮 이 게임을 처음 하는 사람에게만 — ▶ 게임 시작(게이트·카운트다운)이 닫힌 뒤 튜토리얼을 1번 자동 표시
+    //    (튜토리얼이 열려 있는 동안에는 paused / ctx.isPaused() 가 true → 게임 타이머·달리기가 멈춰 있다)
+    try {
+      tutorial.setTutorialCurrentKey(gameId);
+      tutorial.maybeAutoShowTutorial(gameId, {
+        delay: 200,
+        ready: () => { const gate = root.querySelector('.game-gate'); return !gate || gate.hidden; },
+      });
+    } catch (_) {}
   }
 
   function cleanupGame() {
     if (!activeGame) return;
+    try { tutorial.closeTutorial(); tutorial.setTutorialCurrentKey('world'); } catch (_) {}
     try { cancelQuiz(); } catch (_) {}
     try { $('#game-hud')._cleanup?.(); } catch (_) {}
     try { activeGame.dispose(); } catch (_) {}
@@ -951,7 +962,7 @@ export function mountWorld(root, app, params = {}) {
   }
 
   function updateWorld(dt, t) {
-    paused = isQuizOpen() || isModalOpen() || document.hidden;
+    paused = isQuizOpen() || isModalOpen() || document.hidden || tutorial.isTutorialOpen();
     const raw = paused ? { mx: 0, mz: 0 } : getWorldMove();
     const inputMoving = Math.hypot(raw.mx, raw.mz) > 0.08;
     // 사람 손(방향키·조이스틱·터치 패드)이 들어오면 진행 중인 자동 명령 체인은 즉시 취소
@@ -1090,7 +1101,7 @@ export function mountWorld(root, app, params = {}) {
   stage.addUpdate((dt, t) => {
     if (disposed) return;
     if (activeGame) {
-      try { activeGame.update(dt, t, isQuizOpen()); } catch (e) { console.error(e); }
+      try { activeGame.update(dt, t, isQuizOpen() || tutorial.isTutorialOpen()); } catch (e) { console.error(e); }
     } else if (world) {
       updateWorld(dt, t);
     }

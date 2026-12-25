@@ -7,8 +7,8 @@ import {
   TOURN_MODES, TOURN_SPACES, TOURN_MODE_MAP, TOURN_SPACE_MAP,
   createTournament, getTournament, listTournaments, getLastTournCode, setLastTournCode,
   startTournamentDemo, joinUrl, spaceName, teamName,
-} from '../core/tournament.js?v=20261224-shuffle1';
-import { qrSvg } from '../core/qr.js?v=20261224-shuffle1';
+} from '../core/tournament.js?v=20261226-tutorial1';
+import { qrSvg } from '../core/qr.js?v=20261226-tutorial1';
 
 /* 🚨 조용한 사용자 막힘 신고 — 관제탑 「사용자 실시간 막힘」 카드(runtime_errors category:'user_block' · 개인정보 0) */
 function reportBlock(action, code, message) {
@@ -18,26 +18,26 @@ function reportBlock(action, code, message) {
     }
   } catch (_) {}
 }
-import { toast, esc, copyText } from '../core/ui.js?v=20261224-shuffle1';
-import { applyI18n } from '../core/i18n.js?v=20261224-shuffle1';
+import { toast, esc, copyText } from '../core/ui.js?v=20261226-tutorial1';
+import { applyI18n } from '../core/i18n.js?v=20261226-tutorial1';
 import {
   initAuth, getAuthUser, subscribeAuth, signInEmail, signUpEmail, signInGoogle, signOutAuth, authErrorMessage, preloadGoogleSdk,
-} from '../core/auth.js?v=20261224-shuffle1';
-import { mountOwnerGuard } from '../core/admin-guard.js?v=20261224-shuffle1';
+} from '../core/auth.js?v=20261226-tutorial1';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261226-tutorial1';
 import {
   createRoom, joinRoom, leaveRoom, closeRoom, startRoom, restartRoom, finishRoom, getRoom,
   createProgressWriter, subscribeRoom, computeRoomState, pickQuestions, roomInviteUrl, roomBroadcastUrl,
   normalizeCode, QUIZ_COUNT, POLL_MS,
   fillBotsWithAi, clearBots, commitBotProgress, roomTeamCount, roomMaxPlayers,
-} from '../core/live-room.js?v=20261224-shuffle1';
+} from '../core/live-room.js?v=20261226-tutorial1';
 import {
   UR_LANGS, UR_LANG_IDS, UR_MODES, UR_MODE_IDS, UR_PLACES,
   urPlacesFor, findUrLang, findUrPlace, findUrMode, placeMetaForRoom, roomLaunchUrl, absUrl,
-} from '../data/unified-rooms.js?v=20261224-shuffle1';
+} from '../data/unified-rooms.js?v=20261226-tutorial1';
 import {
   MAX_TEAMS, MAX_TEAM_PLAYERS, BOT_FLUSH_MS, BOT_TICK_MS, teamNamesFor, teamNameAt, maxTeamsForMode,
   computeBotStates, diffBotPatches,
-} from '../core/bot-sim.js?v=20261224-shuffle1';
+} from '../core/bot-sim.js?v=20261226-tutorial1';
 
 const SPACE_LABEL = { dokdo: '독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };
 const SPACE_CHIP_LABEL = { dokdo: '🇰🇷 독도', malmun: '☕ 말문클릭', younggo: '🎓 영고', hangyeore: '🏫 한겨레중', uiwang: '🏛️ 의왕수련관' };

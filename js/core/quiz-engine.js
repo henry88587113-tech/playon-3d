@@ -1,13 +1,14 @@
 // PLAY ON 3D — 공통 교육 퀴즈 엔진 (5개 게임 모두 이 모달 하나를 재사용)
 // 객관식·OX·빈칸·단어배열을 지원하고, 문항별 정오와 유효 학습시간을 기록합니다.
-import { getActiveBank, TYPE_LABEL } from './question-bank.js?v=20261224-shuffle1';
-import { recordAnswer, normalizeText, uid } from './store.js?v=20261224-shuffle1';
-import { openModal, closeModal, esc, fmtTime } from './ui.js?v=20261224-shuffle1';
-import { sfx } from './sfx.js?v=20261224-shuffle1';
-import { isKo, t, tf, getLang } from './i18n.js?v=20261224-shuffle1';
-import { QEN } from '../data/questions-en.js?v=20261224-shuffle1';
-import { spreadChoiceOptions } from './choice-spread.js?v=20261224-shuffle1';
-import { trackLiveActivity } from './live-activity-tracker.js?v=20261224-shuffle1';
+import { getActiveBank, TYPE_LABEL } from './question-bank.js?v=20261226-tutorial1';
+import { recordAnswer, normalizeText, uid } from './store.js?v=20261226-tutorial1';
+import { openModal, closeModal, esc, fmtTime } from './ui.js?v=20261226-tutorial1';
+import { sfx } from './sfx.js?v=20261226-tutorial1';
+import { isKo, t, tf, getLang } from './i18n.js?v=20261226-tutorial1';
+import { QEN } from '../data/questions-en.js?v=20261226-tutorial1';
+import { spreadChoiceOptions } from './choice-spread.js?v=20261226-tutorial1';
+import { trackLiveActivity } from './live-activity-tracker.js?v=20261226-tutorial1';
+import { maybeAutoShowTutorial } from './tutorial-overlay.js?v=20261226-tutorial1';
 
 function shuffle(arr) {
   const a = arr.slice();
@@ -181,6 +182,9 @@ function render() {
         <button type="button" class="btn btn-success quiz-next" id="quiz-next" hidden>다음 문제 →</button>
       </div>
     </div>`, { dismissable: false, cls: 'modal-quiz' });
+
+  // 🎮 문제 풀이 튜토리얼 — 이 브라우저에서 처음 문제를 풀 때 딱 1번 (× 버튼·[?] 로만 다시보기)
+  try { if (s.index === 0) maybeAutoShowTutorial('quiz', { delay: 260 }); } catch (_) {}
 
   const timeEl = document.getElementById('quiz-time');
   s.timer = setInterval(() => {

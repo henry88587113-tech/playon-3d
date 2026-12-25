@@ -7,9 +7,9 @@
 //   · 바람에 펄럭이는 태극기 2기 · 단상/마이크 · 무대 뒤 대형 LED 스크린 「독도는 한글땅」 · 관중석
 // · 무대 옆 독도 방문 기념 포토존 아치 + 골드 트로피 + 명예방문인증서 발급대
 // · 광장 주요 포인트 5곳(Q1~Q5): 바닥 불빛 화살표(BFS 경로) 안내 → 정답 시 꽃가루·조명 폭죽
-import { THREE, canvasTex, makeLabelSprite, makeSky } from './engine.js?v=20261224-shuffle1';
-import { drawTaegeukgi } from '../core/flags.js?v=20261224-shuffle1';
-import { DOKDO_STAGE_HALL, DOKDO_STAGE_ZONES, DOKDO_STAGE_SPOTS, DOKDO_STAGE_GOALS } from '../data/dokdo-stage.js?v=20261224-shuffle1';
+import { THREE, canvasTex, makeLabelSprite, makeSky } from './engine.js?v=20261226-tutorial1';
+import { drawTaegeukgi } from '../core/flags.js?v=20261226-tutorial1';
+import { DOKDO_STAGE_HALL, DOKDO_STAGE_ZONES, DOKDO_STAGE_SPOTS, DOKDO_STAGE_GOALS } from '../data/dokdo-stage.js?v=20261226-tutorial1';
 
 const FONT = '"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","NanumGothic",sans-serif';
 const FONT_EN = '"Pretendard","Helvetica Neue",Arial,"Noto Sans",sans-serif';
