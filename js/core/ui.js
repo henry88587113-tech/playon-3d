@@ -1,5 +1,5 @@
 // PLAY ON 3D — 공통 UI 유틸 (토스트, 모달, 포맷)
-import { t } from './i18n.js?v=20261226-tutorial1';
+import { t } from './i18n.js?v=20261226-gostop1';
 
 export function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

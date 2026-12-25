@@ -1,7 +1,7 @@
 // PLAY ON 3D — 문제은행 관리 (내장 문제 + CSV/엑셀 업로드 + 직접 추가 + 샘플 양식)
-import { BUILTIN_QUESTIONS, SAMPLE_ROWS } from '../data/questions.js?v=20261226-tutorial1';
-import { getCustomQuestions, addCustomQuestions, normalizeText, uid } from './store.js?v=20261226-tutorial1';
-import { ensureXlsx } from './lazy-vendor.js?v=20261226-tutorial1';
+import { BUILTIN_QUESTIONS, SAMPLE_ROWS } from '../data/questions.js?v=20261226-gostop1';
+import { getCustomQuestions, addCustomQuestions, normalizeText, uid } from './store.js?v=20261226-gostop1';
+import { ensureXlsx } from './lazy-vendor.js?v=20261226-gostop1';
 
 export function loadXLSX() {
   return window.XLSX || null;

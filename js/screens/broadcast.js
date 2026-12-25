@@ -5,11 +5,11 @@
 // · 종료 시 우승 시상식(1·2·3위 + 팡파레·컨페티)
 import {
   TOURN_MODE_MAP, TOURN_SPACE_MAP, getTournament, finishTournament, startTournamentDemo, simulate, casterLine, fmtRemain, makePreviewRoom, teamName,
-} from '../core/tournament.js?v=20261226-tutorial1';
-import { toast, esc } from '../core/ui.js?v=20261226-tutorial1';
-import { applyI18n, getLang, onLangChange, mountLangSwitch } from '../core/i18n.js?v=20261226-tutorial1';
-import { sfx, unlockAudio } from '../core/sfx.js?v=20261226-tutorial1';
-import { subscribeRoom, computeRoomState, roomMaxPlayers, POLL_MS } from '../core/live-room.js?v=20261226-tutorial1';
+} from '../core/tournament.js?v=20261226-gostop1';
+import { toast, esc } from '../core/ui.js?v=20261226-gostop1';
+import { applyI18n, getLang, onLangChange, mountLangSwitch } from '../core/i18n.js?v=20261226-gostop1';
+import { sfx, unlockAudio } from '../core/sfx.js?v=20261226-gostop1';
+import { subscribeRoom, computeRoomState, roomMaxPlayers, POLL_MS } from '../core/live-room.js?v=20261226-gostop1';
 
 /* 🚨 조용한 사용자 막힘 신고 — 관제탑 「사용자 실시간 막힘」 카드(개인정보 0) */
 function reportBlock(action, code, message) {

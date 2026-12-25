@@ -1,12 +1,12 @@
 // GAME 03. 계주 달리기 — 1번 주자(나)가 45m 달려 바통 구간에서 퀴즈 → 2번 주자에게 바통 전달 → 팀 승부
-import { THREE, toon, makeAvatar, randomAvatarConfig, buildTrack, makeConfetti, makeLabelSprite } from './common.js?v=20261226-tutorial1';
-import { makeSky } from '../three/engine.js?v=20261226-tutorial1';
-import { enhanceUlleung } from '../three/landmarks.js?v=20261226-tutorial1';
-import { t as tr, tf } from '../core/i18n.js?v=20261226-tutorial1';
-import { gateHtml, createGate, setDiffHud } from './gate.js?v=20261226-tutorial1';
-import { sfx, unlockAudio } from '../core/sfx.js?v=20261226-tutorial1';
-import { DIFF3, diffIdx, diffBadge, getDifficulty } from '../core/stars.js?v=20261226-tutorial1';
-import { screenShake } from '../core/fx.js?v=20261226-tutorial1';
+import { THREE, toon, makeAvatar, randomAvatarConfig, buildTrack, makeConfetti, makeLabelSprite } from './common.js?v=20261226-gostop1';
+import { makeSky } from '../three/engine.js?v=20261226-gostop1';
+import { enhanceUlleung } from '../three/landmarks.js?v=20261226-gostop1';
+import { t as tr, tf } from '../core/i18n.js?v=20261226-gostop1';
+import { gateHtml, createGate, setDiffHud } from './gate.js?v=20261226-gostop1';
+import { sfx, unlockAudio } from '../core/sfx.js?v=20261226-gostop1';
+import { DIFF3, diffIdx, diffBadge, getDifficulty } from '../core/stars.js?v=20261226-gostop1';
+import { screenShake } from '../core/fx.js?v=20261226-gostop1';
 
 export function createRelay(ctx) {
   const { scene, camera, quizCount = 3 } = ctx;

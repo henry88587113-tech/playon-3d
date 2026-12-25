@@ -8,6 +8,7 @@
 // · 여기 값은 화면 표시용 '한국어 원문'이며 js/data/i18n-dict.js 사전으로 7개국어 번역됩니다.
 
 // 🇺🇸 국기 인라인 SVG — Windows/Linux Chrome에서 🇺🇸 이모지가 'US' 문자로 보이는 문제 해결 (홈 재생목록 탭과 같은 방식)
+import { getLang } from '../core/i18n.js?v=20261226-gostop1';
 export const US_FLAG_SVG =
   '<svg class="ur-usflag" viewBox="0 0 19 10" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">' +
   '<rect width="19" height="10" fill="#fff"/>' +
@@ -103,7 +104,11 @@ export function roomLaunchUrl(room) {
   const place = findUrPlaceById(room.placeId);
   const base = room.launchUrl || (place ? place.launchUrl : '');
   if (!base) return '';
-  return launchUrlWithParams(base, { room: room.code, lang: room.language || 'ko', mode: room.mode || '1v1' });
+  // 🌐 2026-12-26 gostop1: ?lang= 에는 방의 내용 언어가 아니라 '지금 허브에서 고른 UI 언어'를 넘긴다.
+  //   (허브 한국어 → 말문 미용실·TOPIK 이 일본어로 바뀌던 뮤즈 P0 — 허브 언어가 그대로 이어지게)
+  let uiLang = '';
+  try { uiLang = getLang(); } catch (_) { uiLang = ''; }
+  return launchUrlWithParams(base, { room: room.code, lang: uiLang || room.language || 'ko', mode: room.mode || '1v1' });
 }
 export function absUrl(u) {
   if (!u) return '';

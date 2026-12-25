@@ -1,7 +1,7 @@
 // PLAY ON 3D — Three.js 렌더링 엔진 (무료 오픈소스 Three.js r160, 로컬 번들)
 // 밝은 주광 · 그림자 · 하늘 그라데이션 · 안개 · 카툰(툰 셰이딩) 로우폴리 공통 유틸
-import * as THREE from '../vendor/three.module.min.js?v=20261226-tutorial1';
-import { drawTaegeukgi } from '../core/flags.js?v=20261226-tutorial1';
+import * as THREE from '../vendor/three.module.min.js?v=20261226-gostop1';
+import { drawTaegeukgi } from '../core/flags.js?v=20261226-gostop1';
 
 export { THREE };
 

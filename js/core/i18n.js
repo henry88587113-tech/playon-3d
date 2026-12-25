@@ -13,7 +13,7 @@ export function isDictReady() { return dictReady; }
 export function ensureI18nDict() {
   if (dictReady) return Promise.resolve();
   if (dictPromise) return dictPromise;
-  dictPromise = import('../data/i18n-dict.js?v=20261226-tutorial1').then((m) => {
+  dictPromise = import('../data/i18n-dict.js?v=20261226-gostop1').then((m) => {
     DICT = m.DICT || {};
     DYN_RULES = m.DYN_RULES || [];
     PHRASE_EXTRA = m.PHRASE_EXTRA || [];
@@ -35,7 +35,61 @@ const IDX = { en: 0, ja: 1, zh: 2, vi: 3, id: 4, es: 5 };
 const LS_KEY = 'playon3d_lang_v1';
 const listeners = new Set();
 
+// 🌐 2026-12-26 gostop1: 주소의 ?lang=en (또는 #/?lang=ko)도 저장값보다 먼저 존중한다.
+//   → 말문 월드·영고학원 3D에서 "← PLAY ON 3D"로 돌아올 때 그 화면 언어 그대로 허브가 열린다.
+//   · 적용한 뒤 주소에서 lang 만 지워 두어, 화면에서 언어를 바꾸면 그 선택이 남는다.
+function readUrlLangParam() {
+  try {
+    const ok = (v) => {
+      const s = String(v || '').trim().toLowerCase();
+      return LANGS.some((l) => l.code === s) ? s : null;
+    };
+    const q = new URLSearchParams(location.search || '');
+    const a = ok(q.get('lang'));
+    if (a) return a;
+    const raw = String(location.hash || '').replace(/^#/, '');
+    const qi = raw.indexOf('?');
+    if (qi >= 0) {
+      const hq = new URLSearchParams(raw.slice(qi + 1));
+      const b = ok(hq.get('lang'));
+      if (b) return b;
+    }
+  } catch (_) {}
+  return null;
+}
+function stripUrlLangParam() {
+  try {
+    const q = new URLSearchParams(location.search || '');
+    const hadSearch = q.has('lang');
+    if (hadSearch) q.delete('lang');
+    let hash = location.hash || '';
+    let newHash = hash;
+    const raw = hash.replace(/^#/, '');
+    const qi = raw.indexOf('?');
+    if (qi >= 0) {
+      const hp = new URLSearchParams(raw.slice(qi + 1));
+      if (hp.has('lang')) {
+        hp.delete('lang');
+        const qs = hp.toString();
+        newHash = `#${raw.slice(0, qi)}${qs ? `?${qs}` : ''}`;
+      }
+    }
+    if (!hadSearch && newHash === hash) return;
+    const search = hadSearch ? (q.toString() ? `?${q.toString()}` : '') : (location.search || '');
+    history.replaceState(null, '', `${location.pathname}${search}${newHash}`);
+  } catch (_) {}
+}
+function adoptUrlLang() {
+  const fromUrl = readUrlLangParam();
+  if (!fromUrl) return null;
+  try { localStorage.setItem(LS_KEY, fromUrl); } catch (_) {}
+  stripUrlLangParam();
+  return fromUrl;
+}
+
 function detectLang() {
+  const fromUrl = adoptUrlLang();
+  if (fromUrl) return fromUrl;
   try {
     const saved = localStorage.getItem(LS_KEY);
     if (saved && LANGS.some((l) => l.code === saved)) return saved;
