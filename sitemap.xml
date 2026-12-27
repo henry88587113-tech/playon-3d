@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PLAY ON 3D sitemap · 2026-12-28
+     해시 라우트(#/…) SPA라 검색엔진이 색인하는 문서 URL은 루트 1개뿐입니다.
+     언어별 주소는 ?lang= 파라미터로 열리며(ko는 기본 주소), 아래 hreflang 과 쌍을 이룹니다.
+     ※ PLAY ON 3D 화면 언어는 한국어·English·日本語·中文·Tiếng Việt·Bahasa Indonesia·Español 7개라
+        아랍어(ar) hreflang 은 아직 넣지 않았습니다(실제 지원되지 않는 언어를 표시하지 않음). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://henry88587113-tech.github.io/playon-3d/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://henry88587113-tech.github.io/playon-3d/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://henry88587113-tech.github.io/playon-3d/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://henry88587113-tech.github.io/playon-3d/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://henry88587113-tech.github.io/playon-3d/?lang=vi"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://henry88587113-tech.github.io/playon-3d/?lang=id"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://henry88587113-tech.github.io/playon-3d/"/>
+  </url>
+</urlset>

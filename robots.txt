@@ -1,0 +1,8 @@
+# robots.txt — PLAY ON 3D · https://henry88587113-tech.github.io/playon-3d/
+# 구글·네이버·빙·야후! 재팬 검색 로봇 모두 허용 (글로벌 SEO 2026-12-28)
+# 참고: GitHub Pages 프로젝트 주소라 구글은 호스트 루트(https://henry88587113-tech.github.io/robots.txt)의
+#       robots.txt 를 따릅니다(그 파일도 Allow: / 로 열려 있음). 사이트맵은 검색콘솔에 직접 제출하세요.
+User-agent: *
+Allow: /
+
+Sitemap: https://henry88587113-tech.github.io/playon-3d/sitemap.xml
