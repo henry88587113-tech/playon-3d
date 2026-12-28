@@ -3,7 +3,7 @@
 //    브라우저 언어(일본어 등)로 바뀌던 문제의 근본 수정 —
 //    ① 허브가 지금 고른 언어를 모든 외부 링크에 ?lang= 로 넘기고
 //    ② 말문 월드·영고학원 3D 가 주소의 ?lang= 를 저장값·브라우저 언어보다 먼저 적용한다.
-import { getLang, onLangChange } from './i18n.js?v=20261226-gostop1';
+import { getLang, onLangChange } from './i18n.js?v=20261228-result1';
 
 const TARGET_RE = /^https:\/\/henry88587113-tech\.github\.io\/(malmun-3d-town|younggo-3d-escape)(?=[/?#]|$)/i;
 

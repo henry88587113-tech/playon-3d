@@ -1,40 +1,41 @@
 // PLAY ON 3D — 3D 게임 월드 화면 (공간 이동 · 아바타 이동 · 자동 설치 게임 부스 · 아바타/랭킹 · 독도 골든벨)
-import { THREE, createStage } from '../three/engine.js?v=20261226-gostop1';
-import { buildWorld } from '../three/worlds.js?v=20261226-gostop1';
-import { createAvatar, AVATAR_COLORS, HAIR_STYLES, OUTFIT_STYLES } from '../three/avatar.js?v=20261226-gostop1';
-import { SPACE_MAP } from '../data/spaces.js?v=20261226-gostop1';
-import { GAME_MAP } from '../data/games.js?v=20261226-gostop1';
+import { THREE, createStage } from '../three/engine.js?v=20261228-result1';
+import { buildWorld } from '../three/worlds.js?v=20261228-result1';
+import { createAvatar, AVATAR_COLORS, HAIR_STYLES, OUTFIT_STYLES } from '../three/avatar.js?v=20261228-result1';
+import { SPACE_MAP } from '../data/spaces.js?v=20261228-result1';
+import { GAME_MAP } from '../data/games.js?v=20261228-result1';
 import {
   roomFromInvite, getRoom, saveRoom, DOKDO_PRESET, getProfile, saveProfile,
   recordVisit, recordGame, recordSession, getRecords, getRentalBySlug,
-} from '../core/store.js?v=20261226-gostop1';
-import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261226-gostop1';
-import { trackLiveActivity } from '../core/live-activity-tracker.js?v=20261226-gostop1';
-import { mountOwnerGuard } from '../core/admin-guard.js?v=20261226-gostop1';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261226-gostop1';
-import { t, applyI18n, getLang } from '../core/i18n.js?v=20261226-gostop1';
-import { mountModeToggle, getControlMode } from '../core/control-mode.js?v=20261226-gostop1';
-import { createActionQueue } from '../core/action-queue.js?v=20261226-gostop1';
-import { speechSupported, createRecognizer, parseCommandChain, SPEECH_LANG } from '../core/voice.js?v=20261226-gostop1';
-import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261226-gostop1';
-import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261226-gostop1';
-import { toast, esc, openModal, closeModal, isModalOpen, fmtTime, copyText } from '../core/ui.js?v=20261226-gostop1';
-import { isWebGLError, reportWebGLError, showWebGLFallback } from '../core/webgl-fallback.js?v=20261226-gostop1';
-import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261226-gostop1';
-import { inviteUrl, roomLinkPayload } from '../core/store.js?v=20261226-gostop1';
-import { qrSvg } from '../core/qr.js?v=20261226-gostop1';
-import * as tutorial from '../core/tutorial-overlay.js?v=20261226-gostop1';
-import { createRun100 } from '../games/run100.js?v=20261226-gostop1';
-import { createHurdle } from '../games/hurdle.js?v=20261226-gostop1';
-import { createRelay } from '../games/relay.js?v=20261226-gostop1';
-import { createGourd } from '../games/gourd.js?v=20261226-gostop1';
-import { createEscape } from '../games/escape.js?v=20261226-gostop1';
-import { createCooking } from '../games/cooking.js?v=20261226-gostop1';
-import { createConvenience } from '../games/convenience.js?v=20261226-gostop1';
-import { createBasketball } from '../games/basketball.js?v=20261226-gostop1';
-import { createSoccer } from '../games/soccer.js?v=20261226-gostop1';
-import { createSwimming } from '../games/swimming.js?v=20261226-gostop1';
-import { createBowling } from '../games/bowling.js?v=20261226-gostop1';
+} from '../core/store.js?v=20261228-result1';
+import { openQuiz, isQuizOpen, getQuizState, cancelQuiz } from '../core/quiz-engine.js?v=20261228-result1';
+import { quizSummary } from '../core/result-math.js?v=20261228-result1';
+import { trackLiveActivity } from '../core/live-activity-tracker.js?v=20261228-result1';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261228-result1';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261228-result1';
+import { t, applyI18n, getLang } from '../core/i18n.js?v=20261228-result1';
+import { mountModeToggle, getControlMode } from '../core/control-mode.js?v=20261228-result1';
+import { createActionQueue } from '../core/action-queue.js?v=20261228-result1';
+import { speechSupported, createRecognizer, parseCommandChain, SPEECH_LANG } from '../core/voice.js?v=20261228-result1';
+import { soundBtnHtml, bindSoundBtn, unlockAudio, sfx } from '../core/sfx.js?v=20261228-result1';
+import { buildRankings, rankingTableHtml } from '../core/ranking.js?v=20261228-result1';
+import { toast, esc, openModal, closeModal, isModalOpen, fmtTime, copyText } from '../core/ui.js?v=20261228-result1';
+import { isWebGLError, reportWebGLError, showWebGLFallback } from '../core/webgl-fallback.js?v=20261228-result1';
+import { computeStars, saveBest, diffLabel, DIFF_EMOJI } from '../core/stars.js?v=20261228-result1';
+import { inviteUrl, roomLinkPayload } from '../core/store.js?v=20261228-result1';
+import { qrSvg } from '../core/qr.js?v=20261228-result1';
+import * as tutorial from '../core/tutorial-overlay.js?v=20261228-result1';
+import { createRun100 } from '../games/run100.js?v=20261228-result1';
+import { createHurdle } from '../games/hurdle.js?v=20261228-result1';
+import { createRelay } from '../games/relay.js?v=20261228-result1';
+import { createGourd } from '../games/gourd.js?v=20261228-result1';
+import { createEscape } from '../games/escape.js?v=20261228-result1';
+import { createCooking } from '../games/cooking.js?v=20261228-result1';
+import { createConvenience } from '../games/convenience.js?v=20261228-result1';
+import { createBasketball } from '../games/basketball.js?v=20261228-result1';
+import { createSoccer } from '../games/soccer.js?v=20261228-result1';
+import { createSwimming } from '../games/swimming.js?v=20261228-result1';
+import { createBowling } from '../games/bowling.js?v=20261228-result1';
 
 const GAME_FACTORY = { run100: createRun100, hurdle: createHurdle, relay: createRelay, gourd: createGourd, escape: createEscape, cooking: createCooking, convenience: createConvenience, basketball: createBasketball, soccer: createSoccer, swimming: createSwimming, bowling: createBowling };
 
@@ -597,7 +598,8 @@ export function mountWorld(root, app, params = {}) {
     // 화면 이동(해시 변경) 등으로 취소된 퀴즈면 다시 예약하지 않고 즉시 종료
     if (disposed || seq !== quizOnlySeq) return;
     if (res) {
-      toast(`📝 ${res.correct} / ${res.asked} ${t('정답')} · ${t('수고했어요!')}`, 'ok');
+      const qs = quizSummary({ asked: res.asked, correct: res.correct });
+      toast(`📝 ${qs.correct} / ${qs.total} ${t('정답')} · 오답 ${qs.wrong}개 (${qs.accuracy}%) · ${t('수고했어요!')}`, 'ok');
     }
     if (room.mode === 'quiz') scheduleQuizOnly(600);
   }
@@ -707,7 +709,8 @@ export function mountWorld(root, app, params = {}) {
     recordGame({ roomCode: room.code, playerName: prof.name, pid: prof.pid, gameId, success: result.success, gameScore: result.gameScore || 0, rank: result.rank ?? null, timeMs: result.timeMs || 0, meta: { ...(result.detail || {}), difficulty, stars: starInfo.stars } });
     recordSession({ roomCode: room.code, playerName: prof.name, pid: prof.pid, gameId, activeMs, quizCount: quizAgg.asked, correctCount: quizAgg.correct });
     updatePoints();
-    const acc = quizAgg.asked ? Math.round((quizAgg.correct / quizAgg.asked) * 100) : 0;
+    const qsum = quizSummary({ asked: quizAgg.asked, correct: quizAgg.correct });
+    const acc = qsum.accuracy;
     const timeSec = ((result.timeMs || 0) / 1000).toFixed(1);
     const starCells = [1, 2, 3].map((n) => `<span class="res-star ${n <= starInfo.stars ? 'on' : 'off'}" style="animation-delay:${(0.15 + n * 0.24).toFixed(2)}s">★</span>`).join('');
     const bestStars = nb.stars > 0 ? '★'.repeat(nb.stars) : '—';
@@ -726,7 +729,7 @@ export function mountWorld(root, app, params = {}) {
         ${nextHtml}
         <div class="result-grid">
           <div class="res-card res-game"><span>게임 점수</span><b>${result.gameScore || 0}</b><small>${result.rank ? `${result.rank}위 · ` : ''}${timeSec}초</small></div>
-          <div class="res-card res-learn"><span>학습 점수</span><b>+${quizAgg.correct * 10}</b><small>정답 ${quizAgg.correct} / ${quizAgg.asked} (${acc}%)</small></div>
+          <div class="res-card res-learn"><span>학습 점수</span><b>+${qsum.correct * 10}</b><small data-testid="result-learn-detail">정답 ${qsum.correct} / ${qsum.total} (${qsum.accuracy}%) · 오답 ${qsum.wrong}개</small></div>
         </div>
         <div class="res-note">🎮 게임 점수와 🧠 학습 점수는 따로 저장돼요 · 유효 학습시간 <b>${fmtTime(activeMs)}</b> 기록 완료!</div>
         <div class="res-actions">

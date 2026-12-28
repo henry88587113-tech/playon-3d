@@ -1,14 +1,15 @@
 // PLAY ON 3D — 공통 교육 퀴즈 엔진 (5개 게임 모두 이 모달 하나를 재사용)
 // 객관식·OX·빈칸·단어배열을 지원하고, 문항별 정오와 유효 학습시간을 기록합니다.
-import { getActiveBank, TYPE_LABEL } from './question-bank.js?v=20261226-gostop1';
-import { recordAnswer, normalizeText, uid } from './store.js?v=20261226-gostop1';
-import { openModal, closeModal, esc, fmtTime } from './ui.js?v=20261226-gostop1';
-import { sfx } from './sfx.js?v=20261226-gostop1';
-import { isKo, t, tf, getLang } from './i18n.js?v=20261226-gostop1';
-import { QEN } from '../data/questions-en.js?v=20261226-gostop1';
-import { spreadChoiceOptions } from './choice-spread.js?v=20261226-gostop1';
-import { trackLiveActivity } from './live-activity-tracker.js?v=20261226-gostop1';
-import { maybeAutoShowTutorial } from './tutorial-overlay.js?v=20261226-gostop1';
+import { getActiveBank, TYPE_LABEL } from './question-bank.js?v=20261228-result1';
+import { recordAnswer, normalizeText, uid } from './store.js?v=20261228-result1';
+import { openModal, closeModal, esc, fmtTime } from './ui.js?v=20261228-result1';
+import { sfx } from './sfx.js?v=20261228-result1';
+import { isKo, t, tf, getLang } from './i18n.js?v=20261228-result1';
+import { QEN } from '../data/questions-en.js?v=20261228-result1';
+import { spreadChoiceOptions } from './choice-spread.js?v=20261228-result1';
+import { trackLiveActivity } from './live-activity-tracker.js?v=20261228-result1';
+import { maybeAutoShowTutorial } from './tutorial-overlay.js?v=20261228-result1';
+import { quizSummaryChecked } from './result-math.js?v=20261228-result1';
 
 function shuffle(arr) {
   const a = arr.slice();
@@ -320,10 +321,14 @@ function finish() {
   clearInterval(s.timer);
   document.removeEventListener('keydown', s.keyHandler);
   const durationMs = performance.now() - s.startedAt;
-  const asked = s.questions.length;
-  const correct = s.correct;
-  const accuracy = asked ? Math.round((correct / asked) * 100) : 0;
-  const result = { asked, correct, wrong: asked - correct, accuracy, results: s.results.slice(), durationMs, gameId: s.gameId };
+  // 🧮 결과 수치는 result-math 한 곳에서만 계산 (정답률 = round(correct/total*100) · 오답 = total-correct)
+  const sum = quizSummaryChecked({ asked: s.questions.length, correct: s.correct, results: s.results });
+  if (!sum.consistent) { try { console.warn('[result] 문항별 집계와 총계가 달라요', sum); } catch (_) {} }
+  const asked = sum.total;
+  const correct = sum.correct;
+  const wrong = sum.wrong;
+  const accuracy = sum.accuracy;
+  const result = { asked, correct, wrong, accuracy, results: s.results.slice(), durationMs, gameId: s.gameId };
   // 👥 관제탑 「실제 사람 실시간 활동」 — 퀴즈를 끝까지 풀었을 때 완주 1건(화면당 세션 1번 · QA·로봇 제외)
   try { trackLiveActivity('game_complete'); } catch (_) {}
 
@@ -333,6 +338,7 @@ function finish() {
       <h3>문제 ${asked}개 중 <b>${correct}개</b> 정답!</h3>
       <div class="summary-stats">
         <div class="sum-stat"><span>정답률</span><b>${accuracy}%</b></div>
+        <div class="sum-stat"><span>오답</span><b data-testid="quiz-summary-wrong">${wrong}개</b></div>
         <div class="sum-stat"><span>걸린 시간</span><b>${fmtTime(durationMs)}</b></div>
         <div class="sum-stat"><span>학습 점수</span><b>+${correct * 10}점</b></div>
       </div>
