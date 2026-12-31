@@ -1,17 +1,17 @@
 // PLAY ON 3D — 대여 공간 (플레이온 가맹점 스타일: 기관 전용 상설 3D 공간 생성·입장·초대·통계)
-import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261231-footer1';
-import { GAMES, GAME_MAP } from '../data/games.js?v=20261231-footer1';
-import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261231-footer1';
-import { spaceArt } from '../core/art.js?v=20261231-footer1';
+import { SPACES, SPACE_MAP } from '../data/spaces.js?v=20261231-footer2';
+import { GAMES, GAME_MAP } from '../data/games.js?v=20261231-footer2';
+import { BUILTIN_QUESTIONS } from '../data/questions.js?v=20261231-footer2';
+import { spaceArt } from '../core/art.js?v=20261231-footer2';
 import {
   getRentals, createRental, deleteRental, rentalInviteUrl, rentalSummary, suggestSlug, slugifyRental,
   RENTAL_EMOJIS, RENTAL_THEMES, getCustomQuestions, addCustomQuestions, getLogos, saveLogo, clearLogo,
-} from '../core/store.js?v=20261231-footer1';
-import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261231-footer1';
-import { qrSvg } from '../core/qr.js?v=20261231-footer1';
-import { toast, esc, openModal, closeModal, copyText } from '../core/ui.js?v=20261231-footer1';
-import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261231-footer1';
-import { mountOwnerGuard, syncOwnerGuard } from '../core/admin-guard.js?v=20261231-footer1';
+} from '../core/store.js?v=20261231-footer2';
+import { parseQuestionFile, downloadSampleCSV, downloadSampleXLSX, TYPE_LABEL } from '../core/question-bank.js?v=20261231-footer2';
+import { qrSvg } from '../core/qr.js?v=20261231-footer2';
+import { toast, esc, openModal, closeModal, copyText } from '../core/ui.js?v=20261231-footer2';
+import { hubCatsHtml, bindHubCats } from '../core/hub-cats.js?v=20261231-footer2';
+import { mountOwnerGuard, syncOwnerGuard } from '../core/admin-guard.js?v=20261231-footer2';
 
 export function mountRentals(root, app) {
   let wiz = null; // 새 대여 공간 만들기 상태
@@ -107,7 +107,7 @@ export function mountRentals(root, app) {
       <div class="footer-contact">
         <span class="footer-org">배움누리 · 코리언클릭 국제교육원</span>
         <span class="footer-item"><span>문의 전화</span> <a href="tel:+821033378858">010-3337-8858</a></span>
-        <span class="footer-item"><span>문의 메일</span> <a href="mailto:henry88587113@gmail.com">henry88587113@gmail.com</a></span>
+        <span class="footer-item"><span>문의 메일</span> <a href="mailto:contact@battlelingo.com">contact@battlelingo.com</a></span>
       </div>
     </footer>
   </div>`;

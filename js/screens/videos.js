@@ -1,13 +1,13 @@
 // PLAY ON 3D — 🎬 영상 · 가이드 전용 페이지 (#/videos)
 // · VIDEO_GUIDES 배열(js/data/videos.js)만 고치면 카드 그리드·재생 모달이 자동 반영됩니다.
 // · 월드 영상 2편(YouTube 임베드)만 노출합니다. (영고·말문클릭 전용 가이드 2편은 2026-12-20 rl8에 제거)
-import { VIDEO_GUIDES, VIDEO_BY_ID, videoOpenUrl, videoEmbedUrl } from '../data/videos.js?v=20261231-footer1';
-import { openModal, closeModal, esc } from '../core/ui.js?v=20261231-footer1';
-import { applyI18n } from '../core/i18n.js?v=20261231-footer1';
-import { openClassGuideModal } from './class-guide.js?v=20261231-footer1';
-import { mountOwnerGuard } from '../core/admin-guard.js?v=20261231-footer1';
+import { VIDEO_GUIDES, VIDEO_BY_ID, videoOpenUrl, videoEmbedUrl } from '../data/videos.js?v=20261231-footer2';
+import { openModal, closeModal, esc } from '../core/ui.js?v=20261231-footer2';
+import { applyI18n } from '../core/i18n.js?v=20261231-footer2';
+import { openClassGuideModal } from './class-guide.js?v=20261231-footer2';
+import { mountOwnerGuard } from '../core/admin-guard.js?v=20261231-footer2';
 
-const VQ = '?v=20261231-footer1';
+const VQ = '?v=20261231-footer2';
 
 function sourceLabel(v) {
   return v.kind === 'youtube' ? '▶ YouTube' : `▶ MP4 · ${v.lang || ''}`.trim();
@@ -115,7 +115,7 @@ export function mountVideos(root, app) {
       <div class="footer-contact">
         <span class="footer-org">배움누리 · 코리언클릭 국제교육원</span>
         <span class="footer-item"><span>문의 전화</span> <a href="tel:+821033378858">010-3337-8858</a></span>
-        <span class="footer-item"><span>문의 메일</span> <a href="mailto:henry88587113@gmail.com">henry88587113@gmail.com</a></span>
+        <span class="footer-item"><span>문의 메일</span> <a href="mailto:contact@battlelingo.com">contact@battlelingo.com</a></span>
       </div>
     </footer>
   </div>`;

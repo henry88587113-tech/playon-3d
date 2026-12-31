@@ -1,20 +1,20 @@
 // PLAY ON 3D — 앱 라우터 (#/ , #/create, #/room/:code, #/admin, #/tournaments, #/broadcast, #/dokdo-broadcast)
 // · 2026-12-21 muse1: 첫 화면을 빠르게 열기 위해 화면 모듈(three.js 670KB 포함 world.js 등)은
 //   라우트에 들어갈 때 동적으로 불러옵니다. 부팅 진행률은 #boot-loading 막대에 표시합니다.
-import { isWebGLError, reportWebGLError, showWebGLFallback } from './core/webgl-fallback.js?v=20261231-footer1';
-import { closeModal } from './core/ui.js?v=20261231-footer1';
-import { installFlagify } from './core/flags.js?v=20261231-footer1';
-import { initI18n, mountLangSwitch, applyI18n, t, tf, getLang, setLang, onLangChange } from './core/i18n.js?v=20261231-footer1';
-import { installLangLinkSync, syncLangLinks } from './core/lang-link.js?v=20261231-footer1';
-import { initPwa, mountInstallButtons } from './core/pwa.js?v=20261231-footer1';
-import { installAppInstallCounter } from './core/app-install-counter.js?v=20261231-footer1';
-import { installSiteVisitCounter } from './core/site-visit-counter.js?v=20261231-footer1';
-import { installLiveActivity } from './core/live-activity-tracker.js?v=20261231-footer1';
-import { ensureQr } from './core/lazy-vendor.js?v=20261231-footer1';
-import * as store from './core/store.js?v=20261231-footer1';
-import { isOwnerUser, OWNER_EMAILS } from './core/admin-guard.js?v=20261231-footer1';
-import * as quiz from './core/quiz-engine.js?v=20261231-footer1';
-import * as tutorial from './core/tutorial-overlay.js?v=20261231-footer1';
+import { isWebGLError, reportWebGLError, showWebGLFallback } from './core/webgl-fallback.js?v=20261231-footer2';
+import { closeModal } from './core/ui.js?v=20261231-footer2';
+import { installFlagify } from './core/flags.js?v=20261231-footer2';
+import { initI18n, mountLangSwitch, applyI18n, t, tf, getLang, setLang, onLangChange } from './core/i18n.js?v=20261231-footer2';
+import { installLangLinkSync, syncLangLinks } from './core/lang-link.js?v=20261231-footer2';
+import { initPwa, mountInstallButtons } from './core/pwa.js?v=20261231-footer2';
+import { installAppInstallCounter } from './core/app-install-counter.js?v=20261231-footer2';
+import { installSiteVisitCounter } from './core/site-visit-counter.js?v=20261231-footer2';
+import { installLiveActivity } from './core/live-activity-tracker.js?v=20261231-footer2';
+import { ensureQr } from './core/lazy-vendor.js?v=20261231-footer2';
+import * as store from './core/store.js?v=20261231-footer2';
+import { isOwnerUser, OWNER_EMAILS } from './core/admin-guard.js?v=20261231-footer2';
+import * as quiz from './core/quiz-engine.js?v=20261231-footer2';
+import * as tutorial from './core/tutorial-overlay.js?v=20261231-footer2';
 
 const root = document.getElementById('app');
 let cleanup = null;
@@ -24,17 +24,17 @@ let renderSeq = 0;
 
 // 화면 모듈은 필요할 때만(라우트 진입 시) 동적 import — 첫 로딩 번들 크기 절감
 const SCREENS = {
-  home: () => import('./screens/home.js?v=20261231-footer1'),
-  create: () => import('./screens/create.js?v=20261231-footer1'),
-  rentals: () => import('./screens/rentals.js?v=20261231-footer1'),
-  'dokdo-global': () => import('./screens/dokdo-global.js?v=20261231-footer1'),
-  world: () => import('./screens/world.js?v=20261231-footer1'),
-  admin: () => import('./screens/admin.js?v=20261231-footer1'),
-  tournaments: () => import('./screens/tournaments.js?v=20261231-footer1'),
-  broadcast: () => import('./screens/broadcast.js?v=20261231-footer1'),
-  'dokdo-broadcast': () => import('./screens/dokdo-broadcast.js?v=20261231-footer1'),
-  my: () => import('./screens/my.js?v=20261231-footer1'),
-  videos: () => import('./screens/videos.js?v=20261231-footer1'),
+  home: () => import('./screens/home.js?v=20261231-footer2'),
+  create: () => import('./screens/create.js?v=20261231-footer2'),
+  rentals: () => import('./screens/rentals.js?v=20261231-footer2'),
+  'dokdo-global': () => import('./screens/dokdo-global.js?v=20261231-footer2'),
+  world: () => import('./screens/world.js?v=20261231-footer2'),
+  admin: () => import('./screens/admin.js?v=20261231-footer2'),
+  tournaments: () => import('./screens/tournaments.js?v=20261231-footer2'),
+  broadcast: () => import('./screens/broadcast.js?v=20261231-footer2'),
+  'dokdo-broadcast': () => import('./screens/dokdo-broadcast.js?v=20261231-footer2'),
+  my: () => import('./screens/my.js?v=20261231-footer2'),
+  videos: () => import('./screens/videos.js?v=20261231-footer2'),
 };
 const MOUNT = {
   home: 'mountHome', create: 'mountCreate', rentals: 'mountRentals', 'dokdo-global': 'mountDokdoGlobal',
