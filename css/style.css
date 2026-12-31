@@ -3190,3 +3190,10 @@ a.plh-go:focus-visible { outline: 3px solid #ffd23c; outline-offset: 2px; }
   .qk-links .qk-link-row { flex-wrap: wrap; }
   .qk-links .qk-link-row .btn { flex: 1 1 100%; }
 }
+
+/* 📞 2026-12-31 footer1 — 하단 푸터 문의 연락처·브랜드 (전 화면 공통) */
+.footer-contact{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 18px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);text-align:center}
+.footer-org{color:var(--navy);font-weight:900}
+.footer-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.footer-item a{color:var(--blue);font-weight:800;text-decoration:none}
+.footer-item a:hover,.footer-item a:focus-visible{text-decoration:underline}

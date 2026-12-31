@@ -13593,3 +13593,31 @@ Object.assign(DICT, {
     "Código de 4 dígitos · QR"
   ]
 });
+
+/* ==== 📞 2026-12-31 footer1 — 하단 푸터 문의 연락처·브랜드 (7개국어) ==== */
+Object.assign(DICT, {
+  "배움누리 · 코리언클릭 국제교육원": [
+    "BaeumNuri · KoreanClick International Education Center",
+    "BaeumNuri · KoreanClick International Education Center",
+    "BaeumNuri · KoreanClick International Education Center",
+    "BaeumNuri · KoreanClick International Education Center",
+    "BaeumNuri · KoreanClick International Education Center",
+    "BaeumNuri · KoreanClick International Education Center"
+  ],
+  "문의 전화": [
+    "Contact phone",
+    "お問い合わせ電話",
+    "咨询电话",
+    "Điện thoại liên hệ",
+    "Telepon kontak",
+    "Teléfono de contacto"
+  ],
+  "문의 메일": [
+    "Contact email",
+    "お問い合わせメール",
+    "咨询邮箱",
+    "Email liên hệ",
+    "Email kontak",
+    "Correo de contacto"
+  ]
+});
