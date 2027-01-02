@@ -26,7 +26,7 @@
  *   installSiteVisitCounter({ site: 'playon3d' });
  */
 
-import { captureFrom } from './from-tag.js?v=20261231-footer2';
+import { captureFrom } from './from-tag.js?v=20270102-vid1';
 
 const FB = {
   projectId: 'playon-academy',

@@ -8,7 +8,7 @@
 // · 여기 값은 화면 표시용 '한국어 원문'이며 js/data/i18n-dict.js 사전으로 7개국어 번역됩니다.
 
 // 🇺🇸 국기 인라인 SVG — Windows/Linux Chrome에서 🇺🇸 이모지가 'US' 문자로 보이는 문제 해결 (홈 재생목록 탭과 같은 방식)
-import { getLang } from '../core/i18n.js?v=20261231-footer2';
+import { getLang } from '../core/i18n.js?v=20270102-vid1';
 export const US_FLAG_SVG =
   '<svg class="ur-usflag" viewBox="0 0 19 10" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">' +
   '<rect width="19" height="10" fill="#fff"/>' +
